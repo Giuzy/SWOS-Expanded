@@ -1239,3 +1239,9 @@ Nelle definizioni di Stato un club si puo scrivere `"@Olimpia"` invece della chi
 - `Download/SWOS_DOMANDE_<CC>.txt`: solo dati mancanti, da incollare a un agente; il file compilato salvato in Download viene ripreso al giro successivo (formato `SWOS_GAP_ANSWERS_V1`).
 - `Download/SWOS_GIA_FATTI_<CC>.json`: nei quattro preferiti il tasto "Salta quelli gia fatti" scarica solo il resto. Non provato sui siti.
 - Peru: nessuna competizione aggiunta; mancano le definizioni (Liga2, Liga3, coppe) e tre decisioni: passaggio con il pool (Copa Peru), sostituzioni nel pool, regole Recopa 2027. Le risposte TXT chiudono dati, non creano definizioni.
+
+## 16/12/2026 — Ricetta "league" e ricette dal TXT
+
+- Modello `league`: `divisions` (teams, up, down, first, last, clubs), `apertura_clausura` facoltativo, `replace: true` se lo Stato ha gia un campionato (identita e intestazione restano quelle). Provato nel motore su copia del Peru: una divisione divisa in due meta 4 edizioni; due divisioni con 2 promozioni 4 edizioni; le due cose insieme 3 edizioni e 4 Clausura.
+- Limiti: niente playoff/playout, spareggi, media retrocessioni o piramidi a gironi (restano scritti a mano come il Paraguay); i club nuovi si creano ancora con il dominio K.
+- Le righe `RICETTA {...}` di `SWOS_DOMANDE_<CC>.txt` salvato in Download entrano nel file di Stato e le competizioni vengono costruite dal giro successivo.

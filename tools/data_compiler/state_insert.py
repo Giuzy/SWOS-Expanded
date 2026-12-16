@@ -62,6 +62,7 @@ def write_questions(root, country, rows, folder=None, names=None):
              '# Per ogni riga che comincia con { compila "value" (testo o elenco), "state" ("V" se la fonte e sicura,',
              '# "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.',
              '# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella Download.']
+    lines += RECIPE_HELP
     previous = None
     for target, name, field in rows:
         name = (names or {}).get(target, name)
@@ -108,6 +109,50 @@ def pick_answers(root, country, folder=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text('\n'.join([HEADER + country] + list(have.values())) + '\n', encoding='utf-8')
     return accepted, rejected
+
+
+# --------------------------------------------------------------- competitions described by an agent
+RECIPE = 'RICETTA '
+RECIPE_HELP = [
+    '# --- COMPETIZIONI (facoltativo): una riga RICETTA per competizione, senza # davanti. Nomi dei club con @.',
+    '# Campionato (divisioni dall\'alto; up = salgono, down = scendono; date MM-GG; apertura_clausura facoltativo):',
+    '# RICETTA {"template":"league","name":"NOME","replace":true,"divisions":[{"teams":18,"up":0,"down":2,'
+    '"first":"02-01","last":"11-30","clubs":["@CLUB"]}],"apertura_clausura":{"apertura":["02-01","05-30"],'
+    '"clausura":["07-20","11-30"]}}',
+    '# Coppa a sorteggio (2,4,8,16,32,64 club; una coppia di date per turno; id con resto 2 diviso 256):',
+    '# RICETTA {"template":"cup","id":0,"name":"NOME","clubs":["@CLUB"],"rounds":[["MM-GG","MM-GG"]]}']
+
+
+def recipe_lines(text):
+    return [json.loads(line.strip()[len(RECIPE):]) for line in text.splitlines() if line.strip().startswith(RECIPE)]
+
+
+def pick_recipes(root, country, folder=None):
+    """RICETTA lines of the answer files go to the country's definition file, only if every one is sound.
+    -> (accepted, problems)"""
+    import adopt
+    import recipes
+    folder = Path(folder or downloads_folder())
+    found, problems = {}, []
+    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+        try:
+            for recipe in recipe_lines(source.read_text(encoding='utf-8-sig')):
+                found[recipe['name']] = recipe
+        except (ValueError, KeyError, TypeError) as exc:
+            problems.append('%s: %s' % (source.name, exc))
+    if not found:
+        return 0, problems
+    path = adopt.structure_path(country, Path(root))
+    structure = adopt._load(path)
+    merged = [r for r in structure.get('recipes') or [] if r['name'] not in found] + list(found.values())
+    try:
+        recipes.expand(dict(structure, recipes=merged))
+    except (ValueError, KeyError, TypeError) as exc:
+        return 0, problems + ['ricetta non valida: %s' % exc]
+    if merged != structure.get('recipes'):
+        structure['recipes'] = merged
+        adopt._write(path, structure)
+    return len(found), problems
 
 
 # --------------------------------------------------------------- big gaps: what the favourites may skip
@@ -186,8 +231,10 @@ def insert_state(country, years=3, game=True):
     def files():
         copied = ins.fetch_downloaded_exports(ROOT)
         accepted, rejected = pick_answers(ROOT, country)
-        return not rejected, '%d file dai preferiti, %d risposte; %s' % (len(copied or []), accepted,
-                                                                        ' | '.join(rejected[:3]))
+        described, wrong = pick_recipes(ROOT, country)
+        rejected += wrong
+        return not rejected, '%d file dai preferiti, %d risposte, %d ricette; %s' % (
+            len(copied or []), accepted, described, ' | '.join(rejected[:3]))
 
     def run(ok_codes, *args):
         def call():
@@ -255,6 +302,8 @@ def selftest():
                                                           '"state": "V", "value": "x", "sources": [{"url": "u"}]', 1)
         path.write_text(filled, encoding='utf-8')
         assert pick_answers(td, 'ZZZ', folder=td) == (1, [])
+        assert recipe_lines(path.read_text(encoding='utf-8')) == []       # the examples are comments
+        assert recipe_lines('RICETTA {"name": "X"}') == [{'name': 'X'}]
         from gap_exchange import answers
         assert len(answers(Path(td) / ANSWERS / 'ZZZ.txt', 'ZZZ')) == 1
     print('PASS state insert: questions, answers back, importer format')

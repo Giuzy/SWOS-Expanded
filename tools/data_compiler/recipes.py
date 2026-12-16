@@ -2,7 +2,8 @@
 
 A structure file may carry "recipes": short descriptions that become full Competition Engine definitions.
 Templates: cup (drawn knockout), supercup (cup winner v league champion), tournament (drawn knockout, field
-redrawn from a pool every edition, optionally every N years). `check` reports in seconds the mistakes that
+redrawn from a pool every edition, optionally every N years), league (the divisions of a pyramid with promotions,
+relegations, dates; optional Apertura and Clausura in the first division). `check` reports in seconds the mistakes that
 otherwise only show after an engine run."""
 import datetime
 
@@ -85,10 +86,80 @@ def supercup(recipe, country, year):
     return d
 
 
+def league_id(country, comp, division):
+    return ((country + 1) << 24) | (comp << 16) | ((division + 1) << 8) | 1
+
+
+def league(recipe, country, year):
+    """-> {file name: [records]} for leagues.json, league_calendar.json and, with "apertura_clausura", the two
+    half-season competitions. Clubs of each division go to "clubDivisions" (see expand)."""
+    comp, divisions = recipe['comp_id'], recipe['divisions']
+    ident = recipe.get('league_id') or '_league%d' % country
+    for i, d in enumerate(divisions):
+        if d.get('clubs') and len(d['clubs']) != d['teams']:
+            raise ValueError('%s: divisione %d con %d club, ne servono %d' % (recipe['name'], i + 1,
+                                                                            len(d['clubs']), d['teams']))
+        if i and d.get('up', 0) != divisions[i - 1].get('down', 0):
+            raise ValueError('%s: le promozioni dalla divisione %d (%d) non pareggiano le retrocessioni sopra (%d)'
+                             % (recipe['name'], i + 1, d.get('up', 0), divisions[i - 1].get('down', 0)))
+    row = {'id': ident,
+           'comp': {'comp_id': comp, 'type': 0, 'team_number': country, 'begin_month': 64, 'end_month': 32,
+                    'name_table_offset': recipe.get('name_table_offset', 33), 'reserved': 0, 'team_list_offset': 0,
+                    'seed_reorder_flag': 0},
+           'divisions_count': len(divisions), 'rounds': recipe.get('meetings', 2),
+           'points_for_win': recipe.get('points', 3), 'substitutes': recipe.get('substitutes', 3),
+           'max_subs': recipe.get('max_subs', 5),
+           'divisions': [{'teams': d['teams'], 'promoted': d.get('up', 0), 'promoted_po': 0,
+                          'relegated': d.get('down', 0), 'relegated_po': 0, 'qualifier_link_offset': 0}
+                         for d in divisions]}
+    calendar = []
+    for i, d in enumerate(divisions):
+        entry = {'id': '%s%d' % (ident, i), 'team_number': country, 'comp_id': comp, 'first_match': d['first'],
+                 'last_match': d['last'], 'last_match_year_offset': int(d['last'] < d['first']),
+                 'match_weekdays': d.get('days', 'SUN'), 'extra_weekdays': d.get('extra', 'WED'),
+                 'min_rest_days': d.get('rest', 3), 'breaks': [], 'division': i}
+        calendar.append(entry)
+    out = {'leagues.json': [row], 'league_calendar.json': calendar}
+    halves = recipe.get('apertura_clausura')
+    if not halves:
+        return out
+    top, first = divisions[0], league_id(country, comp, 0)
+    table = {'points': [recipe.get('points', 3), 1, 0], 'provenance': 'GAME_TEMPLATE',
+             'tiebreak': recipe.get('tiebreak') or ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'LOT']}
+    def half(ident_, name, dates, start_year, entrants, after):
+        return {'id': ident_, 'name': name, 'country': country, 'type': 0, 'match': match_rules(recipe),
+                'table': table, 'phases': [{'kind': 'TABLE', 'groups': 1, 'meetings': halves.get('meetings', 1),
+                                            'window': window(*dates)}],
+                'expiry': {'date': dates[1], 'year_offset': 0},
+                'first_edition': {'year': start_year, 'entrants': entrants},
+                'next_entrants': [{'source': 'LEAGUE_MEMBERS', 'competition': first, 'expected_count': top['teams']}],
+                'viewer_button': True}
+    entrants = [{'club': c, 'source': 'VERIFIED', 'group': 1} for c in top.get('clubs') or []]
+    apertura = half(first, recipe['name'] + ' Apertura', halves['apertura'], year, entrants, False)
+    del apertura['next_entrants']          # the league itself feeds its later editions
+    # how the family renews: same clubs for a single division, by final ranks with more divisions
+    apertura['renew_same_clubs' if len(divisions) == 1 else 'renew_by_ranks'] = True
+    calendar[0].update(first_match=halves['apertura'][0], last_match=halves['apertura'][1],
+                       last_match_year_offset=0, deferred_first_edition=True, native_ce_definition=apertura)
+    for level, d in enumerate(divisions[1:], 1):      # the engine wants the whole family described the same way
+        if not d.get('clubs'):
+            raise ValueError('%s: con Apertura e Clausura servono i club di ogni divisione' % recipe['name'])
+        low = half(league_id(country, comp, level), '%s %d' % (recipe['name'], level + 1),
+                   [d['first'], d['last']], year, [{'club': c, 'source': 'VERIFIED', 'group': 1}
+                                                   for c in d['clubs']], False)
+        del low['next_entrants'], low['viewer_button']
+        low['phases'][0]['meetings'] = recipe.get('meetings', 2)
+        calendar[level].update(deferred_first_edition=True, native_ce_definition=low)
+    second = half(halves.get('id') or (first & ~0xFF) + 2, recipe['name'] + ' Clausura', halves['clausura'], year,
+                  entrants, True)
+    out['ce_competitions.json'] = [second]
+    return out
+
+
 TEMPLATES = {'cup': cup, 'supercup': supercup, 'tournament': tournament}
 
 
-def expand(structure, year=2026):
+def expand(structure, year=2026, existing=None):
     """The structure with its recipes turned into ce_competitions records (existing ids win)."""
     recipes = structure.get('recipes') or []
     if not recipes:
@@ -96,14 +167,42 @@ def expand(structure, year=2026):
     parts = dict(structure.get('parts') or {})
     rows = list(parts.get('ce_competitions.json') or [])
     have = {r['id'] for r in rows}
+    divisions = dict(structure.get('clubDivisions') or {})
     for recipe in recipes:
         kind = recipe.get('template')
+        if kind == 'league':
+            if existing:        # the country already has a league record: keep its identity and header
+                recipe = dict({'league_id': existing['id'], 'comp_id': existing['comp']['comp_id']}, **recipe)
+            built = league(recipe, structure['number'], year)
+            if existing:
+                row = built['leagues.json'][0]
+                row['comp'] = dict(existing['comp'])
+                built['leagues.json'] = [dict(existing, **row)]
+            for name, records in built.items():
+                if name == 'ce_competitions.json':
+                    rows += [r for r in records if r['id'] not in have]
+                else:
+                    parts[name] = list(parts.get(name) or []) + [r for r in records if r not in (parts.get(name) or [])]
+            for level, d in enumerate(recipe['divisions']):
+                divisions.update({c: level for c in d.get('clubs') or []})
+            if recipe.get('replace'):       # the country's existing league records give way to the recipe
+                country, comp = structure['number'], recipe['comp_id']
+                gone = {k: list(v) for k, v in (structure.get('replaces') or {}).items()}
+                gone['leagues.json'] = gone.get('leagues.json', []) + [built['leagues.json'][0]['id']]
+                gone['league_calendar.json'] = gone.get('league_calendar.json', []) + [
+                    str((country, comp, level)) for level in [None] + list(range(len(recipe['divisions'])))]
+                structure = dict(structure, replaces=gone)
+            continue
         if kind not in TEMPLATES:
-            raise ValueError('unknown template %r (use %s)' % (kind, ', '.join(sorted(TEMPLATES))))
+            raise ValueError('unknown template %r (use %s, league)' % (kind, ', '.join(sorted(TEMPLATES))))
         if recipe['id'] not in have:
             rows.append(TEMPLATES[kind](recipe, structure['number'], year))
-    parts['ce_competitions.json'] = rows
-    return dict(structure, parts=parts)
+    if rows:
+        parts['ce_competitions.json'] = rows
+    out = dict(structure, parts=parts)
+    if divisions:
+        out['clubDivisions'] = divisions
+    return out
 
 
 def _day(text):
@@ -192,6 +291,20 @@ def selftest():
         pass
     else:
         raise AssertionError('three clubs accepted')
+    two = {'template': 'league', 'comp_id': 99, 'name': 'LIGA', 'divisions': [
+        {'teams': 4, 'down': 1, 'first': '08-01', 'last': '05-01', 'clubs': ['9:1', '9:2', '9:3', '9:4']},
+        {'teams': 4, 'up': 1, 'first': '08-01', 'last': '11-30', 'clubs': ['9:5', '9:6', '9:7', '9:8']}],
+        'apertura_clausura': {'apertura': ['02-01', '05-30'], 'clausura': ['07-20', '11-30']}}
+    built = expand({'number': 9, 'recipes': [two]})
+    assert built['parts']['leagues.json'][0]['divisions'][1]['promoted'] == 1
+    assert built['parts']['league_calendar.json'][0]['native_ce_definition']['id'] == league_id(9, 99, 0)
+    assert built['clubDivisions']['9:3'] == 0 and check(built['parts']['ce_competitions.json']) == []
+    try:
+        expand({'number': 9, 'recipes': [dict(two, divisions=[two['divisions'][0], dict(two['divisions'][1], up=2)])]})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('unbalanced promotion accepted')
     print('PASS recipes: cup, tournament, supercup and definition check')
 
 

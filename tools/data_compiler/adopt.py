@@ -238,7 +238,9 @@ def apply_structure(work, country, notes, root=ROOT):
     if type(number) is int:          # club names may be written instead of keys: "@Olimpia"
         import recipes
         try:
-            s = recipes.expand(s)
+            own = competitions_dir(root) / 'leagues.json'
+            rows = _load(own).get('leagues', []) if own.is_file() else []
+            s = recipes.expand(s, existing=next((r for r in rows if r['comp']['team_number'] == number), None))
         except (ValueError, KeyError) as exc:
             notes.append('BLOCCATO struttura %s: ricetta: %s' % (country, exc))
             return 0
@@ -246,6 +248,10 @@ def apply_structure(work, country, notes, root=ROOT):
         squads = work if (work / 'data_json/worlds/2627/teams').is_dir() else root     # a copy may hold only competitions
         s = dict(s, parts=resolve_club_names(s['parts'], country_clubs(squads, number),
                                              s.get('clubAliases') or {}, unknown))
+        if s.get('clubDivisions'):
+            known, aliases = country_clubs(squads, number), s.get('clubAliases') or {}
+            s['clubDivisions'] = {resolve_club_names(k, known, aliases, unknown): v
+                                  for k, v in s['clubDivisions'].items()}
         if unknown:
             notes.append('BLOCCATO struttura %s: %d nomi di club sconosciuti (aggiungerli a clubAliases): %s'
                          % (country, len(unknown), ', '.join(sorted(unknown))))

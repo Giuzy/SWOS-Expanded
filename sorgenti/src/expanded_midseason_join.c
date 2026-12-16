@@ -585,6 +585,16 @@ static void finish(int reached,int key) {
 void Expanded_MidseasonJoin_Begin(uint32_t elapsed) {
     uint8_t cutoff=0;
     if (s_active) finish(0,-1);
+    /* 16/12/2026: with the Competition Engine active the world has already been played while the manager was
+     * unemployed. The old OG catch-up has nothing to replay and stopped on a pre-match screen it cannot run
+     * ("catch-up aborted", key -9); a new contract goes straight to the career screen. */
+    if (ExpandedUniversalLive_Active()) {
+        s_last_result=1;
+        s_last_key=-1;
+        fprintf(stderr,"[midseason] CE world authoritative: no OG catch-up, elapsed_weeks=%lu\n",
+                (unsigned long)elapsed);
+        return;
+    }
     s_last_result=2; /* fail closed until a valid native handoff starts */
     s_last_key=-1;
     s_direct_league_import=0;

@@ -351,6 +351,17 @@ def apply_structure(work, country, notes, root=ROOT):
             _write(path, doc)
             added += len(new)
             notes.append('STRUTTURA %s: %d record aggiunti a %s' % (country, len(new), name))
+    for rule in s.get('recipePools') or []:      # reserve pools asked by a league recipe, same writer as approvals
+        if not (work / 'data_json/worlds/2627/teams').is_dir():
+            continue
+        import evidence_publish
+        path = competitions_dir(work) / 'bottom_pools.json'
+        have = {c.get('name') for c in (_load(path).get('clubs', []) if path.is_file() else [])
+                if c.get('country') == rule['country']}
+        clubs = [c for c in rule['clubs'] if c not in have]
+        if clubs:
+            added += evidence_publish.bottom_pool(work, {'country': country, 'bottomPool': dict(rule, clubs=clubs,
+                                                  direct=min(rule['direct'], len(clubs)))}, notes)
     divisions = s.get('clubDivisions') or {}     # {club key: division of the pyramid, 4 = outside}
     if divisions:
         world = work / 'data_json/worlds/2627'

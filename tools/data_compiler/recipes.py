@@ -144,7 +144,8 @@ def league(recipe, country, year):
            'points_for_win': recipe.get('points', 3), 'substitutes': recipe.get('substitutes', 3),
            'max_subs': recipe.get('max_subs', 5),
            'divisions': [{'teams': d['teams'], 'promoted': d.get('up', 0), 'promoted_po': 0,
-                          'relegated': d.get('down', 0), 'relegated_po': 0, 'qualifier_link_offset': 0}
+                          'relegated': 0 if d.get('pool') else d.get('down', 0),   # the pool itself takes the last clubs
+                          'relegated_po': 0, 'qualifier_link_offset': 0}
                          for d in divisions]}
     calendar = []
     for i, d in enumerate(divisions):
@@ -246,6 +247,14 @@ def expand(structure, year=2026, existing=None, model_of=None):
                     parts[name] = list(parts.get(name) or []) + [r for r in records if r not in (parts.get(name) or [])]
             for level, d in enumerate(recipe['divisions']):
                 divisions.update({c: level for c in d.get('clubs') or []})
+                if d.get('pool'):       # reserve clubs under this division: the POOL button and the yearly swaps
+                    rule = {'country': structure['number'], 'compId': built['leagues.json'][0]['comp']['comp_id'],
+                            'division': level, 'direct': d['pool'].get('direct', d.get('down', 0)),
+                            'clubs': d['pool']['clubs'],
+                            'provenance': d['pool'].get('provenance', 'state recipe')}
+                    if not 1 <= rule['direct'] <= len(rule['clubs']):
+                        raise ValueError('%s: pool con meno club di quelli che scendono' % recipe['name'])
+                    structure = dict(structure, recipePools=list(structure.get('recipePools') or []) + [rule])
             if recipe.get('replace'):       # the country's existing league records give way to the recipe
                 country, comp = structure['number'], recipe['comp_id']
                 gone = {k: list(v) for k, v in (structure.get('replaces') or {}).items()}
@@ -263,6 +272,8 @@ def expand(structure, year=2026, existing=None, model_of=None):
     out = dict(structure, parts=parts)
     if divisions:
         out['clubDivisions'] = divisions
+    if structure.get('recipePools'):
+        out['recipePools'] = structure['recipePools']
     return out
 
 
@@ -357,6 +368,8 @@ def selftest():
         {'teams': 4, 'up': 1, 'first': '08-01', 'last': '11-30', 'clubs': ['9:5', '9:6', '9:7', '9:8']}],
         'apertura_clausura': {'apertura': ['02-01', '05-30'], 'clausura': ['07-20', '11-30']}}
     built = expand({'number': 9, 'recipes': [two]})
+    pooled = dict(two, divisions=[two['divisions'][0], dict(two['divisions'][1], down=1, pool={'clubs': ['X', 'Y']})])
+    assert expand({'number': 9, 'recipes': [pooled]})['recipePools'][0]['direct'] == 1
     assert built['parts']['leagues.json'][0]['divisions'][1]['promoted'] == 1
     assert built['parts']['league_calendar.json'][0]['native_ce_definition']['id'] == league_id(9, 99, 0)
     assert built['clubDivisions']['9:3'] == 0 and check(built['parts']['ce_competitions.json']) == []

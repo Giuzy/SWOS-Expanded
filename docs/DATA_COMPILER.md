@@ -1291,3 +1291,11 @@ Richiesta utente: numero del livello sui campionati e competizioni dello stesso 
 ## 16/12/2026 — Prova di esonero e nuovo incarico nel controllo del gioco
 
 `game_check.py`: in una copia a parte F12+3 (esonero dopo la partita), prima gara, settimane da disoccupato, scheda dell offerta, ACCEPT; verifica nel log esonero, offerta e nuovo club. Superato su PAR (offerta da Atletico San, El Salvador). Da allenatore in carica ACCEPT e spento fino a fine stagione (regola originale `GotJobOfferInit`): si verifica ricezione e scheda. Da controllare: dopo l accettazione il log segna `[midseason] catch-up aborted ... final_key=-9` e il gioco apre il prepartita.
+
+## 16/12/2026 — Verifica menu per competizione, pool nella ricetta, nuovo incarico
+
+- Visti nel gioco: World Bolivia (livelli, tabellone, PROMOTION, Stats, marcatori), Serie B (PLAYOFF apre "NOT STARTED - BEGINS 20/05/2027, NEXT ROUND"), National League (PLAYOFF, POOL, STATS; POOL apre i club e la rosa).
+- Aperto: il titolo marcatori riporta il prefisso "TEST" quando i dati marcatori non sono completi (`statistics.c`); non cambiato senza approvazione.
+- Ricetta "league": `"pool":{"direct":2,"clubs":[...]}` sulla divisione (usa il writer `bottomPool` delle approval). Due divisioni con pool: 4 edizioni nel motore.
+- DIFETTO corretto: con il CE attivo, dopo un nuovo incarico partiva il vecchio recupero OG che si fermava su un prepartita (`catch-up aborted`, -9). Ora `Expanded_MidseasonJoin_Begin` non lo esegue e si arriva alla carriera. Visto: benvenuto, calendario con le gare giocate da disoccupato, autosave new-contract.
+

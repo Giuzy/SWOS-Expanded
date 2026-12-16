@@ -174,7 +174,7 @@ def check(code):
              ('offerta di lavoro ricevuta da allenatore', 'OFFER_READY' in offered),
              ('esonero dopo la partita', 'REHIRE_RESUME' in sacked),
              ('offerta ricevuta da disoccupato', 'eligible offer team' in sacked),
-             ('offerta accettata: nuovo club', '[midseason] world season' in sacked),
+             ('offerta accettata: nuovo club', 'at new-contract' in sacked),
              ('nessun arresto anomalo', not any(w in text for text in [first, second, third, match, offered, sacked]
                                                 + [t for _, t in others]
                                                 for w in ('Assertion failed', 'FATAL', 'PANIC')))]

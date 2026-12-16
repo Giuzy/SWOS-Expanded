@@ -9003,8 +9003,26 @@ static int pyramid_picks_decided(const ExpandedUniversalRegistry *r,const ExpCeH
         uint32_t club[EXP_CE_MAX_ENTRANTS],got[EXP_CE_MAX_ENTRANTS],n=0u,k=0u,pos;
         int64_t val[EXP_CE_MAX_ENTRANTS];
         int state;
-        if(s->kind!=1u && s->kind!=5u) {
+        if(s->kind!=1u && s->kind!=5u && s->kind!=6u) {
             if(!pyramid_pick(r,host,d,e,s,&out[i]))return -1;
+            continue;
+        }
+        if(s->kind==6u) {     /* relegation by average: worst first, a level boundary is played off */
+            ExpCeAnnualTotal total[EXP_CE_MAX_ENTRANTS];
+            uint32_t classes[EXP_CE_MAX_ENTRANTS];
+            state=ExpCe_AnnualAverageOrder(e->key,cfg->seed,cfg->nseed,total,classes,EXP_CE_MAX_ENTRANTS,&n);
+            if(state!=EXP_CE_POOL_READY)return state==EXP_CE_POOL_WAIT?0:-1;
+            if(up || !s->rank || s->rank>n)return -1;
+            for(j=0u;j<n;++j){
+                club[j]=total[n-1u-j].club;
+                val[j]=-(int64_t)classes[n-1u-j];
+            }
+            pos=s->rank;
+            for(j=0u;j<np;++j)if(picks[j].kind==6u && picks[j].rank<=n && picks[j].rank>k)k=picks[j].rank;
+            state=pyramid_boundary(r,host,cfg,world,season,division*32u+24u,club,val,n,k,got);
+            if(state<0)return state;
+            if(!state){pending=1;continue;}
+            out[i]=got[pos-1u];
             continue;
         }
         if(s->phase>=d->nphases || phase_complete(r,d,e,s->phase)!=1)return -1;
@@ -13893,7 +13911,11 @@ static int pyramid_parse_picks(const char *j,int len,const char *path,const ExpC
            mjson_get_string(a+v,vl,"$.kind",kind,sizeof kind)<=0 ||
            !ranked_number(a+v,vl,"$.rank",1u,EXP_CE_MAX_ENTRANTS,&rank))return 0;
         if(!strcmp(kind,"FINAL"))mode=4u;
-        else {
+        else if(!strcmp(kind,"AVERAGE")){       /* rank-th worst multi-season average */
+            if(!d->annual_average_years || d->nphases!=1u || d->phases[0].kind!=EXP_CE_PHASE_TABLE ||
+               d->phases[0].groups!=1u)return 0;
+            mode=6u;
+        }else {
             if(!ranked_number(a+v,vl,"$.phase",0u,d->nphases-1u,&phase))return 0;
             if(!strcmp(kind,"TABLE")){
                 if(d->phases[phase].kind!=EXP_CE_PHASE_TABLE ||
@@ -14010,6 +14032,9 @@ static int pyramid_load(const char *arr,int al,uint16_t world)
             if(div[i]->phases[0].groups>1u && div[i]->phases[0].pairing==EXP_CE_PAIR_LISTED && !cfg->keep_groups[i])goto fail;
             if(cfg->keep_groups[i] && (div[i]->phases[0].pairing!=EXP_CE_PAIR_LISTED || div[i]->phases[0].groups<2u))goto fail;
             if(cfg->nu[i]+cfg->nd[i]>div[i]->clubs)goto fail;
+            {uint32_t q;       /* averages only relegate, need the past seasons and a decider */
+             for(q=0u;q<cfg->nu[i];++q)if(cfg->up[i][q].kind==6u)goto fail;
+             for(q=0u;q<cfg->nd[i];++q)if(cfg->down[i][q].kind==6u && (!i || !cfg->decider_two || cfg->table_boundary))goto fail;}
             if(cfg->table_boundary){
                 uint32_t side,q;
                 for(side=0u;side<2u;++side){

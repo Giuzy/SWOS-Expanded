@@ -1334,3 +1334,12 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 ## 16/12/2026 — Club nuovi dai nomi delle ricette
 
 `state_insert.create_missing_clubs`: i club citati dalle ricette (o presenti nei risultati richiamati) e non nel gioco vengono elencati, confermati e registrati come `testClubs` con `country_operational.refresh`; l inserimento normale li crea (rosa TEST, divisa e allenatore provvisori). Corretti: nomi provvisori allenatore uguali ("COACH TBD DEPORTIVO ") e pubblicazione di soli club senza competizioni. Provato in copia: Peru da 18 a 71 club. Il repository vero non e stato modificato con i dati del Peru.
+
+## 16/12/2026 — Moduli CE per le due metà con finali e gironi (v00.13.454)
+
+- Sorgenti di sfida `{"title":[k,ripiego]}` (vincenti di Apertura/Clausura se tra i primi `title_rank` della classifica annuale, più i primi due; un solo club = campione) e `{"campaign":k}` (ordine per rendimento accumulato); turno saltato (`skip_same_club`) in qualsiasi fase, anche parallela.
+- `promote`/`relegate` scritti (`winner:[fase,sfida]`, `table:[fase,girone,posto]`, `rank`): posti non coperti presi dal pool della famiglia. Gironi conservati alla stagione successiva per tutte le divisioni.
+- Ricette: `annual` sulla Clausura, fasi in `finals`, nomi oltre 16 lettere accorciati, abbinamenti con club già nel gioco chiesti all'utente, recuperi il venerdì.
+- Prova in copia temporanea del Perù completo (Liga 1, 2, 3, 55 club nuovi): 4 stagioni, 0 blocchi. Il Perù non è inserito nel repository.
+- LIMITE: con 55 club nuovi e 16 di pool il gioco supera la capienza globale (slot condivisi 2560, margine 128): il pool viene rifiutato. Serve aumentare la capienza (formato save), decisione dell'utente.
+

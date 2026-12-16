@@ -314,6 +314,42 @@ def proposal(root, country):
     return out
 
 
+GENERIC_WORDS = {'fc', 'cf', 'sc', 'ac', 'club', 'deportivo', 'dep', 'sport', 'sporting', 'atletico', 'atl', 'union',
+                 'juventud', 'real', 'social', 'universidad', 'academia'}
+
+
+def similar_clubs(name, have):
+    """Clubs of the game that may be the same club under another spelling: they share a telling word."""
+    import recipes                                          # its matching also drops the accents
+    words = {w for w in recipes.plain(name).split() if len(w) > 3 and w not in GENERIC_WORDS}
+    out = []
+    reserve = recipes.plain(name).split()[-1:] in (['b'], ['ii'])
+    for other in have:
+        theirs = recipes.plain(other).split()
+        if reserve and theirs[-1:] not in (['b'], ['ii']):     # a reserve side is never the first team
+            continue
+        if any(w == t or (len(t) > 4 and w.startswith(t)) for w in words for t in theirs if t not in GENERIC_WORDS):
+            out.append(other)
+    return sorted(out)
+
+
+def short_name(name, taken):
+    """A 16-character game name that is not already used: the longest word is cut first, the last one is kept."""
+    import native_clubs
+    words = native_clubs.ascii_upper(name, 64).split()
+    while len(' '.join(words)) > 16:
+        longest = max(range(max(1, len(words) - 1)), key=lambda i: len(words[i]))
+        if len(words[longest].rstrip('.')) <= 3:
+            break
+        words[longest] = words[longest].rstrip('.')[:-2] + '.'
+    text = ' '.join(words)[:16]
+    n = 2
+    while text in taken:
+        text = text[:14] + ' %d' % n
+        n += 1
+    return text
+
+
 def create_missing_clubs(root, country, read=input, write=print):
     """Clubs named by the league recipes (or by the results they use) that the game does not have: listed, and on
     confirmation written as real clubs with TEST players in the state's club file, which the normal insertion
@@ -329,12 +365,50 @@ def create_missing_clubs(root, country, read=input, write=print):
     source = root / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
     wanted_names = recipes.new_club_names(s.get('recipes') or [], adopt._load(source) if source.is_file() else None)
     have = adopt.country_clubs(root, adopt.definition_number(country, root))
-    missing = [n for n in wanted_names if n not in have and native_clubs.ascii_upper(n, 16) not in have]
+    aliases = dict(s.get('clubAliases') or {})
+    # a game name is 16 characters: "Sporting Cristal B" must not be taken for "SPORTING CRISTAL"
+    taken, renamed, missing = set(have), {}, []
+    for n in wanted_names:
+        cut = native_clubs.ascii_upper(n, 16)
+        if n in aliases or n in have:
+            continue
+        full = native_clubs.ascii_upper(n, 64)
+        if cut in taken and len(full) > 16:
+            renamed[n] = short_name(n, taken)
+            taken.add(renamed[n])
+            missing.append(renamed[n])
+        elif cut not in have:
+            taken.add(cut)
+            missing.append(n)
+    if renamed:
+        aliases.update(renamed)
+        s['clubAliases'] = aliases
+        adopt._write(structure, s)
+        write('Nomi accorciati per il gioco (16 lettere): ' + ', '.join('%s -> %s' % kv for kv in renamed.items()))
+    if not missing:
+        return []
+    found = 0
+    for name in list(missing):                  # never make a second copy of a club under another spelling
+        for other in similar_clubs(name, have):
+            try:
+                answer = read('"%s" e il club del gioco "%s"? (s = si, n = no) > ' % (name, other)).strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                write('Nessuna risposta: club non creati.')
+                return []
+            if answer.startswith('s'):
+                aliases[name] = other
+                missing.remove(name)
+                found += 1
+                break
+    if found:
+        s['clubAliases'] = aliases
+        adopt._write(structure, s)
     if not missing:
         return []
     write('\nCLUB NUOVI DA CREARE (%d), con giocatori TEST finche non arrivano le rose:' % len(missing))
     write('  ' + ', '.join(missing))
-    write('Controlla che nessuno sia un club gia nel gioco con un altro nome. Invio = li creo, n = no')
+    write('Club del paese gia nel gioco: ' + ', '.join(sorted(have)))
+    write('Se uno dei nuovi e uno di questi con un altro nome rispondi n e scrivi l abbinamento. Invio = li creo')
     try:
         if read('> ').strip().lower().startswith('n'):
             return []
@@ -350,6 +424,16 @@ def create_missing_clubs(root, country, read=input, write=print):
         'approvedBy': 'utente 15/12/2026: club reali con rosa TEST; elenco confermato nell importatore'}
     approval['testClubs'] = (approval.get('testClubs') or []) + [n for n in missing
                                                                if n not in (approval.get('testClubs') or [])]
+    # a club of another country with the same name is a different club: declared, or it would be skipped
+    elsewhere = {t['team']['team_name'] for f in (root / 'data_json/worlds/2627/teams').glob('*.json')
+                 for t in adopt._load(f).get('teams', [])}
+    twins = [n for n in missing if native_clubs.ascii_upper(n, 16) in elsewhere]
+    if twins:
+        bindings = approval.setdefault('catalogueBindings', {})
+        have_rows = {r.get('name') for r in bindings.get('newClubs', [])}
+        bindings['newClubs'] = list(bindings.get('newClubs', [])) + [{'name': n, 'homonym': True}
+                                                                    for n in twins if n not in have_rows]
+        write('Stesso nome di un club di un altro Stato (creati come club diversi): ' + ', '.join(twins))
     country_operational.refresh(root, country, '2627', new_approval=approval, expected_approval=current)
     return missing
 

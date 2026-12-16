@@ -570,6 +570,38 @@ static int annual_link_valid(const ExpCeDef *d,const ExpCeDef *first)
         annual_points_equal(&first->phases[0].table,&d->annual_table);
 }
 
+static int parse_moves(const char *c,int cl,ExpCeDef *d)
+{
+    static const char *const key[2]={"$.promote","$.relegate"};
+    for(int side=0;side<2;++side) {
+        const char *a=NULL;
+        int al=0,off=0,ko,kl,vo,vl,vt;
+        uint32_t n=0u;
+        if(mjson_find(c,cl,key[side],&a,&al)!=MJSON_TOK_ARRAY)continue;
+        while((off=mjson_next(a,al,off,&ko,&kl,&vo,&vl,&vt))>0) {
+            double x=0,y=0,z=0;
+            uint8_t kind=0u,phase=0u,group=0u;
+            int8_t rank=0;
+            if(vt!=MJSON_TOK_OBJECT || n>=12u)return 0;
+            if(mjson_get_number(a+vo,vl,"$.winner[0]",&x)>0 && mjson_get_number(a+vo,vl,"$.winner[1]",&y)>0) {
+                if(x<0 || x>15 || y<1 || y>48)return 0;
+                kind=1u;phase=(uint8_t)x;group=(uint8_t)y;
+            } else if(mjson_get_number(a+vo,vl,"$.table[0]",&x)>0 && mjson_get_number(a+vo,vl,"$.table[1]",&y)>0 &&
+                      mjson_get_number(a+vo,vl,"$.table[2]",&z)>0) {
+                if(x<0 || x>15 || y<1 || y>16 || !z || z<-64 || z>64)return 0;
+                kind=2u;phase=(uint8_t)x;group=(uint8_t)y;rank=(int8_t)z;
+            } else if(mjson_get_number(a+vo,vl,"$.rank",&z)>0 && z && z>=-64 && z<=64) {
+                kind=3u;rank=(int8_t)z;
+            } else return 0;
+            if(side){d->dn_rule[n].kind=kind;d->dn_rule[n].phase=phase;d->dn_rule[n].group=group;d->dn_rule[n].rank=rank;}
+            else {d->up_rule[n].kind=kind;d->up_rule[n].phase=phase;d->up_rule[n].group=group;d->up_rule[n].rank=rank;}
+            ++n;
+        }
+        if(side)d->ndn_rule=(uint8_t)n;else d->nup_rule=(uint8_t)n;
+    }
+    return 1;
+}
+
 static uint64_t def_hash(const ExpCeDef *d)
 {
     uint64_t h=UINT64_C(14695981039346656037);
@@ -4791,6 +4823,40 @@ static int campaign_better(const ExpandedUniversalRegistry *r,const ExpCeEdition
     }
     return a.stable_club<b.stable_club;
 }
+static int exact_season_members(uint32_t comp,const ExpCeEdition *target,const ExpCeEdition **out);
+static int phase_complete_table(const ExpandedUniversalRegistry *r,const ExpCeDef *d,const ExpCeEdition *e)
+{
+    return d->phases[0].kind==EXP_CE_PHASE_TABLE && phase_complete(r,d,e,0u)==1;
+}
+/* 16/12/2026 title play-off of a two-half season (Peru art. 7.3): the winner of each half, if high enough in the
+ * annual table, plus the first two of that table; one club winning both halves is champion by itself. The list is
+ * ordered by the annual table. A "title" tie source takes its k-th club or, when there are fewer, the place given
+ * as fallback: both sides then name the same club and the tie is a walkover. */
+static int title_clubs(const ExpandedUniversalRegistry *r,const ExpCeDef *d,const ExpCeEdition *e,
+                       const ExpCeHost *host,uint32_t eligible,ExpandedClubKey *out,uint32_t *n)
+{
+    const ExpCeEdition *first=NULL;
+    ExpCeTableRow annual[EXP_CE_MAX_ENTRANTS],half[EXP_CE_MAX_ENTRANTS];
+    uint32_t na=0u,nh=0u,i,w;
+    ExpandedClubKey champ[2];
+    *n=0u;
+    if(!d->annual_aggregate || phase_complete_table(r,d,e)!=1 ||
+       exact_season_members(d->sources[0].competition,e,&first)!=1 || !first->nfinal ||
+       !ExpCeTable_Compute(r,e->key,EXP_CE_STAGE(0u,1u),&d->phases[0].table,host?host->name_cmp:NULL,
+           host?host->user:NULL,half,EXP_CE_MAX_ENTRANTS,&nh) || !nh ||
+       !ExpCe_AnnualTable(r,host,e->key,annual,EXP_CE_MAX_ENTRANTS,&na) || na<2u)return 0;
+    champ[0]=(ExpandedClubKey){e->key.competition.world,first->final_order[0],EXP_PARTICIPANT_CLUB};
+    champ[1]=half[0].club;
+    if(champ[0].stable_club==champ[1].stable_club){out[(*n)++]=champ[1];return 1;}
+    for(i=0u;i<na;++i) {
+        int in=i<2u;
+        for(w=0u;w<2u;++w)
+            if(annual[i].club.stable_club==champ[w].stable_club && (!eligible || i<eligible))in=1;
+        if(in && *n<4u)out[(*n)++]=annual[i].club;
+    }
+    return 1;
+}
+
 static int src_phase_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
                               const ExpCeEdition *e,const ExpCeHost *host,uint32_t phase,
                               ExpCeEntrant *out,uint32_t *n)
@@ -4863,6 +4929,24 @@ static int src_phase_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef 
                 }
                 if(x[1]>nr)return 0;
                 c=rows[x[1]-1u].club;seed=x[1];
+            } else if(x[0]==11u) {
+                ExpandedClubKey set[4];
+                uint32_t m=0u;
+                if(!title_clubs(r,d,e,host,ph->title_rank,set,&m) || !m || !x[1] || !x[2])return 0;
+                c=set[(x[1]<=m?x[1]:(x[2]<=m?x[2]:m))-1u];seed=x[1];
+            } else if(x[0]==12u) {
+                /* k-th best record of the edition so far among the qualifiers of the source table phase */
+                ExpCeEntrant qv[EXP_CE_MAX_ENTRANTS];
+                uint32_t nq=0u,i,j;
+                const uint32_t tp=ph->src_tphase-1u;
+                if(!ph->src_tphase || tp>=phase || d->phases[tp].kind!=EXP_CE_PHASE_TABLE ||
+                   phase_complete(r,d,e,tp)!=1 || !phase_qualifiers(r,d,e,host,tp,qv,&nq) || x[1]>nq)return 0;
+                for(i=1u;i<nq;++i) {
+                    const ExpCeEntrant v=qv[i];
+                    for(j=i;j>0u && campaign_better(r,e,host,phase,v.club,qv[j-1u].club);--j)qv[j]=qv[j-1u];
+                    qv[j]=v;
+                }
+                c=qv[x[1]-1u].club;seed=x[1];
             } else if(x[0]==7u || x[0]==8u) {
                 /* the rank-th best record among the winners (7) or losers (8) of a knockout phase */
                 ExpandedClubKey side[EXP_CE_MAX_ENTRANTS/2u],w,l;
@@ -4888,6 +4972,9 @@ static int src_phase_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef 
                 if(pp>=phase || pp<1u || d->phases[pp].kind!=EXP_CE_PHASE_KNOCKOUT)return 0;
                 if(x[2]==1u && d->phases[pp].dead_gap && !phase_generated(r,e->key,pp)) {
                     if(!ko_dead_gap(r,d,e,host,pp,&w,&l))return 0;   /* decider not needed: the table decides */
+                } else if(x[2]==1u && x[0]==2u && d->phases[pp].skip_same_club && !phase_generated(r,e->key,pp)) {
+                    if(!ko_walkover(r,d,e,host,pp,&w))return 0;      /* one club only: it passed without a match */
+                    l=w;
                 } else if(ExpCeTie_Resolve(r,e->key,EXP_CE_STAGE(pp,EXP_CE_KO_GROUP),x[2],
                                     &d->phases[pp].match,&w,&l)!=EXP_CE_TIE_DECIDED)return 0;
                 c=x[0]==2u?w:l;
@@ -8192,10 +8279,45 @@ pool_fail:
  * Normal: the first `promoted` regular ranks. promotion_playoff: the first
  * promoted-1 regular ranks plus the WINNER of the finals (a club outside them
  * by construction). UINT32_MAX = the finals result is missing/inconsistent. */
+/* The clubs named by written movement rules; UINT32_MAX while one is not decided or two rules give one club. */
+static uint32_t ruled_set(const ExpandedUniversalRegistry *r,const ExpCeDef *dd,const ExpCeEdition *o,
+                          int up,uint32_t *out)
+{
+    const uint32_t count=up?dd->nup_rule:dd->ndn_rule;
+    uint32_t n=0u,i,j;
+    for(i=0u;i<count && n<15u;++i) {
+        const uint8_t kind=up?dd->up_rule[i].kind:dd->dn_rule[i].kind;
+        const uint32_t phase=up?dd->up_rule[i].phase:dd->dn_rule[i].phase;
+        const uint32_t group=up?dd->up_rule[i].group:dd->dn_rule[i].group;
+        const int rank=up?dd->up_rule[i].rank:dd->dn_rule[i].rank;
+        uint32_t club=0u;
+        if(kind==1u) {
+            ExpandedClubKey w,l;
+            if(phase>=dd->nphases || ExpCeTie_Resolve(r,o->key,EXP_CE_STAGE(phase,EXP_CE_KO_GROUP),group,
+                   &dd->phases[phase].match,&w,&l)!=EXP_CE_TIE_DECIDED)return UINT32_MAX;
+            club=w.stable_club;
+        } else if(kind==2u) {
+            ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
+            uint32_t used=0u;
+            if(phase>=dd->nphases || !ExpCeTable_Compute(r,o->key,EXP_CE_STAGE(phase,group),&dd->phases[phase].table,
+                   NULL,NULL,rows,EXP_CE_MAX_ENTRANTS,&used) || !rank || (uint32_t)(rank>0?rank:-rank)>used)
+                return UINT32_MAX;
+            club=rows[rank>0?(uint32_t)rank-1u:used-(uint32_t)(-rank)].club.stable_club;
+        } else {
+            const uint32_t cnt=league_rank_count(o);
+            if(!rank || (uint32_t)(rank>0?rank:-rank)>cnt)return UINT32_MAX;
+            club=league_rank_at(o,rank>0?(uint32_t)rank-1u:cnt-(uint32_t)(-rank));
+        }
+        for(j=0u;j<n;++j)if(out[j]==club)return UINT32_MAX;
+        out[n++]=club;
+    }
+    return n;
+}
 static uint32_t league_up_set(const ExpandedUniversalRegistry *r,const ExpCeDef *dd,
                              const ExpCeEdition *o,uint32_t *out)
 {
     uint32_t n=0u,j;
+    if(dd->nup_rule)return ruled_set(r,dd,o,1,out);
     if(!dd->promoted)return 0u;
     if(dd->promoted>15u)return UINT32_MAX;
     if(dd->promo_excl_n) {          /* v430: first `promoted` eligible clubs in ranking order */
@@ -8233,6 +8355,7 @@ static uint32_t league_down_set(const ExpandedUniversalRegistry *r,const ExpCeDe
 {
     const uint32_t cnt=league_rank_count(o);
     uint32_t n=0u,j;
+    if(dd->ndn_rule && want==dd->relegated)return ruled_set(r,dd,o,0,out);
     if(!want)return 0u;
     if(want>15u || cnt<want)return UINT32_MAX;
     if(ExpCe_PlayoutActive(dd) && want==dd->relegated) {
@@ -9816,7 +9939,9 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
         if(chain<0 || (chain==2 && i>=seg))continue;
         up=div[i]->promoted;
         down=(chain==2 && i+1u==seg && !plActive)?0u:div[i]->relegated;
-        if(league_rank_count(o)!=o->nentrants || up+down>league_rank_count(o))goto fail;
+        /* written movement rules (groups and play-offs) do not need one complete ranking of the division */
+        if(!div[i]->nup_rule && !div[i]->ndn_rule &&
+           (league_rank_count(o)!=o->nentrants || up+down>league_rank_count(o)))goto fail;
         for(j=0;j<league_rank_count(o);++j) {
             const ExpandedClubKey c={d0->world,league_rank_at(o,j),EXP_PARTICIPANT_CLUB};
             if(!entrant_has(o->entrants,o->nentrants,c))goto fail;
@@ -9990,6 +10115,21 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
                 }
             }
             if(chain==1 && i && i+1u==nd && div[i]->nrefill)k=league_refill(div[i],cur[i],next,i,n,k);
+            if((div[i]->nup_rule || div[i]->ndn_rule) && k<div[i]->clubs) {
+                /* the places that written rules leave open (fewer clubs up from below than went down) are taken
+                 * by the reserve pool */
+                uint32_t pool[256];
+                const uint32_t have=chain_pool(div[nd-1u],cur,nd,pool,256u,1u);   /* the family's one pool */
+                for(j=0;j<have && k<div[i]->clubs && k<EXP_CE_MAX_ENTRANTS;++j) {
+                    const ExpandedClubKey c={d0->world,pool[j],EXP_PARTICIPANT_CLUB};
+                    uint32_t q,taken=entrant_has(n->entrants,k,c);
+                    for(q=0;q<i && !taken;++q)taken=entrant_has(next[q].entrants,next[q].nentrants,c);
+                    if(taken)continue;
+                    n->entrants[k]=(ExpCeEntrant){c,EXP_CE_SRC_LEAGUE_POOL,0u,0u,(uint8_t)(k+1u),0u,div[i]->id,
+                                                  cur[i]->key.start_day};
+                    ++k;
+                }
+            }
             n->nentrants=k;
             if(k!=div[i]->clubs)goto fail;
             for(j=0;j<k;++j) {
@@ -9998,7 +10138,7 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
                 if(entrant_has(n->entrants,j,c))goto fail;
                 for(q=0;q<i;++q)if(entrant_has(next[q].entrants,next[q].nentrants,c))goto fail;
             }
-            if(div[i]->renew_by_ranks && div[i]->nphases && div[i]->phases[0].groups>1u &&
+            if((div[i]->renew_by_ranks || d0->renew_by_ranks) && div[i]->nphases && div[i]->phases[0].groups>1u &&
                div[i]->phases[0].pairing==EXP_CE_PAIR_LISTED)
                 keep_listed_groups(cur[i],n);
             n->state=EXP_CE_ED_PARTICIPANTS;
@@ -10364,7 +10504,8 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                         pd_enter(d,e,e->phase);
                         ed_log("PHASE_SKIPPED",e,"allocation variant");
                     }
-                    if(((uint32_t)e->phase+2u==d->nphases || d->phases[e->phase+1u].dead_gap) &&
+                    if(((uint32_t)e->phase+2u==d->nphases || d->phases[e->phase+1u].dead_gap ||
+                        d->phases[e->phase+1u].skip_same_club) &&
                        ko_walkover(r,d,e,host,(uint32_t)e->phase+1u,NULL)) {
                         e=&s_ce.eds[idx];++e->phase;   /* same club on both sides: it passes without a match */
                         pd_enter(d,e,e->phase);
@@ -10379,6 +10520,11 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                         ed_log("PHASE_ADVANCED",e,NULL);
                         /* v00.13.355: phases flagged parallel start together */
                         while((uint32_t)e->phase+1u<d->nphases && d->phases[e->phase+1u].parallel) {
+                            if(ko_walkover(r,d,e,host,(uint32_t)e->phase+1u,NULL)) {
+                                ++e->phase;pd_enter(d,e,e->phase);
+                                ed_log("PHASE_WALKOVER",e,"same club on both sides of the tie");
+                                continue;
+                            }
                             if(!generate_phase(r,host,d,e,(uint32_t)e->phase+1u,today,&block,why,sizeof why)) {
                                 e=&s_ce.eds[idx];ed_block(r,host,e,block,why);break;
                             }
@@ -11904,6 +12050,7 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
     NUM("$.qualify_best",qualify_best,0,EXP_CE_MAX_GROUPS);
     NUM("$.qualify_overall",qualify_overall,0,64);
     {int sc=0;if(mjson_get_bool(j,l,"$.skip_same_club",&sc)>0)ph->skip_same_club=(uint8_t)(sc!=0);}
+    {double tr_=0;if(mjson_get_number(j,l,"$.title_rank",&tr_)>0 && tr_>=1 && tr_<=64)ph->title_rank=(uint8_t)tr_;}
     {double dg=0;if(mjson_get_number(j,l,"$.dead_gap",&dg)>0 && dg>=1 && dg<200)ph->dead_gap=(uint8_t)dg;}
     {int lv=0;if(mjson_get_bool(j,l,"$.only_if_level",&lv)>0 && lv)ph->dead_gap=EXP_CE_DEAD_ONLY_IF_LEVEL;}
     {int ug=0;if(mjson_get_bool(j,l,"$.uneven_groups",&ug)>0)ph->uneven_groups=(uint8_t)(ug!=0);}
@@ -12219,6 +12366,9 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
                 else if(mjson_get_number(sp,sl,"$.overall",&a)>0 && a>=1 && a<=48 && a==(uint32_t)a){x[0]=10u;x[1]=(uint8_t)a;}   /* k-th club of the source table phase over ALL groups, record order */
                 else if(mjson_get_number(sp,sl,"$.qualifier",&a)>0 && a>=1 && a<=48 && a==(uint32_t)a){x[0]=9u;x[1]=(uint8_t)a;}   /* k-th qualifier of the source table phase (all groups, record order) */
                 else if(mjson_get_number(sp,sl,"$.third",&a)>0 && a>=0 && a<=3){x[0]=5u;x[1]=(uint8_t)a;}
+                else if(mjson_get_number(sp,sl,"$.title[0]",&a)>0 && mjson_get_number(sp,sl,"$.title[1]",&b)>0 &&
+                        a>=1 && a<=4 && b>=1 && b<=4){x[0]=11u;x[1]=(uint8_t)a;x[2]=(uint8_t)b;}
+                else if(mjson_get_number(sp,sl,"$.campaign",&a)>0 && a>=1 && a<=48 && a==(uint32_t)a){x[0]=12u;x[1]=(uint8_t)a;}
                 else if((mjson_get_number(sp,sl,"$.best[0]",&a)>0 && mjson_get_number(sp,sl,"$.best[1]",&b)>0) &&
                         a>=1 && a<=EXP_CE_MAX_PHASES-1u && b>=1 && b<=48){x[0]=7u;x[1]=(uint8_t)a;x[2]=(uint8_t)b;}
                 else if((mjson_get_number(sp,sl,"$.best_loser[0]",&a)>0 && mjson_get_number(sp,sl,"$.best_loser[1]",&b)>0) &&
@@ -14031,6 +14181,7 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
             if(mjson_get_bool(c,vl,"$.promotion_playoff",&pp)>0)d->promotion_playoff=(uint8_t)(pp!=0);
             { int rs=0;if(mjson_get_bool(c,vl,"$.renew_same_clubs",&rs)>0)d->renew_same=(uint8_t)(rs!=0); }
             { int rr=0;if(mjson_get_bool(c,vl,"$.renew_by_ranks",&rr)>0)d->renew_by_ranks=(uint8_t)(rr!=0); }
+            if(!parse_moves(c,vl,d) && !d->missing[0])snprintf(d->missing,sizeof d->missing,"promote/relegate: invalid rule");
             {   uint32_t q;
                 d->nrefill=0u;
                 for(q=0u;q<=40u;++q) {

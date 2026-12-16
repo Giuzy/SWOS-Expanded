@@ -319,18 +319,18 @@
      "ties": [
       {
        "home": {
-        "qualifier": 1
+        "campaign": 1
        },
        "away": {
-        "qualifier": 4
+        "campaign": 4
        }
       },
       {
        "home": {
-        "qualifier": 2
+        "campaign": 2
        },
        "away": {
-        "qualifier": 3
+        "campaign": 3
        }
       }
      ],
@@ -347,7 +347,8 @@
       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
       "rest": 2
      },
-     "source_table_phase": 2
+     "source_table_phase": 2,
+     "campaign_seed": true
     },
     {
      "kind": "KNOCKOUT",
@@ -383,7 +384,8 @@
       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
       "rest": 2
      },
-     "title": true
+     "title": true,
+     "campaign_seed": true
     },
     {
      "kind": "KNOCKOUT",
@@ -419,7 +421,8 @@
       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
       "rest": 2
      },
-     "parallel": true
+     "parallel": true,
+     "campaign_seed": true
     },
     {
      "kind": "KNOCKOUT",
@@ -454,7 +457,38 @@
       "last": "12-20",
       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
       "rest": 2
-     }
+     },
+     "campaign_seed": true
+    }
+   ],
+   "promote": [
+    {
+     "winner": [
+      3,
+      1
+     ]
+    },
+    {
+     "winner": [
+      5,
+      1
+     ]
+    }
+   ],
+   "relegate": [
+    {
+     "table": [
+      1,
+      1,
+      -1
+     ]
+    },
+    {
+     "table": [
+      1,
+      2,
+      -1
+     ]
     }
    ]
   },
@@ -696,7 +730,8 @@
       "last": "11-29",
       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
       "rest": 2
-     }
+     },
+     "campaign_seed": true
     },
     {
      "kind": "KNOCKOUT",
@@ -745,7 +780,8 @@
       "last": "12-06",
       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
       "rest": 2
-     }
+     },
+     "campaign_seed": true
     },
     {
      "kind": "KNOCKOUT",
@@ -781,7 +817,200 @@
       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
       "rest": 2
      },
-     "title": true
+     "title": true,
+     "campaign_seed": true
+    }
+   ],
+   "promote": [
+    {
+     "winner": [
+      4,
+      1
+     ]
+    }
+   ],
+   "relegate": [
+    {
+     "table": [
+      0,
+      1,
+      -1
+     ]
+    },
+    {
+     "table": [
+      0,
+      1,
+      -2
+     ]
+    },
+    {
+     "table": [
+      0,
+      2,
+      -1
+     ]
+    },
+    {
+     "table": [
+      0,
+      2,
+      -2
+     ]
+    },
+    {
+     "table": [
+      0,
+      3,
+      -1
+     ]
+    },
+    {
+     "table": [
+      0,
+      3,
+      -2
+     ]
+    },
+    {
+     "table": [
+      0,
+      4,
+      -1
+     ]
+    },
+    {
+     "table": [
+      0,
+      4,
+      -2
+     ]
+    }
+   ]
+  },
+  "Liga 1": {
+   "source": "Liga1 2026 art. 7.3 (dossier)",
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "name": "SEMIFINAL 1",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "skip_same_club": true,
+     "ties": [
+      {
+       "home": {
+        "title": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "title": [
+         4,
+         1
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-02",
+      "last": "12-09",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "title_rank": 8
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "SEMIFINAL 2",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "skip_same_club": true,
+     "ties": [
+      {
+       "home": {
+        "title": [
+         2,
+         1
+        ]
+       },
+       "away": {
+        "title": [
+         3,
+         2
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-02",
+      "last": "12-09",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "title_rank": 8,
+     "parallel": true
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "skip_same_club": true,
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "winner": [
+         2,
+         1
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-12",
+      "last": "12-20",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "title": true,
+     "campaign_seed": true
+    }
+   ],
+   "relegate": [
+    {
+     "rank": -1
+    },
+    {
+     "rank": -2
     }
    ]
   }

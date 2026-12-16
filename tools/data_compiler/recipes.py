@@ -192,12 +192,19 @@ def league(recipe, country, year, dossier=None, finals=None):
                          % recipe['name'])
     # a division fed by collected results needs no club list: its clubs are the ones that played
     divisions = [named_by_results(d, halves if not i else None, results_of) for i, d in enumerate(divisions)]
+    def moved(d, key, plain_count):
+        more = d.get('then')
+        written = d.get(key) or ((finals or {}).get(more, {}).get(key) if isinstance(more, str) else None)
+        if key == 'relegate' and not written and d is divisions[0] and halves and halves.get('then'):
+            written = (finals or {}).get(halves['then'], {}).get('relegate')
+        return len(written) if written else plain_count
+
     ident = recipe.get('league_id') or '_league%d' % country
     for i, d in enumerate(divisions):
         if d.get('clubs') and len(d['clubs']) != d['teams']:
             raise ValueError('%s: divisione %d con %d club, ne servono %d' % (recipe['name'], i + 1,
                                                                             len(d['clubs']), d['teams']))
-        if i and d.get('up', 0) != divisions[i - 1].get('down', 0):
+        if i and d.get('up', 0) != divisions[i - 1].get('down', 0) and not isinstance(d.get('then'), str):
             raise ValueError('%s: le promozioni dalla divisione %d (%d) non pareggiano le retrocessioni sopra (%d)'
                              % (recipe['name'], i + 1, d.get('up', 0), divisions[i - 1].get('down', 0)))
     row = {'id': ident,
@@ -207,8 +214,9 @@ def league(recipe, country, year, dossier=None, finals=None):
            'divisions_count': len(divisions), 'rounds': recipe.get('meetings', 2),
            'points_for_win': recipe.get('points', 3), 'substitutes': recipe.get('substitutes', 3),
            'max_subs': recipe.get('max_subs', 5),
-           'divisions': [{'teams': d['teams'], 'promoted': d.get('up', 0), 'promoted_po': 0,
-                          'relegated': 0 if d.get('pool') else d.get('down', 0),   # the pool itself takes the last clubs
+           'divisions': [{'teams': d['teams'], 'promoted': moved(d, 'promote', d.get('up', 0)), 'promoted_po': 0,
+                          # without written rules the reserve pool itself takes the last clubs
+                          'relegated': moved(d, 'relegate', 0 if d.get('pool') else d.get('down', 0)),
                           'relegated_po': 0, 'qualifier_link_offset': 0}
                          for d in divisions]}
     calendar = []
@@ -239,7 +247,8 @@ def league(recipe, country, year, dossier=None, finals=None):
         if isinstance(more, str):
             if more not in (finals or {}):
                 raise ValueError('%s: fasi finali "%s" non scritte nella struttura' % (name, more))
-            d = dict(d, then=finals[more]['phases'], qualify=finals[more].get('qualify'))
+            d = dict(d, then=finals[more]['phases'], qualify=finals[more].get('qualify'),
+                     promote=finals[more].get('promote'), relegate=finals[more].get('relegate'))
         record = {'id': ident_, 'name': name, 'country': country, 'type': 0, 'match': match_rules(recipe),
                   'table': table, 'phases': [{'kind': 'TABLE', 'groups': 1, 'meetings': meetings,
                                               'window': window(*dates)}],
@@ -259,10 +268,13 @@ def league(recipe, country, year, dossier=None, finals=None):
                     raise ValueError('%s: campionato a %d gironi: servono in "then" le fasi vere che assegnano il titolo'
                                      % (name, len(block['groups'])))
         record['phases'] += d.get('then') or []          # play-offs, finals: the real rules, written as they are
+        for key in ('promote', 'relegate'):              # places that are not simply top or bottom of a table
+            if d.get(key):
+                record[key] = d[key]
         places = [t[side]['group'][1] for f in d.get('then') or [] for t in f.get('ties') or []
                   for side in ('home', 'away') if 'group' in (t.get(side) or {})]
-        if d.get('qualify') or places:                    # how many of each group go through
-            record['phases'][0]['qualify'] = d.get('qualify') or max(places)
+        if d.get('qualify') or places or d.get('then'):   # how many of each group go through (2 when the next
+            record['phases'][0]['qualify'] = d.get('qualify') or (max(places) if places else 2)   # phase does not ask)
         return record
     if not halves:          # one season a year already under way: every division as it stands, then the rest is played
         for level, d in enumerate(divisions):
@@ -286,9 +298,14 @@ def league(recipe, country, year, dossier=None, finals=None):
                    recipe.get('meetings', 2), d, d.get('results'), d.get('names'))
         calendar[level].update(deferred_first_edition=True, native_ce_definition=low)
     second = half(halves.get('id') or (first & ~0xFF) + 2, recipe['name'] + ' Clausura', halves['clausura'],
-                  halves.get('meetings', 1), top)
+                  halves.get('meetings', 1), dict(top, then=halves.get('then')) if halves.get('then') else top)
     second['viewer_button'] = True
     second['next_entrants'] = [{'source': 'LEAGUE_MEMBERS', 'competition': first, 'expected_count': top['teams']}]
+    if halves.get('annual'):      # title, continental places and relegation on the table of the two halves together
+        second['next_entrants'][0]['after_closed'] = True
+        second['first_edition'] = {'year': year, 'from_sources': True}
+        second['annual_table'] = dict(table, tiebreak=halves.get('annual_tiebreak') or
+                                      ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'LOT'])
     out['ce_competitions.json'] = [second]
     return out
 
@@ -418,7 +435,8 @@ def history(results, clubs, meetings, label, names=None, cutoff=None):
     for c in clubs:
         if not any(c in p for p in parts):
             parts.append([x for x in clubs if x in group[c]])
-    later = [datetime.date.fromisoformat(cutoff) + datetime.timedelta(days=20)]   # dates of postponed matches
+    # postponed matches: Fridays after the cutoff (two days from both the Sunday and the Wednesday of a league)
+    later = [datetime.date.fromisoformat(cutoff) + datetime.timedelta(days=14), set()]
     return {'cutoff': cutoff, 'groups': [_schedule([r for r in rows if r['home'] in p], p, meetings,
                                                    '%s, girone %d' % (label, i + 1), later)
                                          for i, p in enumerate(parts)]}
@@ -516,8 +534,11 @@ def _schedule(played, clubs, meetings, label, later):
     for i, matches in enumerate(rounds):
         for m in matches:
             if i < prefix and 'hg' not in m:
-                m = dict(m, postponed=True, date=later[0].isoformat())
-                later[0] += datetime.timedelta(days=1)
+                day = later[0] + datetime.timedelta(days=(4 - later[0].weekday()) % 7)     # a Friday
+                while (m['home'], day) in later[1] or (m['away'], day) in later[1]:
+                    day += datetime.timedelta(days=7)
+                later[1].update({(m['home'], day), (m['away'], day)})
+                m = dict(m, postponed=True, date=day.isoformat())
             fixtures.append(m)
     return {'prefix_rounds': prefix, 'fixtures': fixtures, 'deductions': []}
 
@@ -574,6 +595,13 @@ def expand(structure, year=2026, existing=None, dossier=None):
                 gone['league_calendar.json'] = gone.get('league_calendar.json', []) + [
                     str((country, comp, level)) for level in [None] + list(range(len(recipe['divisions'])))]
                 structure = dict(structure, replaces=gone)
+                # the definition file may still carry the records being replaced: the recipe's ones win
+                for name, records in built.items():
+                    if name == 'leagues.json':
+                        parts[name] = [r for r in parts.get(name) or [] if r['id'] != records[0]['id'] or r in records]
+                    elif name == 'league_calendar.json':
+                        parts[name] = [r for r in parts.get(name) or []
+                                       if (r.get('team_number'), r.get('comp_id')) != (country, comp) or r in records]
             continue
         if kind not in TEMPLATES:
             raise ValueError('unknown template %r (use %s, league)' % (kind, ', '.join(sorted(TEMPLATES))))

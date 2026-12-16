@@ -222,6 +222,7 @@ typedef struct ExpCePhaseDef {
      * joining this phase ({"entry_seed":n}); "home_by" = the higher side is the better entry seed, or the better place in the
      * previous season's ranking of another competition. */
     uint8_t ngslot,gslot_size,gslot[8][8];
+    uint8_t title_rank;       /* "title" tie sources: a half-season winner plays only if this high in the annual table */
     uint8_t entry_ties,home_entry_seed;
     uint32_t home_rank_comp;
     uint8_t ngp,gp[8][4];         /* v311 GROUP_TABLE pairs: homeGroup,homeRank,awayGroup,awayRank */
@@ -545,6 +546,11 @@ typedef struct ExpCeDef {
     uint8_t title_regular;        /* league finals that award nothing: the champion stays the regular leader */
     uint8_t renew_same;           /* native only division with no movement: next edition, same clubs */
     uint8_t renew_by_ranks;       /* native pyramid: next editions exchange clubs by final ranking */
+    /* 16/12/2026 movements written out ("promote"/"relegate"), for divisions whose places are not the top or
+     * bottom of one table: kind 1 winner of knockout tie (phase, group=tie), kind 2 place `rank` of a group
+     * table (phase, group; negative: from the bottom), kind 3 place `rank` of the final league ranking. */
+    uint8_t nup_rule,ndn_rule;
+    struct { uint8_t kind,phase,group; int8_t rank; } up_rule[12],dn_rule[12];
     uint8_t nrefill;              /* bottom division: places given again every season ("refill") */
     uint8_t refill_places[40];
     uint32_t refill_competition[40];

@@ -126,6 +126,41 @@ def playout_block(division, name):
                 relegated_total=division['down'], pairing='LISTED', higher_home=2, provenance='GAME_TEMPLATE')
 
 
+def named_by_results(d, halves, results_of):
+    """The division with "clubs" and "teams" taken from its results when the recipe does not list them."""
+    source = (halves or {}).get('results') or d.get('results')
+    if d.get('clubs') or not source:
+        return d
+    names = (halves or {}).get('names') or d.get('names') or {}
+    seen = []
+    for r in results_of(source):
+        for x in ((r['home'], r['away']) if isinstance(r, dict) else r[1:3]):
+            if x not in seen:
+                seen.append(x)
+    clubs = [names.get(x, x if str(x).startswith('@') else '@%s' % x) for x in sorted(seen)]
+    return dict(d, clubs=clubs, teams=len(clubs))
+
+
+def new_club_names(recipes_list, dossier):
+    """Every club name a league recipe needs (from its lists or from its results)."""
+    out = []
+    for recipe in recipes_list:
+        if recipe.get('template') != 'league':
+            continue
+        def pick(value):
+            if not isinstance(value, str):
+                return value
+            blocks = collected(dossier or {})
+            hits = [p for p in blocks if p == value or p.endswith(value)]
+            return [r for r in blocks[hits[0]] if not r['date'] or r['date'] < CUTOFF] if len(hits) == 1 else []
+        for i, d in enumerate(recipe.get('divisions') or []):
+            d = named_by_results(d, recipe.get('apertura_clausura') if not i else None, pick)
+            for c in (d.get('clubs') or []) + ((d.get('pool') or {}).get('clubs') or [] if False else []):
+                if str(c).startswith('@') and c[1:] not in out:
+                    out.append(c[1:])
+    return out
+
+
 def league(recipe, country, year, dossier=None, finals=None):
     """-> {file name: [records]} for leagues.json, league_calendar.json and, with "apertura_clausura", the two
     half-season competitions. Clubs of each division go to "clubDivisions" (see expand)."""
@@ -155,6 +190,8 @@ def league(recipe, country, year, dossier=None, finals=None):
     elif any(d['first'] < '07-01' and not d.get('results') for d in divisions):
         raise ValueError('%s: campionato gia iniziato al 1 luglio: servono i risultati veri, la ricetta non basta'
                          % recipe['name'])
+    # a division fed by collected results needs no club list: its clubs are the ones that played
+    divisions = [named_by_results(d, halves if not i else None, results_of) for i, d in enumerate(divisions)]
     ident = recipe.get('league_id') or '_league%d' % country
     for i, d in enumerate(divisions):
         if d.get('clubs') and len(d['clubs']) != d['teams']:
@@ -513,7 +550,14 @@ def expand(structure, year=2026, existing=None, dossier=None):
                     rows += [r for r in records if r['id'] not in have]
                 else:
                     parts[name] = list(parts.get(name) or []) + [r for r in records if r not in (parts.get(name) or [])]
+            def pick(value):
+                if not isinstance(value, str):
+                    return value
+                blocks = collected(dossier or {})
+                hits = [p for p in blocks if p == value or p.endswith(value)]
+                return blocks[hits[0]] if len(hits) == 1 else []
             for level, d in enumerate(recipe['divisions']):
+                d = named_by_results(d, recipe.get('apertura_clausura') if not level else None, pick)
                 divisions.update({c: level for c in d.get('clubs') or []})
                 if d.get('pool'):       # reserve clubs under this division: the POOL button and the yearly swaps
                     rule = {'country': structure['number'], 'compId': built['leagues.json'][0]['comp']['comp_id'],
@@ -660,6 +704,9 @@ def selftest():
         pass
     else:
         raise AssertionError('a season already under way accepted')
+    assert new_club_names([{'template': 'league', 'divisions': [{'results': 'x.matches'}]}],
+                          {'x': {'matches': [{'round': 1, 'date': '2026-05-01', 'home': 'Uno', 'away': 'Due',
+                                              'score': [1, 0]}] * 4}}) == ['Due', 'Uno']
     cups = dict(two, divisions=[dict(two['divisions'][0], playout={'hi': 2, 'lo': 3}),
                                                        dict(two['divisions'][1], playoff={'from': 2, 'to': 3})])
     rows = expand({'number': 9, 'recipes': [cups]})['parts']['league_calendar.json']

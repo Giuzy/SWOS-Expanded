@@ -1330,3 +1330,7 @@ Scritte in `structures/2627/PER.json` sotto `finals` (`"then":"Liga 2"` nella ri
 Motore: nuovo `table.bonus` (`from_phase`, `awards` con `group` o `best_of`), calcolato dai risultati, nulla di nuovo nel salvataggio.
 Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sulla classifica generale; casa di semifinali/finale Liga 3 non sulla classifica accumulata; art. 9.3 (seconde squadre non promuovibili) e promozioni/retrocessioni fra divisioni a gironi NON implementati. Prove in copia temporanea: Liga 2 con i 72 risultati veri; Liga 3 solo la forma, 18 club e risultati finti.
 
+
+## 16/12/2026 — Club nuovi dai nomi delle ricette
+
+`state_insert.create_missing_clubs`: i club citati dalle ricette (o presenti nei risultati richiamati) e non nel gioco vengono elencati, confermati e registrati come `testClubs` con `country_operational.refresh`; l inserimento normale li crea (rosa TEST, divisa e allenatore provvisori). Corretti: nomi provvisori allenatore uguali ("COACH TBD DEPORTIVO ") e pubblicazione di soli club senza competizioni. Provato in copia: Peru da 18 a 71 club. Il repository vero non e stato modificato con i dati del Peru.

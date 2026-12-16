@@ -42,6 +42,9 @@ NATION_ALIASES = {'korea south': 'KOR', "cote d'ivoire": 'CIV', 'ivory coast': '
                   'korea north': 'PRK', 'cape verde': 'CPV', 'iran': 'IRN', 'syria': 'SYR', 'brunei darussalam': 'BRU'}
 
 
+PLACEHOLDERS = {}      # placeholder coach name -> the club it was given to in this run
+
+
 def approval_path(country, world='2627', root=None):
     return Path(root or ROOT) / 'docs/competition_research/approvals' / world / (country + '.json')
 
@@ -157,6 +160,14 @@ def club_packet(country, club, research, db, provisional, notes):
             return None
         notes.append('PROVVISORIO %s: allenatore %s' % (name, 'non scrivibile in alfabeto latino (%s)' % coach_name if coach_name else 'assente'))
         coach_name = 'COACH TBD ' + native_clubs.file_stem(name).replace('_', ' ')[:10]
+        # "Deportivo Lute" and "Deportivo Anba" share the first ten letters: the placeholder of another club is not ours
+        stem, extra = native_clubs.file_stem(name).split('_'), 1
+        while PLACEHOLDERS.get((id(db), coach_name), key) != key or any(
+                c['name']['full'] == coach_name and (c.get('current') or {}).get('club') not in (None, key)
+                for c in db['coaches']):
+            extra += 1
+            coach_name = 'COACH TBD %s%s' % (stem[-1][:10], '' if extra == 2 else extra)
+        PLACEHOLDERS[(id(db), coach_name)] = key
     if not kit:
         notes.append('BLOCCATO %s: divisa assente' % name)
         return None
@@ -3424,7 +3435,10 @@ def run_approval(country, apply=False, years=2, root=ROOT, success=None, compile
         if registers & set(required):
             return notes + ['ESITO %s: attese gate incompatibili con registro qualificazioni, nessuna scrittura' % country]
         ids -= registers
-        if not ids:
+        # new clubs alone (no competition record changes): the engine still has to load them, nothing to replay
+        clubs_only = bool(approval.get('testClubs')) and not any(
+            'competitions/%s.json' % n in world for n in ('ce_competitions', 'leagues', 'league_calendar', 'bottom_pools'))
+        if not ids and not clubs_only:
             return notes + ['ESITO %s: insieme CE da verificare vuoto, nessuna scrittura' % country]
         if report.get('ok'):
             failed_routes = gate.viewer_failures(report, ids)

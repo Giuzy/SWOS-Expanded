@@ -192,7 +192,8 @@ def pick_recipes(root, country, folder=None):
     structure = adopt._load(path)
     merged = [r for r in structure.get('recipes') or [] if r['name'] not in found] + list(found.values())
     try:
-        recipes.expand(dict(structure, recipes=merged))
+        source = Path(root) / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
+        recipes.expand(dict(structure, recipes=merged), dossier=adopt._load(source) if source.is_file() else None)
     except (ValueError, KeyError, TypeError) as exc:
         return 0, problems + ['ricetta non valida: %s' % exc]
     if merged != structure.get('recipes'):
@@ -313,6 +314,46 @@ def proposal(root, country):
     return out
 
 
+def create_missing_clubs(root, country, read=input, write=print):
+    """Clubs named by the league recipes (or by the results they use) that the game does not have: listed, and on
+    confirmation written as real clubs with TEST players in the state's club file, which the normal insertion
+    then builds. -> names added"""
+    import adopt
+    import native_clubs
+    import recipes
+    root = Path(root)
+    structure = adopt.structure_path(country, root)
+    if not structure.is_file():
+        return []
+    s = adopt._load(structure)
+    source = root / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
+    wanted_names = recipes.new_club_names(s.get('recipes') or [], adopt._load(source) if source.is_file() else None)
+    have = adopt.country_clubs(root, adopt.definition_number(country, root))
+    missing = [n for n in wanted_names if n not in have and native_clubs.ascii_upper(n, 16) not in have]
+    if not missing:
+        return []
+    write('\nCLUB NUOVI DA CREARE (%d), con giocatori TEST finche non arrivano le rose:' % len(missing))
+    write('  ' + ', '.join(missing))
+    write('Controlla che nessuno sia un club gia nel gioco con un altro nome. Invio = li creo, n = no')
+    try:
+        if read('> ').strip().lower().startswith('n'):
+            return []
+    except (EOFError, KeyboardInterrupt):
+        write('Nessuna risposta: club non creati.')
+        return []
+    # the decisions of a country live in its matrix file: change them only through the canonical writer
+    sys.path.insert(0, str(root / 'tools/competition_research'))
+    import country_operational
+    current = country_operational.approval(root, country, '2627')
+    approval = json.loads(json.dumps(current)) if current else {
+        'schema': 'SWOS_USER_APPROVALS_1', 'world': '2627', 'country': country, 'competitions': {},
+        'approvedBy': 'utente 15/12/2026: club reali con rosa TEST; elenco confermato nell importatore'}
+    approval['testClubs'] = (approval.get('testClubs') or []) + [n for n in missing
+                                                               if n not in (approval.get('testClubs') or [])]
+    country_operational.refresh(root, country, '2627', new_approval=approval, expected_approval=current)
+    return missing
+
+
 def ask_scope(root, country, read=input, write=print):
     """Show the proposal, let the user correct it, keep the confirmed answer in the country's definition file."""
     import adopt
@@ -397,6 +438,8 @@ def insert_state(country, years=3, game=True):
     log, output = [], []
     pick_pyramid(ROOT, country)               # a pyramid handed over in the answer file is proposed first
     scope = ask_scope(ROOT, country)          # asked before anything is written
+    pick_recipes(ROOT, country)               # the recipes of the answer file say which clubs are needed
+    create_missing_clubs(ROOT, country)
     started = time.time()
 
     def files():

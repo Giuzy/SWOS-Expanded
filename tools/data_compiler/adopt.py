@@ -209,6 +209,18 @@ def snapshot(country, number, root=ROOT):
     return out
 
 
+def country_dossier(root, code):
+    """Everything already collected on a state: its research dossier plus, under "sheets", the competition sheets of
+    the matrix (docs/competition_research/<region>/<code>/2627/<SHEET>.json), so nothing is looked for twice."""
+    root = Path(root)
+    path = root / 'SWOS_Roster_Research/results_2627/competition_candidates' / (code + '.json')
+    dossier = _load(path) if path.is_file() else {}
+    sheets = {p.stem: _load(p) for p in sorted((root / 'docs/competition_research').glob('*/%s/2627/*.json' % code))}
+    if sheets:
+        dossier = dict(dossier, sheets=sheets)
+    return dossier or None
+
+
 def resolve_club_names(value, clubs, aliases, unknown):
     """Replace every "@Club name" in a definition with its club key. `clubs` is {game name: key}; a game
     name is 16 ASCII capitals, `aliases` maps other spellings to it. Unknown names are all collected."""
@@ -279,9 +291,8 @@ def apply_structure(work, country, notes, root=ROOT):
         try:
             own = competitions_dir(root) / 'leagues.json'
             rows = _load(own).get('leagues', []) if own.is_file() else []
-            source = root / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
             s = recipes.expand(s, existing=next((r for r in rows if r['comp']['team_number'] == number), None),
-                               dossier=_load(source) if source.is_file() else None)
+                               dossier=country_dossier(root, country))
         except (ValueError, KeyError) as exc:
             notes.append('BLOCCATO struttura %s: ricetta: %s' % (country, exc))
             return 0

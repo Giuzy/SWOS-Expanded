@@ -1023,63 +1023,7 @@
    "template": "group_cup",
    "id": 4325634,
    "name": "COPA DE LA LIGA",
-   "groups": [
-    [
-     "Carlos A. Mannucci",
-     "Alianza Atlético",
-     "César Vallejo",
-     "Alianza Lima"
-    ],
-    [
-     "Unión Minas",
-     "ADT",
-     "Alianza Universidad",
-     "Sport Huancayo"
-    ],
-    [
-     "Deportivo Binacional",
-     "Cienciano",
-     "Deportivo Garcilaso",
-     "Cusco FC"
-    ],
-    [
-     "Comerciantes FC",
-     "Sporting Cristal",
-     "Estudiantil CNI",
-     "Unión Comercio"
-    ],
-    [
-     "ADA Jaén",
-     "Comerciantes Unidos",
-     "Juan Pablo II"
-    ],
-    [
-     "Deportivo Llacuabamba",
-     "UTC",
-     "FC Cajamarca"
-    ],
-    [
-     "Pirata FC",
-     "Universitario",
-     "Atlético Grau"
-    ],
-    [
-     "Ayacucho FC",
-     "Los Chankas",
-     "Santos FC"
-    ],
-    [
-     "Bentín Tacna Heroica",
-     "Melgar",
-     "Deportivo Moquegua"
-    ],
-    [
-     "Universidad San Martín",
-     "Sport Boys",
-     "Academia Cantolao"
-    ]
-   ],
-   "results": "copaLigaGroupLedger20261216.records",
+   "results": "sheets.NATIONAL_CUP[0].block63Research.matches",
    "group_window": {
     "first": "06-11",
     "last": "06-30",
@@ -1089,88 +1033,46 @@
    "best": {
     "rank": 2,
     "groups": [
-     5,
-     6,
-     7,
-     8,
-     9,
-     10
+     "B",
+     "C",
+     "D",
+     "G",
+     "H",
+     "I"
     ]
    },
    "first_round": [
     [
-     [
-      1,
-      1
-     ],
+     "A1",
      "best"
     ],
     [
-     [
-      6,
-      1
-     ],
-     [
-      5,
-      1
-     ]
+     "C1",
+     "B1"
     ],
     [
-     [
-      7,
-      1
-     ],
-     [
-      1,
-      2
-     ]
+     "D1",
+     "A2"
     ],
     [
-     [
-      10,
-      1
-     ],
-     [
-      4,
-      2
-     ]
+     "I1",
+     "J2"
     ],
     [
-     [
-      4,
-      1
-     ],
+     "J1",
      "best"
     ],
     [
-     [
-      2,
-      1
-     ],
-     [
-      8,
-      1
-     ]
+     "E1",
+     "G1"
     ],
     [
-     [
-      3,
-      1
-     ],
-     [
-      2,
-      2
-     ]
+     "F1",
+     "E2"
     ],
     [
-     [
-      9,
-      1
-     ],
-     [
-      3,
-      2
-     ]
+     "H1",
+     "F2"
     ]
    ],
    "first_round_window": {

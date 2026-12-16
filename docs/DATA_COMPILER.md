@@ -1356,3 +1356,9 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 - Perù: risultati della Copa de la Liga letti il 16/12/2026 da es.wikipedia (autorizzazione utente a cercare le lacune), nel dossier `copaLigaGroupLedger20261216`. Copia di prova: 6 competizioni, 3 stagioni, 0 problemi.
 - NON fatto: punti bonus art. 9.2 (vincitrice +2 e finalista +1 nel campionato successivo); date degli ottavi e successivi generate dal CE (dopo il 30 giugno).
 
+
+## 17/12/2026 — Schede della matrice come fonte e nessuna domanda sui nomi
+
+- `adopt.country_dossier`: dossier dello Stato piu le schede della matrice (`sheets.<SCHEDA>...`). Le 42 gare della Copa de la Liga del Peru erano gia in `NATIONAL_CUP.json` (`block63Research`, fonte RSSSF): tolta la copia scaricata, che coincideva su tutte.
+- `group_cup` ricava gironi, club e giornate dalle gare e rinomina i club come nei campionati; il tabellone resta scritto nella struttura dello Stato.
+- Nomi: mai chiesti all operatore. Abbinamenti certi applicati; i dubbi vanno nel file domande, risposta `CLUB <nome> = <club>` oppure `= NUOVO`.

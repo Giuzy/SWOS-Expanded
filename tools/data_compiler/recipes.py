@@ -173,7 +173,7 @@ def propose_league(names, dossier, finals=None):
     without results, or with groups and no written finals, is reported instead."""
     def key(text):
         return re.sub(r'[^a-z0-9]', '', plain(text))
-    blocks = collected(dossier or {})
+    blocks = {p: r for p, r in collected(dossier or {}).items() if not p.startswith('sheets.')}
     finals = finals or {}
     by_key = {key(n): n for n in finals}
     divisions, missing, halves = [], [], None
@@ -701,15 +701,36 @@ def group_cup(recipe, country, year, dossier=None):
     with ties of winners, `best` = {"rank": 2, "groups": [...]}."""
     d = _base(recipe, country)
     d['type'] = 2                              # a cup whose group matches can be already under way
-    groups = recipe['groups']
+    blocks = collected(dossier or {})
+    rows = [r for r in blocks.get(recipe.get('results')) or [] if r['date'] and r['date'] < CUTOFF]
+    groups = recipe.get('groups')
+    letters = []
+    if not groups:          # groups and clubs from the matches themselves, bigger groups first
+        found = {}
+        for r in rows:
+            found.setdefault(r['part'], set()).update((r['home'], r['away']))
+        letters = sorted(found, key=lambda g: (-len(found[g]), g))
+        groups = [sorted(found[g]) for g in letters]
+        if not groups or '' in found:
+            raise ValueError('%s: risultati senza gironi, servono i gruppi' % recipe['name'])
+        # the same club may be written differently here and in the championships: use the championship name
+        import state_insert
+        league = {r[k] for p, block in blocks.items() if not p.startswith('sheets.') for r in block
+                  for k in ('home', 'away')}
+        same = state_insert.match_top_division([c for g in groups for c in g], league) if league else {}
+        groups = [[same.get(c, c) for c in g] for g in groups]
+        rows = [dict(r, home=same.get(r['home'], r['home']), away=same.get(r['away'], r['away'])) for r in rows]
     table = {'name': 'FIRST PHASE', 'kind': 'TABLE', 'groups': len(groups), 'meetings': 1, 'pairing': 'POTS',
              'uneven_groups': True, 'qualify': 1, 'window': recipe['group_window'],
              'table': recipe.get('table') or {
                  'points': [3, 1, 0], 'provenance': 'VERIFIED',
                  'tiebreak': ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'H2H_POINTS', 'H2H_GOAL_DIFF', 'DISCIPLINE', 'NAME']}}
-    side = lambda x: {'best': True} if x == 'best' else {'group': x[0], 'rank': x[1]}
+    number = lambda g: letters.index(g) + 1 if isinstance(g, str) else g        # "A" or its position
+    side = lambda x: {'best': True} if x == 'best' else (
+        {'group': number(x[:-1]), 'rank': int(x[-1])} if isinstance(x, str) else {'group': x[0], 'rank': x[1]})
     first = {'name': recipe.get('first_round_name', 'ROUND OF 16'), 'kind': 'KNOCKOUT', 'pairing': 'LISTED',
-             'compose': {'table_phase': 1, 'best': recipe['best'],
+             'compose': {'table_phase': 1, 'best': dict(recipe['best'], groups=[number(g) for g in
+                                                                              recipe['best']['groups']]),
                          'groups': [[side(a), side(b)] for a, b in recipe['first_round']]},
              'match': recipe['match_single'], 'window': recipe['first_round_window']}
     phases = [table, first]
@@ -723,14 +744,19 @@ def group_cup(recipe, country, year, dossier=None):
                 for c in clubs]
     d['first_edition'] = {'year': year, 'entrants': entrants}
     d['next_entrants'] = recipe['next_entrants']
-    rows = [r for r in (collected(dossier or {}).get(recipe.get('results')) or []) if r['date'] and r['date'] < CUTOFF]
     if rows:
         history = []
         for clubs in groups:
             mine = [r for r in rows if r['home'] in clubs and r['away'] in clubs]
-            rounds = max((r.get('round') or 1) for r in mine) if mine else 0
+            seen, numbered = {}, []
+            for r in sorted(mine, key=lambda r: r['date']):      # a list without matchdays: count them by date
+                n = r.get('round') or 1 + max(seen.get(r['home'], 0), seen.get(r['away'], 0))
+                seen[r['home']] = seen[r['away']] = n
+                numbered.append(dict(r, round=n))
+            mine = numbered
+            rounds = max(r['round'] for r in mine) if mine else 0
             history.append({'prefix_rounds': rounds, 'deductions': [], 'fixtures': [
-                {'round': r.get('round') or 1, 'home': '@' + r['home'], 'away': '@' + r['away'], 'date': r['date'],
+                {'round': r['round'], 'home': '@' + r['home'], 'away': '@' + r['away'], 'date': r['date'],
                  'hg': r['homeGoals'], 'ag': r['awayGoals']} for r in mine]})
         d['table_start_history'] = {'cutoff': CUTOFF, 'groups': history}
     return d

@@ -3,6 +3,7 @@
 SWOS_DOMANDE_<CC>.txt (in Download): only the missing sporting data, one ready line per question, to paste into any
 agent. The filled file, saved back in Download, is picked up by the next run.
 SWOS_GIA_FATTI_<CC>.json (in Download): what the favourites can skip (complete squads, clubs already collected)."""
+import difflib
 import json
 import os
 import shutil
@@ -79,6 +80,13 @@ def write_questions(root, country, rows, folder=None, names=None):
              '# "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.',
              '# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella Download.']
     lines += RECIPE_HELP
+    import adopt
+    definition = adopt.structure_path(country, Path(root))
+    doubts = (adopt._load(definition).get('clubDoubts') or {}) if definition.is_file() else {}
+    if doubts:
+        lines += ['# --- NOMI DI CLUB DA CONTROLLARE: per ognuno scrivi, senza # davanti, una riga',
+                  '# CLUB <nome> = <club del gioco>     oppure     CLUB <nome> = NUOVO']
+        lines += ['# %s: forse %s' % (n, ' o '.join(c)) for n, c in sorted(doubts.items())]
     import recipes
     lines += ['# MODULI GIA PRESENTI NEL CE: prima di proporre una regola nuova controlla questo elenco e usa il',
               '# modulo esistente, con lo stesso nome. Un nome non in elenco viene rifiutato dal controllo.']
@@ -201,7 +209,7 @@ def pick_recipes(root, country, folder=None):
         rows = adopt._load(own).get('leagues', []) if own.is_file() else []
         recipes.expand(dict(structure, recipes=merged),
                        existing=next((r for r in rows if r['comp']['team_number'] == structure.get('number')), None),
-                       dossier=adopt._load(source) if source.is_file() else None)
+                       dossier=adopt.country_dossier(root, country))
     except (ValueError, KeyError, TypeError) as exc:
         return 0, problems + ['ricetta non valida: %s' % exc]
     if merged != structure.get('recipes'):
@@ -370,6 +378,7 @@ def match_top_division(names, clubs):
 
     take(lambda n, c: native_clubs.ascii_upper(n, 16) == c or recipes.plain(n) == recipes.plain(c))
     take(lambda n, c: bool(bare_name(n)) and bare_name(n) == bare_name(c))
+    take(lambda n, c: difflib.SequenceMatcher(None, bare_name(n), bare_name(c)).ratio() >= 0.85)
     while take(lambda n, c: c in similar_clubs(n, free)):
         pass
     left = [n for n in names if n not in out]
@@ -393,6 +402,22 @@ def short_name(name, taken):
         text = text[:14] + ' %d' % n
         n += 1
     return text
+
+
+CLUB_ANSWER = 'CLUB '
+
+
+def club_answers(country, folder=None):
+    """Lines "CLUB <name> = <game club>" or "CLUB <name> = NUOVO" of the answer files. -> {name: game club or ''}"""
+    folder = Path(folder or downloads_folder())
+    out = {}
+    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+        for line in source.read_text(encoding='utf-8-sig').splitlines():
+            line = line.strip()
+            if line.startswith(CLUB_ANSWER) and '=' in line:
+                name, _, value = line[len(CLUB_ANSWER):].partition('=')
+                out[name.strip()] = '' if value.strip().upper() == 'NUOVO' else value.strip()
+    return out
 
 
 def top_division_matches(root, structure, source):
@@ -424,22 +449,17 @@ def create_missing_clubs(root, country, read=input, write=print):
         return []
     s = adopt._load(structure)
     source = root / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
-    wanted_names = recipes.new_club_names(s.get('recipes') or [], adopt._load(source) if source.is_file() else None)
+    wanted_names = recipes.new_club_names(s.get('recipes') or [], adopt.country_dossier(root, country))
     have = adopt.country_clubs(root, adopt.definition_number(country, root))
     aliases = dict(s.get('clubAliases') or {})
     matched = top_division_matches(root, s, source)
     new_matches = {n: c for n, c in matched.items() if n not in aliases and n not in have and n != c}
     if new_matches:
-        write('\nCLUB GIA NEL GIOCO CON UN ALTRO NOME (%d), abbinati dalla prima divisione: ' % len(new_matches) +
+        write('\nCLUB GIA NEL GIOCO CON UN ALTRO NOME (%d), abbinati da soli: ' % len(new_matches) +
               ', '.join('%s = %s' % kv for kv in sorted(new_matches.items())))
-        write('Invio = va bene, n = no (li chiedo uno per uno)')
-        try:
-            if not read('> ').strip().lower().startswith('n'):
-                aliases.update(new_matches)
-                s['clubAliases'] = aliases
-                adopt._write(structure, s)
-        except (EOFError, KeyboardInterrupt):
-            pass
+        aliases.update(new_matches)
+        s['clubAliases'] = aliases
+        adopt._write(structure, s)
     # a game name is 16 characters: "Sporting Cristal B" must not be taken for "SPORTING CRISTAL"
     taken, renamed, missing = set(have), {}, []
     for n in wanted_names:
@@ -461,35 +481,29 @@ def create_missing_clubs(root, country, read=input, write=print):
         write('Nomi accorciati per il gioco (16 lettere): ' + ', '.join('%s -> %s' % kv for kv in renamed.items()))
     if not missing:
         return []
-    found = 0
     used = set(aliases.values()) | set(matched.values())    # a game club already paired is not offered again
-    for name in list(missing):                  # never make a second copy of a club under another spelling
-        for other in [c for c in similar_clubs(name, have) if c not in used]:
-            try:
-                answer = read('"%s" e il club del gioco "%s"? (s = si, n = no) > ' % (name, other)).strip().lower()
-            except (EOFError, KeyboardInterrupt):
-                write('Nessuna risposta: club non creati.')
-                return []
-            if answer.startswith('s'):
-                aliases[name] = other
+    doubts = {n: c for n, c in ((n, [c for c in similar_clubs(n, have) if c not in used]) for n in missing) if c}
+    said = club_answers(country)
+    for name, candidates in list(doubts.items()):           # answers written by the agent in the questions file
+        if name in said:
+            if said[name]:
+                aliases[name] = said[name]
                 missing.remove(name)
-                found += 1
-                break
-    if found:
+            del doubts[name]
+    if said:
         s['clubAliases'] = aliases
-        adopt._write(structure, s)
+    s.pop('clubDoubts', None)
+    if doubts:                                              # never make a second copy of a club: these wait
+        s['clubDoubts'] = doubts
+        missing = [n for n in missing if n not in doubts]
+        write('\nNOMI DA CONTROLLARE (%d), messi nel file delle domande per l agente: ' % len(doubts) +
+              ', '.join(sorted(doubts)))
+    adopt._write(structure, s)
     if not missing:
         return []
     write('\nCLUB NUOVI DA CREARE (%d), con giocatori TEST finche non arrivano le rose:' % len(missing))
     write('  ' + ', '.join(missing))
     write('Club del paese gia nel gioco: ' + ', '.join(sorted(have)))
-    write('Se uno dei nuovi e uno di questi con un altro nome rispondi n e scrivi l abbinamento. Invio = li creo')
-    try:
-        if read('> ').strip().lower().startswith('n'):
-            return []
-    except (EOFError, KeyboardInterrupt):
-        write('Nessuna risposta: club non creati.')
-        return []
     # the decisions of a country live in its matrix file: change them only through the canonical writer
     sys.path.insert(0, str(root / 'tools/competition_research'))
     import country_operational
@@ -530,8 +544,7 @@ def auto_recipe(root, country, read=input, write=print):
     have = next((r for r in rows if r['comp']['team_number'] == number), None)
     if have and have['divisions_count'] == len(names):
         return False                                        # the pyramid is already in the game
-    source = Path(root) / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
-    dossier = adopt._load(source) if source.is_file() else None
+    dossier = adopt.country_dossier(root, country)
     recipe, missing = recipes.propose_league(names, dossier, s.get('finals'))
     if not recipe:
         write('\nCampionati non preparabili da soli, mancano: ' + '; '.join(missing))

@@ -1016,9 +1016,8 @@ def main():
             try:
                 own = adopt.competitions_dir(ROOT) / 'leagues.json'
                 rows = adopt._load(own).get('leagues', []) if own.is_file() else []
-                source = ROOT / 'SWOS_Roster_Research/results_2627/competition_candidates' / (code + '.json')
                 s = recipes.expand(s, existing=next((r for r in rows if r['comp']['team_number'] == number), None),
-                                   dossier=adopt._load(source) if source.is_file() else None)
+                                   dossier=adopt.country_dossier(ROOT, code))
                 clubs = adopt.country_clubs(ROOT, number)
                 # clubs confirmed by the user and built by the insertion that follows are known already
                 sys.path.insert(0, str(ROOT / 'tools/competition_research'))

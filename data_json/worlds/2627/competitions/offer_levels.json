@@ -1,0 +1,10 @@
+{"schema": 1,
+ "note": "Lowest level made of parallel groups: divisions an unemployed manager can be hired from. Countries not listed use their last division.",
+ "countries": [
+  {"country": 20, "divisions": [5, 6, 7, 8, 9, 10, 11, 12, 13]},
+  {"country": 43, "divisions": [2, 3]},
+  {"country": 44, "divisions": [1, 2, 3, 4, 5, 6]},
+  {"country": 64, "divisions": [2, 3]},
+  {"country": 99, "ce_only": 99, "divisions": [1]},
+  {"country": 103, "ce_only": 103, "divisions": [2]}
+ ]}

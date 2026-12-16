@@ -2,8 +2,8 @@
 
 The built game runs hidden on a temporary copy: new career in the country (first division, first club), a week
 forward, save on exit, a second start that must continue the same career, first table, squad, transfers, club
-business, world map and, in a second copy, the first match through VIEW RESULT. Job offers need an offer to exist
-and are not checked. Screens
+business, world map and, in a second copy, the first match through VIEW RESULT. Job offers: one is asked for
+with the game's F12+O, then the offers screen is opened. Screens
 and the verdict are written under diagnostica/RISULTATI_DIAGNOSTICI/game_check_<CC>/. The player's saves are
 never touched."""
 import json
@@ -35,6 +35,16 @@ MENUS = (('trasferimenti', '1200:Return 6000:Left 7000:Return'),
          ('mondo', '1200:Return 6000:Right 7000:Down 8000:Down 9000:Return'))
 
 
+# new career, the game's own F12+O "offer in a week", two weeks forward, then the job offers screen
+OFFERS = CAREER + ' 20000:F12 20600:O 21200:F12 23000:Return 27000:Return 34000:Left 35000:Down 36000:Return'
+
+
+def number_of(code):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import adopt
+    return adopt.definition_number(code, ROOT)
+
+
 def country_name(code):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import adopt
@@ -58,7 +68,7 @@ def game_tree(target):
 
 def run(folder, country, keys, seconds, capture_from, every):
     env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_RENDER_DRIVER='software', SDL_AUDIODRIVER='dummy',
-               SWOS_HARNESS_TURBO='1', SWOS_HARNESS_COUNTRY=country, SWOS_KEY_SCRIPT=keys,
+               SWOS_HARNESS_TURBO='1', SWOS_HARNESS_COUNTRY=country, SWOS_HARNESS_OFFER_AUDIT='1', SWOS_KEY_SCRIPT=keys,
                SWOS_PRESENT_CAPTURE=str(every), SWOS_PRESENT_CAPTURE_FROM=str(capture_from))
     try:
         subprocess.run([str(folder / 'SWOS_Expanded.exe'), '--fullscreen=off'], cwd=folder, env=env,
@@ -118,6 +128,14 @@ def check(code):
             others.append((label, text))
             for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
                 shutil.copy2(shot, out / ('%d_%02d%s' % (number, i, shot.suffix)))
+        shutil.rmtree(folder / 'save', ignore_errors=True)
+        for shot in folder.glob('swos_present*.*'):
+            shot.unlink()
+        print('Aspetto un\'offerta di lavoro...', flush=True)
+        _, offered = run(folder, country, OFFERS, 60, 33000, 2000)
+        for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
+            shutil.copy2(shot, out / ('8_%02d%s' % (i, shot.suffix)))
+        (out / 'offerte.log').write_text(offered, encoding='utf-8', errors='replace')
         print('Aspetto la prima partita...', flush=True)
         played.join()
         match = result.get('run', ('', ''))[1]
@@ -132,9 +150,13 @@ def check(code):
              ('rosa aperta dopo il continua', '[autosave] restored career' in third),
              ('menu aperti dopo il continua', all('[autosave] restored career' in t for _, t in others)),
              ('partita giocata e registrata', 'at universal-fixture-complete' in match),
-             ('nessun arresto anomalo', not any(w in text for text in [first, second, third, match]
+             ('offerta di lavoro ricevuta da allenatore', 'OFFER_READY' in offered),
+             ('nessun arresto anomalo', not any(w in text for text in [first, second, third, match, offered]
                                                 + [t for _, t in others]
                                                 for w in ('Assertion failed', 'FATAL', 'PANIC')))]
+    offers = dict.fromkeys(line.split('country=')[1].split()[0] for line in first.splitlines()
+                           if line.startswith('[offers-audit] country=') and not line.endswith('candidates=0'))
+    steps.append(('offerte da disoccupato: il paese ha club che possono chiamare', str(number_of(code)) in offers))
     for name, ok in steps:
         print('%s  %s' % ('OK' if ok else 'NO', name))
     bad = sum(not ok for _, ok in steps)

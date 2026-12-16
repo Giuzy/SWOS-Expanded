@@ -1295,6 +1295,7 @@ def batch_workflow(a, raw=None):
     before = game_data_signature(ROOT)
     result = country_batch.run(applicable, execute, apply=True, notify=ui)
     import adopt
+    adopt.refresh_offer_levels(ROOT)          # new leagues-less countries can offer jobs too
     import bookmark_players
     for cc in applicable:          # the state being implemented also gets its collected players
         number = adopt.definition_number(cc, ROOT)

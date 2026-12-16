@@ -346,6 +346,7 @@ def inserter(*args):
 
 
 def insert_state(country, years=3, game=True):
+    import adopt
     import inserter as ins
     os.environ['SWOS_SKIP_GAME_CHECK'] = '1'      # this flow runs the game check itself, once, at the end
     log, output = [], []
@@ -373,6 +374,7 @@ def insert_state(country, years=3, game=True):
     if step(log, 'Controllo definizioni', run((0,), '--check-definitions', country)):
         step(log, 'Inserimento dati verificati', run((0, 2), '--batch-countries', country, '--apply-verified'))
         step(log, 'Competizioni dalle definizioni', run((0,), '--build-definitions', country))
+        adopt.refresh_offer_levels(ROOT)      # before the game check reads it
         step(log, 'Giocatori nelle rose', run((0,), '--players', country, '--apply-verified'))
         import concurrent.futures
         with concurrent.futures.ThreadPoolExecutor(2) as pool:      # engine and game run side by side

@@ -419,6 +419,7 @@ void ChooseTeamAndStartCareer(void)
         Expanded_OGWorld_DebugHireCheckpoint(1u);
         { extern void Expanded_AutoCareer_Save(const char *);
           Expanded_AutoCareer_Save("first-contract"); }
+        { extern void Expanded_OfferAudit(void); Expanded_OfferAudit(); }
         ActivateMenu(_contestMenu);
         return;
     }
@@ -521,6 +522,7 @@ void ChooseTeamAndStartCareer(void)
           if (!Expanded_MidseasonJoin_Active()) {
               extern void Expanded_AutoCareer_Save(const char *);
               Expanded_AutoCareer_Save("first-contract");
+              { extern void Expanded_OfferAudit(void); Expanded_OfferAudit(); }
           } else {
               fprintf(stderr,"[autosave] deferred first-contract until "
                              "native-join-complete (OG catch-up active)\n");
@@ -560,6 +562,7 @@ void ChooseTeamAndStartCareer(void)
         Expanded_OGWorld_DebugHireCheckpoint(1u);
         { extern void Expanded_AutoCareer_Save(const char *);
           Expanded_AutoCareer_Save("first-contract"); }
+        { extern void Expanded_OfferAudit(void); Expanded_OfferAudit(); }
 #endif
     }
     ActivateMenu(_contestMenu);

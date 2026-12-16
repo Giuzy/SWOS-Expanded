@@ -225,6 +225,31 @@ def resolve_club_names(value, clubs, aliases, unknown):
     return value
 
 
+def refresh_offer_levels(root=ROOT):
+    """Keep the leagues-less countries of offer_levels.json in step with the team files: a country whose divisions
+    exist only as competitions offers jobs from its last one. Written entries for parallel groups stay."""
+    comp = competitions_dir(root)
+    path = comp / 'offer_levels.json'
+    if not path.is_file() or not (comp / 'team_files.json').is_file():
+        return 0
+    doc = _load(path)
+    leagues = {r['comp']['team_number'] for r in _load(comp / 'leagues.json').get('leagues', [])}
+    rows = {e['country']: e for e in doc.get('countries', [])}
+    added = 0
+    for e in _load(comp / 'team_files.json').get('files', []):
+        number = e.get('number')
+        if e.get('divisions') and 'country' not in e and number not in leagues:
+            row = {'country': number, 'ce_only': number, 'divisions': [len(e['divisions']) - 1]}
+            if rows.get(number) != row:
+                rows[number] = row
+                added += 1
+    if added:
+        text = '{"schema": 1,\n "note": %s,\n "countries": [\n' % json.dumps(doc.get('note', ''))
+        text += ',\n'.join('  ' + json.dumps(rows[k]) for k in sorted(rows)) + '\n ]}\n'
+        path.write_text(text, encoding='utf-8', newline='\n')
+    return added
+
+
 def with_menu_buttons(rows, root):
     """A new playable competition gets its button in the competition menus by itself. Records already in the game,
     stages reached from a parent screen, deciders and qualification registers are left as written."""

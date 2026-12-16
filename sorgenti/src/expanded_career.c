@@ -19,6 +19,7 @@
 #include <SDL.h>
 #endif
 #include "expanded_world_live.h"
+#include "expanded_ce_engine.h"
 #include "expanded_competition_coordinator.h"
 #ifdef SWOS_SDL_BUILD
 #include "expanded_universal_live.h" /* old OG cup auto writer is not 2627 authority */
@@ -439,9 +440,109 @@ static int offer_candidate_struggling(uint16_t club,
 }
 #define EXP_OFFER_MAX_STANDINGS 32u
 static unsigned unemployed_season_year(unsigned weeks);
+/* 16/12/2026 (user): an unemployed manager gets contracts from the lowest level of every country whose
+ * competitions are in the game, not only of countries with four divisions. A level made of parallel groups
+ * is listed in offer_levels.json; otherwise it is the last division. */
+static const char *offer_levels_text(void) {
+    static char text[4096];
+    static int loaded=0;
+    if(!loaded) {
+        FILE *f=fopen("data_json/worlds/2627/competitions/offer_levels.json","rb");
+        size_t n=f?fread(text,1,sizeof text-1,f):0;
+        if(f)fclose(f);
+        text[n]='\0';loaded=1;
+    }
+    return World_Current()==WORLD_2627?text:"";
+}
+static int offer_level_listed(uint8_t country,uint8_t *out,int cap) {
+    const char *text=offer_levels_text();
+    char key[24];
+    snprintf(key,sizeof key,"\"country\": %u,",(unsigned)country);
+    const char *at=strstr(text,key);
+    at=at?strchr(at,'['):NULL;
+    int count=0;
+    while(at && *at && *at!=']' && count<cap) {
+        ++at;
+        while(*at==' ')++at;
+        if(*at>='0' && *at<='9') {
+            out[count++]=(uint8_t)strtoul(at,NULL,10);
+            while(*at>='0' && *at<='9')++at;
+        }
+    }
+    return count;
+}
+static int offer_country_implemented(uint8_t country) {
+    if(World_Current()!=WORLD_2627)return 0;
+    for(uint32_t i=0;i<ExpCe_DefinitionCount();++i) {
+        const ExpCeDef *d=ExpCe_DefinitionAt(i);
+        /* every league has a CE record: only authored competitions mark an inserted country */
+        if(d && d->world==(uint16_t)WORLD_2627 && d->country==country && d->origin!=EXP_CE_ORIGIN_LEAGUE)return 1;
+    }
+    return 0;
+}
+/* The division indices an unemployed manager can be hired from in `country`; 0: the country offers no jobs. */
+static int offer_divisions(uint8_t country,uint8_t *out,int cap) {
+    unsigned maxLeague=0,divisionCount=0;
+    for(uint32_t l=0;l<ExpandedWorldLive_Leagues();++l) {
+        uint8_t c=0,d=0,n=0,registered=0;
+        if(ExpandedWorldLive_DivisionStatus(l,&c,&d,&n,&registered) &&
+           c==country && registered && n>=2u) {
+            ++divisionCount;
+            if(d>maxLeague) maxLeague=d;
+        }
+    }
+    int count=offer_level_listed(country,out,cap);
+    /* no league record of its own (its leagues are competitions of the CE): the listed level is the answer */
+    if(!divisionCount)return count;
+    if(divisionCount<4u && !offer_country_implemented(country))return 0;
+    if(!count){out[0]=(uint8_t)maxLeague;count=1;}
+    return count;
+}
+static int offer_in_level(uint8_t league,const uint8_t *level,int n) {
+    for(int i=0;i<n;++i)if(level[i]==league)return 1;
+    return 0;
+}
+/* Team files that can offer a job: the scheduled leagues, plus the countries whose leagues exist only as
+ * competitions ("ce_only" in offer_levels.json; their file number is the country number). */
+static uint32_t offer_files(uint8_t *files,uint32_t cap) {
+    uint32_t n=ExpandedWorldLive_OfferFiles(files,cap);
+    const char *at=offer_levels_text();
+    while((at=strstr(at,"\"ce_only\": "))!=NULL && n<cap) {
+        const unsigned country=(unsigned)strtoul(at+11,NULL,10);
+        uint32_t i=0;
+        while(i<n && files[i]!=country)++i;
+        if(country && country<256u && i==n)files[n++]=(uint8_t)country;
+        at+=11;
+    }
+    return n;
+}
+/* Test hook (tools/data_compiler/game_check.py): which countries would offer a job to an unemployed manager. */
+void Expanded_OfferAudit(void) {
+    if(!getenv("SWOS_HARNESS_OFFER_AUDIT"))return;
+    uint8_t files[256];
+    const uint32_t numFiles=offer_files(files,256u);
+    fprintf(stderr,"[offers-audit] files=%u leagues=%u\n",(unsigned)numFiles,(unsigned)ExpandedWorldLive_Leagues());
+    for(uint32_t f=0;f<numFiles;++f) {
+        uint8_t level[16];
+        const uint8_t worldCountry=World_FileCountry(files[f]);
+        const int n=offer_divisions(worldCountry,level,16);
+        if(!n)continue;
+        _teamsLoaded=0;
+        if(LoadTeamFile(files[f])!=0)continue;
+        unsigned count=*(const uint16_t*)_teamFileBuffer,candidates=0;
+        if(!count || count>256)continue;
+        const TeamFileEx *teams=(const TeamFileEx*)(_teamFileBuffer+2);
+        for(unsigned i=0;i<count;i++)
+            if(teams[i].team.countryNumber==files[f] && !Team_IsOutsideLeague(&teams[i].team) &&
+               offer_in_level(teams[i].team.league,level,n))++candidates;
+        fprintf(stderr,"[offers-audit] country=%u file=%u levels=%d first=%u candidates=%u\n",
+                (unsigned)worldCountry,(unsigned)files[f],n,(unsigned)level[0],candidates);
+    }
+    _teamsLoaded=0;
+}
 static void choose_small_club(void) {
     uint8_t files[256];
-    const uint32_t numFiles=ExpandedWorldLive_OfferFiles(files,256u);
+    const uint32_t numFiles=offer_files(files,256u);
     if (!numFiles) {
         fprintf(stderr,"[offers] no scheduled country file in Living World\n");
         s_waitTeam=0;s_offerSnapshotValid=0;
@@ -458,22 +559,18 @@ static void choose_small_club(void) {
         unsigned count=*(const uint16_t*)_teamFileBuffer;
         if(!count || count>256) continue;
         const TeamFileEx *teams=(const TeamFileEx*)(_teamFileBuffer+2);
-        unsigned maxLeague=0,candidates=0,divisionCount=0;
+        unsigned candidates=0;
         ExpandedLiveRow standings[EXP_OFFER_MAX_STANDINGS];
         /* OG-only: inspect the imported NATIVE league descriptors,
          * not a second LWE points table. Countries may use two TEAM files;
          * World_FileCountry above resolves the original country key.
-         * The first entry job remains in the lowest populated division.
+         * The first entry job remains in the lowest level of the country.
          * A results-based vacancy must wait for an OG standings reader. */
-        for(uint32_t l=0;l<ExpandedWorldLive_Leagues();++l) {
-            uint8_t c=0,d=0,n=0,registered=0;
-            if(ExpandedWorldLive_DivisionStatus(l,&c,&d,&n,&registered) &&
-               c==worldCountry && registered && n>=2u) {
-                ++divisionCount;
-                if(d>maxLeague) maxLeague=d;
-            }
-        }
-        if(divisionCount<4u) continue;
+        uint8_t level[16];
+        const int levels=offer_divisions(worldCountry,level,16);
+        if(!levels) continue;
+        /* one of the parallel groups of that level, drawn each time */
+        const unsigned maxLeague=level[levels>1?next_random()%(unsigned)levels:0u];
         uint32_t rankedCount=0;
         const uint16_t year=(uint16_t)unemployed_season_year(s_waitWeeks);
         const int ranked=Expanded_OGWorld_ReadLeagueStandings(

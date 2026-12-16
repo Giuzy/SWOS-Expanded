@@ -1265,3 +1265,10 @@ Dalla root, solo doppio clic: `AVVIA_SWOS.bat` (gioco), `AVVIA_IMPORTATORE.bat` 
 
 `AVVIA_IMPORTATORE.bat` (scelta 1, e scelta 2 quando si pubblica) mostra campionati, coppe, supercoppe e numero di club del pool, proposti da decisione di scope, gioco, definizioni e matrice; l'utente conferma o corregge a ogni inserimento. La risposta resta in `scope` del file di Stato. Alla fine del giro in un passaggio si elenca cio che e richiesto e non c'e nel gioco. L'elenco non crea competizioni.
 
+## 16/12/2026 — Offerte di lavoro da disoccupato per le competizioni inserite (v00.13.449)
+
+- Livello piu basso di ogni Stato con competizioni inserite, anche con meno di quattro divisioni (ITA, ENG, ARG, AUS, BOL, BRA, CHI, COL, ECU, PAR, JOR, CAM). Gli altri Stati invariati.
+- `data_json/worlds/2627/competitions/offer_levels.json`: livelli a gironi paralleli (ITA 5-13, AUS 1-6, ARG e PAR 2-3) e Stati senza campionato OG (`ce_only`: CAM, JOR), aggiornati dall'importatore.
+- Verifica: elenco dei club candidati per Stato nel gioco (`SWOS_HARNESS_OFFER_AUDIT`), tutti e 12 con candidati. Non provata l'accettazione di un'offerta da disoccupato.
+- `game_check` chiede un'offerta con F12+O, avanza due settimane e apre JOB OFFERS.
+

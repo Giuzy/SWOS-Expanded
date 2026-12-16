@@ -461,7 +461,9 @@
           "metroAveragesAndUFIGeneralRulesBlock9_20261209",
           "metro"
         ],
-        "july1.averageResolution": ["metroAverageConflictResolutionBlock11_20261209"],
+        "july1.averageResolution": [
+          "metroAverageConflictResolutionBlock11_20261209"
+        ],
         "july1.averageReconciliation": [
           "metroAverageConflictResolutionBlock11_20261209",
           "cutoff2026"
@@ -1059,6 +1061,22 @@
       "name": "Club Atlético Obreros Unidos (Hernandarias)",
       "membershipStatus": "V documented",
       "local2026Status": "V contemporary report dated June 11 before cutoff"
+    }
+  ],
+  "selectionTeams": [
+    {
+      "path": [
+        "userInterligasField20261216",
+        "allNames"
+      ],
+      "count": 48,
+      "sources": [
+        [
+          "twoBottomPoolsProposal20261209",
+          "interligas",
+          "source"
+        ]
+      ]
     }
   ]
 }

@@ -52679,6 +52679,305 @@
      "join_phase": 3
     }
    ]
+  },
+  {
+   "id": 4289794,
+   "name": "INTERLIGAS",
+   "country": 64,
+   "type": 1,
+   "viewer_button": true,
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "source": "User 16/12: only the national phase of 32, drawn from 48 selections; 2026/27 field given by the user. Dates GAME_TEMPLATE_2026.",
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "name": "ROUND OF 32",
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     },
+     "window": {
+      "first": "09-05",
+      "last": "10-11",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "pairing": "DRAW",
+     "higher_home": 1,
+     "large_round": true
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "ROUND OF 16",
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     },
+     "window": {
+      "first": "10-17",
+      "last": "11-08",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "pairing": "DRAW",
+     "higher_home": 1
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "QUARTERFINAL",
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     },
+     "window": {
+      "first": "11-14",
+      "last": "11-29",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "pairing": "DRAW",
+     "higher_home": 1
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "SEMIFINAL",
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     },
+     "window": {
+      "first": "12-05",
+      "last": "12-20",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "pairing": "DRAW",
+     "higher_home": 1
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     },
+     "window": {
+      "first": "01-09",
+      "last": "01-24",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "pairing": "DRAW",
+     "higher_home": 1
+    }
+   ],
+   "expiry": {
+    "date": "02-28",
+    "year_offset": 1
+   },
+   "first_edition": {
+    "year": 2026,
+    "entrants": [
+     {
+      "club": "64:371",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:379",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:348",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:345",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:355",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:347",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:366",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:367",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:349",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:341",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:357",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:340",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:356",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:343",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:360",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:363",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:377",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:381",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:376",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:339",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:364",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:374",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:358",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:334",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:344",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:351",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:370",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:354",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:365",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:369",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:346",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "64:338",
+      "source": "VERIFIED"
+     }
+    ]
+   },
+   "next_entrants": [
+    {
+     "source": "LISTED",
+     "competition": 0,
+     "clubs": [
+      "64:334",
+      "64:335",
+      "64:336",
+      "64:337",
+      "64:338",
+      "64:339",
+      "64:340",
+      "64:341",
+      "64:342",
+      "64:343",
+      "64:344",
+      "64:345",
+      "64:346",
+      "64:347",
+      "64:348",
+      "64:349",
+      "64:350",
+      "64:351",
+      "64:352",
+      "64:353",
+      "64:354",
+      "64:355",
+      "64:356",
+      "64:357",
+      "64:358",
+      "64:359",
+      "64:360",
+      "64:361",
+      "64:362",
+      "64:363",
+      "64:364",
+      "64:365",
+      "64:366",
+      "64:367",
+      "64:368",
+      "64:369",
+      "64:370",
+      "64:371",
+      "64:372",
+      "64:373",
+      "64:374",
+      "64:375",
+      "64:376",
+      "64:377",
+      "64:378",
+      "64:379",
+      "64:380",
+      "64:381"
+     ],
+     "count": 32,
+     "draw_sample": 1
+    }
+   ]
   }
  ]
 }

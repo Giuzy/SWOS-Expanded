@@ -286,6 +286,21 @@ def nominal_club_witnesses(root, country):
                'file':relative,'target':'pool:'+spec['key'],'path':spec['path'],
                'sha256':spec['sha256'],'valueSha256':spec['valueSha256'],'sources':spec['sourceUrls']}
             result.setdefault(legacy_dossier.norm(name),[]).append(w)
+    # "selectionTeams" (user decision): a real regional selection plays, and can be
+    # promoted, as a team under its own name. Exact source list and URLs only.
+    for spec in mapping.get('selectionTeams',[]):
+        names=pointer(dossier,spec['path'])
+        sources=[pointer(dossier,p) for p in spec['sources']]
+        if (not isinstance(names,list) or len(names)!=spec['count'] or
+                not all(isinstance(n,str) and n.strip() for n in names) or
+                not sources or not all(isinstance(u,str) and u.startswith('https://') for u in sources)):
+            raise ValueError('Invalid selection team list')
+        for name in names:
+            if legacy_dossier.norm(name) in result:
+                raise ValueError('Selection team overlaps a club: '+name)
+            result[legacy_dossier.norm(name)]=[{'country':country,'world':'2627','season':'2026','name':name,
+                'file':relative,'target':'selection:'+name,'path':spec['path'],'sha256':value_digest(names),
+                'valueSha256':value_digest(name),'sources':sources,'identityOnly':True}]
     # A real identity in an unfilled, approved pool's research scope can be
     # registered without making it a sporting member of that pool.
     pools={s['key']:s for s in pool_sources(country,dossier,mapping)}

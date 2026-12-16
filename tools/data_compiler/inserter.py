@@ -1116,6 +1116,31 @@ def main():
                                     lambda: batch_workflow(a))
 
 
+def fetch_downloaded_exports(root, downloads=None):
+    """Copy the new favourites' exports (SWOS_GIOCATORI_*, SWOS_CLUB_*) from the Downloads folder next to the other
+    archives; a file already there with the same content is left alone, originals are never moved."""
+    import shutil
+    downloads = Path(downloads) if downloads else Path.home() / 'Downloads'
+    target = root / 'docs/swos rose'
+    copied = []
+    if not downloads.is_dir():
+        return copied
+    for src in sorted(list(downloads.glob('SWOS_GIOCATORI_*.json*')) + list(downloads.glob('SWOS_CLUB_*.json*'))):
+        if not src.is_file() or not src.name.lower().endswith(('.json', '.json.gz')):
+            continue
+        dst = target / src.name
+        if dst.is_file() and dst.read_bytes() == src.read_bytes():
+            continue
+        n = 2
+        while dst.exists():
+            dst = target / ('%d_%s' % (n, src.name))
+            n += 1
+        target.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+        copied.append(dst.name)
+    return copied
+
+
 def batch_workflow(a, raw=None):
     import country_batch
     from matrix_storage import read_matrix
@@ -1135,6 +1160,9 @@ def batch_workflow(a, raw=None):
     except ValueError as exc:
         ui(str(exc))
         return 2
+    if not cli:                       # files saved by the favourites: no manual moving
+        for name in fetch_downloaded_exports(ROOT):
+            ui('FILE DEL PREFERITO COPIATO DA DOWNLOAD: ' + name)
     def execute(mode, choice):
         audit = []
         rc = execute_operation(mode, choice, a, audit=audit)

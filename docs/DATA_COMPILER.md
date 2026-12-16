@@ -1216,3 +1216,7 @@ Definizioni in `structures/2627/PAR.json`. Copa: 74 club nel 2026 con gironi ini
 ## 16/12/2026 — Definizioni con i nomi dei club ed errori chiari
 
 Nelle definizioni di Stato un club si puo scrivere `"@Olimpia"` invece della chiave `64:5`; le grafie diverse vanno in `clubAliases` (`{"Cerro Porteño": "CERRO PORTENO"}`). `--build-definitions` elenca in una sola volta tutti i nomi sconosciuti e non scrive nulla. Gli errori sui risultati storici indicano ora il risultato rifiutato (fase, sfida, data, club) o il numero del controllo sui gironi.
+
+## 16/12/2026 — Preferito dei soli giocatori (EFEM) e dati EA
+
+`docs/swos rose/EFEM_Preferito_Solo_Giocatori_v1_0.html`: stessa interfaccia del preferito dei club v6.9R (scelta stato e leghe, timer, ripresa, parziale), legge una volta la scheda di ogni club (la rosa e dentro la pagina) e scrive `SWOS_IMPORT_V1` (`SWOS_GIOCATORI_EFEM_<CC>_<lega>_27.0.0.json.gz`). Rosa attuale: esclusi i ceduti in prestito, inclusi quelli presi in prestito. Uso senza agente: scaricare, poi `AVVIA_INSERIMENTO_COMPETIZIONI.bat`, voce del lotto paesi: copia da sola i file `SWOS_GIOCATORI_*`/`SWOS_CLUB_*` da Download. Limiti: i giocatori entrano nell'archivio di ricerca; la pubblicazione nelle rose del gioco richiede ancora pacchetti giocatore verificati e la conversione delle abilita e sospesa per decisione utente. Versione FM non ancora fatta. Dati EA: gia leggibili (voce `S - STATISTICHE EA`, 34077 record FC26/FC27 dallo snapshot di `AVVIA_RICERCA_STATS_EA.bat`); non convertiti in abilita.

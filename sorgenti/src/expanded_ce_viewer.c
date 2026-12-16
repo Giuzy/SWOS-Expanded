@@ -511,6 +511,22 @@ static void cv_coming_round(const ExpCeDef *d,const ExpCeEdition *ed,uint32_t p)
     ExpCeViewer_PhaseName(d->id,p,(unsigned)ph->nties,name,sizeof name);
     if(ph->pairing==EXP_CE_PAIR_SOURCES && ph->nties) {
         cv_add(name,"",CV_COLOR_HEAD);
+        {   /* user 16/12/2026: a fixed bracket has no draw; the date shown is the one its clubs are put in: the
+             * day after the round before it, or the start of the edition when nothing comes before */
+            int32_t in=ed->key.start_day,prev=0;
+            for(uint32_t i=0u;s_reg && i<s_reg->fixture_count;++i) {
+                const ExpandedUniversalFixture *f=&s_reg->fixtures[i];
+                if(p && ExpandedEditionKey_Equal(f->key.edition,ed->key) &&
+                   EXP_CE_STAGE_PHASE(f->key.stage)==p-1u && f->day_index>prev)prev=f->day_index;
+            }
+            if(prev)in=prev+1;
+            if(ph->draw_day && ed->year==d->first_year)in=ph->draw_day;
+            if((!p || prev || ph->draw_day) && ExpandedWorld_IndexToDate(in,&day)) {
+                char when[16];
+                snprintf(when,sizeof when,"%02u/%02u/%04u",(unsigned)day.day,(unsigned)day.month,(unsigned)day.year);
+                cv_add("DRAWING ON",when,CV_COLOR_NORMAL);
+            }
+        }
         for(uint32_t t=0u;t<ph->nties;++t) {
             char a[24],b[24],line[52];
             cv_position(ph->tsrc[t][0],a,sizeof a);

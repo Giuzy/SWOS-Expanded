@@ -52384,6 +52384,76 @@
     }
    ],
    "last_year": 2026
+  },
+  {
+   "id": 4289538,
+   "name": "SUPERCOPA PARAGUAY",
+   "country": 64,
+   "type": 1,
+   "viewer_button": true,
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "source": "APF Supercopa: Copa champion v the Apertura/Clausura champion with the best annual record; a treble is awarded (2023). Date 11/12 (APF 07/12/2026), GAME_TEMPLATE_2026 later.",
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "LISTED",
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     },
+     "window": {
+      "first": "12-11",
+      "last": "12-11",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     }
+    }
+   ],
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2026,
+    "from_sources": true
+   },
+   "next_entrants": [
+    {
+     "source": "CUP_WINNER",
+     "competition": 4289282,
+     "season_offset": 0
+    },
+    {
+     "source": "INTERIM_RANK",
+     "competition": 4285186,
+     "season_offset": 0,
+     "from": 1,
+     "to": 2,
+     "fill_to": 2,
+     "lone_wins": true,
+     "only_ranks": [
+      {
+       "competition": 1097007361,
+       "from": 1,
+       "to": 1
+      },
+      {
+       "competition": 4285186,
+       "from": 1,
+       "to": 1
+      }
+     ]
+    }
+   ]
   }
  ]
 }

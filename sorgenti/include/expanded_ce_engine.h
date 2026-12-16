@@ -395,6 +395,7 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
     uint32_t only_comp[3];
     /* "rotate":{"step":s,"offset":o} on LISTED / LEAGUE_POOL: the candidates are walked from
      * (edition year - first year) * s + o, so the places move every season; 0 step = no rotation */
+    uint8_t fill_lone;       /* "lone_wins":1 with fill_to: a single qualified club takes the title unplayed */
     uint8_t rotate_step;
     uint8_t rotate_offset;
     uint8_t rotate_random;   /* "random":1: the start is drawn every season instead of walking */

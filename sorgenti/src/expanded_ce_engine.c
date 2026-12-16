@@ -617,6 +617,7 @@ static uint64_t def_hash(const ExpCeDef *d)
         if(sp->order_last_season){h^=0x4C53u;h*=UINT64_C(1099511628211);h^=p;h*=UINT64_C(1099511628211);}
         {unsigned i;for(i=0;i<sp->nonly_ranks;++i){h^=0x4F00u|p;h*=UINT64_C(1099511628211);h^=sp->only_comp[i];h*=UINT64_C(1099511628211);
             h^=((uint32_t)sp->only_from[i]<<8)|sp->only_to[i];h*=UINT64_C(1099511628211);}}
+        if(sp->fill_lone){h^=0x10FEu;h*=UINT64_C(1099511628211);h^=p;h*=UINT64_C(1099511628211);}
         if(sp->fill_to){h^=0xF8u;h*=UINT64_C(1099511628211);h^=((uint32_t)sp->fill_to<<8)|p;h*=UINT64_C(1099511628211);}
         if(sp->after_duplicate){h^=0xF5u;h*=UINT64_C(1099511628211);h^=p;h*=UINT64_C(1099511628211);}
         if(sp->nfallback){unsigned z;h^=0xF6u;h*=UINT64_C(1099511628211);
@@ -7168,7 +7169,9 @@ static int source_eligible(const ExpCeSourceSpec *sp,const ExpCeEdition *e,Expan
             const ExpCeEdition *x=NULL;
             for(j=0;j<s_ce.neds;++j) {
                 const ExpCeEdition *o=&s_ce.eds[j];
-                if(o->key.competition.stable_competition==sp->only_comp[q] && (uint32_t)o->year+1u==e->year &&
+                /* "season_offset":0 = places of this same season, else of the season before */
+                if(o->key.competition.stable_competition==sp->only_comp[q] &&
+                   (uint32_t)o->year+(sp->season_back_p1?sp->season_back_p1-1u:1u)==e->year &&
                    o->state>=EXP_CE_ED_COMPLETED && o->nfinal)x=o;
             }
             if(!x){waiting=1;continue;}
@@ -7416,11 +7419,18 @@ static int annual_rank_source(const ExpCeSourceSpec *sp,const ExpCeEdition *ie,
             if(entrant_has(exclude[j]->entrants,exclude[j]->nentrants,c))allowed=0;
         for(j=0u;j<sp->nexclude;++j)if(sp->exclude[j]==c.stable_club)allowed=0;
         if(entrant_has(e->entrants,k,c))allowed=0;
+        if(allowed && sp->nonly_ranks) {
+            const int el=source_eligible(sp,e,c);
+            if(el<0)return 0;
+            allowed=el;
+        }
         eligible[i]=(uint8_t)allowed;
     }
     if(sp->fill_to) {
         for(i=0u;i<ie->ninterim && k+n<sp->fill_to;++i)if(eligible[i])selected[n++]=i+1u;
-        if(k+n!=sp->fill_to){snprintf(why,wl,"annual rank: not enough eligible clubs");return -1;}
+        if(k+n!=sp->fill_to && !(sp->fill_lone && k==1u && !n)) {
+            snprintf(why,wl,"annual rank: not enough eligible clubs");return -1;
+        }
         rest=*deficit;
     } else if(!ExpCeRank_Choose(ie->interim_order,eligible,ie->ninterim,
        sp->rank_from,sp->rank_to,sp->reallocate,sp->skip_qualified,*deficit,
@@ -10105,7 +10115,8 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                 if(d->phases[0].draw_day && e->year==d->first_year && today<d->phases[0].draw_day)
                     break;                       /* v00.13.357 draw not before its day */
                 tick_rows_clear();
-                if(d->register_only) {          /* the qualified clubs are the whole record */
+                if(d->register_only || (e->nentrants==1u && d->nsources &&
+                   d->sources[d->nsources-1u].fill_lone)) {   /* the qualified clubs are the whole record */
                     uint32_t q;
                     e->nfinal=e->nentrants;
                     for(q=0u;q<e->nentrants;++q)e->final_order[q]=e->entrants[q].club.stable_club;
@@ -13629,6 +13640,7 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                     b2=0;
                     if(mjson_get_bool(sj,svl,"$.else_next",&b2)>0)sp->else_next=(uint8_t)(b2!=0);
                     {double ft2=0;if(mjson_get_number(sj,svl,"$.fill_to",&ft2)>0 && ft2>=1 && ft2<=250)sp->fill_to=(uint8_t)ft2;}
+                    {int lw=0;if(mjson_get_bool(sj,svl,"$.lone_wins",&lw)>0)sp->fill_lone=(uint8_t)(lw!=0);}
                     b2=0;
                     if(mjson_get_bool(sj,svl,"$.after_duplicate",&b2)>0)sp->after_duplicate=(uint8_t)(b2!=0);
                     {const char *fa=NULL;int fl=0,fo=0,fk,fkl,fv,fvl,ft;

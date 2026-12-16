@@ -989,6 +989,7 @@ def main():
     ap.add_argument('--engine-check', nargs='?', const='HEAD', help='One engine run of the current data against a git ref (default HEAD); do it once, after all insertions')
     ap.add_argument('--check-each-step', action='store_true', help='Run the engine at every publication instead of once at the end')
     ap.add_argument('--approve-partial', default='', help='comma separated P fields approved by the user')
+    ap.add_argument('--players', help='Real players from the favourite files into the TEST places of a country (preview; add --apply-verified)')
     ap.add_argument('--export-definitions', action='store_true', help='Write one definition file per country from the competitions now in the game')
     ap.add_argument('--verify-definitions', action='store_true', help='Rebuild every competition of the game from the definitions, on a copy, and compare')
     ap.add_argument('--build-definitions', help='Publish what the definition files have and the game lacks (country codes, comma separated; CE gate applies)')
@@ -998,6 +999,12 @@ def main():
         print('\n'.join('REGRESSIONE id %d: %s' % x for x in bad) or '')
         print('CONTROLLO MOTORE: %s' % (error or ('%d regressioni' % len(bad) if bad else 'superato')))
         return 2 if error or bad else 0
+    if a.players:
+        import adopt
+        import bookmark_players
+        for code in a.players.upper().split(','):
+            print('\n'.join(bookmark_players.publish(ROOT, code, adopt.definition_number(code, ROOT), apply=a.apply_verified)))
+        return 0
     if (a.batch_countries or a.build_definitions) and not a.check_each_step:
         os.environ['SWOS_GATE_DEFER'] = '1'
     if a.export_definitions or a.verify_definitions or a.build_definitions:
@@ -1019,7 +1026,7 @@ def main():
             print('DEFINIZIONI: %s' % ('riproducono il gioco' if not problems else '%d differenze' % len(problems)))
             return 2 if problems else 0
         return 0
-    if a.apply_verified and not a.batch_countries:
+    if a.apply_verified and not (a.batch_countries or a.players):
         ap.error('--apply-verified requires --batch-countries')
     if a.batch_countries is not None and (a.menu or a.review or a.self_test):
         ap.error('--batch-countries cannot be combined with menu/review/self-test')
@@ -1044,6 +1051,8 @@ def main():
         country_operational.selftest()
         import country_batch
         country_batch.selftest()
+        import bookmark_players
+        bookmark_players.selftest()
         verified_inputs.selftest()
         import club_catalogue
         club_catalogue.selftest()
@@ -1204,6 +1213,13 @@ def batch_workflow(a, raw=None):
         ui('ANTEPRIMA LOTTO NON PIU VALIDA: nessuna pubblicazione. '+str(exc))
         return 2
     result = country_batch.run(applicable, execute, apply=True, notify=ui)
+    import adopt
+    import bookmark_players
+    for cc in applicable:          # the state being implemented also gets its collected players
+        number = adopt.definition_number(cc, ROOT)
+        if number is not None:
+            for line in bookmark_players.publish(ROOT, cc, number, apply=True):
+                ui(line)
     for cc in codes:
         if cc not in result:
             result[cc] = preview[cc]

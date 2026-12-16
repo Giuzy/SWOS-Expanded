@@ -1,0 +1,224 @@
+"""Real players from the standard favourite files (SWOS_IMPORT_V1) into the clubs' native squads.
+
+Only TEST places are filled: a real player already in a squad is never touched or repeated. Skills and price stay
+0 (conversion deferred by the user). A club or a player that cannot be matched is reported, never guessed."""
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+import adopt
+import native_clubs
+
+# favourite position codes (EFEM/FM) -> native position
+POSITIONS = {'GK': 0, 'RB': 1, 'RWB': 1, 'LB': 2, 'LWB': 2, 'CB': 3, 'SW': 3, 'D': 3, 'RW': 4, 'RM': 4, 'LW': 5,
+             'LM': 5, 'DM': 6, 'CM': 6, 'AM': 6, 'M': 6, 'ST': 7, 'CF': 7, 'F': 7}
+NOISE = {'CLUB', 'CA', 'CD', 'CS', 'FC', 'SC', 'DE', 'DEL', 'LA', 'EL', 'DEPORTIVO', 'SPORTIVO', 'ATLETICO', 'SPORT'}
+
+
+def words(name):
+    text = unicodedata.normalize('NFKD', name or '').encode('ascii', 'ignore').decode().upper()
+    return [w for w in re.sub(r'[^A-Z0-9 ]', ' ', text).split()]
+
+
+def match_club(name, source_id, clubs, aliases):
+    """clubs: {native name: key}. aliases: {source id or source name: native name}. One exact answer or None."""
+    for ref in (str(source_id), name):
+        if aliases.get(ref) in clubs:
+            return clubs[aliases[ref]]
+    exact = native_clubs.ascii_upper(name, 16)
+    if exact in clubs:
+        return clubs[exact]
+    core = [w for w in words(name) if w not in NOISE]
+    hits = {key for native, key in clubs.items() if core and [w for w in words(native) if w not in NOISE] == core}
+    if not hits and core:      # native names carry a town suffix or are cut at 16 letters
+        hits = {key for native, key in clubs.items()
+                if [w for w in words(native) if w not in NOISE][:len(core)] == core}
+    return hits.pop() if len(hits) == 1 else None
+
+
+def position_code(text):
+    for part in re.split(r'[/,() ]+', (text or '').upper()):
+        if part in POSITIONS:
+            return POSITIONS[part]
+    return None
+
+
+def nationality_index(table, fields, names):
+    code = (fields.get('nationalityCode') or '').upper()
+    if not code:
+        text = fields.get('nationality') or ''
+        code = text.upper() if re.fullmatch(r'[A-Za-z]{3}', text) else names.get(' '.join(words(text)), '')
+    return native_clubs.nat_index(table, code) if code else None
+
+
+def nation_names(root):
+    """{NATION NAME: FIFA code} from the game's own national table."""
+    out = {}
+    header = root / 'sorgenti/include/expanded_national_2627.h'
+    if header.is_file():
+        for code, name in re.findall(r'"([A-Z]{3})",\s*"([^"]+)"', header.read_text(encoding='utf-8', errors='replace')):
+            out[' '.join(words(name))] = code
+    return out
+
+
+def standard_files(root, country):
+    import sys
+    folder = str(Path(__file__).resolve().parents[2] / 'SWOS_Roster_Research')
+    if folder not in sys.path:
+        sys.path.insert(0, folder)
+    from bookmark_discovery import archive_paths
+    from efem_bookmark import read_archive
+    for path in archive_paths(root):
+        try:
+            obj, _ = read_archive(path)
+        except (OSError, ValueError, KeyError, TypeError, EOFError):
+            continue
+        if obj.get('schema') == 'SWOS_IMPORT_V1' and obj.get('country') == country:
+            yield path, obj
+
+
+def club_aliases(root, country):
+    out = {}
+    targets = root / 'docs/competition_research/ROSTER_RESEARCH_TARGETS.json'
+    if targets.is_file():
+        for row in json.loads(targets.read_text(encoding='utf-8-sig')).get('bookmarkAliases', []):
+            if row.get('country') == country:
+                out[str(row.get('sourceId'))] = row.get('targetName')
+                for name in row.get('sourceNames', []):
+                    out[name] = row.get('targetName')
+    structure = adopt.structure_path(country, root)
+    if structure.is_file():
+        out.update(adopt._load(structure).get('clubAliases') or {})
+    return out
+
+
+def fill(team_players, extras, squad, taken_names):
+    """Replace TEST entries in place with the best remaining real player. -> players placed"""
+    placed = 0
+    pool = list(squad)
+    used_numbers = {p['shirt_number'] for p in team_players + extras if p['player_name'] != 'TEST'}
+
+    def put(slot, player):
+        nonlocal placed
+        slot.update(player_name=player['name'], nationality=player['nationality'], position=player['position'])
+        number = slot['shirt_number']
+        if not number or number in used_numbers:
+            number = next(n for n in range(1, 100) if n not in used_numbers)
+        slot['shirt_number'] = number
+        used_numbers.add(number)
+        taken_names.add(player['name'])
+        pool.remove(player)
+        placed += 1
+
+    for index, slot in enumerate(team_players):
+        if slot['player_name'] != 'TEST' or not pool:
+            continue
+        want = native_clubs.SLOTS[index % len(native_clubs.SLOTS)]
+        order = [want] + [c for c in native_clubs.PREFER[want] if c != want]
+        pick = next((p for code in order for p in pool if p['position'] == code), None)
+        if pick is None and want != 0:
+            pick = next((p for p in pool if p['position'] != 0), None)
+        if pick:
+            put(slot, pick)
+    for slot in extras:
+        if slot['player_name'] == 'TEST' and pool:
+            put(slot, pool[0])
+    return placed
+
+
+def publish(root, country, number, apply=False, files=None):
+    """-> list of report lines. `number` is the logical country number of the game."""
+    root = Path(root)
+    world = root / 'data_json/worlds/2627'
+    clubs = adopt.country_clubs(root, number)
+    aliases = club_aliases(root, country)
+    table = native_clubs.nationality_table()
+    names = nation_names(Path(__file__).resolve().parents[2])
+    squads, lines = {}, []
+    for path, obj in (files if files is not None else standard_files(root, country)):
+        for club in obj['clubs']:
+            if not club.get('players'):
+                continue
+            key = match_club(club['name'], club['id'], clubs, aliases)
+            if not key:
+                lines.append('GIOCATORI %s: club non riconosciuto "%s" (aggiungere clubAliases)' % (country, club['name']))
+                continue
+            rows = squads.setdefault(key, {})
+            for p in club['players']:
+                fields = p.get('fields', {})
+                position = position_code(fields.get('position'))
+                nationality = nationality_index(table, fields, names)
+                name = native_clubs.ascii_upper(p['name'], 22)
+                if position is None or nationality is None or not name:
+                    lines.append('GIOCATORI %s: %s (%s) escluso: ruolo o nazionalita non riconosciuti'
+                                 % (country, p['name'], club['name']))
+                    continue
+                ability = int(fields['ca']) if str(fields.get('ca', '')).isdigit() else 0
+                rows[name] = {'name': name, 'nationality': nationality, 'position': position, 'order': ability}
+    if not squads:
+        return lines
+    manifest = adopt._load(world / 'competitions/team_files.json')
+    segment = {e['number']: e['country'] for e in manifest.get('files', []) if 'country' in e}
+    total, full = 0, set()
+    for path in sorted((world / 'teams').glob('*.json')):
+        doc = adopt._load(path)
+        file_number = doc.get('country')
+        if segment.get(file_number, file_number) != number:
+            continue
+        extra_path = world / 'squad_extras' / path.name
+        extra_doc = adopt._load(extra_path) if extra_path.is_file() else {'teams': []}
+        by_uuid = {t['uuid']: t for t in extra_doc.get('teams', [])}
+        changed = 0
+        for team in doc.get('teams', []):
+            ordinal = team['team']['team_ordinal'] + (256 if file_number in segment else 0)
+            key = '%d:%d' % (number, ordinal + 1)
+            if key not in squads:
+                continue
+            extras = by_uuid.get(team['uuid'], {}).get('extra_players', [])
+            taken = {p['player_name'] for p in team['players'] + extras if p['player_name'] != 'TEST'}
+            squad = sorted((p for n, p in squads[key].items() if n not in taken), key=lambda p: -p['order'])
+            placed = fill(team['players'], extras, squad, taken)
+            if not placed:
+                continue
+            team['checksum'] = native_clubs.checksum(team['players'])
+            if team['uuid'] in by_uuid:
+                by_uuid[team['uuid']]['checksum'] = team['checksum']
+            changed += placed
+            if not any(p['player_name'] == 'TEST' for p in team['players'] + extras):
+                full.add(key)
+        total += changed
+        if changed and apply:
+            adopt._write(path, doc)
+            if extra_path.is_file():
+                adopt._write(extra_path, extra_doc)
+    if apply and full:
+        test_path = world / 'competitions/test_clubs.json'
+        if test_path.is_file():
+            doc = adopt._load(test_path)
+            doc['real_clubs_with_test_players'] = [k for k in doc.get('real_clubs_with_test_players', []) if k not in full]
+            adopt._write(test_path, doc)
+    lines.append('GIOCATORI %s: %d giocatori reali %s in %d club (%d senza piu TEST)'
+                 % (country, total, 'inseriti' if apply else 'da inserire', len(squads), len(full)))
+    return lines
+
+
+def selftest():
+    squad = [{'name': 'GOAL', 'nationality': 1, 'position': 0, 'order': 1},
+             {'name': 'STRIKER', 'nationality': 1, 'position': 7, 'order': 2}]
+    slot = lambda n, name='TEST': {'player_name': name, 'shirt_number': n, 'nationality': 0, 'position': 0}
+    team = [slot(1), slot(2, 'REAL ONE'), slot(3)]
+    extras = [slot(17)]
+    assert fill(team, extras, squad, set()) == 2
+    assert team[0]['player_name'] == 'GOAL' and team[1]['player_name'] == 'REAL ONE'
+    assert [p['player_name'] for p in team + extras].count('STRIKER') == 1
+    assert match_club('Club Sportivo Ameliano', '1', {'AMELIANO': '64:1'}, {}) == '64:1'
+    assert match_club('Sconosciuto', '1', {'AMELIANO': '64:1'}, {}) is None
+    assert match_club('10 de Julio', '1', {'10 DE JULIO PH': '64:2'}, {}) == '64:2'
+    assert match_club('General Caballero', '1', {'GENERAL CABAL CG': '64:3', 'GENERAL CABAL ZC': '64:4'}, {}) is None
+    assert position_code('CB/LB') == 3 and position_code('??') is None
+    print('PASS bookmark players: TEST places only, exact club match, positions')
+
+
+if __name__ == '__main__':
+    selftest()

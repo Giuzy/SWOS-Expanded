@@ -607,6 +607,25 @@ def league_programme(root, number, start, notes, work=None):
         return list(chosen) if bt() else None
     spread = []
     pool = list(remaining)
+    if start.get('programme'):        # the real pairings of the rounds still to play
+        real = {}
+        for m in _ref(start['programme']):
+            real.setdefault(int(m['round']), []).append((ordinal[str(m['home'])], ordinal[str(m['away'])]))
+        if sorted(real) != [r for r, _ in slots]:
+            raise ValueError('programme rounds differ from the rounds still to play')
+        for rnd, count in slots:
+            clubs_in_round = [c for p in real[rnd] for c in p]
+            if len(real[rnd]) != count or len(clubs_in_round) != len(set(clubs_in_round)):
+                raise ValueError('programme round %d: wrong number of matches or club twice' % rnd)
+            for h, a in real[rnd]:
+                if (h, a) in pool:
+                    pool.remove((h, a))
+                elif (a, h) in pool:          # two-meeting pairs: the real home ground wins
+                    pool.remove((a, h))
+                else:
+                    raise ValueError('programme round %d: pairing already played out' % rnd)
+            spread.append((rnd, real[rnd]))
+        slots = []
     for rnd, count in slots:
         pick = round_matching(pool, count)
         if pick is None:
@@ -689,7 +708,12 @@ def odd_programme_selftest():
         fixtures=history['groups'][0]['fixtures']
         assert len(fixtures)==3 and sum('hg' in f for f in fixtures)==1
         assert len({frozenset((f['home'],f['away'])) for f in fixtures})==3
-    print('PASS native START odd round-robin / exact history / future bye')
+        # real pairings of the rounds still to play replace the generated ones
+        start['programme']=[{'round':2,'home':'C','away':'B'},{'round':3,'home':'A','away':'C'}]
+        keys,history=league_programme(root,1,start,[])
+        later={(f['round'],f['home'],f['away']) for f in history['groups'][0]['fixtures'] if f['round']>1}
+        assert later=={(2,keys[2],keys[1]),(3,keys[0],keys[2])}
+    print('PASS native START odd round-robin / exact history / future bye / real programme')
 
 
 def groups_listed(work, number, spec, notes):

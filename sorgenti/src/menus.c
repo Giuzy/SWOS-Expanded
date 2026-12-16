@@ -6109,8 +6109,10 @@ static void Expanded_ViewClubCELeague(MenuEntry *entry)
         (unsigned)comp->compId,ok);
     /* A league in groups and phases (native CE graph) has no single OG table:
      * open its Competition Engine screens. */
-    if(!ok && !ExpCeViewer_OpenDefinition(ExpCe_LeagueCompetitionId(
-            country,comp->compId,(uint8_t)_currentDivisionIndex))) {
+    extern uint32_t ExpCe_PyramidAnnual(uint32_t);
+    const uint32_t id=ExpCe_LeagueCompetitionId(country,comp->compId,(uint8_t)_currentDivisionIndex);
+    if(!ok && !ExpCeViewer_OpenDefinition(id) &&
+       !(ExpCe_PyramidAnnual(id) && ExpCeViewer_OpenDefinition(ExpCe_PyramidAnnual(id)))) {
         static uint8_t unavailable[]=
             "CE LEAGUE: COMPETITION FIXTURES UNAVAILABLE";
         ShowErrorMenu(unavailable);

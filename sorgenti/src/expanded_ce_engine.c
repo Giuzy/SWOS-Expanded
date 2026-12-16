@@ -13944,6 +13944,14 @@ int ExpCe_LoadJsonDefinitions(const char *json,int len,uint16_t world,const char
 
 /* Movement sources are exact rank/tie selectors. The lower relegation
  * arrays are worst-first including the maximum imbalance compensation. */
+/* The second tournament of a pyramid with two a year (Apertura/Clausura): the screens of the first
+ * division open it once the first one is archived. 0 = the family has none. */
+uint32_t ExpCe_PyramidAnnual(uint32_t family)
+{
+    uint32_t i;
+    for(i=0u;i<s_npyramid;++i)if(s_pyramid[i].family==family)return s_pyramid[i].annual;
+    return 0u;
+}
 static int pyramid_parse_picks(const char *j,int len,const char *path,const ExpCeDef *d,
     CePyramidPick *out,uint8_t *count)
 {

@@ -250,6 +250,27 @@ def refresh_offer_levels(root=ROOT):
     return added
 
 
+def model_of(code, root=ROOT):
+    """An inserted country as a model for the "copy" recipe: its definition and the division of each club."""
+    model = _load(structure_path(code, root))
+    number = model['number']
+    clubs = country_clubs(root, number)
+    unknown = set()
+    model = dict(model, parts=resolve_club_names(model['parts'], clubs, model.get('clubAliases') or {}, unknown))
+    world = root / 'data_json/worlds/2627'
+    manifest = _load(competitions_dir(root) / 'team_files.json')
+    segment = {e['number']: e['country'] for e in manifest.get('files', []) if 'country' in e}
+    levels = {}
+    for f in sorted((world / 'teams').glob('*.json')):
+        for t in _load(f).get('teams', []):
+            file_number, ordinal = t['team']['country_number'], t['team']['team_ordinal']
+            if segment.get(file_number, file_number) != number:
+                continue
+            key = '%d:%d' % (number, ordinal + 1 + (256 if file_number in segment else 0))
+            levels[key] = t['team']['league']
+    return model, levels
+
+
 def with_menu_buttons(rows, root):
     """A new playable competition gets its button in the competition menus by itself. Records already in the game,
     stages reached from a parent screen, deciders and qualification registers are left as written."""
@@ -279,7 +300,8 @@ def apply_structure(work, country, notes, root=ROOT):
         try:
             own = competitions_dir(root) / 'leagues.json'
             rows = _load(own).get('leagues', []) if own.is_file() else []
-            s = recipes.expand(s, existing=next((r for r in rows if r['comp']['team_number'] == number), None))
+            s = recipes.expand(s, existing=next((r for r in rows if r['comp']['team_number'] == number), None),
+                               model_of=lambda code: model_of(code, root))
         except (ValueError, KeyError) as exc:
             notes.append('BLOCCATO struttura %s: ricetta: %s' % (country, exc))
             return 0

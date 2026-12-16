@@ -1083,6 +1083,8 @@ def main():
         bookmark_players.selftest()
         import recipes
         recipes.selftest()
+        import copy_format
+        copy_format.selftest()
         verified_inputs.selftest()
         import club_catalogue
         club_catalogue.selftest()

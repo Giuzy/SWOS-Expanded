@@ -199,7 +199,7 @@ def league(recipe, country, year):
 TEMPLATES = {'cup': cup, 'supercup': supercup, 'tournament': tournament}
 
 
-def expand(structure, year=2026, existing=None):
+def expand(structure, year=2026, existing=None, model_of=None):
     """The structure with its recipes turned into ce_competitions records (existing ids win)."""
     recipes = structure.get('recipes') or []
     if not recipes:
@@ -210,6 +210,27 @@ def expand(structure, year=2026, existing=None):
     divisions = dict(structure.get('clubDivisions') or {})
     for recipe in recipes:
         kind = recipe.get('template')
+        if kind == 'copy':
+            if not model_of:
+                raise ValueError('copy: modello non disponibile')
+            import copy_format
+            built, placed = copy_format.build(recipe, structure['number'], *model_of(recipe['from']))
+            for name, records in built.items():
+                have_ids = [r for r in parts.get(name) or []]
+                merged = (rows if name == 'ce_competitions.json' else have_ids)
+                merged += [r for r in records if r not in merged]
+                if name != 'ce_competitions.json':
+                    parts[name] = merged
+            divisions.update(placed)
+            if built.get('leagues.json'):     # the copy takes the place of the country's own league records
+                country = structure['number']
+                gone = {k: list(v) for k, v in (structure.get('replaces') or {}).items()}
+                if existing:
+                    gone['leagues.json'] = gone.get('leagues.json', []) + [existing['id']]
+                gone['league_calendar.json'] = gone.get('league_calendar.json', []) + [
+                    str((country, row['comp_id'], row.get('division'))) for row in built['league_calendar.json']]
+                structure = dict(structure, replaces=gone)
+            continue
         if kind == 'league':
             if existing:        # the country already has a league record: keep its identity and header
                 recipe = dict({'league_id': existing['id'], 'comp_id': existing['comp']['comp_id']}, **recipe)

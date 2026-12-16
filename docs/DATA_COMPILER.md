@@ -1272,3 +1272,7 @@ Dalla root, solo doppio clic: `AVVIA_SWOS.bat` (gioco), `AVVIA_IMPORTATORE.bat` 
 - Verifica: elenco dei club candidati per Stato nel gioco (`SWOS_HARNESS_OFFER_AUDIT`), tutti e 12 con candidati. Non provata l'accettazione di un'offerta da disoccupato.
 - `game_check` chiede un'offerta con F12+O, avanza due settimane e apre JOB OFFERS.
 
+## 16/12/2026 — Ricetta "copy" (INCOMPLETA, non usarla per pubblicare)
+
+`{"template":"copy","from":"CHI","clubs":[[prima divisione],[seconda],...],"extra":[pool/selezioni],"only":[nomi coppe]}` copia il sistema di uno Stato gia inserito su altri club, senza risultati, punti o accoppiamenti reali del modello. Provata nel motore copiando Cile e Paraguay sui club italiani: le definizioni si caricano e la prima stagione dei campionati si gioca, ma le stagioni successive NON ripartono (manca la stagione passata da cui dipendono seconda meta, classifica annuale e medie). Serve una decisione sulla prima stagione senza risultati reali e il lavoro di rinnovo nel motore.
+

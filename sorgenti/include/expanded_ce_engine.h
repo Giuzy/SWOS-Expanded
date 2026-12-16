@@ -36,7 +36,7 @@
 #define EXP_CE_MAX_POOL 96u   /* configured reserve identities and LISTED pools; uint8_t count */
 #define EXP_CE_MAX_POOL_UNIVERSE 256u /* existing native-family / viewer workspace */
 #define EXP_CE_MAX_POOL_EXCHANGES 16u /* existing direct + play-out transaction limit */
-#define EXP_CE_MAX_EXCLUDE 8u
+#define EXP_CE_MAX_EXCLUDE 16u
 #define EXP_CE_MAX_BREAKS 8u
 /* v310: stage phase index reserved for the league PLAY-OUT (a parallel relegation
  * tie between two table ranks); never a position of the linear phase chain */

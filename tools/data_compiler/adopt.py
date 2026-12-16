@@ -293,6 +293,8 @@ def apply_structure(work, country, notes, root=ROOT):
             known, aliases = country_clubs(squads, number), s.get('clubAliases') or {}
             s['clubDivisions'] = {resolve_club_names(k, known, aliases, unknown): v
                                   for k, v in s['clubDivisions'].items()}
+        if s.get('recipePools'):
+            s['recipePools'] = resolve_club_names(s['recipePools'], known, aliases, unknown)
         if unknown:
             notes.append('BLOCCATO struttura %s: %d nomi di club sconosciuti (aggiungerli a clubAliases): %s'
                          % (country, len(unknown), ', '.join(sorted(unknown))))
@@ -338,6 +340,9 @@ def apply_structure(work, country, notes, root=ROOT):
         path = competitions_dir(work) / 'bottom_pools.json'
         have = {c.get('name') for c in (_load(path).get('clubs', []) if path.is_file() else [])
                 if c.get('country') == rule['country']}
+        if rule.get('nativeClubs'):
+            added += evidence_publish.bottom_pool(work, {'country': country, 'bottomPool': rule}, notes)
+            continue
         clubs = [c for c in rule['clubs'] if c not in have]
         if clubs:
             added += evidence_publish.bottom_pool(work, {'country': country, 'bottomPool': dict(rule, clubs=clubs,

@@ -1347,3 +1347,12 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 ## 16/12/2026 — Ricetta dei campionati automatica e catalogo dei moduli
 
 `state_insert.auto_recipe`: dalla piramide confermata, dai blocchi di risultati del dossier e dalle fasi in `finals` prepara la ricetta "league" (Apertura/Clausura riconosciuta dal blocco, date dalla prima gara a tre giorni prima delle finali) e chiede Invio; se manca qualcosa lo elenca. Il file domande contiene l elenco dei moduli CE (ricavato dai sorgenti del motore e dalle competizioni che li usano); una fase con un nome non riconosciuto viene rifiutata. Provato in copia sul Peru senza ricette scritte: 73 club, 4 competizioni, 0 problemi.
+
+## 17/12/2026 — Coppe a gironi, nomi automatici e pool con club ordinari (v00.13.455)
+
+- Nomi: `state_insert.match_top_division` abbina la prima divisione raccolta con quella del gioco (uguali, senza parole generiche, unico somigliante, unico rimasto); un solo Invio di conferma. Perù: 18 su 18 senza domande.
+- Pool: i club del pool sono record ordinari (`native_pool`), come Cile; candidati presi da `poolIdentityAudit*`/`poolReplacementProposal*` del dossier. Il limite del pool condiviso non va alzato.
+- Coppe: template `group_cup` (gironi di misura diversa, risultati fino al 30 giugno, tabellone fisso dai piazzamenti via `compose` esteso ai turni KO e a piu "migliori seconde"), `supercup` con `runner_up`, `first_year`, `season_offset`. Struttura di Stato: `afterLeague` = ricette applicate insieme ai campionati.
+- Perù: risultati della Copa de la Liga letti il 16/12/2026 da es.wikipedia (autorizzazione utente a cercare le lacune), nel dossier `copaLigaGroupLedger20261216`. Copia di prova: 6 competizioni, 3 stagioni, 0 problemi.
+- NON fatto: punti bonus art. 9.2 (vincitrice +2 e finalista +1 nel campionato successivo); date degli ottavi e successivi generate dal CE (dopo il 30 giugno).
+

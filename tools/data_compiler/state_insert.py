@@ -531,7 +531,8 @@ def auto_recipe(root, country, read=input, write=print):
     if have and have['divisions_count'] == len(names):
         return False                                        # the pyramid is already in the game
     source = Path(root) / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
-    recipe, missing = recipes.propose_league(names, adopt._load(source) if source.is_file() else None, s.get('finals'))
+    dossier = adopt._load(source) if source.is_file() else None
+    recipe, missing = recipes.propose_league(names, dossier, s.get('finals'))
     if not recipe:
         write('\nCampionati non preparabili da soli, mancano: ' + '; '.join(missing))
         return False
@@ -543,13 +544,22 @@ def auto_recipe(root, country, read=input, write=print):
             name, d['results'].split('.')[-2], d['first'], d['last'],
             ', Apertura e Clausura' if d is recipe['divisions'][0] and recipe.get('apertura_clausura') else '',
             ', fasi finali scritte' if finals else ''))
+    wanted = (s.get('scope') or {}).get('pool') or 0
+    clubs = recipes.pool_candidates(dossier)
+    if recipe and wanted:
+        if len(clubs) >= wanted:
+            recipe['divisions'][-1]['pool'] = {'clubs': clubs[:wanted]}
+            write('  Pool sotto l ultima divisione (%d club raccolti): %s' % (wanted, ', '.join(clubs[:wanted])))
+        else:
+            write('  Pool: servono %d club, nei dati ce ne sono %d' % (wanted, len(clubs)))
     write('Invio = li uso, n = no')
     try:
         if read('> ').strip().lower().startswith('n'):
             return False
     except (EOFError, KeyboardInterrupt):
         return False
-    s['recipes'] = list(s.get('recipes') or []) + [recipe]
+    # "afterLeague": cups and supercups of clubs that only exist once these championships are created
+    s['recipes'] = list(s.get('recipes') or []) + [recipe] + list(s.pop('afterLeague', []))
     adopt._write(path, s)
     return True
 
@@ -606,6 +616,10 @@ def scope_gaps(root, country, scope):
     pools = comp / 'bottom_pools.json'
     clubs = adopt._load(pools).get('clubs', []) if pools.is_file() else []
     count = sum(1 for c in clubs if c.get('country') == number)
+    doc = adopt._load(pools) if pools.is_file() else {}
+    for entry in doc.get('countries', []):          # pool clubs that are ordinary team records
+        if entry.get('country') == number:
+            count += sum(len(p.get('pool_keys') or []) for p in entry.get('pyramids', []) if p.get('native_pool'))
     if count < scope['pool']:
         missing.append('pool: richiesti %d club, nel gioco %d' % (scope['pool'], count))
     return missing

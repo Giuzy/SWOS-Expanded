@@ -3450,6 +3450,9 @@ static int composed_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef *
     ExpandedClubKey picked[EXP_CE_MAX_COMPOSE]={{0}};
     uint32_t used=0u,g,i,k=0u,tp,have=0u,have_host=0u;
     uint64_t best_lot=0u,host_lot=0u;
+    ExpCeTableRow bests[EXP_CE_MAX_GROUPS];
+    uint64_t lots[EXP_CE_MAX_GROUPS];
+    uint32_t nbest=0u,taken=0u;
     *n=0u;
     if(nextra)*nextra=0u;
     if(!ph->compose_phase)return 0;
@@ -3478,11 +3481,14 @@ static int composed_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef *
             lot=draw_next(&s);
             better=!have || cross_group_better(x,lot,&best,best_lot);
             if(better){best=*x;best_lot=lot;have=1u;}
+            /* every candidate in order: several "best" places take the first, the second, ... */
+            for(i=nbest;i && cross_group_better(x,lot,&bests[i-1u],lots[i-1u]);--i){bests[i]=bests[i-1u];lots[i]=lots[i-1u];}
+            bests[i]=*x;lots[i]=lot;++nbest;
         }
     }
     for(i=0;i<ph->ncompose;++i) {
         ExpandedClubKey c=picked[i];
-        if(ph->compose[i].kind==2u){if(!have)return 0;c=best.club;}
+        if(ph->compose[i].kind==2u){if(taken>=nbest)return 0;c=bests[taken++].club;}
         else if(ph->compose[i].kind==3u && have && ExpandedClubKey_Equal(c,best.club))continue;
         else if(ph->compose[i].kind==4u || ph->compose[i].kind==5u) {   /* side of an earlier knockout tie */
             const uint32_t kp=ph->compose[i].group;
@@ -10004,7 +10010,9 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
             } else {
                 const uint32_t down=(chain==2 && i+1u==seg && !plActive)?0u:div[i]->relegated;
                 uint32_t ups[16],nup=(semester||affiliates)?0u:league_up_set(r,div[i],cur[i],ups);
-                const uint32_t out=(chain==1 && i+1u==nd && !div[i]->pool_draw)?div[i]->pool_direct:0u;
+                /* written relegation rules already say who leaves; the pool only fills the places */
+                const uint32_t out=(chain==1 && i+1u==nd && !div[i]->pool_draw && !div[i]->ndn_rule)?
+                    div[i]->pool_direct:0u;
                 uint32_t dn[16],ndn=(semester||affiliates)?0u:league_down_set(r,div[i],cur[i],out?out:down,dn);
                 if(affiliates){nup=af.nu[i];ndn=af.nd[i];memcpy(ups,af.up[i],sizeof ups);memcpy(dn,af.down[i],sizeof dn);}
                 if(semester) {
@@ -11930,8 +11938,11 @@ static int parse_compose(const char *j,int len,ExpCePhaseDef *ph)
         }
     }
     {int rg=0;if(mjson_get_bool(j,len,"$.ranked_groups",&rg)>0)ph->compose_ranked=(uint8_t)(rg!=0);}
-    if(out_groups<2u || ph->kind!=EXP_CE_PHASE_TABLE)return 0;
-    ph->groups=(uint8_t)out_groups;ph->pairing=EXP_CE_PAIR_LISTED;
+    /* groups of a table phase, or the ties of a knockout phase with a bracket fixed by the group places */
+    if(ph->kind==EXP_CE_PHASE_KNOCKOUT){if(!out_groups)return 0;}
+    else if(out_groups<2u || ph->kind!=EXP_CE_PHASE_TABLE)return 0;
+    else ph->groups=(uint8_t)out_groups;
+    ph->pairing=EXP_CE_PAIR_LISTED;
     return 1;
 }
 static int parse_seeding(const char *j,int len,ExpCePhaseDef *ph)

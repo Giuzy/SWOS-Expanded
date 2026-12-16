@@ -329,7 +329,7 @@ typedef struct CePyramid {
     uint64_t hash;
     CePyramidRoute *routes;
     ExpCeAnnualSeedRow *seed;
-    uint8_t nu[4],nd[4],keep_groups[4];
+    uint8_t nu[4],nd[4],keep_groups[4],annual_draw,fixed_rel;
     uint32_t pools[2],direct[2];
     CePyramidPick up[4][EXP_CE_MAX_ENTRANTS],down[4][EXP_CE_MAX_ENTRANTS];
 } CePyramid;
@@ -9221,6 +9221,33 @@ static uint32_t league_refill(const ExpCeDef *d,const ExpCeEdition *cur,const Ex
             (unsigned long)d->id,(unsigned)n->year,(unsigned)given,(unsigned)kept,(unsigned)m);
     return m;
 }
+/* The second regional division is rebuilt every season: the clubs coming down from the second level keep
+ * their place, the others are drawn from the whole region (who has just left it included). */
+static int pyramid_draw(const CePyramid *cfg,const ExpCeEdition *cur,const ExpCeDef *const *div,
+    uint32_t members[4][EXP_CE_MAX_ENTRANTS],uint32_t result[4][EXP_CE_MAX_ENTRANTS])
+{
+    uint32_t drawn[EXP_CE_MAX_ENTRANTS],n=0u,i,j;
+    const uint32_t want=div[3]->clubs;
+    const uint64_t seed=draw_seed(cur,99u);
+    for(j=0u;j<want;++j)if(ExpCePool_Has(members[1],div[1]->clubs,result[3][j]))drawn[n++]=result[3][j];
+    while(n<want){
+        uint32_t best=0u;uint64_t low=UINT64_MAX;
+        for(i=0u;i<cfg->nroutes;++i){
+            const uint32_t c=cfg->routes[i].club;
+            uint64_t s;
+            if(cfg->routes[i].home!=1u || ExpCePool_Has(drawn,n,c) ||
+               ExpCePool_Has(result[0],div[0]->clubs,c) || ExpCePool_Has(result[1],div[1]->clubs,c) ||
+               ExpCePool_Has(result[2],div[2]->clubs,c))continue;
+            s=(seed^((uint64_t)c*UINT64_C(0x9E3779B97F4A7C15)))*UINT64_C(0xBF58476D1CE4E5B9);
+            s^=s>>31;
+            if(!best || s<low){best=c;low=s;}
+        }
+        if(!best)return 0;
+        drawn[n++]=best;
+    }
+    memcpy(result[3],drawn,(size_t)want*sizeof *drawn);
+    return 1;
+}
 static int pyramid_rollover(ExpandedUniversalRegistry *r,const ExpCeHost *host,
     const ExpCeDef *d0,const CePyramid *cfg)
 {
@@ -9290,12 +9317,19 @@ static int pyramid_rollover(ExpandedUniversalRegistry *r,const ExpCeHost *host,
             moves[nmoves]=(ExpCePoolRegionalMove){up[i][j],down[1][nmoves],reg,to};++nmoves;
         }
     }
+    for(i=0u;i<2u;++i)if(cfg->fixed_rel&(1u<<i)){
+        uint32_t received=0u;
+        for(j=0u;j<nmoves;++j)if(moves[j].to==i)++received;
+        if(received>(uint32_t)cfg->nd[i+2u]+cfg->nu[i+2u])return 0;
+        regions[i].direct=(uint32_t)cfg->nd[i+2u]+cfg->nu[i+2u]-received;
+    }
     {ExpCePoolRegionalMove resolved[EXP_CE_MAX_ENTRANTS];
     if(ExpCePool_ResolveRoutes(moves,nmoves,regions,2u,eligible,eligible,resolved,reserves,
                 EXP_CE_MAX_ENTRANTS,&nreserve)!=EXP_CE_POOL_READY ||
        ExpCePool_PyramidFixedN(members[0],div[0]->clubs,members[1],div[1]->clubs,1,1,
                 swaps,cfg->nu[1],resolved,nmoves,reserves,nreserve,regions,2u,NULL,cfg->pools,
                 pyramid_home,(void *)cfg,result[0],result[1])!=EXP_CE_POOL_READY)return 0;}
+    if(cfg->annual_draw && !pyramid_draw(cfg,cur[3],div,members,result))return 0;
     next=calloc(4u,sizeof *next);if(!next)return -1;
     for(i=0u;i<4u;++i){
         ExpCeEdition *n=&next[i];uint32_t used[EXP_CE_MAX_GROUPS]={0},target[EXP_CE_MAX_GROUPS]={0};
@@ -14029,6 +14063,12 @@ static int pyramid_load(const char *arr,int al,uint16_t world)
             if(rt!=MJSON_TOK_OBJECT || i>=4u || !pyramid_parse_picks(a+rv,rvl,"$.up",div[i],cfg->up[i],&cfg->nu[i]) ||
                !pyramid_parse_picks(a+rv,rvl,"$.down",div[i],cfg->down[i],&cfg->nd[i]))goto fail;
             if(mjson_get_bool(a+rv,rvl,"$.keep_group_slots",&keep)>0 && keep)cfg->keep_groups[i]=1u;
+            {int draw=0;       /* the second regional division is redrawn from its region every season */
+             if(mjson_get_bool(a+rv,rvl,"$.annual_draw",&draw)>0 && draw){if(i!=3u)goto fail;cfg->annual_draw=1u;}}
+            {int fixed=0;      /* always the same number goes down; the regional reserve promotes what is missing */
+             if(mjson_get_bool(a+rv,rvl,"$.fixed_relegations",&fixed)>0 && fixed){
+                 if(i<2u)goto fail;
+                 cfg->fixed_rel|=(uint8_t)(1u<<(i-2u));}}
             if(div[i]->phases[0].groups>1u && div[i]->phases[0].pairing==EXP_CE_PAIR_LISTED && !cfg->keep_groups[i])goto fail;
             if(cfg->keep_groups[i] && (div[i]->phases[0].pairing!=EXP_CE_PAIR_LISTED || div[i]->phases[0].groups<2u))goto fail;
             if(cfg->nu[i]+cfg->nd[i]>div[i]->clubs)goto fail;
@@ -14057,7 +14097,11 @@ static int pyramid_load(const char *arr,int al,uint16_t world)
         if(ro<0 || i!=4u || cfg->nu[0] || !cfg->nu[1] || !cfg->nu[2] || !cfg->nu[3] ||
            cfg->nd[1]!=(uint32_t)cfg->nu[2]+cfg->nu[3] ||
            (cfg->annual?(cfg->nd[0]!=0u || cfg->nu[1]!=2u):cfg->nd[0]!=cfg->nu[1]))goto fail;
-        for(i=0u;i<2u;++i)if(cfg->nd[i+2u]!=cfg->direct[i]+cfg->nd[1]-cfg->nu[i+2u])goto fail;
+        for(i=0u;i<2u;++i){
+            if(cfg->fixed_rel&(1u<<i)){
+                if(!cfg->nd[i+2u] || cfg->pools[i]<(uint32_t)cfg->nd[i+2u]+cfg->nu[i+2u])goto fail;
+            }else if(cfg->nd[i+2u]!=cfg->direct[i]+cfg->nd[1]-cfg->nu[i+2u])goto fail;
+        }
         if(cfg->annual)cfg->nd[0]=2u;
         if(mjson_find(o,ol,"$.routing",&a,&rl)!=MJSON_TOK_ARRAY)goto fail;
         ro=0;
@@ -14107,6 +14151,8 @@ static int pyramid_load(const char *arr,int al,uint16_t world)
                 cfg->hash=regional_hash_value(cfg->hash,s->rank);
             }
         }
+        if(cfg->fixed_rel)cfg->hash=regional_hash_value(cfg->hash,0xF1000u|cfg->fixed_rel);
+        if(cfg->annual_draw)cfg->hash=regional_hash_value(cfg->hash,UINT64_C(0xD7A1));
         for(i=0u;i<cfg->nroutes;++i){cfg->hash=regional_hash_value(cfg->hash,cfg->routes[i].club);cfg->hash=regional_hash_value(cfg->hash,cfg->routes[i].home);}
         for(i=0u;i<cfg->nseed;++i){
             cfg->hash=regional_hash_value(cfg->hash,cfg->seed[i].year);cfg->hash=regional_hash_value(cfg->hash,cfg->seed[i].total.club);

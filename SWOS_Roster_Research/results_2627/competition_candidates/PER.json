@@ -10396,5 +10396,285 @@
     ],
     "handoff": "Do not repeat research already consolidated. Resolve material gaps and obtain explicit approval for movement adaptations and pool choices before activation. Preserve original evidence and prior countries. No commit until user authorizes after Claude completes; recheck HEAD and reconcile cumulative prepared tree with new HEAD.",
     "validation": "ST additive JSON roundtrip only in closure; previous structural tests retained, runtime/build/gameplay/CAR not tested"
-  }
+  },
+  "pilotResearchAudits": [
+    {
+      "name": "Liga1",
+      "country": "PER",
+      "world": "2627",
+      "season": "?",
+      "category": "LEAGUE_DIVISION",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "legacyConversionId": "legacy:scopeAudit20261209/pyramid/0",
+      "fields": {
+        "name": "P",
+        "identity": "?",
+        "participants": "?",
+        "format": "P",
+        "regulation": "?",
+        "movement": "?",
+        "qualification": "?",
+        "july1": "?",
+        "roundDates": "?",
+        "competitionDays": "?",
+        "evolution": "?",
+        "seasonChange": "?"
+      },
+      "legacySourcePointers": {
+        "record": {
+          "path": [
+            "scopeAudit20261209",
+            "pyramid",
+            0
+          ],
+          "sha256": "e8385ef421f8f688b21b0c6204737c402a47a7340f9a291f745c1de4f9e92223"
+        }
+      },
+      "sources": [],
+      "legacySourceLeads": [
+        "https://dev.ovacion.pe/noticias/liga-2/liga-futbol-profesional-oficializo-renuncia-san-marcos-fc-del-torneo-liga-2",
+        "https://elcomercio.pe/deporte-total/futbol-peruano/copa-caliente-de-la-liga-calendario-y-fixture-del-torneo-que-reunira-a-34-equipos-de-peru-noticia/",
+        "https://fpf.org.pe/biblioteca/reglamento-liga3-2026/",
+        "https://fpf.org.pe/wp-content/uploads/2026/06/REGLAMENTO-COPA-PERU-2026.pdf",
+        "https://fpf.org.pe/wp-content/uploads/2026/06/Reglamento-Liga2-2026-3.pdf",
+        "https://liga1.pe/tabla-de-posiciones/",
+        "https://liga2.pe/liga2-caliente-2026-equipos-fechas-formato-y-todo-lo-que-necesitas-saber-sobre-la-lucha-ascenso-y-la-permanencia/",
+        "https://www.calendarioperu.com/deportes/copa-peru-y-ligas-distritales-como-funciona-el-calendario-del-futbol-amateur-y-que-hace-falta-para-jugarlo",
+        "https://www.futbolperuano.com/liga-2/noticias/programacion-de-la-fecha-1-de-la-fase-regional-de-la-liga-2-573949",
+        "https://www.futbolperuano.com/liga-3/noticias/se-oficializo-el-fixture-de-la-liga-3-del-2026-583716",
+        "https://www.rsssf.org/tablesp/peru2026.html"
+      ],
+      "legacySourceAssessment": {},
+      "legacySourceLabel": "Liga1",
+      "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+      "format": {
+        "description": "Apertura and Clausura 17 rounds each, title playoffs under conditional rules; two bottom aggregate relegations",
+        "nominalTeams": 18
+      }
+    },
+    {
+      "name": "Liga2",
+      "country": "PER",
+      "world": "2627",
+      "season": "?",
+      "category": "LEAGUE_DIVISION",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "legacyConversionId": "legacy:scopeAudit20261209/pyramid/1",
+      "fields": {
+        "name": "P",
+        "identity": "?",
+        "participants": "?",
+        "format": "P",
+        "regulation": "?",
+        "movement": "?",
+        "qualification": "?",
+        "july1": "?",
+        "roundDates": "?",
+        "competitionDays": "?",
+        "evolution": "?",
+        "seasonChange": "?"
+      },
+      "legacySourcePointers": {
+        "record": {
+          "path": [
+            "scopeAudit20261209",
+            "pyramid",
+            1
+          ],
+          "sha256": "27cc6b68a2c0eb2bf559763dbb120a3adb4d3f6f0dcbee27674dd8c91cedd1ab"
+        }
+      },
+      "sources": [],
+      "legacySourceLeads": [
+        "https://dev.ovacion.pe/noticias/liga-2/liga-futbol-profesional-oficializo-renuncia-san-marcos-fc-del-torneo-liga-2",
+        "https://elcomercio.pe/deporte-total/futbol-peruano/copa-caliente-de-la-liga-calendario-y-fixture-del-torneo-que-reunira-a-34-equipos-de-peru-noticia/",
+        "https://fpf.org.pe/biblioteca/reglamento-liga3-2026/",
+        "https://fpf.org.pe/wp-content/uploads/2026/06/REGLAMENTO-COPA-PERU-2026.pdf",
+        "https://fpf.org.pe/wp-content/uploads/2026/06/Reglamento-Liga2-2026-3.pdf",
+        "https://liga1.pe/tabla-de-posiciones/",
+        "https://liga2.pe/liga2-caliente-2026-equipos-fechas-formato-y-todo-lo-que-necesitas-saber-sobre-la-lucha-ascenso-y-la-permanencia/",
+        "https://www.calendarioperu.com/deportes/copa-peru-y-ligas-distritales-como-funciona-el-calendario-del-futbol-amateur-y-que-hace-falta-para-jugarlo",
+        "https://www.futbolperuano.com/liga-2/noticias/programacion-de-la-fecha-1-de-la-fase-regional-de-la-liga-2-573949",
+        "https://www.futbolperuano.com/liga-3/noticias/se-oficializo-el-fixture-de-la-liga-3-del-2026-583716",
+        "https://www.rsssf.org/tablesp/peru2026.html"
+      ],
+      "legacySourceAssessment": {},
+      "legacySourceLabel": "Liga2",
+      "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+      "format": {
+        "description": "Regional then final promotion/relegation groups and title/promotion playoffs; two promotion places with parent-club eligibility restrictions",
+        "nominalTeams": 18,
+        "groupSizes": [
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "name": "Liga3",
+      "country": "PER",
+      "world": "2627",
+      "season": "?",
+      "category": "LEAGUE_DIVISION",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "legacyConversionId": "legacy:scopeAudit20261209/pyramid/2",
+      "fields": {
+        "name": "P",
+        "identity": "?",
+        "participants": "?",
+        "format": "P",
+        "regulation": "?",
+        "movement": "?",
+        "qualification": "?",
+        "july1": "?",
+        "roundDates": "P",
+        "competitionDays": "?",
+        "evolution": "?",
+        "seasonChange": "?"
+      },
+      "legacySourcePointers": {
+        "record": {
+          "path": [
+            "scopeAudit20261209",
+            "pyramid",
+            2
+          ],
+          "sha256": "3603bb00b776d0f84184c701452264df34be49905d68f2d5dbdefec53fd5bc2c"
+        }
+      },
+      "sources": [],
+      "legacySourceLeads": [
+        "https://dev.ovacion.pe/noticias/liga-2/liga-futbol-profesional-oficializo-renuncia-san-marcos-fc-del-torneo-liga-2",
+        "https://elcomercio.pe/deporte-total/futbol-peruano/copa-caliente-de-la-liga-calendario-y-fixture-del-torneo-que-reunira-a-34-equipos-de-peru-noticia/",
+        "https://fpf.org.pe/biblioteca/reglamento-liga3-2026/",
+        "https://fpf.org.pe/wp-content/uploads/2026/06/REGLAMENTO-COPA-PERU-2026.pdf",
+        "https://fpf.org.pe/wp-content/uploads/2026/06/Reglamento-Liga2-2026-3.pdf",
+        "https://liga1.pe/tabla-de-posiciones/",
+        "https://liga2.pe/liga2-caliente-2026-equipos-fechas-formato-y-todo-lo-que-necesitas-saber-sobre-la-lucha-ascenso-y-la-permanencia/",
+        "https://www.calendarioperu.com/deportes/copa-peru-y-ligas-distritales-como-funciona-el-calendario-del-futbol-amateur-y-que-hace-falta-para-jugarlo",
+        "https://www.futbolperuano.com/liga-2/noticias/programacion-de-la-fecha-1-de-la-fase-regional-de-la-liga-2-573949",
+        "https://www.futbolperuano.com/liga-3/noticias/se-oficializo-el-fixture-de-la-liga-3-del-2026-583716",
+        "https://www.rsssf.org/tablesp/peru2026.html"
+      ],
+      "legacySourceAssessment": {},
+      "legacySourceLabel": "Liga3",
+      "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+      "format": {
+        "description": "18 regional matchweeks, top four each advance to four groups of four, top two advance to two-leg KO; top two receive 2/1 bonus points; champion promotion; bottom two each relegated"
+      },
+      "roundDates": {
+        "announcedStart": "2026-05-24"
+      }
+    },
+    {
+      "name": "Copa Peru (amateur pyramid)",
+      "country": "PER",
+      "world": "2627",
+      "season": "?",
+      "category": "LEAGUE_DIVISION",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "legacyConversionId": "legacy:scopeAudit20261209/pyramid/3",
+      "fields": {
+        "name": "P",
+        "identity": "?",
+        "participants": "?",
+        "format": "?",
+        "regulation": "?",
+        "movement": "P",
+        "qualification": "?",
+        "july1": "?",
+        "roundDates": "?",
+        "competitionDays": "?",
+        "evolution": "?",
+        "seasonChange": "?"
+      },
+      "legacySourcePointers": {
+        "record": {
+          "path": [
+            "scopeAudit20261209",
+            "pyramid",
+            3
+          ],
+          "sha256": "0baa81e588b0cb4a4fb791c71c4d3984d9979f0cf5e7d641f7be1089831efb5e"
+        }
+      },
+      "sources": [],
+      "legacySourceLeads": [
+        "https://dev.ovacion.pe/noticias/liga-2/liga-futbol-profesional-oficializo-renuncia-san-marcos-fc-del-torneo-liga-2",
+        "https://elcomercio.pe/deporte-total/futbol-peruano/copa-caliente-de-la-liga-calendario-y-fixture-del-torneo-que-reunira-a-34-equipos-de-peru-noticia/",
+        "https://fpf.org.pe/biblioteca/reglamento-liga3-2026/",
+        "https://fpf.org.pe/wp-content/uploads/2026/06/REGLAMENTO-COPA-PERU-2026.pdf",
+        "https://fpf.org.pe/wp-content/uploads/2026/06/Reglamento-Liga2-2026-3.pdf",
+        "https://liga1.pe/tabla-de-posiciones/",
+        "https://liga2.pe/liga2-caliente-2026-equipos-fechas-formato-y-todo-lo-que-necesitas-saber-sobre-la-lucha-ascenso-y-la-permanencia/",
+        "https://www.calendarioperu.com/deportes/copa-peru-y-ligas-distritales-como-funciona-el-calendario-del-futbol-amateur-y-que-hace-falta-para-jugarlo",
+        "https://www.futbolperuano.com/liga-2/noticias/programacion-de-la-fecha-1-de-la-fase-regional-de-la-liga-2-573949",
+        "https://www.futbolperuano.com/liga-3/noticias/se-oficializo-el-fixture-de-la-liga-3-del-2026-583716",
+        "https://www.rsssf.org/tablesp/peru2026.html"
+      ],
+      "legacySourceAssessment": {},
+      "legacySourceLabel": "Copa Peru (amateur pyramid)",
+      "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+      "movement": {
+        "promotion": {
+          "champion": "Liga2",
+          "runnerUp": "Liga3"
+        }
+      }
+    },
+    {
+      "name": "Copa Caliente de la Liga",
+      "country": "PER",
+      "world": "2627",
+      "season": "?",
+      "category": "UNRESOLVED",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "legacyConversionId": "legacy:scopeAudit20261209/cups/0",
+      "fields": {
+        "name": "P",
+        "identity": "?",
+        "participants": "?",
+        "format": "P",
+        "regulation": "?",
+        "movement": "?",
+        "qualification": "?",
+        "july1": "?",
+        "roundDates": "?",
+        "competitionDays": "?",
+        "evolution": "?",
+        "seasonChange": "?"
+      },
+      "legacySourcePointers": {
+        "record": {
+          "path": [
+            "scopeAudit20261209",
+            "cups",
+            0
+          ],
+          "sha256": "ecfa61c93047188c4fc465fd650c4d03bd878b330adfd27617e2a6a9a7704423"
+        }
+      },
+      "sources": [],
+      "legacySourceLeads": [
+        "https://dev.ovacion.pe/noticias/liga-2/liga-futbol-profesional-oficializo-renuncia-san-marcos-fc-del-torneo-liga-2",
+        "https://elcomercio.pe/deporte-total/futbol-peruano/copa-caliente-de-la-liga-calendario-y-fixture-del-torneo-que-reunira-a-34-equipos-de-peru-noticia/",
+        "https://fpf.org.pe/biblioteca/reglamento-liga3-2026/",
+        "https://fpf.org.pe/wp-content/uploads/2026/06/REGLAMENTO-COPA-PERU-2026.pdf",
+        "https://fpf.org.pe/wp-content/uploads/2026/06/Reglamento-Liga2-2026-3.pdf",
+        "https://liga1.pe/tabla-de-posiciones/",
+        "https://liga2.pe/liga2-caliente-2026-equipos-fechas-formato-y-todo-lo-que-necesitas-saber-sobre-la-lucha-ascenso-y-la-permanencia/",
+        "https://www.calendarioperu.com/deportes/copa-peru-y-ligas-distritales-como-funciona-el-calendario-del-futbol-amateur-y-que-hace-falta-para-jugarlo",
+        "https://www.futbolperuano.com/liga-2/noticias/programacion-de-la-fecha-1-de-la-fase-regional-de-la-liga-2-573949",
+        "https://www.futbolperuano.com/liga-3/noticias/se-oficializo-el-fixture-de-la-liga-3-del-2026-583716",
+        "https://www.rsssf.org/tablesp/peru2026.html"
+      ],
+      "legacySourceAssessment": {},
+      "legacySourceLabel": "Copa Caliente de la Liga",
+      "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+      "format": {
+        "teams": 34,
+        "groups": 10
+      }
+    }
+  ]
 }

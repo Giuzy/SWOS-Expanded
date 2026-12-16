@@ -1232,3 +1232,10 @@ Nelle definizioni di Stato un club si puo scrivere `"@Olimpia"` invece della chi
 - `inserter.py --state-check CC [--years 3]`: una sola prova motore con esito per competizione (PAR: 2 min 36 s). Non restringe il motore a uno Stato: il motore richiede il mondo intero.
 - `AVVIA_CONTROLLO_GIOCO.bat` (`game_check.py`): gioco nascosto su copia temporanea, nuova carriera nello Stato (variabile `SWOS_HARNESS_COUNTRY` sulle mappe), una settimana avanti, uscita con salvataggio, riavvio, continua, competizioni. Schermate ed esito in `diagnostica/RISULTATI_DIAGNOSTICI/game_check_<CC>/`. PAR superato.
 - Preferiti club nel formato unico: `EFEM_Preferito_Solo_Club_v7_0.html` e `FM27_Preferito_Competizioni_Club_v2_0.html` scrivono anche `SWOS_CLUB_*.json.gz` (immagini degli stemmi solo nel vecchio formato). Controllata la sintassi, non provati sui siti.
+
+## 16/12/2026 — Inserimento in un passaggio e file per chiudere le lacune
+
+- `AVVIA_INSERISCI_STATO.bat` (`state_insert.py CC`): prende i file da Download, controlla le definizioni, inserisce, poi prova motore e gioco in parallelo. Esito e tempi in `diagnostica/LOG/INSERIMENTO_<CC>.txt`. Peru: 4 min 14 s (7 min 05 s in sequenza).
+- `Download/SWOS_DOMANDE_<CC>.txt`: solo dati mancanti, da incollare a un agente; il file compilato salvato in Download viene ripreso al giro successivo (formato `SWOS_GAP_ANSWERS_V1`).
+- `Download/SWOS_GIA_FATTI_<CC>.json`: nei quattro preferiti il tasto "Salta quelli gia fatti" scarica solo il resto. Non provato sui siti.
+- Peru: nessuna competizione aggiunta; mancano le definizioni (Liga2, Liga3, coppe) e tre decisioni: passaggio con il pool (Copa Peru), sostituzioni nel pool, regole Recopa 2027. Le risposte TXT chiudono dati, non creano definizioni.

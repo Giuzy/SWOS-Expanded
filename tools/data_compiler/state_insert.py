@@ -193,7 +193,11 @@ def pick_recipes(root, country, folder=None):
     merged = [r for r in structure.get('recipes') or [] if r['name'] not in found] + list(found.values())
     try:
         source = Path(root) / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
-        recipes.expand(dict(structure, recipes=merged), dossier=adopt._load(source) if source.is_file() else None)
+        own = adopt.competitions_dir(Path(root)) / 'leagues.json'
+        rows = adopt._load(own).get('leagues', []) if own.is_file() else []
+        recipes.expand(dict(structure, recipes=merged),
+                       existing=next((r for r in rows if r['comp']['team_number'] == structure.get('number')), None),
+                       dossier=adopt._load(source) if source.is_file() else None)
     except (ValueError, KeyError, TypeError) as exc:
         return 0, problems + ['ricetta non valida: %s' % exc]
     if merged != structure.get('recipes'):

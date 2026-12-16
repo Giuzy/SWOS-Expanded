@@ -1014,12 +1014,25 @@ def main():
             s = adopt._load(adopt.structure_path(code, ROOT))
             number = s.get('number')
             try:
-                s = recipes.expand(s)
+                own = adopt.competitions_dir(ROOT) / 'leagues.json'
+                rows = adopt._load(own).get('leagues', []) if own.is_file() else []
+                source = ROOT / 'SWOS_Roster_Research/results_2627/competition_candidates' / (code + '.json')
+                s = recipes.expand(s, existing=next((r for r in rows if r['comp']['team_number'] == number), None),
+                                   dossier=adopt._load(source) if source.is_file() else None)
                 clubs = adopt.country_clubs(ROOT, number)
+                # clubs confirmed by the user and built by the insertion that follows are known already
+                sys.path.insert(0, str(ROOT / 'tools/competition_research'))
+                import country_operational
+                pending = []
+                if len(code) == 3 and code.isalpha():          # continental numbers have no decisions file
+                    pending = (country_operational.approval(ROOT, code, '2627') or {}).get('testClubs') or []
+                for i, name in enumerate(n for n in pending if n not in clubs):
+                    clubs[name] = 'new:%d' % i
                 unknown = set()
                 adopt.resolve_club_names(s['parts'], clubs, s.get('clubAliases') or {}, unknown)
                 problems = ['nomi di club sconosciuti: ' + ', '.join(sorted(unknown))] if unknown else []
-                problems += recipes.check(s['parts'].get('ce_competitions.json') or [], set(clubs.values()), number)
+                problems += [] if pending else recipes.check(s['parts'].get('ce_competitions.json') or [],
+                                                             set(clubs.values()), number)
             except (ValueError, KeyError) as exc:
                 problems = ['ricetta: %s' % exc]
             found += len(problems)

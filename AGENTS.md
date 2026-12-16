@@ -1,3 +1,7 @@
+## 16/12/2026 — Cinque soli BAT (decisione utente)
+
+Dalla root, solo doppio clic: `AVVIA_SWOS.bat` (gioco), `AVVIA_IMPORTATORE.bat` (Stato in un passaggio, menu completo, prova nel gioco, asset), `AVVIA_RICERCA_GENERALE.bat` (tutte le fonti), `AVVIA_RICERCA_EFEM_FM.bat`, `AVVIA_DIAGNOSTICA.bat`. In `diagnostica/` restano solo i pezzi interni richiamati da gioco e diagnostica. I vecchi BAT sono in `diagnostica/vecchi_bat/` (non usarli; percorsi non piu validi). Il gioco non sposta piu gli altri BAT. Ogni riferimento precedente a un altro BAT va letto secondo questa tabella.
+
 ## 15/12/2026 — Decisione utente: solo catalogo di gioco e priorità dei dati
 Conservare tutti gli archivi originali; pubblicare solo club/giocatori delle competizioni e pool o bacini approvati, mai club extra soltanto scaricati. Per singolo campo: decisione esplicita > fonte ufficiale verificata dell'edizione corretta > EFEM/FM più pertinente al periodo > dato reale già inserito > provvisorio/TEST. Distinguere aggiornamento reale da conflitto; isolare solo campo/record realmente ambiguo, continuare sul resto. Nome OG abbreviato non è identità; distinguere omonimi con località, fonte, UUID, DOB per giocatori ove disponibile. Non inventare identità, date, partecipazioni/regole. Applicazione operativa e limiti in DATA_COMPILER/RG.
 

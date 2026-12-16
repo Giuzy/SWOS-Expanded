@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EA FC26/FC27 statistics -> standard 'stats' packets (NO skill conversion).
 
-Input (read only): SWOS_Roster_Research/ea_local/stats.sqlite3 (AVVIA_RICERCA_STATS_EA.bat),
+Input (read only): SWOS_Roster_Research/ea_local/stats.sqlite3 (AVVIA_RICERCA_GENERALE.bat, choice 4),
 whose snapshots are verified by hash/row count/digest (completed_snapshots).
 
 Per EA record: identity (playerKey ea:<edition>:<id>, source EA, edition),

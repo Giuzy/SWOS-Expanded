@@ -2,7 +2,7 @@
 """Roster packets from the player research, and their verified publication.
 
 Input (read only): SWOS_Roster_Research/results_2627/import_candidates/extras/*.json
-(name groups per club, produced by AVVIA_RICERCA_GIOCATORI.bat).
+(name groups per club, produced by AVVIA_RICERCA_GENERALE.bat).
 
 Each name group becomes a 'player' packet. The research statuses are NOT
 verification: NOMINAL_CANDIDATE / CURRENT_SQUAD_REVIEW / IDENTITY_REVIEW map

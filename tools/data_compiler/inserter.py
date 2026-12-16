@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single data inserter menu (AVVIA_INSERIMENTO_COMPETIZIONI.bat).
+"""Single data inserter menu (AVVIA_IMPORTATORE.bat, choice 2).
 
 Domains, separately or together:  C = competitions, R = rosters, S = EA stats.
 Modes:  1 = insert everything verified (V + dependencies), 2 = select by

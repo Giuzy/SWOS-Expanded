@@ -1256,3 +1256,7 @@ Nelle definizioni di Stato un club si puo scrivere `"@Olimpia"` invece della chi
 - Divisione: `"playoff":{"from":3,"to":6}` (2, 4, 6 o 8 squadre, il vincitore occupa una delle promozioni di `up`) e `"playout":{"hi":16,"lo":17}` (una delle retrocessioni di `down`). Non con Apertura/Clausura. Provati nel motore: 4 edizioni con due divisioni.
 - La prima stagione deve iniziare dopo il 1 luglio, altrimenti le fasi finali del primo anno restano bloccate (nessuna classifica inventata).
 - Ancora scritti a mano: retrocessioni per media, divisioni a gironi, promozioni dalle coppe (il motore le ha solo nella forma del Paraguay).
+
+## 16/12/2026 — Cinque soli BAT (decisione utente)
+
+Dalla root, solo doppio clic: `AVVIA_SWOS.bat` (gioco), `AVVIA_IMPORTATORE.bat` (Stato in un passaggio, menu completo, prova nel gioco, asset), `AVVIA_RICERCA_GENERALE.bat` (tutte le fonti), `AVVIA_RICERCA_EFEM_FM.bat`, `AVVIA_DIAGNOSTICA.bat`. In `diagnostica/` restano solo i pezzi interni richiamati da gioco e diagnostica. I vecchi BAT sono in `diagnostica/vecchi_bat/` (non usarli; percorsi non piu validi). Il gioco non sposta piu gli altri BAT. Ogni riferimento precedente a un altro BAT va letto secondo questa tabella.

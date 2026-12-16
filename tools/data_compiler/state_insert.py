@@ -1,4 +1,4 @@
-"""One country from start to end (AVVIA_INSERISCI_STATO.bat), and the two files that close the gaps.
+"""One country from start to end (AVVIA_IMPORTATORE.bat, choice 1), and the two files that close the gaps.
 
 SWOS_DOMANDE_<CC>.txt (in Download): only the missing sporting data, one ready line per question, to paste into any
 agent. The filled file, saved back in Download, is picked up by the next run.

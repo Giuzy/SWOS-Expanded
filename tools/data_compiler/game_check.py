@@ -1,4 +1,4 @@
-"""Automated in-game check of one country: a double click on AVVIA_CONTROLLO_GIOCO.bat.
+"""Automated in-game check of one country: AVVIA_IMPORTATORE.bat, choice 3.
 
 The built game runs hidden on a temporary copy: new career in the country (first division, first club), a week
 forward, save on exit, a second start that must continue the same career, first table, squad, transfers, club

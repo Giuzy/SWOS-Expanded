@@ -9,12 +9,6 @@ for %%M in (.SWOS_0140_COMPILATO .SWOS_0200_COMPILATO) do (
 )
 if exist "%~dp0SWOS.ini.prima_di_Expanded_4K.bak" if not exist "%~dp0diagnostica\SWOS.ini.prima_di_Expanded_4K.bak" move "%~dp0SWOS.ini.prima_di_Expanded_4K.bak" "%~dp0diagnostica\SWOS.ini.prima_di_Expanded_4K.bak" >nul
 if exist "%~dp0COMPILAZIONE_0140.log" if not exist "%~dp0diagnostica\log\COMPILAZIONE_0140.log" move "%~dp0COMPILAZIONE_0140.log" "%~dp0diagnostica\log\COMPILAZIONE_0140.log" >nul
-REM Other user-local BAT files are kept, not deleted or overwritten.
-for %%B in ("%~dp0*.bat") do (
- if /I not "%%~nxB"=="AVVIA_SWOS.bat" if /I not "%%~nxB"=="AVVIA_DIAGNOSTICA.bat" (
-  if not exist "%~dp0diagnostica\%%~nxB" move "%%~fB" "%~dp0diagnostica\%%~nxB" >nul
- )
-)
 if exist "%~dp0SWOS.log" if not exist "%~dp0diagnostica\log\SWOS_PRE_MIGRAZIONE.log" move "%~dp0SWOS.log" "%~dp0diagnostica\log\SWOS_PRE_MIGRAZIONE.log" >nul
 
 REM La diagnostica puo separare COMPILA e AVVIA senza ricompilare al CONTINUE.

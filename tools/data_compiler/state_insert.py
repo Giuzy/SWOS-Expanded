@@ -341,6 +341,43 @@ def similar_clubs(name, have):
     return sorted(out)
 
 
+def bare_name(name):
+    import recipes
+    words = [w for w in recipes.plain(name).split() if w not in GENERIC_WORDS]
+    return ' '.join(words)
+
+
+def match_top_division(names, clubs):
+    """The collected first division and the game's first division are the same clubs: pair them one to one.
+    Equal names first, then names equal without generic words, then the only look-alike, and at the end the only
+    club left on each side. -> {collected name: game name}; what is not certain is left out."""
+    import native_clubs
+    import recipes
+    free, out, names = set(clubs), {}, sorted(set(names))
+    same_count = len(names) == len(free)
+
+    def take(rule):
+        changed = False
+        for n in names:
+            if n in out:
+                continue
+            found = [c for c in free if rule(n, c)]
+            if len(found) == 1:
+                out[n] = found[0]
+                free.discard(found[0])
+                changed = True
+        return changed
+
+    take(lambda n, c: native_clubs.ascii_upper(n, 16) == c or recipes.plain(n) == recipes.plain(c))
+    take(lambda n, c: bool(bare_name(n)) and bare_name(n) == bare_name(c))
+    while take(lambda n, c: c in similar_clubs(n, free)):
+        pass
+    left = [n for n in names if n not in out]
+    if same_count and len(left) == 1 and len(free) == 1:
+        out[left[0]] = free.pop()
+    return out
+
+
 def short_name(name, taken):
     """A 16-character game name that is not already used: the longest word is cut first, the last one is kept."""
     import native_clubs
@@ -356,6 +393,22 @@ def short_name(name, taken):
         text = text[:14] + ' %d' % n
         n += 1
     return text
+
+
+def top_division_matches(root, structure, source):
+    import adopt
+    import recipes
+    number = structure.get('number')
+    league = next((r for r in structure.get('recipes') or [] if r.get('template') == 'league'), None)
+    block = ((league or {}).get('divisions') or [{}])[0].get('results')
+    if not block or not source.is_file():
+        return {}
+    rows = recipes.collected(adopt._load(source)).get(block) or []
+    clubs = [t['team']['team_name'] for f in (Path(root) / 'data_json/worlds/2627/teams').glob('*.json')
+             if not f.name.endswith('_POOL.json')
+             for t in adopt._load(f).get('teams', [])
+             if t['team']['country_number'] == number and t['team']['league'] == 0]
+    return match_top_division([r[k] for r in rows for k in ('home', 'away')], clubs)
 
 
 def create_missing_clubs(root, country, read=input, write=print):
@@ -374,6 +427,19 @@ def create_missing_clubs(root, country, read=input, write=print):
     wanted_names = recipes.new_club_names(s.get('recipes') or [], adopt._load(source) if source.is_file() else None)
     have = adopt.country_clubs(root, adopt.definition_number(country, root))
     aliases = dict(s.get('clubAliases') or {})
+    matched = top_division_matches(root, s, source)
+    new_matches = {n: c for n, c in matched.items() if n not in aliases and n not in have and n != c}
+    if new_matches:
+        write('\nCLUB GIA NEL GIOCO CON UN ALTRO NOME (%d), abbinati dalla prima divisione: ' % len(new_matches) +
+              ', '.join('%s = %s' % kv for kv in sorted(new_matches.items())))
+        write('Invio = va bene, n = no (li chiedo uno per uno)')
+        try:
+            if not read('> ').strip().lower().startswith('n'):
+                aliases.update(new_matches)
+                s['clubAliases'] = aliases
+                adopt._write(structure, s)
+        except (EOFError, KeyboardInterrupt):
+            pass
     # a game name is 16 characters: "Sporting Cristal B" must not be taken for "SPORTING CRISTAL"
     taken, renamed, missing = set(have), {}, []
     for n in wanted_names:
@@ -396,8 +462,9 @@ def create_missing_clubs(root, country, read=input, write=print):
     if not missing:
         return []
     found = 0
+    used = set(aliases.values()) | set(matched.values())    # a game club already paired is not offered again
     for name in list(missing):                  # never make a second copy of a club under another spelling
-        for other in similar_clubs(name, have):
+        for other in [c for c in similar_clubs(name, have) if c not in used]:
             try:
                 answer = read('"%s" e il club del gioco "%s"? (s = si, n = no) > ' % (name, other)).strip().lower()
             except (EOFError, KeyboardInterrupt):
@@ -663,6 +730,11 @@ def selftest():
         assert kind_of('Division de Honor') == 'campionati'
         from gap_exchange import answers
         assert len(answers(Path(td) / ANSWERS / 'ZZZ.txt', 'ZZZ')) == 1
+    got = match_top_division(['Sport Huancayo', 'Alianza Atlético', 'Alianza Lima', 'ADT', 'FC Cajamarca'],
+                             ['HUANCAYO', 'ALIANZA ATL.', 'ALIANZA LIMA', 'TARMA', 'CAJAMARCA'])
+    assert got == {'Sport Huancayo': 'HUANCAYO', 'Alianza Atlético': 'ALIANZA ATL.', 'Alianza Lima': 'ALIANZA LIMA',
+                   'ADT': 'TARMA', 'FC Cajamarca': 'CAJAMARCA'}
+    assert match_top_division(['Uno', 'Due'], ['ALTRO', 'DIVERSO']) == {}
     print('PASS state insert: questions, answers back, importer format')
 
 

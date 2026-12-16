@@ -52977,6 +52977,47 @@
      "count": 32,
      "draw_sample": 1
     }
+   ],
+   "cycle_years": 2
+  },
+  {
+   "id": 4290050,
+   "name": "APF Repechaje",
+   "country": 64,
+   "type": 1,
+   "on_demand": true,
+   "match": {
+    "bench": 12,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "source": "Approved 09/12: Metropolitana runner-up v Nacional B champion for the last Intermedia place in Interligas seasons.",
+   "expiry": {
+    "date": "03-01",
+    "year_offset": 0
+   },
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "name": "PLAYOFF",
+     "pairing": "DRAW",
+     "higher_home": 1,
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1
+     },
+     "window": {
+      "first": "12-01",
+      "last": "01-19",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     }
+    }
    ]
   }
  ]

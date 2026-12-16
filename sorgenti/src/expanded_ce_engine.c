@@ -332,6 +332,14 @@ typedef struct CePyramid {
     uint8_t nu[4],nd[4],keep_groups[4],annual_draw,fixed_rel,table_order;
     uint32_t pools[2],direct[2];
     CePyramidPick up[4][EXP_CE_MAX_ENTRANTS],down[4][EXP_CE_MAX_ENTRANTS];
+    /* "berth": every `berth_every` seasons from `berth_year` the winner of the cup `berth_cup` (a regional
+     * selection, edition of the year before) goes up to the second division, and the two promotion picks
+     * berth_pick[..]={tier,index} play one tie for the place left. The selections live in the pools of
+     * their area but are never drawn into a division; the pool sizes then follow the real membership. */
+    uint32_t berth_cup,berth_playoff;
+    uint16_t berth_year,berth_every;
+    uint8_t berth_pick[2][2];
+    uint32_t nselect,select[64];
 } CePyramid;
 static CePyramid *s_pyramid;
 static uint32_t s_npyramid;
@@ -7448,7 +7456,7 @@ static int annual_rank_source(const ExpCeSourceSpec *sp,const ExpCeEdition *ie,
     return 1;
 }
 static int pyramid_pools(const CePyramid *cfg,const ExpCeEdition *const *cur,
-                        uint32_t *pool,uint32_t cap);
+                        uint32_t *pool,uint32_t cap,uint32_t sizes[2]);
 static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl)
 {
     uint32_t s,k=0u,deficit=0u,duplicates=0u;
@@ -7624,9 +7632,10 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                 for(q=0;q<4u;++q)
                     if(!(four[q]=same_season_edition(ExpCe_LeagueCompetitionId(ld->country,ld->comp_id,(uint8_t)q),
                                                      e->year)))return 0;
-                if(!pyramid_pools(cfg,four,pool,256u))return 0;
-                at=ld->division==2u?0u:cfg->pools[0];
-                np=cfg->pools[ld->division-2u];
+                {   uint32_t sizes[2];
+                    if(!pyramid_pools(cfg,four,pool,256u,sizes))return 0;
+                    at=ld->division==2u?0u:sizes[0];
+                    np=sizes[ld->division-2u];}
                 {   uint32_t order[256],dq;
                     if(sp->draw_sample)pool_draw_order(order,np,pool_draw_seed(d,e,sp));
                     for(dq=0;dq<np && (!sp->count || taken2<sp->count);++dq) {   /* drawn anew every season */
@@ -8743,7 +8752,7 @@ static uint32_t chain_pool(const ExpCeDef *d,const ExpCeEdition *const *cur,uint
 /* The full immutable universe and ALL four memberships determine the free
  * clubs. Pool draw order uses the existing season/key deterministic draw. */
 static int pyramid_pools(const CePyramid *cfg,const ExpCeEdition *const *cur,
-                        uint32_t *pool,uint32_t cap)
+                        uint32_t *pool,uint32_t cap,uint32_t sizes[2])
 {
     uint32_t i,j,n=0u,active[4u*EXP_CE_MAX_ENTRANTS],*universe;
     int ok=0;
@@ -8754,14 +8763,22 @@ static int pyramid_pools(const CePyramid *cfg,const ExpCeEdition *const *cur,
         for(j=0u;j<cur[i]->nentrants;++j)active[n++]=cur[i]->entrants[j].club.stable_club;
     }
     if(cfg->nroutes!=n+cfg->pools[0]+cfg->pools[1] || cap<cfg->nroutes-n)return 0;
+    {   /* a club relegated to another area than the one that promoted, or a promoted selection, changes
+         * how many clubs each area has in reserve: the sizes follow the real membership */
+        sizes[0]=sizes[1]=0u;
+        for(i=0u;i<cfg->nroutes;++i){
+            for(j=0u;j<n && active[j]!=cfg->routes[i].club;++j){}
+            if(j==n)++sizes[cfg->routes[i].home?1u:0u];
+        }
+    }
     universe=malloc((size_t)cfg->nroutes*sizeof *universe);if(!universe)return 0;
     for(i=0u;i<cfg->nroutes;++i)universe[i]=cfg->routes[i].club;
-    ok=ExpCePool_RecoverFixedN(universe,cfg->nroutes,active,n,cfg->pools,2u,
+    ok=ExpCePool_RecoverFixedN(universe,cfg->nroutes,active,n,sizes,2u,
                              pyramid_home,(void *)cfg,pool,cap)==EXP_CE_POOL_READY;
     free(universe);if(!ok)return 0;
     n=0u;
     for(i=0u;i<2u;++i){
-        for(j=1u;j<cfg->pools[i];++j){
+        for(j=1u;j<sizes[i];++j){
             uint32_t k=j,x=pool[n+j],h=regional_draw(x,cur[0]->year);
             while(k){uint32_t y=pool[n+k-1u],hy=regional_draw(y,cur[0]->year);
                 if(hy<h || (hy==h && y<x))break;
@@ -8769,7 +8786,7 @@ static int pyramid_pools(const CePyramid *cfg,const ExpCeEdition *const *cur,
             }
             pool[n+k]=x;
         }
-        n+=cfg->pools[i];
+        n+=sizes[i];
     }
     return 1;
 }
@@ -8823,8 +8840,9 @@ int ExpCe_CurrentPool(ExpandedEditionKey key,uint32_t *out,uint32_t cap,uint32_t
         const ExpCeEdition *cur[4];uint32_t i,offset;
         if(!cfg || d->division<2u || d->division>3u || d->divisions!=4u)return 0;
         for(i=0u;i<4u;++i)cur[i]=latest_edition_of(ExpCe_LeagueCompetitionId(d->country,d->comp_id,(uint8_t)i));
-        if(!pyramid_pools(cfg,cur,pool,256u))return 0;
-        offset=d->division==2u?0u:cfg->pools[0];n=cfg->pools[d->division-2u];
+        {   uint32_t sizes[2];
+            if(!pyramid_pools(cfg,cur,pool,256u,sizes))return 0;
+            offset=d->division==2u?0u:sizes[0];n=sizes[d->division-2u];}
         if(n>cap)return 0;
         memcpy(out,pool+offset,n*sizeof *out);*used=n;return 1;
     }
@@ -9116,6 +9134,9 @@ static int pyramid_annual_decided(const ExpandedUniversalRegistry *r,const ExpCe
     }
     return 1;
 }
+static int pyramid_berth_champion(const CePyramid *cfg,uint16_t world,uint16_t season,uint32_t *club);
+static int pyramid_berth_playoff(const ExpandedUniversalRegistry *r,const ExpCeHost *host,const CePyramid *cfg,
+    uint16_t world,uint16_t season,uint32_t a,uint32_t b,uint32_t *loser);
 /* Every decider of the family is requested together, as soon as the four sporting
  * editions are closed (also before their expiry date). Works on copies: creating a
  * decider edition may move the edition array. 1: all boundaries are settled. */
@@ -9148,6 +9169,21 @@ static int pyramid_prepare(const ExpandedUniversalRegistry *r,const ExpCeHost *h
             pyramid_picks_decided(r,host,cfg,div[i],&snap[i],i,0,cfg->down[i],cfg->nd[i],out);
         if(state<0){result=-1;goto done;}
         if(!state)pending=1;
+    }
+    if(!pending && cfg->berth_cup){
+        uint32_t picks[2][EXP_CE_MAX_ENTRANTS],champion=0u,loser=0u;
+        const uint32_t a=cfg->berth_pick[0][0],b=cfg->berth_pick[1][0];
+        state=pyramid_berth_champion(cfg,d0->world,snap[0].year,&champion);
+        if(state<0){result=-1;goto done;}
+        if(!state)pending=1;
+        if(state==1 &&
+           pyramid_picks_decided(r,host,cfg,div[a],&snap[a],a,1,cfg->up[a],cfg->nu[a],picks[0])==1 &&
+           pyramid_picks_decided(r,host,cfg,div[b],&snap[b],b,1,cfg->up[b],cfg->nu[b],picks[1])==1){
+            state=pyramid_berth_playoff(r,host,cfg,d0->world,snap[0].year,picks[0][cfg->berth_pick[0][1]],
+                                        picks[1][cfg->berth_pick[1][1]],&loser);
+            if(state<0){result=-1;goto done;}
+            if(!state)pending=1;
+        }
     }
     result=pending?0:1;
 done:
@@ -9255,7 +9291,7 @@ static int pyramid_draw(const CePyramid *cfg,const ExpCeEdition *cur,const ExpCe
         for(i=0u;i<cfg->nroutes;++i){
             const uint32_t c=cfg->routes[i].club;
             uint64_t s;
-            if(cfg->routes[i].home!=1u || ExpCePool_Has(drawn,n,c) ||
+            if(cfg->routes[i].home!=1u || ExpCePool_Has(drawn,n,c) || ExpCePool_Has(cfg->select,cfg->nselect,c) ||
                ExpCePool_Has(result[0],div[0]->clubs,c) || ExpCePool_Has(result[1],div[1]->clubs,c) ||
                ExpCePool_Has(result[2],div[2]->clubs,c))continue;
             s=(seed^((uint64_t)c*UINT64_C(0x9E3779B97F4A7C15)))*UINT64_C(0xBF58476D1CE4E5B9);
@@ -9268,13 +9304,69 @@ static int pyramid_draw(const CePyramid *cfg,const ExpCeEdition *cur,const ExpCe
     memcpy(result[3],drawn,(size_t)want*sizeof *drawn);
     return 1;
 }
+/* Is `season` one with a selection berth, and who holds it? 1: yes (champion set), 0: the cup of
+ * the year before is not over yet, 2: no berth this season, -1: invalid. */
+static int pyramid_berth_champion(const CePyramid *cfg,uint16_t world,uint16_t season,uint32_t *club)
+{
+    uint32_t i;
+    const ExpCeEdition *cup=NULL;
+    if(!cfg->berth_cup || season<cfg->berth_year || (season-cfg->berth_year)%cfg->berth_every)return 2;
+    for(i=0u;i<s_ce.neds;++i)
+        if(s_ce.eds[i].def_id==cfg->berth_cup && (uint32_t)s_ce.eds[i].year+1u==season &&
+           s_ce.eds[i].key.competition.world==world)cup=&s_ce.eds[i];
+    if(!cup)return 2;
+    if(cup->block || cup->partial)return -1;
+    if(cup->state<EXP_CE_ED_COMPLETED || !cup->nfinal)return 0;
+    *club=cup->final_order[0];
+    return 1;
+}
+/* The tie between the two promotion picks: 1 with *loser set, 0 waiting, -1 invalid. */
+static int pyramid_berth_playoff(const ExpandedUniversalRegistry *r,const ExpCeHost *host,const CePyramid *cfg,
+    uint16_t world,uint16_t season,uint32_t a,uint32_t b,uint32_t *loser)
+{
+    CePyramid tie=*cfg;
+    const uint32_t two[2]={a,b};
+    tie.decider_two=cfg->berth_playoff;tie.table_boundary=0u;
+    return pyramid_decide(r,host,&tie,world,season,250u,two,2u,1u,loser);
+}
+static int pyramid_berth(const ExpandedUniversalRegistry *r,const ExpCeHost *host,const CePyramid *cfg,
+    uint16_t world,uint16_t season,const ExpCeDef *const *div,uint32_t members[4][EXP_CE_MAX_ENTRANTS],
+    uint32_t up[4][EXP_CE_MAX_ENTRANTS],uint32_t result[4][EXP_CE_MAX_ENTRANTS])
+{
+    uint32_t champion=0u,loser=0u,i,j,from,home=0u,at;
+    const uint32_t a=up[cfg->berth_pick[0][0]][cfg->berth_pick[0][1]];
+    const uint32_t b=up[cfg->berth_pick[1][0]][cfg->berth_pick[1][1]];
+    int state=pyramid_berth_champion(cfg,world,season,&champion);
+    if(state==2)return 1;
+    if(state!=1)return state;
+    for(i=0u;i<4u;++i)if(ExpCePool_Has(result[i],div[i]->clubs,champion))return 1;   /* already playing */
+    state=pyramid_berth_playoff(r,host,cfg,world,season,a,b,&loser);
+    if(state!=1)return state;
+    if(loser!=a && loser!=b)return -1;
+    for(at=0u;at<div[1]->clubs && result[1][at]!=loser;++at){}
+    if(at==div[1]->clubs)return -1;
+    from=cfg->berth_pick[loser==a?0:1][0];
+    result[1][at]=champion;
+    /* the loser stays where it was: it takes the place of a club that had just come out of the reserve */
+    for(j=0u;j<div[from]->clubs;++j) {
+        const uint32_t c=result[from][j];
+        if(c==loser || ExpCePool_Has(members[1],div[1]->clubs,c))continue;
+        if(from==2u){if(ExpCePool_Has(members[2],div[2]->clubs,c))continue;}
+        else if(!pyramid_home((void *)cfg,c,&home) || home!=1u)continue;
+        result[from][j]=loser;
+        fprintf(stderr,"[ce-engine] SELECTION_BERTH season=%u champion=%lu playoff-loser=%lu back-to-division=%lu\n",
+                (unsigned)season,(unsigned long)champion,(unsigned long)loser,(unsigned long)from);
+        return 1;
+    }
+    return -1;
+}
 static int pyramid_rollover(ExpandedUniversalRegistry *r,const ExpCeHost *host,
     const ExpCeDef *d0,const CePyramid *cfg)
 {
     const ExpCeDef *div[4];const ExpCeEdition *cur[4];ExpCeEdition *next=NULL;
     uint32_t old[4],members[4][EXP_CE_MAX_ENTRANTS],up[4][EXP_CE_MAX_ENTRANTS],down[4][EXP_CE_MAX_ENTRANTS];
     uint32_t order[2][EXP_CE_MAX_ENTRANTS],result[4][EXP_CE_MAX_ENTRANTS];
-    uint32_t pool[256],npool[256],i,j,k,nmoves=0u,nreserve=0u;
+    uint32_t pool[256],npool[256],i,j,k,nmoves=0u,nreserve=0u,sizes[2];
     ExpCePoolSwap swaps[EXP_CE_MAX_ENTRANTS];ExpCePoolRegionalMove moves[EXP_CE_MAX_ENTRANTS];
     ExpCePoolRegionalReserve reserves[EXP_CE_MAX_ENTRANTS];ExpCePoolRegion regions[2];
     const uint8_t eligible[2]={1u,1u};
@@ -9320,36 +9412,48 @@ static int pyramid_rollover(ExpandedUniversalRegistry *r,const ExpCeHost *host,
             }
         }
     }
-    if(!pyramid_pools(cfg,cur,pool,256u))return 0;
+    if(!pyramid_pools(cfg,cur,pool,256u,sizes))return 0;
     for(i=0u;i<cfg->nroutes;++i)if(!host->club_ok(host->user,(ExpandedClubKey){d0->world,cfg->routes[i].club,EXP_PARTICIPANT_CLUB}))return 0;
     for(i=0u;i<cfg->nu[1];++i)swaps[i]=(ExpCePoolSwap){.relegated=down[0][i],.promoted=up[1][i]};
     for(i=2u;i<4u;++i){
-        uint32_t n=0u,reg=i-2u,offset=reg?cfg->pools[0]:0u;
+        uint32_t n=0u,reg=i-2u,offset=reg?sizes[0]:0u;
         /* The helper only reads the relegation tail. The prefix is not a
          * sporting rank: explicitly selected worst-first clubs occupy tail. */
         for(j=0u;j<div[i]->clubs;++j)if(!ExpCePool_Has(down[i],cfg->nd[i],members[i][j]))order[reg][n++]=members[i][j];
         for(j=cfg->nd[i];j>0u;--j)order[reg][n++]=down[i][j-1u];
         if(n!=div[i]->clubs)return 0;
-        regions[reg]=(ExpCePoolRegion){members[i],order[reg],pool+offset,n,cfg->pools[reg],cfg->direct[reg],0u,0u,1,result[i],npool+offset,cfg->pools[reg],0u};
+        regions[reg]=(ExpCePoolRegion){members[i],order[reg],pool+offset,n,sizes[reg],cfg->direct[reg],0u,0u,1,result[i],npool+offset,sizes[reg],0u};
         for(j=0u;j<cfg->nu[i];++j){
             uint32_t to;
             if(!pyramid_home((void *)cfg,down[1][nmoves],&to))return 0;
             moves[nmoves]=(ExpCePoolRegionalMove){up[i][j],down[1][nmoves],reg,to};++nmoves;
         }
     }
-    for(i=0u;i<2u;++i)if(cfg->fixed_rel&(1u<<i)){
-        uint32_t received=0u;
-        for(j=0u;j<nmoves;++j)if(moves[j].to==i)++received;
-        if(received>(uint32_t)cfg->nd[i+2u]+cfg->nu[i+2u])return 0;
-        regions[i].direct=(uint32_t)cfg->nd[i+2u]+cfg->nu[i+2u]-received;
-    }
-    {ExpCePoolRegionalMove resolved[EXP_CE_MAX_ENTRANTS];
+    /* fixed relegations: exactly that many go down; places still empty after the arrivals from above
+     * are filled by further promotions from the area reserve (the route resolver borrows them) */
+    for(i=0u;i<2u;++i)if(cfg->fixed_rel&(1u<<i))regions[i].direct=cfg->nd[i+2u];
+    {ExpCePoolRegionalMove resolved[EXP_CE_MAX_ENTRANTS];uint32_t after[2]={sizes[0],sizes[1]};
     if(ExpCePool_ResolveRoutes(moves,nmoves,regions,2u,eligible,eligible,resolved,reserves,
-                EXP_CE_MAX_ENTRANTS,&nreserve)!=EXP_CE_POOL_READY ||
-       ExpCePool_PyramidFixedN(members[0],div[0]->clubs,members[1],div[1]->clubs,1,1,
-                swaps,cfg->nu[1],resolved,nmoves,reserves,nreserve,regions,2u,NULL,cfg->pools,
-                pyramid_home,(void *)cfg,result[0],result[1])!=EXP_CE_POOL_READY)return 0;}
+                EXP_CE_MAX_ENTRANTS,&nreserve)!=EXP_CE_POOL_READY)return 0;
+    {   /* a club that moves to another area changes the area sizes of the reserve: the only split that
+         * matches the real home areas of the free clubs is accepted by the transaction */
+        const uint32_t total=sizes[0]+sizes[1];
+        int state=EXP_CE_POOL_INVALID;
+        for(k=0u;k<=total && state!=EXP_CE_POOL_READY;++k){
+            const uint32_t first=(sizes[0]+k)%(total+1u);      /* unchanged sizes are tried first */
+            after[0]=first;after[1]=total-first;
+            for(i=0u;i<2u;++i){regions[i].next_pool=npool+(i?after[0]:0u);regions[i].pool_cap=after[i];}
+            state=ExpCePool_PyramidFixedN(members[0],div[0]->clubs,members[1],div[1]->clubs,1,1,
+                swaps,cfg->nu[1],resolved,nmoves,reserves,nreserve,regions,2u,NULL,after,
+                pyramid_home,(void *)cfg,result[0],result[1]);
+        }
+        if(state!=EXP_CE_POOL_READY)return 0;
+    }}
     if(cfg->annual_draw && !pyramid_draw(cfg,cur[3],div,members,result))return 0;
+    if(cfg->berth_cup){
+        const int state=pyramid_berth(r,host,cfg,d0->world,cur[0]->year,div,members,up,result);
+        if(state!=1)return state<0?-1:0;
+    }
     next=calloc(4u,sizeof *next);if(!next)return -1;
     for(i=0u;i<4u;++i){
         ExpCeEdition *n=&next[i];uint32_t used[EXP_CE_MAX_GROUPS]={0},target[EXP_CE_MAX_GROUPS]={0};
@@ -14136,6 +14240,31 @@ static int pyramid_load(const char *arr,int al,uint16_t world)
             }else if(cfg->nd[i+2u]!=cfg->direct[i]+cfg->nd[1]-cfg->nu[i+2u])goto fail;
         }
         if(cfg->annual)cfg->nd[0]=2u;
+        if(mjson_find(o,ol,"$.berth",&x,&xl)!=MJSON_TOK_INVALID){
+            uint32_t yr,every,q[4];
+            const char *sa=NULL;int sl=0,so=0,sk,skl,sv,svl,st;
+            if(!ranked_number(o,ol,"$.berth.competition",1u,UINT32_MAX,&cfg->berth_cup) ||
+               !ranked_number(o,ol,"$.berth.playoff",1u,UINT32_MAX,&cfg->berth_playoff) ||
+               !ranked_number(o,ol,"$.berth.source_year",1u,65535u,&yr) ||
+               !ranked_number(o,ol,"$.berth.every",1u,8u,&every) ||
+               !ranked_number(o,ol,"$.berth.picks[0][0]",2u,3u,&q[0]) ||
+               !ranked_number(o,ol,"$.berth.picks[0][1]",0u,7u,&q[1]) ||
+               !ranked_number(o,ol,"$.berth.picks[1][0]",2u,3u,&q[2]) ||
+               !ranked_number(o,ol,"$.berth.picks[1][1]",0u,7u,&q[3]) ||
+               q[1]>=cfg->nu[q[0]] || q[3]>=cfg->nu[q[2]] ||
+               mjson_find(o,ol,"$.berth.selections",&sa,&sl)!=MJSON_TOK_ARRAY)goto fail;
+            cfg->berth_year=(uint16_t)yr;cfg->berth_every=(uint16_t)every;
+            cfg->berth_pick[0][0]=(uint8_t)q[0];cfg->berth_pick[0][1]=(uint8_t)q[1];
+            cfg->berth_pick[1][0]=(uint8_t)q[2];cfg->berth_pick[1][1]=(uint8_t)q[3];
+            while((so=mjson_next(sa,sl,so,&sk,&skl,&sv,&svl,&st))>0){
+                char key[24];ExpandedClubKey c={0};
+                if(cfg->nselect>=64u || st!=MJSON_TOK_STRING || svl-2>=(int)sizeof key)goto fail;
+                memcpy(key,sa+sv+1,(size_t)(svl-2));key[svl-2]=0;
+                if(!parse_club(key,world,&c))goto fail;
+                cfg->select[cfg->nselect++]=c.stable_club;
+            }
+            if(!cfg->nselect)goto fail;
+        }
         if(mjson_find(o,ol,"$.routing",&a,&rl)!=MJSON_TOK_ARRAY)goto fail;
         ro=0;
         while((ro=mjson_next(a,rl,ro,&rk,&rkl,&rv,&rvl,&rt))>0){
@@ -14187,6 +14316,11 @@ static int pyramid_load(const char *arr,int al,uint16_t world)
         if(cfg->fixed_rel)cfg->hash=regional_hash_value(cfg->hash,0xF1000u|cfg->fixed_rel);
         if(cfg->table_order)cfg->hash=regional_hash_value(cfg->hash,UINT64_C(0x0DE7));
         if(cfg->annual_draw)cfg->hash=regional_hash_value(cfg->hash,UINT64_C(0xD7A1));
+        if(cfg->berth_cup){
+            cfg->hash=regional_hash_value(cfg->hash,cfg->berth_cup);cfg->hash=regional_hash_value(cfg->hash,cfg->berth_playoff);
+            cfg->hash=regional_hash_value(cfg->hash,((uint32_t)cfg->berth_year<<16)|cfg->berth_every);
+            for(i=0u;i<cfg->nselect;++i)cfg->hash=regional_hash_value(cfg->hash,cfg->select[i]);
+        }
         for(i=0u;i<cfg->nroutes;++i){cfg->hash=regional_hash_value(cfg->hash,cfg->routes[i].club);cfg->hash=regional_hash_value(cfg->hash,cfg->routes[i].home);}
         for(i=0u;i<cfg->nseed;++i){
             cfg->hash=regional_hash_value(cfg->hash,cfg->seed[i].year);cfg->hash=regional_hash_value(cfg->hash,cfg->seed[i].total.club);

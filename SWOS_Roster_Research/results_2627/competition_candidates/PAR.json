@@ -23753,5 +23753,242 @@
         }
       ]
     }
+  },
+  "userInterligasField20261216": {
+    "status": "V_USER_DECISION",
+    "decision": "Utente 16/12/2026: solo la fase finale a 32 (per le promozioni); partecipanti sorteggiate fra 48 selezioni. Le 32 della fase nazionale 2026/27 sono quelle indicate dall utente; le altre 16 dalle selezioni gia raccolte.",
+    "format": {
+      "finalField": 32,
+      "drawnFrom": 48
+    },
+    "national2026_27": [
+      {
+        "name": "Santarroseña",
+        "department": "San Pedro",
+        "town": "Santa Rosa del Aguaray"
+      },
+      {
+        "name": "Ybyyauense",
+        "department": "Concepción",
+        "town": "Yby Yaú"
+      },
+      {
+        "name": "Caraguatay",
+        "department": "Cordillera",
+        "town": "Caraguatay"
+      },
+      {
+        "name": "Campo Aceval",
+        "department": "Presidente Hayes",
+        "town": "Campo Aceval"
+      },
+      {
+        "name": "Liberación",
+        "department": "San Pedro",
+        "town": "Liberación"
+      },
+      {
+        "name": "Canindeyú",
+        "department": "Canindeyú",
+        "town": "Curuguaty"
+      },
+      {
+        "name": "Salto del Guairá",
+        "department": "Canindeyú",
+        "town": "Salto del Guairá"
+      },
+      {
+        "name": "San Alberto",
+        "department": "Alto Paraná",
+        "town": "San Alberto"
+      },
+      {
+        "name": "Concepcionera",
+        "department": "Concepción",
+        "town": "Concepción"
+      },
+      {
+        "name": "Bellavisteña",
+        "department": "Amambay",
+        "town": "Bella Vista Norte"
+      },
+      {
+        "name": "Lomaplatense",
+        "department": "Boquerón",
+        "town": "Loma Plata"
+      },
+      {
+        "name": "Bahianegrense",
+        "department": "Alto Paraguay",
+        "town": "Bahía Negra"
+      },
+      {
+        "name": "Limpeña",
+        "department": "Central",
+        "town": "Limpio"
+      },
+      {
+        "name": "Caacupeña",
+        "department": "Cordillera",
+        "town": "Caacupé"
+      },
+      {
+        "name": "Misionera del Sur",
+        "department": "Misiones",
+        "town": "Santa Rosa / San Ignacio"
+      },
+      {
+        "name": "Oliveña",
+        "department": "Ñeembucú",
+        "town": "Villa Oliva"
+      },
+      {
+        "name": "Yaguaronina",
+        "department": "Paraguarí",
+        "town": "Yaguarón"
+      },
+      {
+        "name": "Yuteña",
+        "department": "Caazapá",
+        "town": "Yuty"
+      },
+      {
+        "name": "Villetana",
+        "department": "Central",
+        "town": "Villeta"
+      },
+      {
+        "name": "Atyreña",
+        "department": "Cordillera",
+        "town": "Atyrá"
+      },
+      {
+        "name": "Repatriación",
+        "department": "Caaguazú",
+        "town": "Repatriación"
+      },
+      {
+        "name": "Trocheña",
+        "department": "Guairá",
+        "town": "Mauricio José Troche"
+      },
+      {
+        "name": "Luqueña",
+        "department": "Central",
+        "town": "Luque"
+      },
+      {
+        "name": "Abaiense",
+        "department": "Caazapá",
+        "town": "Abaí"
+      },
+      {
+        "name": "Caaguaceña",
+        "department": "Caaguazú",
+        "town": "Caaguazú"
+      },
+      {
+        "name": "Garaína",
+        "department": "Guairá",
+        "town": "Eugenio A. Garay"
+      },
+      {
+        "name": "Santarriteña",
+        "department": "Alto Paraná",
+        "town": "Santa Rita"
+      },
+      {
+        "name": "José Leandro Oviedo",
+        "department": "Itapúa",
+        "town": "José Leandro Oviedo"
+      },
+      {
+        "name": "Roquegonzaleña",
+        "department": "Paraguarí",
+        "town": "San Roque González de Santa Cruz"
+      },
+      {
+        "name": "Santamariana",
+        "department": "Misiones",
+        "town": "Santa María de Fe"
+      },
+      {
+        "name": "Campo Nueve",
+        "department": "Caaguazú",
+        "town": "Juan Eulogio Estigarribia"
+      },
+      {
+        "name": "Artigueña",
+        "department": "Itapúa",
+        "town": "General Artigas"
+      }
+    ],
+    "others": [
+      {
+        "name": "Guajayvi",
+        "department": "San Pedro"
+      },
+      {
+        "name": "General Aquino",
+        "department": "San Pedro"
+      },
+      {
+        "name": "Amambay",
+        "department": "Amambay"
+      },
+      {
+        "name": "Sanjosiana",
+        "department": "Caaguazú"
+      },
+      {
+        "name": "Nueva Esperanza",
+        "department": "Canindeyú"
+      },
+      {
+        "name": "Curuguateña",
+        "department": "Canindeyú"
+      },
+      {
+        "name": "Minguera",
+        "department": "Alto Paraná"
+      },
+      {
+        "name": "Yasy Cañy",
+        "department": "Canindeyú"
+      },
+      {
+        "name": "Sastreña",
+        "department": "Alto Paraguay"
+      },
+      {
+        "name": "Villahayense",
+        "department": "Presidente Hayes"
+      },
+      {
+        "name": "Ypané",
+        "department": "Central"
+      },
+      {
+        "name": "Arroyense",
+        "department": "Cordillera"
+      },
+      {
+        "name": "Soseña",
+        "department": "Caazapá"
+      },
+      {
+        "name": "Acahaiense",
+        "department": "Paraguarí"
+      },
+      {
+        "name": "Nueva Alborada",
+        "department": "Itapúa"
+      },
+      {
+        "name": "Buenavisteña",
+        "department": "Caazapá"
+      }
+    ],
+    "note": "Solo identita e appartenenza, nessun risultato successivo al 1 luglio."
   }
 }

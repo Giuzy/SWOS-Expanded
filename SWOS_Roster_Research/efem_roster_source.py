@@ -1978,7 +1978,8 @@ def selftest():
         candidate_path.parent.mkdir(parents=True)
         atomic(candidate_path,{"country":"POR","clubs":[{"source":"test","sourceId":"42","name":"Fafe","players":[{"name":"Existing"}]}]})
         targets=plan(root,out,national,index)["POR"]["targets"]
-        assert len(targets)==3 and targets["candidate:test:42"]["players"]==["existing"]
+        # a raw candidate stays evidence: the approved research target is kept beside it
+        assert len(targets)==4 and targets["candidate:test:42"]["players"]==["existing"] and "research:fafe" in targets
         pool_entry["file"]="OTHER.json"
         try:plan(root,out,national,index)
         except ValueError:pass

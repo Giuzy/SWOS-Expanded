@@ -1299,3 +1299,7 @@ Richiesta utente: numero del livello sui campionati e competizioni dello stesso 
 - Ricetta "league": `"pool":{"direct":2,"clubs":[...]}` sulla divisione (usa il writer `bottomPool` delle approval). Due divisioni con pool: 4 edizioni nel motore.
 - DIFETTO corretto: con il CE attivo, dopo un nuovo incarico partiva il vecchio recupero OG che si fermava su un prepartita (`catch-up aborted`, -9). Ora `Expanded_MidseasonJoin_Begin` non lo esegue e si arriva alla carriera. Visto: benvenuto, calendario con le gare giocate da disoccupato, autosave new-contract.
 
+## 16/12/2026 — Decisione utente: niente partenza da zero (v00.13.451)
+
+Utente: senza risultati veri NON si fa partire la stagione da zero; i risultati si importano apposta. Rimossi dal motore i tre passaggi aggiunti per la prima stagione senza prima meta e rimossa la ricetta sperimentale "copy" (copy_format.py). Le sezioni precedenti su "copy" e sulla seconda meta da sola sono superate. Uno Stato nuovo con Apertura/Clausura o medie richiede i risultati reali nelle definizioni.
+La ricetta "league" rifiuta i campionati gia iniziati al 1 luglio (quindi anche Apertura/Clausura): servono i risultati veri nelle definizioni.

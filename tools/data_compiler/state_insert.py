@@ -1,0 +1,263 @@
+"""One country from start to end (AVVIA_INSERISCI_STATO.bat), and the two files that close the gaps.
+
+SWOS_DOMANDE_<CC>.txt (in Download): only the missing sporting data, one ready line per question, to paste into any
+agent. The filled file, saved back in Download, is picked up by the next run.
+SWOS_GIA_FATTI_<CC>.json (in Download): what the favourites can skip (complete squads, clubs already collected)."""
+import json
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+for folder in (HERE, ROOT / 'tools/competition_research', ROOT / 'SWOS_Roster_Research'):
+    if str(folder) not in sys.path:
+        sys.path.insert(0, str(folder))
+
+ANSWERS = 'docs/competition_research/gap_answers/2627'
+HEADER = 'SWOS_GAP_ANSWERS_V1\t2627\t'
+NEEDED = ('participants', 'format', 'regulation', 'movement', 'qualification', 'july1', 'roundDates',
+          'competitionDays')
+ASK = {'participants': 'elenco delle squadre partecipanti', 'format': 'formula: squadre, turni, andata e ritorno',
+       'regulation': 'punti, spareggi in caso di parita, panchina e sostituzioni',
+       'movement': 'promozioni e retrocessioni', 'qualification': 'chi si qualifica e a cosa',
+       'july1': 'situazione al 1 luglio 2026 (classifica e risultati)', 'roundDates': 'date dei turni',
+       'competitionDays': 'giorni della settimana in cui si gioca'}
+
+
+def downloads_folder():
+    return Path.home() / 'Downloads'
+
+
+# --------------------------------------------------------------- small gaps: questions for an agent, answers back
+def question_rows(gap_text):
+    """Missing data lines of LACUNE_COMPETIZIONI.txt -> [(target, name, field)]"""
+    names, out = {}, []
+    for line in gap_text.splitlines():
+        parts = [p.strip() for p in line.lstrip('# ').split('|')]
+        if len(parts) >= 2 and parts[-1].startswith('edizione'):
+            names[parts[0]] = parts[1]
+        elif len(parts) >= 3 and parts[0].startswith('row:'):
+            names.setdefault(parts[0], parts[0])
+        if len(parts) == 4 and parts[1] in NEEDED and parts[3] == 'DATA_MISSING_OR_UNKNOWN':
+            out.append((parts[0], names.get(parts[0], parts[0]), parts[1]))
+    return out
+
+
+def row_names(root, country):
+    from matrix_storage import read_country
+    import country_data
+    rows = read_country(Path(root) / country_data.MATRIX, country)
+    return {'row:%s' % r['row']: r.get('name') or r.get('competition') or 'row:%s' % r['row'] for r in rows}
+
+
+def write_questions(root, country, rows, folder=None, names=None):
+    folder = Path(folder or downloads_folder())
+    path = folder / ('SWOS_DOMANDE_%s.txt' % country)
+    lines = [HEADER + country,
+             '# ISTRUZIONI PER L\'AGENTE (incolla tutto il file): cerca i dati reali della stagione 2026 o 2026/27.',
+             '# Per ogni riga che comincia con { compila "value" (testo o elenco), "state" ("V" se la fonte e sicura,',
+             '# "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.',
+             '# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella Download.']
+    previous = None
+    for target, name, field in rows:
+        name = (names or {}).get(target, name)
+        if target != previous:
+            lines.append('# --- %s (%s)' % (name, target))
+            previous = target
+        lines.append('# %s: %s' % (field, ASK[field]))
+        lines.append(json.dumps({'target': target, 'edition': '2026', 'field': field, 'state': '?', 'value': None,
+                                 'sources': [{'url': ''}]}, ensure_ascii=False))
+    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    return path
+
+
+def pick_answers(root, country, folder=None):
+    """Filled lines of the downloaded answer files go to the importer's answer file. -> (accepted, rejected)"""
+    folder = Path(folder or downloads_folder())
+    target = Path(root) / ANSWERS / (country + '.txt')
+    have = {}
+    if target.is_file():
+        for line in target.read_text(encoding='utf-8-sig').splitlines()[1:]:
+            if line.startswith('{'):
+                a = json.loads(line)
+                have[(a['target'], a['field'])] = line
+    accepted, rejected = 0, []
+    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+        for line in source.read_text(encoding='utf-8-sig').splitlines():
+            line = line.strip()
+            if not line.startswith('{'):
+                continue
+            try:
+                a = json.loads(line)
+                urls = [s.get('url') or s.get('ref') for s in a['sources']]
+                if a['value'] in (None, '') or not any(urls):
+                    continue          # question left open
+                if a['field'] not in NEEDED + ('matchLimits', 'evolution', 'seasonChange') \
+                        or a['state'] not in ('V', 'P') or a['edition'] not in ('2026', '2026/27'):
+                    raise ValueError('campo, stato o edizione non ammessi')
+                have[(a['target'], a['field'])] = json.dumps(
+                    {k: a[k] for k in ('target', 'edition', 'field', 'state', 'value', 'sources')}, ensure_ascii=False)
+                accepted += 1
+            except (ValueError, KeyError, TypeError, AttributeError) as exc:
+                rejected.append('%s: %s' % (line[:80], exc))
+    if accepted:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text('\n'.join([HEADER + country] + list(have.values())) + '\n', encoding='utf-8')
+    return accepted, rejected
+
+
+# --------------------------------------------------------------- big gaps: what the favourites may skip
+def wanted(root, country, folder=None):
+    import adopt
+    import bookmark_players
+    from efem_bookmark import read_archive
+    from bookmark_discovery import archive_paths
+    root = Path(root)
+    number = adopt.definition_number(country, root)
+    clubs = adopt.country_clubs(root, number)
+    manifest = adopt._load(root / 'data_json/worlds/2627/competitions/team_files.json')
+    segment = {e['number']: e['country'] for e in manifest.get('files', []) if 'country' in e}
+    open_keys = set()
+    for path in (root / 'data_json/worlds/2627/teams').glob('*.json'):
+        doc = adopt._load(path)
+        file_number = doc.get('country')
+        if segment.get(file_number, file_number) != number:
+            continue
+        extra = root / 'data_json/worlds/2627/squad_extras' / path.name
+        extras = {t['uuid']: t['extra_players'] for t in (adopt._load(extra)['teams'] if extra.is_file() else [])}
+        for team in doc.get('teams', []):
+            ordinal = team['team']['team_ordinal'] + (256 if file_number in segment else 0)
+            if any(p['player_name'] == 'TEST' for p in team['players'] + extras.get(team['uuid'], [])):
+                open_keys.add('%d:%d' % (number, ordinal + 1))
+    collected = {'EFEM': set(), 'FM': set()}
+    for path in archive_paths(root):
+        try:
+            obj, _ = read_archive(path)
+        except (OSError, ValueError, KeyError, TypeError, EOFError):
+            continue
+        provider = 'EFEM' if str(obj.get('schema', '')).startswith('EFEM') else 'FM'
+        if obj.get('schema') == 'SWOS_IMPORT_V1':
+            provider = obj.get('provider')
+        rows = list(obj['clubs']) if isinstance(obj.get('clubs'), list) else []
+        for comp in obj.get('competitions', []) if isinstance(obj.get('competitions'), list) else []:
+            rows += [c for c in comp.get('clubs', []) if c.get('profile')]
+        for club in rows:
+            ident = club.get('id') or club.get('uid') or str(club.get('source', '')).rsplit('/', 1)[-1].split('-')[0]
+            if ident and provider in collected:
+                collected[provider].add(str(ident))
+    doc = {'schema': 'SWOS_WANTED_V1', 'country': country,
+           'players': {'done': sorted(n for n, k in clubs.items() if k not in open_keys),
+                       'todo': sorted(n for n, k in clubs.items() if k in open_keys)},
+           'collected': {k: sorted(v) for k, v in collected.items()}}
+    path = Path(folder or downloads_folder()) / ('SWOS_GIA_FATTI_%s.json' % country)
+    path.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
+    return path, doc
+
+
+# --------------------------------------------------------------- the whole state in one go
+def step(log, title, run):
+    start = time.time()
+    print('\n=== %s ===' % title, flush=True)
+    try:
+        ok, note = run()
+    except Exception as exc:                  # one failed step must not hide the others
+        ok, note = False, str(exc)[:600]
+    seconds = round(time.time() - start)
+    log.append((title, ok, seconds, note))
+    print('%s  %s (%d s) %s' % ('OK' if ok else 'NO', title, seconds, note), flush=True)
+    return ok
+
+
+def inserter(*args):
+    r = subprocess.run([sys.executable, '-u', str(HERE / 'inserter.py')] + list(args), cwd=ROOT,
+                       capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return r.returncode, (r.stdout or '') + (r.stderr or '')
+
+
+def insert_state(country, years=3, game=True):
+    import inserter as ins
+    log, output = [], []
+    started = time.time()
+
+    def files():
+        copied = ins.fetch_downloaded_exports(ROOT)
+        accepted, rejected = pick_answers(ROOT, country)
+        return not rejected, '%d file dai preferiti, %d risposte; %s' % (len(copied or []), accepted,
+                                                                        ' | '.join(rejected[:3]))
+
+    def run(ok_codes, *args):
+        def call():
+            code, text = inserter(*args)
+            output.append(text)
+            tail = [x for x in text.strip().splitlines() if x.strip()]
+            bad = [x for x in tail if 'BLOCCAT' in x or x.startswith('NO  ')]
+            return code in ok_codes, ' | '.join(bad[:4] or tail[-1:])[:600]
+        return call
+
+    step(log, 'File scaricati', files)
+    if step(log, 'Controllo definizioni', run((0,), '--check-definitions', country)):
+        step(log, 'Inserimento dati verificati', run((0, 2), '--batch-countries', country, '--apply-verified'))
+        step(log, 'Competizioni dalle definizioni', run((0,), '--build-definitions', country))
+        step(log, 'Giocatori nelle rose', run((0,), '--players', country, '--apply-verified'))
+        step(log, 'Prova del motore', run((0,), '--state-check', country, '--years', str(years)))
+        if game:
+            def game_run():
+                r = subprocess.run([sys.executable, '-u', str(HERE / 'game_check.py'), country], cwd=ROOT,
+                                   capture_output=True, text=True, encoding='utf-8', errors='replace')
+                output.append(r.stdout or '')
+                bad = [x for x in (r.stdout or '').splitlines() if x.startswith('NO  ')]
+                return r.returncode == 0, ' | '.join(bad)[:400]
+            step(log, 'Prova nel gioco', game_run)
+
+    def questions():
+        gaps = ROOT / 'diagnostica/LOG/LACUNE' / country / 'LACUNE_COMPETIZIONI.txt'
+        rows = question_rows(gaps.read_text(encoding='utf-8')) if gaps.is_file() else []
+        path = write_questions(ROOT, country, rows, names=row_names(ROOT, country))
+        return True, '%d domande in %s' % (len(rows), path)
+
+    def skip_list():
+        path, doc = wanted(ROOT, country)
+        return True, '%d rose complete, %d da scaricare: %s' % (len(doc['players']['done']),
+                                                               len(doc['players']['todo']), path)
+
+    step(log, 'Domande per l\'agente', questions)
+    step(log, 'Elenco per i preferiti', skip_list)
+    total = round(time.time() - started)
+    report = ['INSERIMENTO %s: %d min %02d s' % (country, total // 60, total % 60)]
+    report += ['%s  %-32s %4d s  %s' % ('OK' if ok else 'NO', title, seconds, note)
+               for title, ok, seconds, note in log]
+    target = ROOT / 'diagnostica/LOG' / ('INSERIMENTO_%s.txt' % country)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text('\n'.join(report) + '\n\n' + '\n'.join(output), encoding='utf-8')
+    print('\n' + '\n'.join(report) + '\nDettagli: %s' % target)
+    return 0 if all(ok for _, ok, _, _ in log) else 2
+
+
+def selftest():
+    import tempfile
+    text = ('# Honor | Copa de Primera | edizione 2026 | riga 283\n# Honor | july1 | P | DATA_MISSING_OR_UNKNOWN\n'
+            '# Honor | format | V | CONVERSION_OR_VALIDATION\n# row:9 | roundDates | ? | DATA_MISSING_OR_UNKNOWN\n')
+    rows = question_rows(text)
+    assert [(r[0], r[2]) for r in rows] == [('Honor', 'july1'), ('row:9', 'roundDates')]
+    with tempfile.TemporaryDirectory() as td:
+        path = write_questions(td, 'ZZZ', rows, folder=td)
+        assert pick_answers(td, 'ZZZ', folder=td) == (0, [])
+        filled = path.read_text(encoding='utf-8').replace('"state": "?", "value": null, "sources": [{"url": ""}]',
+                                                          '"state": "V", "value": "x", "sources": [{"url": "u"}]', 1)
+        path.write_text(filled, encoding='utf-8')
+        assert pick_answers(td, 'ZZZ', folder=td) == (1, [])
+        from gap_exchange import answers
+        assert len(answers(Path(td) / ANSWERS / 'ZZZ.txt', 'ZZZ')) == 1
+    print('PASS state insert: questions, answers back, importer format')
+
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    if args[:1] == ['--selftest']:
+        selftest()
+        sys.exit(0)
+    code = (args[0] if args else input('Sigla dello Stato (es. PER): ')).strip().upper()
+    sys.exit(insert_state(code))

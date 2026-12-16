@@ -19,7 +19,9 @@ CAREER = START + ' 6000:Return 9000:Return 11500:Return 13500:Return 15500:Retur
 # a week forward, then EXIT (two rows below FORWARD TIME) and its confirmation: the menu-exit save
 PLAY = CAREER + ' 21000:Return 31000:Down 31500:Down 32000:Return 34000:Return'
 # continue the career, then open the competitions screen
-AGAIN = '1200:Return 6000:Right 7000:Down 8000:Return'
+AGAIN = '1200:Return 6000:Right 7000:Down 8000:Return 12000:Return'      # competitions, then the first table
+# continue, then the squad screen
+SQUAD = '1200:Return 6000:Down 7000:Return'
 
 
 def country_name(code):
@@ -81,12 +83,20 @@ def check(code):
         for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
             shutil.copy2(shot, out / ('2_%02d%s' % (i, shot.suffix)))
         (out / 'continua.log').write_text(second, encoding='utf-8', errors='replace')
+        for shot in folder.glob('swos_present*.*'):
+            shot.unlink()
+        print('Apro la rosa...', flush=True)
+        _, third = run(folder, country, SQUAD, 40, 5000, 2500)
+        for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
+            shutil.copy2(shot, out / ('3_%02d%s' % (i, shot.suffix)))
+        (out / 'rosa.log').write_text(third, encoding='utf-8', errors='replace')
     steps = [('gioco avviato', 'boot-diag' in first),
              ('mappa del paese', '[region-map] READY' in first),
              ('carriera iniziata e salvata', 'at first-contract' in first),
              ('salvataggio successivo', first.count('[autosave] saved') >= 2),
              ('carriera continuata dopo il riavvio', '[autosave] restored career' in second),
-             ('nessun arresto anomalo', not any(w in (first + second) for w in ('Assertion failed', 'FATAL', 'PANIC')))]
+             ('rosa aperta dopo il continua', '[autosave] restored career' in third),
+             ('nessun arresto anomalo', not any(w in (first + second + third) for w in ('Assertion failed', 'FATAL', 'PANIC')))]
     for name, ok in steps:
         print('%s  %s' % ('OK' if ok else 'NO', name))
     bad = sum(not ok for _, ok in steps)

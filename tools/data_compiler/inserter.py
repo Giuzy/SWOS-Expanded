@@ -990,6 +990,7 @@ def main():
     ap.add_argument('--check-each-step', action='store_true', help='Run the engine at every publication instead of once at the end')
     ap.add_argument('--approve-partial', default='', help='comma separated P fields approved by the user')
     ap.add_argument('--players', help='Real players from the favourite files into the TEST places of a country (preview; add --apply-verified)')
+    ap.add_argument('--check-definitions', help='Fast check of the definition files, no engine (country codes or ALL)')
     ap.add_argument('--export-definitions', action='store_true', help='Write one definition file per country from the competitions now in the game')
     ap.add_argument('--verify-definitions', action='store_true', help='Rebuild every competition of the game from the definitions, on a copy, and compare')
     ap.add_argument('--build-definitions', help='Publish what the definition files have and the game lacks (country codes, comma separated; CE gate applies)')
@@ -999,6 +1000,30 @@ def main():
         print('\n'.join('REGRESSIONE id %d: %s' % x for x in bad) or '')
         print('CONTROLLO MOTORE: %s' % (error or ('%d regressioni' % len(bad) if bad else 'superato')))
         return 2 if error or bad else 0
+    if a.check_definitions:
+        import adopt
+        import recipes
+        codes = a.check_definitions.upper().split(',')
+        if codes == ['ALL']:
+            codes = sorted(p.stem for p in adopt.structure_path('X', ROOT).parent.glob('*.json'))
+        found = 0
+        for code in codes:
+            s = adopt._load(adopt.structure_path(code, ROOT))
+            number = s.get('number')
+            try:
+                s = recipes.expand(s)
+                clubs = adopt.country_clubs(ROOT, number)
+                unknown = set()
+                adopt.resolve_club_names(s['parts'], clubs, s.get('clubAliases') or {}, unknown)
+                problems = ['nomi di club sconosciuti: ' + ', '.join(sorted(unknown))] if unknown else []
+                problems += recipes.check(s['parts'].get('ce_competitions.json') or [], set(clubs.values()), number)
+            except (ValueError, KeyError) as exc:
+                problems = ['ricetta: %s' % exc]
+            found += len(problems)
+            for line in problems:
+                print('%s: %s' % (code, line))
+        print('CONTROLLO DEFINIZIONI: %d Stati, %d problemi' % (len(codes), found))
+        return 2 if found else 0
     if a.players:
         import adopt
         import bookmark_players
@@ -1053,6 +1078,8 @@ def main():
         country_batch.selftest()
         import bookmark_players
         bookmark_players.selftest()
+        import recipes
+        recipes.selftest()
         verified_inputs.selftest()
         import club_catalogue
         club_catalogue.selftest()

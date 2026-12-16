@@ -236,12 +236,23 @@ def apply_structure(work, country, notes, root=ROOT):
         return 0
     number = s.get('number')
     if type(number) is int:          # club names may be written instead of keys: "@Olimpia"
+        import recipes
+        try:
+            s = recipes.expand(s)
+        except (ValueError, KeyError) as exc:
+            notes.append('BLOCCATO struttura %s: ricetta: %s' % (country, exc))
+            return 0
         unknown = set()
         s = dict(s, parts=resolve_club_names(s['parts'], country_clubs(work, number),
                                              s.get('clubAliases') or {}, unknown))
         if unknown:
             notes.append('BLOCCATO struttura %s: %d nomi di club sconosciuti (aggiungerli a clubAliases): %s'
                          % (country, len(unknown), ', '.join(sorted(unknown))))
+            return 0
+        problems = recipes.check(s['parts'].get('ce_competitions.json') or [], set(country_clubs(work, number).values()),
+                                 number)
+        if problems:                 # found here in seconds, not after an engine run
+            notes.append('BLOCCATO struttura %s: %s' % (country, ' | '.join(problems[:12])))
             return 0
     added = 0
     for name, key, _, ident in PARTS:

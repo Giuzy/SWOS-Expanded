@@ -1271,7 +1271,7 @@ int Expanded_ShowCeEditionScorers(ExpandedEditionKey key,int coverage_complete)
                  team?(const char *)team->team.teamName:"TEAM UNKNOWN");
     }
     snprintf(s_ceScorer.title,sizeof s_ceScorer.title,
-             coverage_complete?"%.36s %u":"TEST %.31s %u",d->name,(unsigned)ed->year);
+             "%.36s %u",d->name,(unsigned)ed->year);   (void)coverage_complete;   /* 16/12/2026 (user): the OG title, no TEST mark */
     s_ceScorer.active=1;
     _diyStatsName=(uintptr_t)s_ceScorer.title;
     ShowMenu(_competitionTopGoalScorersMenu);

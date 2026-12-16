@@ -515,6 +515,19 @@ static int rm_active(void)
            _teamDepthLevel==1u&&g_expSelectTeamsCountry==rm_region;
 }
 static void rm_end(void);
+/* Automated game check (tools/data_compiler/game_check.py): SWOS_HARNESS_COUNTRY names the country the
+ * maps start on, so the check needs no country-specific key sequence. Never set in normal play. */
+static unsigned harness_country(unsigned *region)
+{
+    const char *want=getenv("SWOS_HARNESS_COUNTRY");
+    if(!want||!*want)return 0;
+    for(unsigned r=80u;r<=85u;++r){
+        const ExpRegionMapArt *a=Expanded_RegionMap_Art(r);
+        for(unsigned id=1u;a&&id<=a->n;++id)
+            if(!strcmp(Expanded_RegionMap_Name(r,id),want)){*region=r;return id;}
+    }
+    return 0;
+}
 int Expanded_RegionMap_Begin(unsigned region,unsigned n,unsigned globals)
 {
     /* Every visit is a new binding to the current native rows. Never carry
@@ -539,6 +552,7 @@ int Expanded_RegionMap_Begin(unsigned region,unsigned n,unsigned globals)
         rm_rows[id-1u]=(int16_t)i;
     }
     rm_art=a;rm_region=region;
+    {unsigned at=0u,id=harness_country(&at);if(id&&at==region)rm_saved[region-80u]=id;}
     rm_focus=rm_previous=rm_saved[region-80u];
     if(!Expanded_RegionMap_IsSelectable(region,rm_focus)){
         rm_focus=rm_previous=a->initial;
@@ -737,6 +751,7 @@ int Expanded_WorldMap_BeginRoot(const uint8_t *ids,unsigned n,unsigned globals)
         seen|=(uint8_t)(1u<<(r-80u));region_indices[r-80u]=(uint8_t)i;
     }
     global_count=MAP_INTERNATIONAL_OPTIONS_ENABLED?globals:0u;
+    {unsigned region=0u;if(harness_country(&region))focus=previous_region=region;}
     if(!option_count()&&!focus)focus=previous_region;
     if(global_index>=option_count())global_index=0;
     refresh_counts();armed=1;ready=0;release_fire=1;cooldown=0;

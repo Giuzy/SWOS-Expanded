@@ -1,0 +1,102 @@
+"""Automated in-game check of one country: a double click on AVVIA_CONTROLLO_GIOCO.bat.
+
+The built game runs hidden on a temporary copy: new career in the country (first division, first club), a week
+forward, the competitions screen, save on exit, then a second start that must continue the same career. Screens
+and the verdict are written under diagnostica/RISULTATI_DIAGNOSTICI/game_check_<CC>/. The player's saves are
+never touched."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+START = '1200:Return ' + ' '.join('%d:Down' % t for t in range(3000, 3900, 100)) + ' 4200:Return'
+# map (region), map (country), division, club, squad accept, welcome
+CAREER = START + ' 6000:Return 9000:Return 11500:Return 13500:Return 15500:Return 18000:Return'
+# a week forward, then EXIT (two rows below FORWARD TIME) and its confirmation: the menu-exit save
+PLAY = CAREER + ' 21000:Return 31000:Down 31500:Down 32000:Return 34000:Return'
+# continue the career, then open the competitions screen
+AGAIN = '1200:Return 6000:Right 7000:Down 8000:Return'
+
+
+def country_name(code):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import adopt
+    number = adopt.definition_number(code, ROOT)
+    rows = json.loads((ROOT / 'data_json/competitions/countries.json').read_text(encoding='utf-8-sig'))
+    rows = rows.get('countries', rows) if isinstance(rows, dict) else rows
+    return next((r['name'] for r in rows if r.get('number') == number), None)
+
+
+def game_tree(target):
+    exe = ROOT / 'sorgenti/bin/SWOS.exe'
+    if not exe.is_file():
+        raise SystemExit('Manca il gioco compilato: avviare prima AVVIA_SWOS.bat una volta.')
+    shutil.copy2(exe, target / 'SWOS_Expanded.exe')
+    for name in ('data', 'data_json', 'assets'):
+        if (ROOT / name).is_dir():
+            shutil.copytree(ROOT / name, target / name)
+    for dll in list(ROOT.glob('*.dll')) + list((ROOT / 'sorgenti/bin').glob('*.dll')):
+        shutil.copy2(dll, target / dll.name)
+
+
+def run(folder, country, keys, seconds, capture_from, every):
+    env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_RENDER_DRIVER='software', SDL_AUDIODRIVER='dummy',
+               SWOS_HARNESS_TURBO='1', SWOS_HARNESS_COUNTRY=country, SWOS_KEY_SCRIPT=keys,
+               SWOS_PRESENT_CAPTURE=str(every), SWOS_PRESENT_CAPTURE_FROM=str(capture_from))
+    try:
+        subprocess.run([str(folder / 'SWOS_Expanded.exe'), '--fullscreen=off'], cwd=folder, env=env,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=seconds)
+        code = 'chiuso'
+    except subprocess.TimeoutExpired:
+        code = 'fermato a tempo'
+    log = folder / 'diagnostica/log/SWOS.log'
+    return code, log.read_text(encoding='utf-8', errors='replace') if log.is_file() else ''
+
+
+def check(code):
+    country = country_name(code)
+    if not country:
+        print('STATO SCONOSCIUTO: ' + code)
+        return 2
+    out = ROOT / 'diagnostica/RISULTATI_DIAGNOSTICI' / ('game_check_' + code)
+    for old in out.glob('*.*'):
+        old.unlink(missing_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='swos_game_check_', ignore_cleanup_errors=True) as temp:
+        folder = Path(temp)
+        print('Preparo una copia del gioco...', flush=True)
+        game_tree(folder)
+        print('Nuova carriera in %s...' % country, flush=True)
+        _, first = run(folder, country, PLAY, 110, 17000, 3000)
+        for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
+            shutil.copy2(shot, out / ('1_%02d%s' % (i, shot.suffix)))
+            shot.unlink()
+        (out / 'avvio.log').write_text(first, encoding='utf-8', errors='replace')
+        print('Riapro il gioco e continuo la carriera...', flush=True)
+        _, second = run(folder, country, AGAIN, 60, 4000, 2500)
+        for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
+            shutil.copy2(shot, out / ('2_%02d%s' % (i, shot.suffix)))
+        (out / 'continua.log').write_text(second, encoding='utf-8', errors='replace')
+    steps = [('gioco avviato', 'boot-diag' in first),
+             ('mappa del paese', '[region-map] READY' in first),
+             ('carriera iniziata e salvata', 'at first-contract' in first),
+             ('salvataggio successivo', first.count('[autosave] saved') >= 2),
+             ('carriera continuata dopo il riavvio', '[autosave] restored career' in second),
+             ('nessun arresto anomalo', not any(w in (first + second) for w in ('Assertion failed', 'FATAL', 'PANIC')))]
+    for name, ok in steps:
+        print('%s  %s' % ('OK' if ok else 'NO', name))
+    bad = sum(not ok for _, ok in steps)
+    verdict = 'CONTROLLO GIOCO %s: %s. Schermate in %s' % (code, 'superato' if not bad else '%d problemi' % bad, out)
+    print(verdict)
+    (out / 'ESITO.txt').write_text('\n'.join('%s %s' % ('OK' if ok else 'NO', n) for n, ok in steps) + '\n' + verdict
+                                   + '\n', encoding='utf-8')
+    return 2 if bad else 0
+
+
+if __name__ == '__main__':
+    code = (sys.argv[1] if len(sys.argv) > 1 else input('Sigla dello Stato (es. PAR): ')).strip().upper()
+    sys.exit(check(code))

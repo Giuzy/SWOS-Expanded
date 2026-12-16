@@ -1224,3 +1224,11 @@ Nelle definizioni di Stato un club si puo scrivere `"@Olimpia"` invece della chi
 ## 16/12/2026 — Giocatori reali dai preferiti nelle rose
 
 `tools/data_compiler/bookmark_players.py`: i file `SWOS_IMPORT_V1` dello Stato riempiono i soli posti TEST delle rose (16 + extra), senza abilita ne prezzo (conversione rimandata dall'utente); i giocatori reali gia presenti non si toccano. Parte da sola quando il lotto paesi applica uno Stato, oppure `inserter.py --players CC` (anteprima) e `--apply-verified`. Club abbinati per nome esatto, alias (`bookmarkAliases`, `clubAliases`) o nome senza suffisso di citta; i non riconosciuti sono elencati.
+
+## 16/12/2026 — Strumenti per inserire uno Stato (v00.13.448)
+
+- `inserter.py --check-definitions CC|ALL`: errori delle definizioni in pochi secondi (id, club inesistenti, date, higher_home, turni grandi, riferimenti a turni), eseguito anche da `--build-definitions`.
+- Ricette: nel file di Stato `"recipes":[{"template":"cup|supercup|tournament", "id":..., "name":..., "clubs":["@Nome"], "rounds":[["MM-GG","MM-GG"]], ...}]`; id con byte basso 2; coppa e torneo con 2/4/8/16/32/64 squadre. Campionati e piramidi non hanno ancora un modello. Torneo provato nel motore (2 edizioni).
+- `inserter.py --state-check CC [--years 3]`: una sola prova motore con esito per competizione (PAR: 2 min 36 s). Non restringe il motore a uno Stato: il motore richiede il mondo intero.
+- `AVVIA_CONTROLLO_GIOCO.bat` (`game_check.py`): gioco nascosto su copia temporanea, nuova carriera nello Stato (variabile `SWOS_HARNESS_COUNTRY` sulle mappe), una settimana avanti, uscita con salvataggio, riavvio, continua, competizioni. Schermate ed esito in `diagnostica/RISULTATI_DIAGNOSTICI/game_check_<CC>/`. PAR superato.
+- Preferiti club nel formato unico: `EFEM_Preferito_Solo_Club_v7_0.html` e `FM27_Preferito_Competizioni_Club_v2_0.html` scrivono anche `SWOS_CLUB_*.json.gz` (immagini degli stemmi solo nel vecchio formato). Controllata la sintassi, non provati sui siti.

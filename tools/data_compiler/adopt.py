@@ -243,13 +243,14 @@ def apply_structure(work, country, notes, root=ROOT):
             notes.append('BLOCCATO struttura %s: ricetta: %s' % (country, exc))
             return 0
         unknown = set()
-        s = dict(s, parts=resolve_club_names(s['parts'], country_clubs(work, number),
+        squads = work if (work / 'data_json/worlds/2627/teams').is_dir() else root     # a copy may hold only competitions
+        s = dict(s, parts=resolve_club_names(s['parts'], country_clubs(squads, number),
                                              s.get('clubAliases') or {}, unknown))
         if unknown:
             notes.append('BLOCCATO struttura %s: %d nomi di club sconosciuti (aggiungerli a clubAliases): %s'
                          % (country, len(unknown), ', '.join(sorted(unknown))))
             return 0
-        problems = recipes.check(s['parts'].get('ce_competitions.json') or [], set(country_clubs(work, number).values()),
+        problems = recipes.check(s['parts'].get('ce_competitions.json') or [], set(country_clubs(squads, number).values()),
                                  number)
         if problems:                 # found here in seconds, not after an engine run
             notes.append('BLOCCATO struttura %s: %s' % (country, ' | '.join(problems[:12])))

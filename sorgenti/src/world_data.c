@@ -2350,11 +2350,10 @@ const LeagueGroups *World_LeagueGroups(int32_t *count)
 const uint8_t *World_DivisionLevels(uint16_t country, uint32_t *count)
 {
 #if SWOS_WORLDS
-    static const uint8_t argentina[] = { 1, 2, 3, 3 };
-    if (World_Current() == WORLD_2627 && country == 43u) {
-        *count = (uint32_t)sizeof argentina;
-        return argentina;
-    }
+    static const uint8_t c43[] = { 1, 2, 3, 3 };
+    if (World_Current() == WORLD_2627 && country == 43u) { *count = (uint32_t)sizeof c43; return c43; }
+    static const uint8_t c64[] = { 1, 2, 3, 3 };
+    if (World_Current() == WORLD_2627 && country == 64u) { *count = (uint32_t)sizeof c64; return c64; }
 #endif
     (void)country;
     *count = 0;

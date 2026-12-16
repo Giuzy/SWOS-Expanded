@@ -225,6 +225,11 @@ def apply_structure(work, country, notes, root=ROOT):
             continue
         path = competitions_dir(work) / name
         doc = _load(path)
+        # "replaces": records this definition supersedes (str of their identity)
+        gone = set((s.get('replaces') or {}).get(name) or ())
+        stale = [r for r in doc.setdefault(key, []) if str(ident(r)) in gone and r not in rows]
+        if stale:
+            doc[key] = [r for r in doc[key] if r not in stale]
         have = {ident(r): r for r in doc.setdefault(key, [])}
         new = []
         for r in rows:
@@ -233,13 +238,34 @@ def apply_structure(work, country, notes, root=ROOT):
                 new.append(r)
             elif old != r:
                 notes.append('STRUTTURA %s: %s %s diverso nel gioco, NON sovrascritto' % (country, name, ident(r)))
-        if new:
+        if new or stale:
             doc[key] = doc[key] + new
             if isinstance(doc.get('count'), int):
                 doc['count'] = len(doc[key])
             _write(path, doc)
             added += len(new)
             notes.append('STRUTTURA %s: %d record aggiunti a %s' % (country, len(new), name))
+    divisions = s.get('clubDivisions') or {}     # {club key: division of the pyramid, 4 = outside}
+    if divisions:
+        world = work / 'data_json/worlds/2627'
+        manifest = _load(competitions_dir(work) / 'team_files.json')
+        segment = {e['number']: e['country'] for e in manifest.get('files', []) if 'country' in e}
+        moved = 0
+        for f in sorted((world / 'teams').glob('*.json')):
+            doc = _load(f)
+            dirty = False
+            for t in doc.get('teams', []):
+                number, ordinal = t['team']['country_number'], t['team']['team_ordinal']
+                club = ('%d:%d' % (segment[number], 257 + ordinal) if number in segment
+                        else '%d:%d' % (number, ordinal + 1))
+                if club in divisions and t['team']['league'] != divisions[club]:
+                    t['team']['league'] = divisions[club]
+                    dirty, moved = True, moved + 1
+            if dirty:
+                f.write_bytes(native_clubs.encode(doc))
+        if moved:
+            added += moved
+            notes.append('STRUTTURA %s: %d club assegnati alla loro divisione' % (country, moved))
     keys = s.get('testClubs') or []
     if keys:
         path = competitions_dir(work) / 'test_clubs.json'

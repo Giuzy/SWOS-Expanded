@@ -68,6 +68,9 @@ def engine_check(ref='HEAD', years=2, root=ROOT):
                 return [], '%s: %s' % (label, str(report.get('error'))[-1500:])
         ids = {c['id'] for c in base['competitions']}
         changed = {c['id'] for c in rep['competitions']} - ids
+        # deciders only exist when clubs end level; registers are never played
+        ce = json.loads((Path(root) / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes())
+        changed -= {c['id'] for c in ce['competitions'] if c.get('on_demand') or c.get('register_only')}
         return regressions(base, rep, changed, years), None
     finally:
         if saved is not None:

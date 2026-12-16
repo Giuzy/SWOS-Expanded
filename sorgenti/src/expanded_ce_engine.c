@@ -9013,9 +9013,19 @@ static int pyramid_picks_decided(const ExpandedUniversalRegistry *r,const ExpCeH
             state=ExpCe_AnnualAverageOrder(e->key,cfg->seed,cfg->nseed,total,classes,EXP_CE_MAX_ENTRANTS,&n);
             if(state!=EXP_CE_POOL_READY)return state==EXP_CE_POOL_WAIT?0:-1;
             if(up || !s->rank || s->rank>n)return -1;
-            for(j=0u;j<n;++j){
-                club[j]=total[n-1u-j].club;
-                val[j]=-(int64_t)classes[n-1u-j];
+            {   /* a club that goes up is not relegated: the next worst average takes its place */
+                uint32_t prom[EXP_CE_MAX_ENTRANTS],m=0u,q;
+                state=pyramid_picks_decided(r,host,cfg,d,e,division,1,cfg->up[division],cfg->nu[division],prom);
+                if(state<0)return state;
+                if(!state){pending=1;continue;}
+                for(j=0u;j<n;++j){
+                    const uint32_t x=n-1u-j;
+                    for(q=0u;q<cfg->nu[division] && prom[q]!=total[x].club;++q){}
+                    if(q<cfg->nu[division])continue;
+                    club[m]=total[x].club;val[m]=-(int64_t)classes[x];++m;
+                }
+                n=m;
+                if(s->rank>n)return -1;
             }
             pos=s->rank;
             for(j=0u;j<np;++j)if(picks[j].kind==6u && picks[j].rank<=n && picks[j].rank>k)k=picks[j].rank;

@@ -190,7 +190,7 @@ def new_club_names(recipes_list, dossier):
     return out
 
 
-def propose_league(names, dossier, finals=None):
+def propose_league(names, dossier, finals=None, template=None):
     """The league recipe of a pyramid built from what is already there: the collected results block of each
     division and the finals written for it. -> (recipe or None, what is missing). Nothing is invented: a division
     without results, or with groups and no written finals, is reported instead."""
@@ -200,9 +200,8 @@ def propose_league(names, dossier, finals=None):
     finals = finals or {}
     by_key = {key(n): n for n in finals}
     divisions, missing, halves = [], [], None
-    # Blocks that carry no division name (dossiers name them "ACutoffLedger", "BCutoffLedger"...): the divisions whose name
-    # is in no block take, in order, the blocks left, one per dossier entry (its biggest list of clubs). The operator sees
-    # the pairing before it is used.
+    # Blocks that carry no division name (dossiers name them "ACutoffLedger", "BCutoffLedger"...) are never paired by
+    # guess: they are offered in the recipe template of the questions file, with their number of clubs.
     named = {n for n in names for path in blocks if '#' not in path and key(n) in re.sub(r'[^a-z0-9]', '', path.lower())}
     by_entry = {}
     for path, rows in blocks.items():
@@ -214,15 +213,17 @@ def propose_league(names, dossier, finals=None):
         if top not in by_entry or (len(clubs), len(rows)) > by_entry[top][0]:
             by_entry[top] = ((len(clubs), len(rows)), path)
     used = {path.split('.')[0] for n in named for path in blocks if '#' not in path and key(n) in re.sub(r'[^a-z0-9]', '', path.lower())}
-    spare = [v[1] for k, v in by_entry.items() if k not in used]
     for i, name in enumerate(names):
         found = [(len(rows), 'apertura' in path.lower(), path) for path, rows in blocks.items()
                  if '#' not in path and key(name) in re.sub(r'[^a-z0-9]', '', path.lower())]
-        if not found and name not in named and spare:
-            path = spare.pop(0)
-            found = [(len(blocks[path]), 'apertura' in path.lower(), path)]
         if not found:
             missing.append('risultati di %s' % name)
+            if template is not None:        # a division with no results (not started): what the operator must fill in
+                # the blocks no division name points at, with their number of clubs: the operator picks the right one
+                options = ' | '.join('%s (%d club)' % (v[1], v[0][0]) for k, v in by_entry.items() if k not in used)
+                template.setdefault('divisions', []).append(
+                    {'name': name, 'results': ('SCEGLI UNO: ' + options) if options else 'TOGLI se non ha risultati',
+                     'first': 'MM-DD', 'last': 'MM-DD', 'days': 'SUN', 'clubs': ['@CLUB']})
             continue
         _, apertura, path = max(found)
         rows = [r for r in blocks[path] if r['date'] and r['date'] < CUTOFF]
@@ -241,6 +242,9 @@ def propose_league(names, dossier, finals=None):
         if len({frozenset(g) for g in group.values()}) > 1 and not phases:
             missing.append('fasi finali di %s (ha piu gironi)' % name)
         d = {'results': path, 'first': min(r['date'] for r in rows)[5:], 'last': end, 'days': 'SUN'}
+        if template is not None:
+            template.setdefault('divisions', []).append(dict(d, name=name, **({'then': 'NOME FINALI'} if (
+                len({frozenset(g) for g in group.values()}) > 1 and not phases) else {})))
         if not i and apertura:
             last = max(r['date'] for r in rows)[5:]
             halves = {'apertura': [d['first'], max(last, '05-31')], 'clausura': ['07-17', end], 'annual': True,

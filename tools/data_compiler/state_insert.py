@@ -110,6 +110,12 @@ def write_questions(root, country, rows, folder=None, names=None):
         lines += ['ALBO ' + json.dumps({'competition': n, 'records': (have.get(n) or {}).get('records') or [],
                                          'sources': [{'url': ''}]}, ensure_ascii=False) for n in wanted]
     doubts = saved.get('clubDoubts') or {}
+    if saved.get('leagueTemplate'):
+        lines += ['# --- CAMPIONATI CHE MANCANO: ' + '; '.join(saved.get('leagueMissing') or []),
+                  '# Completa la riga RICETTA qui sotto, senza # davanti, e togli "name" da ogni divisione: una divisione',
+                  '# senza risultati (non ancora iniziata) vuole "first" e "last" (MM-DD), "days" e "clubs" (@NOME CLUB);',
+                  '# se ha piu gironi scrivi in "then" il nome delle fasi finali, o toglilo se si decidono altrove.',
+                  '# RICETTA ' + json.dumps(saved['leagueTemplate'], ensure_ascii=False)]
     if saved.get('cupMissing'):
         lines += ['# --- COPPE CHE MANCANO: per ognuna scrivi la riga RICETTA coppa con quello che serve.',
                   '# Se si gioca gia: "results" = blocco delle partite, "played":"knockout", "clubs" = TUTTI i',
@@ -768,9 +774,16 @@ def auto_recipe(root, country, read=None, write=print):
     if have and have['divisions_count'] == len(names):
         return False                                        # the pyramid is already in the game
     dossier = adopt.country_dossier(root, country)
-    recipe, missing = recipes.propose_league(names, dossier, s.get('finals'))
+    partial = {}
+    recipe, missing = recipes.propose_league(names, dossier, s.get('finals'), partial)
     if not recipe:
         write('\nCampionati non preparabili da soli, mancano: ' + '; '.join(missing))
+        if partial.get('divisions'):       # the questions file gets a recipe already filled with what is known
+            s['leagueMissing'] = missing
+            s['leagueTemplate'] = {'template': 'league', 'name': names[0].upper(), 'replace': True,
+                                   'divisions': partial['divisions']}
+            adopt._write(path, s)
+            write('Nel file delle domande trovi la ricetta del campionato gia compilata con quello che si sa.')
         return False
     write('\nCAMPIONATI PREPARATI DAI DATI RACCOLTI:')
     for name, d in zip(names, recipe['divisions']):

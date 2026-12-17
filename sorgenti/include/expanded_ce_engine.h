@@ -416,6 +416,10 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
      * membership when known, phase 0 only after the earlier edition closes.
      * Optional listed groups survive in the ordinary CE entrant record. */
     uint8_t after_closed,preserve_groups;
+    /* LEAGUE_MEMBERS + after_closed: the listed groups of this phase are formed from the final order of the earlier
+     * paired edition, alternating (rank 1 -> group 1, rank 2 -> group 2, ...): the Uruguayan Torneo Intermedio
+     * (odd places Serie A, even places Serie B). The earlier edition must be ARCHIVED with its final order. */
+    uint8_t rank_groups;
     /* LEAGUE_MEMBERS "order":"LAST_SEASON": clubs relegated into the league first (they finished higher),
      * then the clubs that stayed, in last season's order, then the promoted ones */
     uint8_t order_last_season;
@@ -635,6 +639,10 @@ typedef struct ExpCeDef {
     /* Paired regular tournaments: opt-in final annual ranking. The existing
      * immutable ranking snapshot is reused, independently of final_order. */
     uint8_t annual_aggregate;
+    /* annual_aggregate with a third paired half: competition id of an intermediate tournament whose regular phase
+     * (its own groups, final excluded) is added to the table between the first half and this one (Uruguay: Apertura,
+     * Intermedio, Clausura). 0 = the usual two halves. */
+    uint32_t annual_mid;
     uint8_t annual_average_years; /* retain only this many annual totals; 0 = rank only */
     ExpCeTableRules annual_table;
 } ExpCeDef;

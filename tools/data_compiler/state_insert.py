@@ -1086,20 +1086,24 @@ def insert_state(country, years=3, game=True):
         step(log, 'Competizioni dalle definizioni', run((0,), '--build-definitions', country))
         adopt.refresh_offer_levels(ROOT)      # before the game check reads it
         step(log, 'Giocatori nelle rose', run((0,), '--players', country, '--apply-verified'))
-        import concurrent.futures
-        with concurrent.futures.ThreadPoolExecutor(2) as pool:      # engine and game run side by side
-            jobs = [pool.submit(step, log, 'Prova del motore',
-                                run((0,), '--state-check', country, '--years', str(years)))]
-            if game:
-                def game_run():
-                    r = subprocess.run([sys.executable, '-u', str(HERE / 'game_check.py'), country], cwd=ROOT,
-                                       capture_output=True, text=True, encoding='utf-8', errors='replace')
-                    output.append(r.stdout or '')
-                    bad = [x for x in (r.stdout or '').splitlines() if x.startswith('NO  ')]
-                    return r.returncode == 0, ' | '.join(bad)[:400]
-                jobs.append(pool.submit(step, log, 'Prova nel gioco', game_run))
-            for job in jobs:
-                job.result()
+        missing_now = scope_gaps(ROOT, country, scope)
+        if missing_now:        # nothing to test: the competitions asked for are not in the game (user: tests are a waste of time)
+            step(log, 'Prove del motore e del gioco', lambda: (True, 'saltate: mancano nel gioco ' + '; '.join(missing_now)[:300]))
+        else:
+            import concurrent.futures
+            with concurrent.futures.ThreadPoolExecutor(2) as pool:      # engine and game run side by side
+                jobs = [pool.submit(step, log, 'Prova del motore',
+                                    run((0,), '--state-check', country, '--years', str(years)))]
+                if game:
+                    def game_run():
+                        r = subprocess.run([sys.executable, '-u', str(HERE / 'game_check.py'), country], cwd=ROOT,
+                                           capture_output=True, text=True, encoding='utf-8', errors='replace')
+                        output.append(r.stdout or '')
+                        bad = [x for x in (r.stdout or '').splitlines() if x.startswith('NO  ')]
+                        return r.returncode == 0, ' | '.join(bad)[:400]
+                    jobs.append(pool.submit(step, log, 'Prova nel gioco', game_run))
+                for job in jobs:
+                    job.result()
 
     def questions():
         gaps = ROOT / 'diagnostica/LOG/LACUNE' / country / 'LACUNE_COMPETIZIONI.txt'

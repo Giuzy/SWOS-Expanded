@@ -1523,3 +1523,7 @@ Causa probabile (dal codice, la pagina FM Blog non e raggiungibile da qui: Cloud
 Le date dei campionati non sono nella matrice (le righe URU hanno `roundDates` a "?") ma nel dossier (`calendarAndPoolAudit...`). `state_insert.dossier_dates` le elenca nel file delle domande sotto la ricetta del campionato da completare (percorso, prima e ultima data, quante) per aiutare a scrivere "first" e "last". `state_insert.kept_recipes` riporta nel file riscritto le righe RICETTA gia presenti nel file precedente che non sono campionati (coppe, supercoppe): prima si perdevano a ogni riscrittura. Provato in una cartella temporanea sul file URU di 17:43 (due ricette riportate, 31 righe di date), poi nessuna scrittura nella cartella vera.
 Supercopa Uruguaya e Copa AUF restano "non preparabili da sole": il dossier non ha la regola scritta di chi gioca la Supercopa (solo il risultato 2026 e la panchina) ne i gironi della coppa; le ricette scritte dall agente restano nel file.
 
+## 17/12/2026 — Niente prove se non e stato inserito niente (decisione utente)
+
+`state_insert.insert_state`: se `scope_gaps` dice che le competizioni richieste non sono nel gioco, la prova del motore e la prova nel gioco NON partono (nel primo giro Uruguay erano 380 s di prova nel gioco su 2 campionati su 4 e un motore che non compilava); il passo "Prove del motore e del gioco" scrive "saltate: mancano nel gioco ...". Con tutte le competizioni presenti le prove girano come prima.
+

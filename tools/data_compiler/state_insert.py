@@ -347,7 +347,7 @@ def mark_matrix_inserted(root, country, apply=True):
         return process()
 
 
-def cup_entry_issues(built):
+def cup_entry_issues(built, recipes_list=()):
     """For every cup of the expanded recipes: the participants of the later editions (what its entrant sources give)
     against the participants of the first edition. A cup whose later editions would not have the same number of clubs
     cannot be formed: the answer file is asked for the entrant sources. -> [text]"""
@@ -385,6 +385,10 @@ def cup_entry_issues(built):
         if known and total != first:
             issues.append('%s: la prima edizione ha %d partecipanti, le fonti d ingresso delle edizioni successive ne danno %d'
                           % (row.get('name'), first, total))
+    for r in recipes_list:
+        if r.get('template') == 'coppa' and r.get('pool_draw') and not (r.get('entry') or r.get('entry_leagues')):
+            issues.append('%s: ha pool_draw ma nessuna fonte d ingresso scritta (entry / entry_leagues): i posti da campionato e '
+                          'dal pool delle edizioni successive non sono definiti, valgono i club della prima edizione' % r.get('name'))
     return issues
 
 
@@ -860,7 +864,7 @@ def pick_recipes(root, country, folder=None):
                        dossier=adopt.country_dossier(root, country))
     except (ValueError, KeyError, TypeError) as exc:
         return 0, problems + ['ricetta non valida: %s' % exc]
-    issues = cup_entry_issues(built)
+    issues = cup_entry_issues(built, merged)
     if merged != structure.get('recipes') or issues != structure.get('cupChecks', []):
         structure['recipes'] = merged
         if issues:

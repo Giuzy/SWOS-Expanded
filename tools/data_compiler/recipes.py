@@ -1683,7 +1683,8 @@ def expand(structure, year=2026, existing=None, dossier=None):
             if kind == 'coppa' and recipe.get('entry_leagues'):     # the places that come from the league divisions
                 row['next_entrants'] = [league_entry(x, structure['number'], leagues_done, recipe['name'])
                                         for x in recipe['entry_leagues']]
-            if kind == 'coppa' and recipe.get('pool_draw'):
+            if kind == 'coppa' and recipe.get('pool_draw') and (recipe.get('entry') or recipe.get('entry_leagues')):
+                # only on top of written entrant sources: added to the default field it would count its clubs twice
                 row['next_entrants'] = list(row.get('next_entrants') or []) + [
                     pool_draw_entry(recipe['pool_draw'], structure['number'], leagues_done, recipe['name'])]
             rows.append(row)
@@ -1812,13 +1813,17 @@ def selftest():
     sup = [r for r in named['parts']['ce_competitions.json'] if r['name'] == 'SUPER'][0]
     assert sup['next_entrants'][1]['only_ranks'][0]['competition'] == league_id(9, 99, 0) and sup['first_edition']['year'] == 2027
     drawn = expand({'number': 9, 'recipes': [pooled, {'template': 'coppa', 'name': 'COPA', 'clubs': ['9:1', '9:2'],
-                                                      'size': 2, 'pool_draw': {'league': 'LIGA', 'count': 1}}]})
+                                                      'size': 2, 'pool_draw': {'league': 'LIGA', 'count': 1},
+                                                      'entry': [{'source': 'LISTED', 'competition': 0,
+                                                                 'clubs': ['9:1', '9:2'], 'count': 2}]}]})
     src = [r for r in drawn['parts']['ce_competitions.json'] if r['name'] == 'COPA'][0]['next_entrants'][-1]
     assert src['draw_sample'] == 1 and src['count'] == 1 and len(src['not_members_of']) == 2
     assert src['not_members_of'][0] == league_id(9, 99, 0) and len(src['clubs']) == 6      # pool X, Y + the bottom four
     try:
         expand({'number': 9, 'recipes': [pooled, {'template': 'coppa', 'name': 'COPA', 'clubs': ['9:1', '9:2'], 'size': 2,
-                                                  'pool_draw': {'league': 'ALTRA', 'count': 1}}]})
+                                                  'pool_draw': {'league': 'ALTRA', 'count': 1},
+                                                  'entry': [{'source': 'LISTED', 'competition': 0,
+                                                             'clubs': ['9:1', '9:2'], 'count': 2}]}]})
     except ValueError:
         pass
     else:

@@ -63,6 +63,47 @@ def country_name(code):
     return next((r['name'] for r in rows if r.get('number') == number), None)
 
 
+_JOB = None
+
+
+def die_with_me():
+    """Windows: the games started from here end when this program ends, even if its window is closed by force
+    (a job object that kills its processes when the last handle to it goes away)."""
+    global _JOB
+    if os.name != 'nt':
+        return False
+    import ctypes
+    from ctypes import wintypes
+
+    class Basic(ctypes.Structure):
+        _fields_ = [('PerProcessUserTimeLimit', ctypes.c_int64), ('PerJobUserTimeLimit', ctypes.c_int64),
+                    ('LimitFlags', wintypes.DWORD), ('MinimumWorkingSetSize', ctypes.c_size_t),
+                    ('MaximumWorkingSetSize', ctypes.c_size_t), ('ActiveProcessLimit', wintypes.DWORD),
+                    ('Affinity', ctypes.c_size_t), ('PriorityClass', wintypes.DWORD), ('SchedulingClass', wintypes.DWORD)]
+
+    class Io(ctypes.Structure):
+        _fields_ = [(n, ctypes.c_uint64) for n in ('r', 'w', 'o', 'rb', 'wb', 'ob')]
+
+    class Extended(ctypes.Structure):
+        _fields_ = [('Basic', Basic), ('Io', Io), ('ProcessMemoryLimit', ctypes.c_size_t),
+                    ('JobMemoryLimit', ctypes.c_size_t), ('PeakProcessMemoryUsed', ctypes.c_size_t),
+                    ('PeakJobMemoryUsed', ctypes.c_size_t)]
+    k = ctypes.windll.kernel32
+    k.CreateJobObjectW.restype = ctypes.c_void_p
+    k.GetCurrentProcess.restype = ctypes.c_void_p
+    k.SetInformationJobObject.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+    k.AssignProcessToJobObject.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    job = k.CreateJobObjectW(None, None)
+    info = Extended()
+    info.Basic.LimitFlags = 0x2000                       # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    if not job or not k.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info)):
+        return False
+    if not k.AssignProcessToJobObject(job, k.GetCurrentProcess()):
+        return False
+    _JOB = job                                           # kept open for the life of this program
+    return True
+
+
 def game_tree(target):
     exe = ROOT / 'sorgenti/bin/SWOS.exe'
     if not exe.is_file():
@@ -219,5 +260,6 @@ def check(code):
 
 
 if __name__ == '__main__':
+    die_with_me()
     code = (sys.argv[1] if len(sys.argv) > 1 else input('Sigla dello Stato (es. PAR): ')).strip().upper()
     sys.exit(check(code))

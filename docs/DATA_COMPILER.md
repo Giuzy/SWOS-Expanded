@@ -1439,3 +1439,5 @@ Decisione utente 17/12/2026: le risposte non devono bloccare uno Stato per un co
 
 - 17/12/2026: nel passo "Inserimento dati verificati" la struttura di uno Stato con club nuovi non e piu segnata `BLOCCATO`: i nomi sconosciuti che sono nell elenco dei club nuovi dell approval fanno dire `STRUTTURA <CC> RIMANDATA, non e un errore` (i club si creano nel passo e la struttura si applica in "Competizioni dalle definizioni"). Un nome sconosciuto che NON e nei club nuovi resta `BLOCCATO`. `ELENCO INTERNO ...: diverso da leagues.json, il gioco lo estende da se` e una nota informativa (come per Inghilterra e Italia): vale se il gioco costruisce a runtime le divisioni dal CE; per il Peru lo prova solo la prova nel gioco.
 
+- 17/12/2026: il TXT delle domande non richiede piu cio che una risposta accettata ha gia (`answered_keys`, dall archivio `gap_answers/2627/<CC>.txt`): prima ricompariva uguale e vuoto dopo ogni giro. Perù: 34 lacune, 35 risposte accettate, 0 domande di campo rimaste (restano le righe ALBO e quelle di coppe/club).
+

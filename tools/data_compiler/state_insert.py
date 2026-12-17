@@ -143,6 +143,21 @@ def write_questions(root, country, rows, folder=None, names=None):
     return path
 
 
+def answered_keys(root, country):
+    """{(target, field)} of the accepted answers that carry a value."""
+    store = Path(root) / ANSWERS / (country + '.txt')
+    out = set()
+    if store.is_file():
+        for line in store.read_text(encoding='utf-8-sig').splitlines()[1:]:
+            try:
+                x = json.loads(line)
+            except ValueError:
+                continue
+            if x.get('value') not in (None, '', []):
+                out.add((x['target'], x['field']))
+    return out
+
+
 def pick_answers(root, country, folder=None):
     """Filled lines of the downloaded answer files go to the importer's answer file. -> (accepted, rejected)"""
     folder = Path(folder or downloads_folder())
@@ -945,8 +960,11 @@ def insert_state(country, years=3, game=True):
     def questions():
         gaps = ROOT / 'diagnostica/LOG/LACUNE' / country / 'LACUNE_COMPETIZIONI.txt'
         rows = question_rows(gaps.read_text(encoding='utf-8')) if gaps.is_file() else []
+        answered = answered_keys(ROOT, country)          # what an accepted answer already holds is not asked again
+        asked = len(rows)
+        rows = [r for r in rows if (r[0], r[2]) not in answered]
         path = write_questions(ROOT, country, rows, names=row_names(ROOT, country))
-        return True, '%d domande in %s' % (len(rows), path)
+        return True, '%d domande in %s (%d gia risposte, non richieste)' % (len(rows), path, asked - len(rows))
 
     def skip_list():
         path, doc = wanted(ROOT, country)

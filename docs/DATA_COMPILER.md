@@ -1393,3 +1393,10 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 - Regola di tabella `cup_bonus` {competition, points [vincitrice, finalista]}: punti calcolati dalla finale dell'edizione dell'anno prima, niente di nuovo nel salvataggio. Valida per tabella di divisione e classifica annuale. L'importatore la legge da `format.bonusNextYear` della scheda (`next_bonus`).
 - Provato in copia Peru: punti dati in Liga1 (annuale) e Liga2.
 
+## 17/12/2026 — Ogni competizione del gioco e un modello dell'importatore
+
+- Utente: tutti i moduli delle competizioni dei 13 Stati gia implementati (ARG, BOL, BRA, CHI, COL, ECU, PAR, PER, ENG, ITA, CAM, GIO, AUS) devono essere riusabili. `come`: copia una competizione esistente (qualsiasi) con tutti i suoi moduli per altri club (`model`, `clubs`, `map`, `entry`). Elenco dei 126 modelli nel file domande (`model_lines`).
+- Campionati: divisione con `like` [Stato, livello] (playout, finali, regole di tabella e di partita, calendario, limiti rosa, disciplina) e `modules` per ogni altro campo del calendario.
+- Prova: 105 competizioni ricostruite con `come` sotto il proprio id, risultato identico in 3 stagioni (0 differenze). `like` e `modules` provati solo come copia dei dati, non nel motore.
+- Le 27 coppe del conteggio precedente sono le schede di tutti gli Stati con dati; le coppe dei 13 Stati implementati sono gia nel gioco e non vanno preparate.
+

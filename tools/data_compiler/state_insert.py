@@ -102,6 +102,13 @@ def write_questions(root, country, rows, folder=None, names=None):
     lines += ['# MODULI GIA PRESENTI NEL CE: prima di proporre una regola nuova controlla questo elenco e usa il',
               '# modulo esistente, con lo stesso nome. Un nome non in elenco viene rifiutato dal controllo.']
     lines += ['#   ' + line for line in recipes.module_lines(root)]
+    lines += ['# MODELLI: ogni coppa, supercoppa e torneo gia nel gioco si riusa con una riga',
+              '# RICETTA {"template":"come","model":"<nome o id>","name":"NUOVO NOME","clubs":["@CLUB", ...],',
+              '#          "map":{"<id vecchio>": <id nuovo>},"entry":[...]}   (clubs = stesso numero del modello)',
+              '# Campionati: nella divisione "like":[<numero Stato>,<livello>] prende playout, finali, regole di',
+              '# tabella e di partita, calendario, limiti rosa e disciplina di quella divisione; "modules":{...}',
+              '# aggiunge qualsiasi altro campo del calendario dei campionati (scambi, derby, semestri).']
+    lines += ['#   ' + line for line in recipes.model_lines(root)]
     lines += collected_lines(root, country)
     previous = None
     for target, name, field in rows:

@@ -14,6 +14,7 @@ import unicodedata
 import zlib
 
 DAYS = 'MON,TUE,WED,THU,FRI,SAT,SUN'
+GAME = Path(__file__).resolve().parents[2]
 ROUND_NAMES = {2: 'FINAL', 4: 'SEMIFINAL', 8: 'QUARTERFINAL'}
 
 
@@ -153,6 +154,9 @@ def new_club_names(recipes_list, dossier):
     """Every club name a league recipe needs (from its lists or from its results)."""
     out = []
     for recipe in recipes_list:
+        if recipe.get('template') == 'come':
+            out += [c[1:] for c in recipe.get('clubs') or [] if str(c).startswith('@') and c[1:] not in out]
+            continue
         if recipe.get('template') == 'coppa':
             blocks = collected(dossier or {})
             names = list(recipe.get('clubs') or [])
@@ -326,6 +330,24 @@ def unknown_keys(phases, root):
     return sorted(_rule_names({'phases': phases or []}) - known)
 
 
+def league_modules(division, root=GAME):
+    """"like": [state number, level] copies the playing modules of that division; "modules": {...} adds any other
+    field of the league calendar (pyramid_exchange, rivalries, semester_exchange ...) as written."""
+    out = {}
+    if division.get('like'):
+        path = Path(root) / 'data_json/worlds/2627/competitions/league_calendar.json'
+        rows = json.loads(path.read_text(encoding='utf-8-sig'))['leagues']
+        number, level = division['like']
+        row = next((r for r in rows if r.get('team_number') == number and r.get('division') == level), None)
+        if row is None:
+            row = next((r for r in rows if r.get('team_number') == number and r.get('division') is None), None)
+        if row is None:
+            raise ValueError('like %s: divisione non trovata' % division['like'])
+        out.update({k: copy.deepcopy(row[k]) for k in LEAGUE_MODULES if k in row})
+    out.update(copy.deepcopy(division.get('modules') or {}))
+    return out
+
+
 def league(recipe, country, year, dossier=None, finals=None):
     """-> {file name: [records]} for leagues.json, league_calendar.json and, with "apertura_clausura", the two
     half-season competitions. Clubs of each division go to "clubDivisions" (see expand)."""
@@ -394,6 +416,7 @@ def league(recipe, country, year, dossier=None, finals=None):
             entry['finals'] = playoff_finals(d, recipe['name'])
         if d.get('playout'):
             entry['playout'] = playout_block(d, recipe['name'])
+        entry.update(league_modules(d))
         calendar.append(entry)
     out = {'leagues.json': [row], 'league_calendar.json': calendar}
     if not halves and not any(d.get('results') for d in divisions):
@@ -1293,7 +1316,101 @@ def coppa(recipe, country, year, dossier=None):
     return d
 
 
-TEMPLATES = {'cup': cup, 'supercup': supercup, 'tournament': tournament, 'coppa': coppa}
+# ----------------------------------------------------------- every competition of the game is a model
+# league modules that say how a division is played without naming clubs of their country
+LEAGUE_MODULES = ('match_override', 'table_override', 'calendar_rules', 'playout', 'finals', 'extra_rounds',
+                  'squad_limits', 'player_discipline')
+# what belongs to the season already under way or to the menus of the model, never to a copy
+NOT_COPIED = ('packet_key', 'table_start_history', 'historical', 'first_edition_phase', 'viewer_parent',
+              'viewer_group', 'viewer_short', 'viewer_order', 'viewer_region', 'viewer_region_slot',
+              'viewer_native_comp_id', 'og_reference', 'authentic_regulation', 'missing')
+PHASE_NOT_COPIED = ('first_edition_days', 'first_edition_tie_days', 'first_edition_group_days', 'first_year_pairs',
+                    'first_year_days', 'alt_days', 'status_days')
+
+
+def models(root=GAME):
+    """{id: competition record} of every cup, supercup, tournament and qualification the game already has."""
+    path = Path(root) / 'data_json/worlds/2627/competitions/ce_competitions.json'
+    if not path.is_file():
+        return {}
+    return {d['id']: d for d in json.loads(path.read_text(encoding='utf-8-sig')).get('competitions', [])}
+
+
+def find_model(wanted, root=GAME):
+    """A model by id, or by name (with "country:NAME" when two states use the same name)."""
+    every = models(root)
+    if isinstance(wanted, int) and wanted in every:
+        return every[wanted]
+    country, _, name = str(wanted).rpartition(':')
+    hits = [d for d in every.values() if d.get('name', '').upper() == name.upper() and
+            (not country or str(d.get('country')) == country)]
+    if len(hits) != 1:
+        raise ValueError('modello "%s": %d competizioni con questo nome' % (wanted, len(hits)))
+    return hits[0]
+
+
+def come(recipe, country, year, root=GAME):
+    """A copy of a competition the game already has, with all its modules (phases, tables, draws, rules, calendar),
+    for other clubs. {"template":"come","model":"COPPA ITALIA","name":...,"clubs":[as many, same places],
+    "map":{"old competition id": new}, "entry":[sources]} - without "clubs" the model's own field is kept."""
+    model = find_model(recipe['model'], root)
+    d = copy.deepcopy({k: v for k, v in model.items() if k not in NOT_COPIED})
+    for phase in d.get('phases') or []:
+        for k in PHASE_NOT_COPIED:
+            phase.pop(k, None)
+    d['name'] = recipe['name']
+    d['country'] = country
+    d['id'] = recipe.get('id') or cup_id(country, recipe['name'])
+    d['source'] = 'copia del modello %s' % model.get('name')
+    moved = {int(k): v for k, v in (recipe.get('map') or {}).items()}
+    first = d.get('first_edition') or {}
+    old = [e.get('club') or e.get('nation') for e in first.get('entrants') or []]
+    new = recipe.get('clubs') or recipe.get('nations')
+    same = {}
+    if new:
+        if old and len(new) != len(old):
+            raise ValueError('%s: il modello %s vuole %d squadre, ne sono date %d (per un altro numero usa "coppa")'
+                             % (recipe['name'], model.get('name'), len(old), len(new)))
+        same = dict(zip(old, new))
+        key = 'nation' if first.get('entrants') and 'nation' in first['entrants'][0] else 'club'
+        d['first_edition'] = {'year': recipe.get('first_year', first.get('year', year)),
+                              'entrants': [dict(e, **{key: same[e[key]], 'source': 'VERIFIED'})
+                                           for e in first.get('entrants') or []]} if old else \
+            {'year': recipe.get('first_year', year), 'entrants': [{key: c, 'source': 'VERIFIED'} for c in new]}
+    if recipe.get('entry'):
+        d['next_entrants'] = recipe['entry']
+        return d
+    sources = []
+    for source in d.get('next_entrants') or []:
+        source = dict(source)
+        for k in ('competition', 'alt_competition'):
+            if source.get(k) in moved:
+                source[k] = moved[source[k]]
+        for k in ('clubs', 'exclude'):
+            if source.get(k) and same:
+                missing = [c for c in source[k] if c not in same]
+                if missing and k == 'clubs':
+                    raise ValueError('%s: il modello ammette club che non sono nella prima edizione: scrivi "entry"'
+                                     % recipe['name'])
+                source[k] = [same[c] for c in source[k] if c in same]
+        sources.append(source)
+    if sources:
+        d['next_entrants'] = sources
+    return d
+
+
+def model_lines(root=GAME):
+    """The models listed in the questions file: name, state and how they are played."""
+    out = []
+    for d in sorted(models(root).values(), key=lambda d: (d.get('country', 0), d.get('name', ''))):
+        shape = ' + '.join('%s%s' % ('gironi ' if p.get('kind') == 'TABLE' else '', p.get('pairing', 'eliminazione'))
+                           for p in (d.get('phases') or [])[:4])
+        out.append('%s:%s (%d squadre, %s)' % (d.get('country'), d.get('name'),
+                                             len((d.get('first_edition') or {}).get('entrants') or []), shape))
+    return out
+
+
+TEMPLATES = {'cup': cup, 'supercup': supercup, 'tournament': tournament, 'coppa': coppa, 'come': come}
 
 
 def expand(structure, year=2026, existing=None, dossier=None):
@@ -1359,7 +1476,7 @@ def expand(structure, year=2026, existing=None, dossier=None):
             continue
         if kind not in TEMPLATES:
             raise ValueError('unknown template %r (use %s, league)' % (kind, ', '.join(sorted(TEMPLATES))))
-        if kind in ('coppa', 'supercup') and not recipe.get('id'):
+        if kind in ('coppa', 'supercup', 'come') and not recipe.get('id'):
             recipe = dict(recipe, id=cup_id(structure['number'], recipe['name']))
         if recipe['id'] not in have:
             if kind == 'supercup' and isinstance(recipe.get('cup'), str):     # the cup by its name

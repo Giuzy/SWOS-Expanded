@@ -152,6 +152,22 @@ def new_club_names(recipes_list, dossier):
     """Every club name a league recipe needs (from its lists or from its results)."""
     out = []
     for recipe in recipes_list:
+        if recipe.get('template') == 'coppa':
+            blocks = collected(dossier or {})
+            names = list(recipe.get('clubs') or [])
+            if isinstance(recipe.get('groups'), list):
+                names += [c for g in recipe['groups'] for c in g]
+            names = [c[1:] for c in names if str(c).startswith('@')]
+            rows = [r for r in blocks.get(recipe.get('results')) or [] if r['date'] and r['date'] < CUTOFF]
+            if rows:
+                import state_insert
+                found = sorted({r[k] for r in rows for k in ('home', 'away')})
+                league = {r[k] for p, block in blocks.items() if not p.startswith('sheets.') for r in block
+                          for k in ('home', 'away')}
+                same = state_insert.match_top_division(found, league) if league else {}
+                names += [same.get(c, c) for c in found]
+            out += [c for c in dict.fromkeys(names) if c not in out]
+            continue
         if recipe.get('template') != 'league':
             continue
         def pick(value):
@@ -492,7 +508,13 @@ def _match(item):
     if not (isinstance(home, str) and isinstance(away, str) and (goals[0] is not None or pending)):
         return None
     number = re.search(r'\d+', str(item.get('round') or ''))
-    return {'round': int(number.group()) if number else None, 'date': str(item.get('date') or item.get('nominalArchiveDate') or '')[:10],
+    pens = next((item[k] for k in ('penalties', 'pens') if isinstance(item.get(k), list) and len(item[k]) == 2), None)
+    extra = {}
+    if pens:
+        extra['pens'] = list(pens)
+    if item.get('extraTime') is True or item.get('et') is True:
+        extra['et'] = True
+    return {**extra, 'round': int(number.group()) if number else None, 'date': str(item.get('date') or item.get('nominalArchiveDate') or '')[:10],
             'home': home, 'away': away, 'homeGoals': goals[0], 'awayGoals': goals[1],
             'part': str(item.get('group') or item.get('phase') or '')}
 
@@ -758,10 +780,11 @@ def propose_cup(name, dossier, leagues=()):
         return bool(words & set(plain(json.dumps(sheet, ensure_ascii=False)[:20000]).split()))
     found = []
     for path, rows in blocks.items():
-        if not path.startswith('sheets.') or '#' in path or 'CUP' not in path.split('[')[0].upper():
+        sheet = path.split('[')[0].upper()
+        if not path.startswith('sheets.') or '#' in path or 'CUP' not in sheet or 'SUPER' in sheet:
             continue
         played = [r for r in rows if r['date'] and r['date'] < CUTOFF]
-        if len({r['part'] for r in played} - {''}) > 1:
+        if played:
             found.append((len(played), path, played))
     if not found:
         return None, ['partite dei gironi di %s: scrivi la riga RICETTA coppa' % name]
@@ -775,6 +798,26 @@ def propose_cup(name, dossier, leagues=()):
     size = {}
     for r in rows:
         size.setdefault(r['part'], set()).update((r['home'], r['away']))
+    played_count = {}
+    for r in rows:
+        played_count[r['part']] = played_count.get(r['part'], 0) + 1
+    if not all(p and played_count[p] >= len(size[p]) for p in size):          # knockout ties, not groups
+        recipe = {'template': 'coppa', 'name': name.upper(), 'results': path, 'played': 'knockout',
+                  'season': [min(r['date'] for r in rows)[5:], '11-30']}
+        try:
+            coppa(dict(recipe), 1, 2026, dossier)
+        except ValueError as exc:
+            return None, [str(exc)]
+        # the big clubs often enter a cup after July: without all of the first division the field is not complete
+        playing = {c for teams in size.values() for c in teams}
+        if leagues and leagues[0][1]:
+            import state_insert
+            top = leagues[0][1]
+            seen = set(state_insert.match_top_division(list(playing), top).values())
+            if len(seen) < len(top):
+                return None, ['mancano %d club della prima divisione: servono tutti i partecipanti di %s' %
+                              (len(top) - len(seen), name)]
+        return recipe, []
     through = {g.get('group'): len(g.get('qualified') or []) for g in node.get('groups') or []
                if isinstance(g, dict)}
     if set(through) != set(size) or not all(through.values()):
@@ -811,35 +854,75 @@ def _ref(name):
     return name if re.match(r'\d+:\d+$', name) else '@' + name
 
 
+def knockout_levels(name, rows):
+    """Rounds of the knockout matches already played: -> (levels, joins). levels[n] = ties (lists of legs) of round
+    n, joins = {club: the round where it first plays}."""
+    ties = {}
+    for r in sorted(rows, key=lambda r: r['date']):
+        ties.setdefault(frozenset((r['home'], r['away'])), []).append(r)
+    ordered = sorted(ties, key=lambda pair: ties[pair][0]['date'])
+    level, starts = {}, {0: ties[ordered[0]][0]['date']} if ordered else {}
+    for pair in ordered:            # a tie after another tie of one of its clubs is one round later
+        before = [level[q] + 1 for q in level if q & pair]
+        level[pair] = max(before) if before else 0
+        if before:
+            starts.setdefault(level[pair], ties[pair][0]['date'])
+    fed = {q for q in ordered for pair in ordered if q != pair and q & pair and level[q] < level[pair]}
+    week = datetime.timedelta(days=7)
+    for pair in ordered:            # two clubs both entering late: the round being played on those days
+        if level[pair] == 0 and pair not in fed:
+            day = datetime.date.fromisoformat(ties[pair][0]['date']) + week
+            level[pair] = max((n for n, first in starts.items() if datetime.date.fromisoformat(first) <= day),
+                              default=0)
+    levels, joins = {}, {}
+    for pair in ordered:
+        n = level[pair]
+        levels.setdefault(n, []).append(ties[pair])
+        for club in pair:
+            joins[club] = min(n, joins.get(club, n))
+    if sorted(levels) != list(range(len(levels))):
+        raise ValueError('%s: turni gia giocati non ricostruibili dalle partite' % name)
+    return levels, joins
+
+
 def _played_knockout(d, recipe, rows, field):
     """Knockout rounds already played before 1 July: the real pairs become the fixed ties of those rounds and the
-    results go in as history. Only a bracket without preliminary rounds (what the engine accepts)."""
+    results go in as history; clubs that enter later join at their round."""
     name = recipe['name']
-    if len(field) != _next_power(len(field)):
-        raise ValueError('%s: partite gia giocate con turni preliminari: non gestite' % name)
-    seed = {c.lstrip('@'): i + 1 for i, c in enumerate(field)}
-    played, legs_of = {}, {}
-    for r in sorted(rows, key=lambda r: r['date']):
-        pair = frozenset((r['home'], r['away']))
-        legs_of.setdefault(pair, []).append(r)
-    for pair, matches in legs_of.items():
-        level = max(sum(1 for q in legs_of if c in q and legs_of[q][0]['date'] < matches[0]['date']) for c in pair)
-        played.setdefault(level, []).append(matches)
-    history, winners = [], {}
-    for level in sorted(played):
+    levels, joins = knockout_levels(name, rows)
+    field = [c.lstrip('@') for c in field]
+    unknown = [c for c in joins if c not in field]
+    if unknown:
+        raise ValueError('%s: %s non e tra i partecipanti' % (name, ', '.join(sorted(unknown)[:5])))
+    for club in field:                       # listed but not seen yet: they enter after the played rounds
+        joins.setdefault(club, len(levels))
+    order = sorted(field, key=lambda c: (joins[c], field.index(c)))
+    seed = {c: i + 1 for i, c in enumerate(order)}
+    history, winners, alive, level = [], {}, 0, 0
+    while level <= max(joins.values()) or level < len(levels):
+        entering = [c for c in order if joins[c] == level]
+        size = alive + len(entering)
+        if size < 2 or size % 2:
+            raise ValueError('%s: turno %d con %d squadre: mancano i club che entrano' % (name, level + 1, size))
+        if level >= len(d['phases']):
+            raise ValueError('%s: piu turni di quanti il tabellone ne preveda' % name)
         phase = d['phases'][level]
         legs = phase['match']['legs']
-        ties = []
-        for number, matches in enumerate(played[level], 1):
+        if any(m.get('et') for ms in levels.get(level, []) for m in ms):    # this round was played with extra time
+            phase['match']['extra_time'] = 1
+        ties, used, placed, passed = [], set(), set(), {}
+
+        def side(club):
+            if joins[club] == level:
+                placed.add(club)
+                return {'entry_seed': seed[club]}
+            if club not in winners:
+                raise ValueError('%s: manca il turno precedente di %s' % (name, club))
+            used.add(winners[club])
+            return {'winner': [level - 1, winners[club]]}
+        for number, matches in enumerate(levels.get(level, []), 1):
             a, b = matches[0]['home'], matches[0]['away']
-            if a not in seed or b not in seed:
-                raise ValueError('%s: %s o %s non e tra i partecipanti' % (name, a, b))
-            if level == 0:
-                ties.append({'home': {'entry_seed': seed[a]}, 'away': {'entry_seed': seed[b]}})
-            elif a in winners and b in winners:
-                ties.append({'home': {'winner': [level - 1, winners[a]]}, 'away': {'winner': [level - 1, winners[b]]}})
-            else:
-                raise ValueError('%s: manca il turno precedente di %s o %s' % (name, a, b))
+            ties.append({'home': side(a), 'away': side(b)})
             total = {a: 0, b: 0}
             for leg, m in enumerate(matches, 1):
                 total[m['home']] += m['homeGoals']
@@ -849,21 +932,28 @@ def _played_knockout(d, recipe, rows, field):
                        'away': _ref(m['away']), 'hg': m['homeGoals'], 'ag': m['awayGoals']}
                 if legs == 2:
                     row['leg'] = leg
+                level_score = total[a] == total[b] if leg == legs else False
+                if m.get('pens') and leg == legs:
+                    row['pens'] = m['pens']
+                if phase['match']['extra_time'] and leg == legs and (m.get('et') or m.get('pens')):
+                    row['et'] = True
                 history.append(row)
             if len(matches) == legs:
-                if total[a] == total[b]:
+                last = matches[-1]
+                if total[a] != total[b]:
+                    passed[a if total[a] > total[b] else b] = number
+                elif last.get('pens'):
+                    passed[last['home'] if last['pens'][0] > last['pens'][1] else last['away']] = number
+                else:
                     raise ValueError('%s: %s - %s in parita, manca chi e passato ai rigori' % (name, a, b))
-                winners[a if total[a] > total[b] else b] = number
-        expected = len(field) >> (level + 1)
-        if level == 0 and len(ties) != expected or len(ties) > expected:
-            raise ValueError('%s: turno %d, %d sfide invece di %d' % (name, level + 1, len(ties), expected))
-        used = {winners_tie for t in ties if level for winners_tie in (t['home']['winner'][1], t['away']['winner'][1])}
-        rest = [k for k in range(1, 2 * expected + 1) if k not in used] if level else []
-        ties += [{'home': {'winner': [level - 1, rest[i]]}, 'away': {'winner': [level - 1, rest[i + 1]]}}
-                 for i in range(0, len(rest), 2)]
+        rest = [{'entry_seed': seed[c]} for c in entering if c not in placed]
+        rest += [{'winner': [level - 1, k]} for k in range(1, alive + 1 - 0) if level and k not in used
+                 and k <= prev_ties]
+        ties += [{'home': rest[i], 'away': rest[i + 1]} for i in range(0, len(rest) - 1, 2)]
         phase.update(pairing='SOURCES', ties=ties)
+        phase.pop('byes', None)
         done = sum(1 for h in history if h['phase'] == level + 1)
-        if done != len(ties) * legs:           # a round cut in half by 1 July: the engine wants a date for every tie
+        if done and done != len(ties) * legs:  # a round cut in half by 1 July: the engine wants a date for every tie
             days = []
             for number in range(1, len(ties) + 1):
                 for leg in range(1, legs + 1):
@@ -872,9 +962,18 @@ def _played_knockout(d, recipe, rows, field):
                     days.append(found[0] if found else
                                 (datetime.date(2026, 7, 8) + datetime.timedelta(days=7 * (leg - 1))).isoformat())
             phase['first_edition_tie_days'] = days
+        winners, alive, prev_ties = passed, len(ties), len(ties)
+        level += 1
     d['historical'] = history
     d['seeded_bracket'] = True             # the pairs are written ties: the engine keeps them
-    d['seeded_phases'] = max(played) + 1   # only the rounds already played; the later ones are drawn
+    d['seeded_phases'] = level             # only these rounds are fixed; the later ones are drawn
+    d['first_edition']['entrants'] = [dict({'club': _ref(c), 'source': 'VERIFIED'},
+                                           **({'join_phase': joins[c]} if joins[c] else {})) for c in order]
+    if not recipe.get('entry'):
+        d['next_entrants'] = [dict({'source': 'LISTED', 'competition': 0,
+                                    'clubs': [_ref(c) for c in order if joins[c] == n],
+                                    'count': sum(1 for c in order if joins[c] == n)},
+                                   **({'join_phase': n} if n else {})) for n in sorted(set(joins.values()))]
 
 
 def propose_supercup(name, dossier, league_competition, cup):
@@ -893,6 +992,10 @@ def propose_supercup(name, dossier, league_competition, cup):
     walk(dossier or {}, '')
     words = [w for w in plain(name).split() if len(w) > 4 and w != 'liga']
     mine = [(p, t) for p, t in texts if any(w in (p + ' ' + t).lower() for w in words)]
+    if isinstance(cup, list):               # several cups: the one the rule names, else the national one
+        said = ' '.join(t for _, t in mine).lower()
+        hit = [c for c in cup if all(w in said for w in plain(c).split() if len(w) > 3)]
+        cup = hit[0] if len(hit) >= 1 else (cup[0] if cup else None)
     rule = next((t for p, t in mine if p.lower().endswith('rule') and
                  re.search(r'\b(cup|copa|coupe|coppa)\b', t, re.I) and re.search(r'winner|champion', t, re.I) and
                  re.search(r'league|liga', t, re.I)), None)
@@ -968,6 +1071,21 @@ def coppa(recipe, country, year, dossier=None):
         field = [c for g in groups for c in g]
     elif isinstance(groups, list):
         field = [c for g in groups for c in g]
+    sizes_of_rounds = None
+    if ko_played:
+        levels, joins = knockout_levels(recipe['name'], ko_played)
+        if not field:
+            field = [_ref(c) for c in sorted(joins, key=lambda c: (joins[c], c))]
+        later = [c.lstrip('@') for c in field if c.lstrip('@') not in joins]
+        alive, n, sizes_of_rounds = 0, 0, []
+        while n < len(levels) or n <= max(joins.values()) or alive > 1:
+            entering = sum(1 for c in joins if joins[c] == n) + (len(later) if n == len(levels) else 0)
+            size = alive + entering
+            if size < 2 or size % 2:
+                raise ValueError('%s: turno %d con %d squadre: mancano i club che entrano'
+                                 % (recipe['name'], n + 1, size))
+            sizes_of_rounds.append(size)
+            alive, n = size // 2, n + 1
     ng = len(groups) if isinstance(groups, list) else groups
     if ng and not recipe.get('entry') and len(field) < 2 * ng:
         raise ValueError('%s: %d club non bastano per %d gironi' % (recipe['name'], len(field), ng))
@@ -981,8 +1099,8 @@ def coppa(recipe, country, year, dossier=None):
     extra = recipe.get('big_extra', 0) if isinstance(groups, list) else 0
     big = [i + 1 for i, g in enumerate(groups) if len(g) == max(map(len, groups))] if extra else []
     through += extra * len(big)
-    sizes, n = [], through                          # clubs at the start of every knockout round
-    while n > 1:
+    sizes, n = sizes_of_rounds or [], through      # clubs at the start of every knockout round
+    while n > 1 and not sizes_of_rounds:
         sizes.append(n)
         n = _next_power(n) // 2
     legs = [_cup_match(recipe, _next_power(x))['legs'] for x in sizes]
@@ -1031,7 +1149,7 @@ def coppa(recipe, country, year, dossier=None):
                 compose['best'] = {'rank': qualify + 1, 'groups': [g + 1 for g in range(ng) if g + 1 not in big]}
             phase['compose'] = compose
             phase['pairing'] = 'LISTED'
-        if size != full:
+        if size != full and not ko_played:
             phase['byes'] = full - size             # the best placed go straight to the next round
         if full > 16:
             phase['large_round'] = True

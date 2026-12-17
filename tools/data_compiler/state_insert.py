@@ -87,7 +87,13 @@ def write_questions(root, country, rows, folder=None, names=None):
               '# tabellone non si scrive: lo sorteggia il gioco. "entry" = chi entra le stagioni dopo.']
     import adopt
     definition = adopt.structure_path(country, Path(root))
-    doubts = (adopt._load(definition).get('clubDoubts') or {}) if definition.is_file() else {}
+    saved = adopt._load(definition) if definition.is_file() else {}
+    doubts = saved.get('clubDoubts') or {}
+    if saved.get('cupMissing'):
+        lines += ['# --- COPPE CHE MANCANO: per ognuna scrivi la riga RICETTA coppa con quello che serve.',
+                  '# Se si gioca gia: "results" = blocco delle partite, "played":"knockout", "clubs" = TUTTI i',
+                  '# partecipanti, anche quelli che entrano dopo. Rigori: "penalties":[casa,trasferta] sulla partita.']
+        lines += ['# %s: %s' % kv for kv in sorted(saved['cupMissing'].items())]
     if doubts:
         lines += ['# --- NOMI DI CLUB DA CONTROLLARE: per ognuno scrivi, senza # davanti, una riga',
                   '# CLUB <nome> = <club del gioco>     oppure     CLUB <nome> = NUOVO']
@@ -532,6 +538,40 @@ def create_missing_clubs(root, country, read=input, write=print):
     return missing
 
 
+def game_divisions(root, number):
+    """[(league competition id, club names)] of the divisions the game has for a country."""
+    import adopt
+    import recipes
+    comp = adopt.competitions_dir(Path(root))
+    row = next((r for r in adopt._load(comp / 'leagues.json').get('leagues', [])
+                if r['comp']['team_number'] == number), None)
+    if not row:
+        return []
+    clubs = {}
+    for f in (comp.parent / 'teams').glob('*.json'):
+        if f.name.endswith('_POOL.json'):
+            continue
+        for t in adopt._load(f).get('teams', []):
+            if t['team']['country_number'] == number:
+                clubs.setdefault(t['team']['league'], []).append(t['team']['team_name'])
+    return [(recipes.league_id(number, row['comp']['comp_id'], level), sorted(clubs.get(level) or []))
+            for level in range(row.get('divisions_count') or 0)]
+
+
+def add_cups(root, country, write=print):
+    """Cups and supercups of the confirmed list for a country whose championships are already there."""
+    import adopt
+    path = adopt.structure_path(country, Path(root))
+    if not path.is_file():
+        return 0
+    cups = auto_cups(root, country, None, write)
+    if cups:
+        s = adopt._load(path)
+        s['recipes'] = list(s.get('recipes') or []) + cups
+        adopt._write(path, s)
+    return len(cups)
+
+
 def auto_recipe(root, country, read=input, write=print):
     """Prepare the league recipe from the confirmed pyramid, the collected results and the written finals, so the
     operator does not have to. -> True when a recipe was accepted"""
@@ -579,6 +619,7 @@ def auto_recipe(root, country, read=input, write=print):
         return False
     # "afterLeague": cups and supercups of clubs that only exist once these championships are created
     s['recipes'] = list(s.get('recipes') or []) + [recipe] + cups + list(s.pop('afterLeague', []))
+    s['cupMissing'] = adopt._load(path).get('cupMissing') or {}        # written while preparing the cups
     adopt._write(path, s)
     return True
 
@@ -591,6 +632,13 @@ def auto_cups(root, country, league=None, write=print):
     s = adopt._load(adopt.structure_path(country, Path(root)))
     scope = s.get('scope') or {}
     described = {r.get('name', '').upper(): r for r in (s.get('recipes') or []) + (s.get('afterLeague') or [])}
+    have_already = [set(recipes.plain(c['name']).split()) - set(CUP_WORDS) for c in
+                    adopt._load(adopt.competitions_dir(Path(root)) / 'ce_competitions.json').get('competitions', [])
+                    if c.get('country') == s.get('number')]
+    for name in list(scope.get('coppe') or []) + list(scope.get('supercoppe') or []):
+        words = set(recipes.plain(name).split()) - set(CUP_WORDS)
+        if any(words <= n or (n and n <= words) for n in have_already):     # already in the game
+            described[name.upper()] = {}
     missing = [n for n in scope.get('coppe') or [] if n.upper() not in described]
     supercups = [n for n in scope.get('supercoppe') or [] if n.upper() not in described]
     if not missing and not supercups:
@@ -602,16 +650,19 @@ def auto_cups(root, country, league=None, write=print):
     rows_ = adopt._load(adopt.competitions_dir(Path(root)) / 'leagues.json').get('leagues', [])
     have = next((r for r in rows_ if r['comp']['team_number'] == number), None)     # its id is kept
     comp = have['comp']['comp_id'] if have else (league or {}).get('comp_id')
+    if not league:
+        leagues = game_divisions(root, number)
     for level, d in enumerate((league or {}).get('divisions') or [] if comp else []):
         rows = blocks.get(d.get('results')) or []
         if rows:
             leagues.append((recipes.league_id(number, comp, level),
                             sorted({r[k] for r in rows for k in ('home', 'away')})))
-    out = []
+    out, lacking = [], {}
     for name in missing:
         recipe, why = recipes.propose_cup(name, dossier, leagues)
         if not recipe:
-            write('  Coppa non preparabile da sola, manca: ' + '; '.join(why))
+            write('  %s non preparabile da sola (va nel file delle domande): %s' % (name, '; '.join(why)))
+            lacking[name] = '; '.join(why)
             continue
         rules = (s.get('cupRules') or {}).get(recipe['name'])           # regulation crossings of the state file
         if rules:
@@ -624,12 +675,15 @@ def auto_cups(root, country, league=None, write=print):
     if top and (league or {}).get('apertura_clausura', {}).get('annual'):
         top = (top & ~0xFF) + 2                       # the champion is decided in the Clausura competition
     for name in supercups:
-        recipe, why = recipes.propose_supercup(name, dossier, top, cups[0]['name'] if len(cups) == 1 else None)
+        recipe, why = recipes.propose_supercup(name, dossier, top, [c['name'] for c in cups])
         if not recipe:
-            write('  Supercoppa non preparabile da sola, manca: ' + '; '.join(why))
+            write('  %s non preparabile da sola (va nel file delle domande): %s' % (name, '; '.join(why)))
+            lacking[name] = '; '.join(why)
             continue
         write('  %s: campione contro vincitrice della coppa, dalla regola scritta' % recipe['name'])
         out.append(recipe)
+    s['cupMissing'] = lacking
+    adopt._write(adopt.structure_path(country, Path(root)), s)
     return out
 
 
@@ -722,7 +776,8 @@ def insert_state(country, years=3, game=True):
     pick_pyramid(ROOT, country)               # a pyramid handed over in the answer file is proposed first
     scope = ask_scope(ROOT, country)          # asked before anything is written
     pick_recipes(ROOT, country)               # the recipes of the answer file say which clubs are needed
-    auto_recipe(ROOT, country)
+    if not auto_recipe(ROOT, country):
+        add_cups(ROOT, country)
     create_missing_clubs(ROOT, country)
     started = time.time()
 

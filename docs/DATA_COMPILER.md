@@ -1377,3 +1377,9 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 - `propose_supercup`: dalla regola scritta nel dossier (vincitrice di coppa contro campione, riserva la finalista). `propose_cup` distingue piu schede di coppa dal nome.
 - Perù in copia con tutto automatico: 6 competizioni, 3 stagioni, 0 problemi.
 
+## 17/12/2026 — Nessun limite al numero e al tipo di coppe
+
+- Utente: piu coppe nazionali per Stato (Brasile), nessun limite. Coppe e supercoppe quante ne elenca la piramide, anche per Stati con campionati gia nel gioco (`add_cups`); i club che mancano si creano come per i campionati.
+- Eliminazione gia iniziata: turni preliminari, club che entrano dopo, rigori e supplementari (`knockout_levels`, `seeded_bracket`). Provato nel motore: 4 edizioni, nessun blocco.
+- Schede salvate: 10 coppe su 27 si preparano da sole (PER, CHN, KOR, FIN, FRO, ISL, KAZ, USA, NZL, ARG); le altre non hanno l elenco completo dei partecipanti o il vincitore ai rigori: finiscono in `cupMissing` e nel file domande. Non si completa un tabellone con dati non presenti; se manca un club di prima divisione la coppa a eliminazione viene chiesta.
+

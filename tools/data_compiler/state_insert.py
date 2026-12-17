@@ -603,8 +603,42 @@ def create_missing_clubs(root, country, read=None, write=print):
     sys.path.insert(0, str(root / 'tools/competition_research'))
     import country_operational
     created = set((country_operational.approval(root, country, '2627') or {}).get('testClubs') or [])
+    # the clubs an earlier run put in the state's extra club files (<NAME>_2.json) are the importer's own: a wanted
+    # name whose 16-letter game name is one of them already exists, whatever the approval says
+    number = adopt.definition_number(country, root)
+    manifest = adopt._load(root / 'data_json/worlds/2627/competitions/team_files.json').get('files', [])
+    ours = set()
+    for e in manifest:
+        if e.get('country') == number and e.get('file'):
+            ours |= {t['team']['team_name'] for t in adopt._load(root / 'data_json/worlds/2627' / e['file']).get('teams', [])}
+    already = {n for n in wanted_names if native_clubs.ascii_upper(n, 16) in ours}
+    created |= already
+    # an alias to a game name that does not exist (left by a run that did not finish) is dropped: it is worked out again
+    aliases = {k: v for k, v in aliases.items() if v in have or v in created}
     wanted_names = [n for n in wanted_names if n not in created and aliases.get(n) not in created]
     matched = top_division_matches(root, s, source)
+    def save_approval(missing):
+        # the decisions of a country live in its matrix file: change them only through the canonical writer
+        sys.path.insert(0, str(root / 'tools/competition_research'))
+        import country_operational
+        current = country_operational.approval(root, country, '2627')
+        approval = json.loads(json.dumps(current)) if current else {
+            'schema': 'SWOS_USER_APPROVALS_1', 'world': '2627', 'country': country, 'competitions': {},
+            'approvedBy': 'utente 15/12/2026: club reali con rosa TEST; elenco confermato nell importatore'}
+        approval['testClubs'] = [n for n in (approval.get('testClubs') or []) if n in already or n in have or n in missing]
+        approval['testClubs'] += [n for n in sorted(already) + missing if n not in approval['testClubs']]
+        # a club of another country with the same name is a different club: declared, or it would be skipped
+        elsewhere = {t['team']['team_name'] for f in (root / 'data_json/worlds/2627/teams').glob('*.json')
+                     for t in adopt._load(f).get('teams', [])}
+        twins = [n for n in missing if native_clubs.ascii_upper(n, 16) in elsewhere]
+        if twins:
+            bindings = approval.setdefault('catalogueBindings', {})
+            have_rows = {r.get('name') for r in bindings.get('newClubs', [])}
+            bindings['newClubs'] = list(bindings.get('newClubs', [])) + [{'name': n, 'homonym': True}
+                                                                        for n in twins if n not in have_rows]
+            write('Stesso nome di un club di un altro Stato (creati come club diversi): ' + ', '.join(twins))
+        country_operational.refresh(root, country, '2627', new_approval=approval, expected_approval=current)
+        return missing
     new_matches = {n: c for n, c in matched.items() if n not in aliases and n not in have and n != c}
     if new_matches:
         write('\nCLUB GIA NEL GIOCO CON UN ALTRO NOME (%d), abbinati da soli: ' % len(new_matches) +
@@ -620,9 +654,12 @@ def create_missing_clubs(root, country, read=None, write=print):
             continue
         full = native_clubs.ascii_upper(n, 64)
         if cut in taken and len(full) > 16:
-            renamed[n] = short_name(n, taken)
-            taken.add(renamed[n])
-            missing.append(renamed[n])
+            renamed[n] = short_name(n, taken - ours)      # a club this importer made is not a clash with itself
+            if renamed[n] in ours:
+                already.add(n)
+            else:
+                taken.add(renamed[n])
+                missing.append(renamed[n])
         elif cut not in have:
             taken.add(cut)
             missing.append(n)
@@ -632,9 +669,16 @@ def create_missing_clubs(root, country, read=None, write=print):
         adopt._write(structure, s)
         write('Nomi accorciati per il gioco (16 lettere): ' + ', '.join('%s -> %s' % kv for kv in renamed.items()))
     if not missing:
-        return []
+        return save_approval([]) and [] if already else []
     used = set(aliases.values()) | set(matched.values())    # a game club already paired is not offered again
     doubts = {n: c for n, c in ((n, [c for c in similar_clubs(n, have) if c not in used]) for n in missing) if c}
+    for n, candidates in list(doubts.items()):             # the one candidate is a club this importer made: it is that club
+        if len(candidates) == 1 and candidates[0] in ours:
+            aliases[n] = candidates[0]
+            missing.remove(n)
+            already.add(n)
+            del doubts[n]
+            s['clubAliases'] = aliases
     said = club_answers(country)
     for name, candidates in list(doubts.items()):           # answers written by the agent in the questions file
         if name in said:
@@ -652,31 +696,11 @@ def create_missing_clubs(root, country, read=None, write=print):
               ', '.join(sorted(doubts)))
     adopt._write(structure, s)
     if not missing:
-        return []
+        return save_approval([]) and [] if already else []
     write('\nCLUB NUOVI DA CREARE (%d), con giocatori TEST finche non arrivano le rose:' % len(missing))
     write('  ' + ', '.join(missing))
     write('Club del paese gia nel gioco: ' + ', '.join(sorted(have)))
-    # the decisions of a country live in its matrix file: change them only through the canonical writer
-    sys.path.insert(0, str(root / 'tools/competition_research'))
-    import country_operational
-    current = country_operational.approval(root, country, '2627')
-    approval = json.loads(json.dumps(current)) if current else {
-        'schema': 'SWOS_USER_APPROVALS_1', 'world': '2627', 'country': country, 'competitions': {},
-        'approvedBy': 'utente 15/12/2026: club reali con rosa TEST; elenco confermato nell importatore'}
-    approval['testClubs'] = (approval.get('testClubs') or []) + [n for n in missing
-                                                               if n not in (approval.get('testClubs') or [])]
-    # a club of another country with the same name is a different club: declared, or it would be skipped
-    elsewhere = {t['team']['team_name'] for f in (root / 'data_json/worlds/2627/teams').glob('*.json')
-                 for t in adopt._load(f).get('teams', [])}
-    twins = [n for n in missing if native_clubs.ascii_upper(n, 16) in elsewhere]
-    if twins:
-        bindings = approval.setdefault('catalogueBindings', {})
-        have_rows = {r.get('name') for r in bindings.get('newClubs', [])}
-        bindings['newClubs'] = list(bindings.get('newClubs', [])) + [{'name': n, 'homonym': True}
-                                                                    for n in twins if n not in have_rows]
-        write('Stesso nome di un club di un altro Stato (creati come club diversi): ' + ', '.join(twins))
-    country_operational.refresh(root, country, '2627', new_approval=approval, expected_approval=current)
-    return missing
+    return save_approval(missing)
 
 
 def game_divisions(root, number):

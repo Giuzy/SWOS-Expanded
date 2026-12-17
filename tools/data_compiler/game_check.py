@@ -227,6 +227,30 @@ def weeks_until_offer(log, steps, probe_weeks=12):
     return None
 
 
+KEEP_SHOTS = 10                # screenshots kept for each scenario: first, last and evenly spaced ones; a run replaces the last one
+
+
+def trim_shots(out, keep=KEEP_SHOTS):
+    """Few screenshots per scenario instead of hundreds: the first two, the last two and evenly spaced ones."""
+    groups = {}
+    for f in out.glob('*_*.png'):
+        head = f.name.split('_', 1)[0]
+        if head.isdigit():
+            groups.setdefault(head, []).append(f)
+    removed = 0
+    for files in groups.values():
+        files.sort()
+        if len(files) <= keep:
+            continue
+        step = (len(files) - 1) / float(keep - 1)
+        wanted = {round(i * step) for i in range(keep)} | {0, 1, len(files) - 2, len(files) - 1}
+        for i, f in enumerate(files):
+            if i not in wanted:
+                f.unlink(missing_ok=True)
+                removed += 1
+    return removed
+
+
 def screens(log, when='first-contract'):
     """the game's own list of competition screens: {field: text} per competition"""
     rows = []
@@ -358,6 +382,7 @@ def check(code):
         sacked = res.get('sack', ('', ''))[1]
         (out / 'esonero.log').write_text(sacked, encoding='utf-8', errors='replace')
         (out / 'partita.log').write_text(match, encoding='utf-8', errors='replace')
+    trim_shots(out)
     steps = [('gioco avviato', 'boot-diag' in first),
              ('mappa del paese', '[region-map] READY' in first),
              ('carriera iniziata e salvata', 'at first-contract' in first),

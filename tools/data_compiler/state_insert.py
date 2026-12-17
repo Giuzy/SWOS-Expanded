@@ -968,6 +968,9 @@ def insert_state(country, years=3, game=True):
             if 'COMPILABILI: 0' in note and 'BLOCCATI' in note and code in ok_codes:
                 note = ('schede della matrice: nessun pacchetto pronto da pubblicare (restano come prova, nulla viene '
                         'sovrascritto); i dati inseriti vengono dalle definizioni e dalle risposte')
+            if any('serve ricompilare il gioco' in x for x in tail):
+                note = ('ATTENZIONE: il programma del gioco e cambiato (voci originali tolte dai menu): ricompilarlo con '
+                        'AVVIA_SWOS prima di provarlo, la prova nel gioco usa quello vecchio')
             elif note.startswith('ELENCO INTERNO') and 'non toccato' in note:
                 note = 'elenco interno del gioco non modificato: il gioco lo allarga da solo dalle definizioni'
             return code in ok_codes, note
@@ -980,6 +983,21 @@ def insert_state(country, years=3, game=True):
         lines = native_clubs.register_orphan_segments('2627')       # a club file the manifest lost is registered again
         return True, ' | '.join(lines) or 'club file tutti registrati'
     step(log, 'Registro dei file club', manifest_check)
+
+    def own_competitions():
+        # the competitions of a state put in by the importer are the CE's: the original play-off and cup rows of the
+        # country in the game's lists (the "OG links" in the competition menus) are taken out by the next step
+        import adopt
+        path = adopt.structure_path(country, ROOT)
+        if not path.is_file():
+            return True, 'nessuna definizione dello Stato'
+        definition = adopt._load(path)
+        if definition.get('ceOwnsCompetitions') is True:
+            return True, 'gia impostato: le voci originali del paese escono dai menu'
+        definition['ceOwnsCompetitions'] = True
+        adopt._write(path, definition)
+        return True, 'impostato: le voci originali del paese escono dai menu'
+    step(log, 'Competizioni del CE', own_competitions)
     if step(log, 'Controllo definizioni', run((0,), '--check-definitions', country)):
         step(log, 'Inserimento dati verificati', run((0, 2), '--batch-countries', country, '--apply-verified'))
         step(log, 'Competizioni dalle definizioni', run((0,), '--build-definitions', country))

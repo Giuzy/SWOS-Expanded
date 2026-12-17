@@ -202,9 +202,16 @@ def recipe_lines(text):
             if line.strip().startswith(RECIPE) and '...' not in line]
 
 
-def decide_conflicts(root, country, read=input, write=print):
+def ask(prompt=''):
+    """Prompt reader of the importer: characters typed by mistake that mean nothing here ("#") are dropped, so a
+    keyboard that adds one when Invio is pressed still gives an empty answer."""
+    return input(prompt).replace('#', '').strip()
+
+
+def decide_conflicts(root, country, read=None, write=print):
     """Conflicts left by the previous run (a sourced answer that changes a value the project has): still not healed
     by a verified answer -> the user is asked, one by one. Invio = keep the value held, n = take the new one."""
+    read = read or ask
     import gap_exchange
     found = gap_exchange.load_conflicts(root, country)
     pending = {k: v for k, v in found.items() if not v.get('decision')}
@@ -417,7 +424,8 @@ def proposal(root, country):
     structure = adopt.structure_path(country, root)
     saved = adopt._load(structure).get('scope') if structure.is_file() else None
     if saved:
-        return saved
+        return {k: ([n for n in v if any(ch.isalnum() for ch in str(n))] if isinstance(v, list) else v)
+                for k, v in saved.items()}
     out = {'campionati': [], 'coppe': [], 'supercoppe': [], 'pool': 0}
     def add(name, cup=False):
         if not name or any(plain(name) == plain(n) for rows in out.values() if isinstance(rows, list) for n in rows):
@@ -557,10 +565,11 @@ def top_division_matches(root, structure, source):
     return match_top_division([r[k] for r in rows for k in ('home', 'away')], clubs)
 
 
-def create_missing_clubs(root, country, read=input, write=print):
+def create_missing_clubs(root, country, read=None, write=print):
     """Clubs named by the league recipes (or by the results they use) that the game does not have: listed, and on
     confirmation written as real clubs with TEST players in the state's club file, which the normal insertion
     then builds. -> names added"""
+    read = read or ask
     import adopt
     import native_clubs
     import recipes
@@ -682,9 +691,10 @@ def add_cups(root, country, write=print):
     return len(cups)
 
 
-def auto_recipe(root, country, read=input, write=print):
+def auto_recipe(root, country, read=None, write=print):
     """Prepare the league recipe from the confirmed pyramid, the collected results and the written finals, so the
     operator does not have to. -> True when a recipe was accepted"""
+    read = read or ask
     import adopt
     import recipes
     path = adopt.structure_path(country, Path(root))
@@ -797,8 +807,9 @@ def auto_cups(root, country, league=None, write=print):
     return out
 
 
-def ask_scope(root, country, read=input, write=print):
+def ask_scope(root, country, read=None, write=print):
     """Show the proposal, let the user correct it, keep the confirmed answer in the country's definition file."""
+    read = read or ask
     import adopt
     scope = json.loads(json.dumps(proposal(root, country)))
     write('\nCOMPETIZIONI DA INSERIRE PER %s (Invio = va bene, oppure riscrivi l\'elenco separato da virgole, '
@@ -1007,5 +1018,5 @@ if __name__ == '__main__':
     if args[:1] == ['--selftest']:
         selftest()
         sys.exit(0)
-    code = (args[0] if args else input('Sigla dello Stato (es. PER): ')).strip().upper()
+    code = (args[0] if args else ask('Sigla dello Stato (es. PER): ')).strip().upper()
     sys.exit(insert_state(code))

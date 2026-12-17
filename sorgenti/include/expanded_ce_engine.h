@@ -313,6 +313,7 @@ typedef struct ExpCePhaseDef {
      * rank. kind 1: that rank; 2: the best club of rank best_rank among the groups in best_mask (points, goal
      * difference, goals, away goals, CE lot); 3: that rank only when it is not the club taken by kind 2. */
     uint8_t ncompose,compose_phase,best_rank;
+    uint8_t compose_later_draw; /* the listed places are real for the first edition only, then drawn */
     uint16_t best_mask;
     /* extra_home: in an even group playing a single round robin these places get one more home match.
      * 1 = always; 2 = only the best club among the places marked 2. */

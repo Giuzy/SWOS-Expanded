@@ -777,6 +777,7 @@ static uint64_t def_hash(const ExpCeDef *d)
             for(z=0;z<ph->nties;++z)for(j=0;j<2u;++j){h^=ph->tsrc_tp[z][j];h*=UINT64_C(1099511628211);}}
         if(ph->ncompose){unsigned z;const uint8_t *q=(const uint8_t *)ph->compose;h^=0xEEu;h*=UINT64_C(1099511628211);
             h^=ph->compose_phase;h*=UINT64_C(1099511628211);h^=ph->best_rank;h*=UINT64_C(1099511628211);
+            if(ph->compose_later_draw){h^=0xA7u;h*=UINT64_C(1099511628211);}
             h^=ph->best_mask&0xffu;h*=UINT64_C(1099511628211);h^=ph->best_mask>>8;h*=UINT64_C(1099511628211);
             if(ph->compose_ranked){h^=0xCAu;h*=UINT64_C(1099511628211);}
             if(ph->snake){h^=0xCBu;h*=UINT64_C(1099511628211);}
@@ -3507,7 +3508,8 @@ static int composed_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef *
            (ph->compose[i].extra_home==2u && have_host && ExpandedClubKey_Equal(c,host_row.club))))
             extra_home[(*nextra)++]=c;
     }
-    if(ph->compose_draw) {   /* the places stay, the clubs are drawn into them */
+    if(ph->compose_draw || (ph->compose_later_draw && e->year!=d->first_year)) {
+        /* the places stay, the clubs are drawn into them */
         uint64_t seed=draw_seed(e,phase);
         for(i=k;i>1u;--i) {
             const uint32_t j2=(uint32_t)(draw_next(&seed)%i);
@@ -11906,6 +11908,7 @@ static int parse_compose(const char *j,int len,ExpCePhaseDef *ph)
         if(!ph->best_mask)return 0;
     }
     {int dr=0;if(mjson_get_bool(j,len,"$.draw",&dr)>0)ph->compose_draw=(uint8_t)(dr!=0);}
+    {int ld=0;if(mjson_get_bool(j,len,"$.later_draw",&ld)>0)ph->compose_later_draw=(uint8_t)(ld!=0);}
     if(mjson_find(j,len,"$.groups",&a,&al)!=MJSON_TOK_ARRAY)return 0;
     while((off=mjson_next(a,al,off,&ko,&kl,&vo,&vl,&vt))>0) {
         const char *g=a+vo;int at=0,k2,l2,v2,n2,t2;

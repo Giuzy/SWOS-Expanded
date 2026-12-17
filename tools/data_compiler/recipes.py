@@ -166,6 +166,7 @@ def new_club_names(recipes_list, dossier):
                           for k in ('home', 'away')}
                 same = state_insert.match_top_division(found, league) if league else {}
                 names += [same.get(c, c) for c in found]
+            names += [c for _, h, a in drawn_lists(dossier).get(recipe.get('results')) or [] for c in (h, a)]
             out += [c for c in dict.fromkeys(names) if c not in out]
             continue
         if recipe.get('template') != 'league':
@@ -787,6 +788,10 @@ def propose_cup(name, dossier, leagues=()):
         if played:
             found.append((len(played), path, played))
     if not found:
+        drawn = [p for p in drawn_lists(dossier) if p.startswith('sheets.') and 'CUP' in p.split('[')[0].upper()
+                 and 'SUPER' not in p.split('[')[0].upper()]
+        if len(drawn) == 1:                          # nothing played, but the first round is already drawn
+            return {'template': 'coppa', 'name': name.upper(), 'results': drawn[0], 'season': ['07-01', '11-30']}, []
         return None, ['partite dei gironi di %s: scrivi la riga RICETTA coppa' % name]
     named = [f for f in found if names_it(f[1])]
     if len({f[1].split('[')[0] for f in found}) > 1 and words:
@@ -976,6 +981,37 @@ def _played_knockout(d, recipe, rows, field):
                                    **({'join_phase': n} if n else {})) for n in sorted(set(joins.values()))]
 
 
+def drawn_lists(dossier):
+    """Pairings already drawn and not played yet: {path: [(date, home, away)]} for every list of the data whose
+    matches are after the cutoff, have no result and use every club once (a whole round, power of two)."""
+    found = {}
+
+    def walk(o, path):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                walk(v, path + '.' + k if path else k)
+        elif isinstance(o, list) and o:
+            rows = []
+            for m in o:
+                if not isinstance(m, dict):
+                    break
+                home, away = m.get('home', m.get('homeTeam')), m.get('away', m.get('awayTeam'))
+                day = str(m.get('date') or '')[:10]
+                if not (isinstance(home, str) and isinstance(away, str) and day >= CUTOFF and
+                        m.get('homeGoals', m.get('hg')) is None and not m.get('score')):
+                    break
+                rows.append((day, home, away))
+            else:
+                clubs = [c for r in rows for c in r[1:]]
+                if len(clubs) >= 4 and len(set(clubs)) == len(clubs) and len(clubs) == _next_power(len(clubs)):
+                    found[path] = rows
+                    return
+            for i, v in enumerate(o):
+                walk(v, '%s[%d]' % (path, i))
+    walk(dossier or {}, '')
+    return found
+
+
 def propose_supercup(name, dossier, league_competition, cup):
     """A supercup whose written rule is "cup winner against league champion". -> (recipe or None, missing)"""
     texts = []
@@ -1045,6 +1081,12 @@ def coppa(recipe, country, year, dossier=None):
         d['participants'] = 'NATIONAL'
     blocks = collected(dossier or {})
     rows = [r for r in blocks.get(recipe.get('results')) or [] if r['date'] and r['date'] < CUTOFF]
+    drawn = drawn_lists(dossier).get(recipe.get('results'))
+    if drawn and not rows:                          # nothing played yet: the drawn pairs are the first round
+        recipe = dict(recipe, results=None, first_year_pairs=[[h, a] for _, h, a in drawn],
+                      first_year_days=sorted({d for d, _, _ in drawn}))
+        if not (recipe.get('nations') or recipe.get('clubs')):
+            recipe['clubs'] = ['@' + c for _, h, a in drawn for c in (h, a)]
     if recipe.get('results') and not rows:
         raise ValueError('%s: nessuna partita in %s' % (recipe['name'], recipe['results']))
     field = list(recipe.get('nations') if national else recipe.get('clubs') or [])
@@ -1164,6 +1206,8 @@ def coppa(recipe, country, year, dossier=None):
         rule = phases[first_ko]
         rule['pairing'] = 'LISTED'
         rule['compose'] = {'table_phase': 1, 'groups': [[side(a), side(b)] for a, b in recipe['crossings']]}
+        if not recipe.get('every_edition'):             # real for the first edition, then drawn
+            rule['compose']['later_draw'] = True
         if best:
             small = big and [g + 1 for g in range(ng) if g + 1 not in big]
             rule['compose']['best'] = {'rank': qualify + 1, 'groups': small or list(range(1, ng + 1))}
@@ -1171,6 +1215,23 @@ def coppa(recipe, country, year, dossier=None):
         phase = phases[first_ko + 1 + i]
         phase.update(pairing='SOURCES', ties=[{'home': {'winner': [first_ko + i, a]},
                                               'away': {'winner': [first_ko + i, b]}} for a, b in ties])
+    pairs = recipe.get('first_year_pairs')
+    if not pairs and not ng:                     # listed in the data with no result: the real first round
+        later = [r for r in blocks.get(recipe.get('results')) or [] if r['date'] >= CUTOFF]
+        seen = [c for r in later for c in (r['home'], r['away'])]
+        names = [c.lstrip('@') for c in field]
+        if later and sorted(seen) == sorted(names) and not ko_played:
+            pairs = [[r['home'], r['away']] for r in later]
+            phases[0]['first_edition_days'] = sorted({r['date'] for r in later})
+    if pairs:
+        if ng or phases[0].get('byes'):
+            raise ValueError('%s: accoppiamenti del primo anno solo per il primo turno di un tabellone pieno'
+                             % recipe['name'])
+        names = [c.lstrip('@') for c in field]
+        phases[0]['first_year_pairs'] = [[names.index(a.lstrip('@')) + 1, names.index(b.lstrip('@')) + 1]
+                                         for a, b in pairs]
+        if recipe.get('first_year_days'):
+            phases[0]['first_edition_days'] = recipe['first_year_days']
     d['phases'] = phases
     year = recipe.get('first_year', year)
     if national:

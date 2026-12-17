@@ -1383,3 +1383,8 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 - Eliminazione gia iniziata: turni preliminari, club che entrano dopo, rigori e supplementari (`knockout_levels`, `seeded_bracket`). Provato nel motore: 4 edizioni, nessun blocco.
 - Schede salvate: 10 coppe su 27 si preparano da sole (PER, CHN, KOR, FIN, FRO, ISL, KAZ, USA, NZL, ARG); le altre non hanno l elenco completo dei partecipanti o il vincitore ai rigori: finiscono in `cupMissing` e nel file domande. Non si completa un tabellone con dati non presenti; se manca un club di prima divisione la coppa a eliminazione viene chiesta.
 
+## 17/12/2026 — Primo anno secondo i dati, poi sorteggio (v00.13.456)
+
+- Utente: il primo anno il CE non sorteggia se i dati danno gli incroci. Primo turno gia sorteggiato ma non giocato: `first_year_pairs` letto dai dati (`drawn_lists`). Incroci per posizione di girone: `compose.later_draw` (reali la prima edizione, poi sorteggiati; `every_edition` li tiene fissi).
+- Provato: coppa sorteggiata e non giocata 4 edizioni senza blocchi, Peru 6 competizioni 0 problemi, controllo motore superato.
+

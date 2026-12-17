@@ -4,7 +4,7 @@ SWOS_GAP_ANSWERS_V1	2627	URU
 # "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.
 # Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella del progetto docs/swos rose/scambio.
 # --- PIRAMIDE approvata (facoltativo): una riga sola, senza # davanti.
-# PIRAMIDE {"campionati":["Liga1","Liga2"],"coppe":["Copa"],"supercoppe":[],"pool":16,"movements":[[0,2],[2,0]]}
+# PIRAMIDE {"campionati":["Liga1","Liga2"],"coppe":["Copa"],"supercoppe":[],"pool":20,"movements":[[0,2],[2,0]]}
 # movements (facoltativo): [su, giu] per ogni campionato dall alto, quello che ha deciso l utente; entra nella ricetta del campionato.
 # --- ALBO D ORO (facoltativo): una riga per competizione, senza # davanti, anni dal piu recente.
 # ALBO {"competition":"Liga1","records":[{"year":2025,"winner":"Club","runnerUp":"Club"}],"sources":[{"url":"..."}]}
@@ -30,7 +30,17 @@ ALBO {"competition": "Supercopa Uruguaya", "records": [{"year": 2026, "winner": 
 # Completa la riga RICETTA qui sotto, senza # davanti, e togli "name" da ogni divisione: una divisione
 # senza risultati (non ancora iniziata) vuole "first" e "last" (MM-DD), "days" e "clubs" (@NOME CLUB);
 # se ha piu gironi scrivi in "then" il nome delle fasi finali, o toglilo se si decidono altrove.
-# RICETTA {"template": "league", "name": "PRIMERA DIVISIÓN", "replace": true, "divisions": [{"results": "ACutoffLedger20261209.apertura", "first": "02-06", "last": "11-30", "days": "SUN", "up": 0, "down": 3, "name": "Primera División"}, {"results": "BCutoffLedgerAndCerroResolution20261209.B.regular", "first": "05-08", "last": "11-30", "days": "SUN", "up": 3, "down": 2, "name": "Segunda División"}, {"results": "CCutoffLedger20261209.games", "first": "05-02", "last": "11-30", "days": "SUN", "up": 2, "down": 2, "name": "Primera Divisional C", "then": "NOME FINALI"}, {"name": "Divisional D", "results": "TOGLI se non ha risultati", "first": "MM-DD", "last": "MM-DD", "days": "SUN", "clubs": ["@CLUB"], "up": 2, "down": 2, "pool": {"clubs": ["Ferro Carril", "Gladiador", "Wanderers (Durazno)", "Porongos", "Barracas", "Libertad", "CA San Carlos", "Río Negro", "Arsenal", "Atenas (Tala)", "Huracán (Treinta y Tres)", "Bella Vista", "Lavalleja", "Universitario", "Laureles", "Estudiantes", "Ituzaingó", "Campana", "Vida Nueva San Bautista", "Polancos"]}}]}
+# (la ricetta del file precedente e rimasta qui sotto, attiva: completa quello che manca)
+RICETTA {"template": "league", "name": "PRIMERA DIVISIÓN", "replace": true, "divisions": [{"results": "ACutoffLedger20261209.apertura", "first": "02-06", "last": "12-06", "days": "SUN", "up": 0, "down": 3, "clubs": ["@PEÑAROL", "@LIVERPOOL", "@NACIONAL", "@RACING", "@DEPORTIVO MALDONADO", "@MONTEVIDEO CITY TORQUE", "@MONTEVIDEO WANDERERS", "@ALBION", "@CENTRAL ESPAÑOL", "@DEFENSOR SPORTING", "@CERRO", "@JUVENTUD", "@BOSTON RIVER", "@CERRO LARGO", "@DANUBIO", "@PROGRESO"], "apertura_clausura": {"apertura": ["02-06", "05-11"], "clausura": ["08-08", "11-23"], "results": "ACutoffLedger20261209.apertura"}, "modules": {"interim": {"first": "05-15", "last": "08-05", "results": "ACutoffLedger20261209.intermedio"}, "annual_table": true, "annual_average_years": 2}}, {"results": "BCutoffLedgerAndCerroResolution20261209.B.regular", "first": "05-08", "last": "12-05", "days": "SUN", "up": 3, "down": 2, "clubs": ["@PLAZA COLONIA", "@RENTISTAS", "@COLÓN", "@ATENAS", "@ORIENTAL", "@HURACÁN", "@LA LUZ", "@CERRITO", "@FÉNIX", "@PAYSANDÚ", "@RIVER PLATE", "@MIRAMAR MISIONES", "@URUGUAY MONTEVIDEO", "@TACUAREMBÓ"], "modules": {"annual_table": true, "annual_average_years": 2, "pyramid_exchange": {"up": 3, "playoff_teams": 4}}}, {"results": "CCutoffLedger20261209.games", "first": "05-02", "last": "12-13", "days": "SUN", "up": 2, "down": 2, "clubs": ["@BELLA VISTA", "@BELLA ITALIA", "@DEPORTIVO COLONIA", "@SALTO", "@DEPORTIVO LSM", "@ARTIGAS", "@DURAZNO", "@LITO", "@SALUS", "@DEPORTIVO ITALIANO", "@MAR DE FONDO", "@TERREMOTO", "@HURACÁN BUCEO", "@SUD AMÉRICA", "@DEUTSCHER", "@PLATENSE", "@RAMPLA JUNIORS", "@LOS HALCONES", "@ROCHA", "@PARQUE DEL PLATA", "@LOS GORRIONES", "@BASÁÑEZ", "@FRONTERA RIVERA", "@VILLA ESPAÑOLA", "@VILLA TERESA", "@POTENCIA", "@ALTO PERÚ", "@CANADIAN", "@COOPER"], "modules": {"split": {"qualify": 18}, "title": true}}, {"first": "08-27", "last": "12-20", "days": "SUN", "clubs": ["@KEGUAY", "@RINCÓN", "@PASO DE LA ARENA", "@REAL MONTEVIDEO", "@DILIO SPORT", "@MELILLA", "@ESTUDIANTES DEL PLATA", "@LIFFA", "@ACADEMIA", "@NUEVO CASABÓ", "@BOCA JUNIORS", "@DEPORTIVO CEM"], "up": 2, "down": 2, "pool": {"clubs": ["Ferro Carril", "Gladiador", "Wanderers (Durazno)", "Porongos", "Barracas", "Libertad", "CA San Carlos", "Río Negro", "Arsenal", "Atenas (Tala)", "Huracán (Treinta y Tres)", "Bella Vista", "Lavalleja", "Universitario", "Laureles", "Estudiantes", "Ituzaingó", "Campana", "Vida Nueva San Bautista", "Polancos"]}, "modules": {"finals": {"teams": 8}}}]}
+# --- FASI FINALI DA SCRIVERE (la prossima corsa le richiede): Primera Divisional C
+# Per ogni divisione con piu gironi cerca nel regolamento come si assegna il titolo dopo i gironi
+# (spareggi, finali, gironi finali) e scrivi, senza # davanti, UNA riga FINALI con le fasi del CE;
+# poi metti lo stesso nome in "then" della divisione nella RICETTA. Non inventare: senza fonte lascia vuoto.
+# FINALI {"name":"Fasi finali Primera Divisional C","qualify":1,"source":"URL del regolamento","phases":[{"kind":"KNOCKOUT","name":"FINAL","window":{"first":"MM-DD","last":"MM-DD"},"match":{"legs":2,"extra_time":false,"penalties":true,"away_goals":0}}]}
+# --- COPPE CHE PRENDONO CLUB DAL POOL: se una coppa ogni anno ammette club estratti dal pool
+# (regolamento), nella sua RICETTA coppa scrivi "pool_draw": {"league": "PRIMERA DIVISIÓN", "count": N, "join_phase": 0}
+# con N = posti estratti ogni edizione; i club estraibili sono il pool piu quelli della divisione piu bassa.
+# Coppe del perimetro: Copa AUF Uruguay
 # Date trovate nel dossier (calendari): usale per "first" e "last" delle divisioni:
 #   calendarAndPoolAudit20261209.calendar.A.clausuraAnchors: 2026-08-08 .. 2026-11-19 (15 date)
 #   calendarAndPoolAudit20261209.calendar.A.intermedio.pendingR2: 2026-07-05
@@ -65,29 +75,33 @@ ALBO {"competition": "Supercopa Uruguaya", "records": [{"year": 2026, "winner": 
 # --- DOVE HO CERCATO: in tutti i file JSON dello Stato (dossier, matrice, schede, calendari, storia, approvazioni)
 #   Copa AUF Uruguay (24 file letti): 5 frasi
 #       [competition_candidates/URU.json finalCalendarResidualAudit20261209.pendingDecisions.pool] Propose sample20 from 32 verified preSTART OFI identities, subject to real identity and uniqueness; existing persistent CE random draw precedent ARG/BOL, use prior pool for 2 promotions before adding relegated clubs; separate persistent dra
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione Uruguayo (Peñarol) e vicecampione (Liverpool) alla fase a gironi di Copa Libertadores 2027; 3° e 4° Tabla Anual ai preliminari Libertadores; 5°-8° Tabla Anual a Copa Sudamericana 2027. Ultime 3 della tabella promedios (Cerro Largo,
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione (Plaza Colonia) e 2ª classificata (Rentistas) promosse direttamente in Primera División; 3ª-6ª ai play-off per il 3° posto promozione (vinto da Colón). Ultime 2 della tabella promedios (Cerrito e Uruguay Montevideo) retrocesse in P
 #       [competition_candidates/URU.json reciprocalCDAndOFIQualification20261209.OFIA.evidence] Official text accessible; screenshot page indices9/10 failed, independent secondary corroboration https://primerapagina.com.uy/deporte/conozca-como-se-definen-las-copas-de-clubes-a-y-b-de-ofi/ and https://es.wikipedia.org/wiki/Copa_AUF_Urug
-#       [SOUTH_AMERICA/URU.json value.note] Fifth edition, 40 entrants, new professional qualifying groups six x4 plus separate amateur qualification; eligible champion can gain Libertadores Uruguay4. Detailed format in parent.
-#       [competition_candidates/URU.json scopeAudit20261209.archive.cup.ruleSummary.continentalAccess] champion Uruguay4 Libertadores first qualifying stage if eligible; if second-tier winner, berth to rank4 annual table
-#       [competition_candidates/URU.json poolCupDrawApproval20261209.scope] Copa AUF Uruguay, pool quota only; no approval of promotion selection or other pending decisions
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Il campione (Nacional) ottiene lo slot Uruguay 4 per il primo turno preliminare di Copa Libertadores 2027 (se gia qualificato tramite campionato, il posto passa alla migliore non qualificata della Tabla Anual di Primera División).
 #   Supercopa Uruguaya (24 file letti): NESSUNA FRASE CHE LA NOMINI
 #   Primera División (24 file letti): 5 frasi
+#       [competition_candidates/URU.json pilotResearchAudits.regulation] Due percorsi separati fino agli ottavi: percorso professionistico (24 club di Primera e Segunda División in 6 gironi da 4 a gara unica, passano le prime 2 e le 4 migliori terze, poi turno eliminatorio a 16 squadre per 8 posti) e percorso di
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione (Plaza Colonia) e 2ª classificata (Rentistas) promosse direttamente in Primera División; 3ª-6ª ai play-off per il 3° posto promozione (vinto da Colón). Ultime 2 della tabella promedios (Cerrito e Uruguay Montevideo) retrocesse in P
 #       [SOUTH_AMERICA/URU.json value.note] Former Primera B renamed Segunda División Profesional; contemporary June 1996 report calls it Segunda División and August report explicitly identifies former Primera B. Historical naming chronology corroborated by retrospective category his
-#       [9697/LEAGUE_DIVISION.json block105Research.additionalRules.nameObserved] Segunda División Profesional (formerly Primera B)
-#       [automatic_insertion/URU.json rowIndex.name] Campeonato Uruguayo de Primera División
-#       [SOUTH_AMERICA/URU.json value.competition] URU Primera and Segunda División
-#       [competition_candidates/URU.json scopeAudit20261209.matrix.rows.name] Primera División Profesional
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Il campione (Nacional) ottiene lo slot Uruguay 4 per il primo turno preliminare di Copa Libertadores 2027 (se gia qualificato tramite campionato, il posto passa alla migliore non qualificata della Tabla Anual di Primera División).
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Prime 8 della Fase Regolare ai Play-off; il campione assoluto (vincente finale tra Keguay, 1° Fase Regolare con 29 pts, e Rincón, vincitore Play-off) ottiene la promozione in Primera Divisional C.
 #   Segunda División (24 file letti): 5 frasi
+#       [competition_candidates/URU.json pilotResearchAudits.regulation] Due percorsi separati fino agli ottavi: percorso professionistico (24 club di Primera e Segunda División in 6 gironi da 4 a gara unica, passano le prime 2 e le 4 migliori terze, poi turno eliminatorio a 16 squadre per 8 posti) e percorso di
 #       [SOUTH_AMERICA/URU.json value.note] Former Primera B renamed Segunda División Profesional; contemporary June 1996 report calls it Segunda División and August report explicitly identifies former Primera B. Historical naming chronology corroborated by retrospective category his
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione Uruguayo (Peñarol) e vicecampione (Liverpool) alla fase a gironi di Copa Libertadores 2027; 3° e 4° Tabla Anual ai preliminari Libertadores; 5°-8° Tabla Anual a Copa Sudamericana 2027. Ultime 3 della tabella promedios (Cerro Largo,
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] 2 promozioni in Segunda División Profesional: Bella Vista (vincitore Torneo Final e campione assoluto) e Sportivo Bella Italia (vincitore spareggio 2-0 contro Deutscher, vincitore Torneo Inicial).
 #       [2627/LEAGUE_DIVISION.json 2ffdd7286b7a76d825.deepEvidence.ruleAndTableEvidence.excerpt] NB: Villa Española excluded and relegated to the Segunda Divisional
-#       [2627/LEAGUE_DIVISION.json 8c12d5b88a3543dacb.deepEvidence.ruleAndTableEvidence.excerpt] NB: Basáñez and La Luz were relegated to the Segunda Divisional
-#       [9697/LEAGUE_DIVISION.json block105Research.additionalRules.nameObserved] Segunda División Profesional (formerly Primera B)
-#       [SOUTH_AMERICA/URU.json value.competition] URU Primera and Segunda División
-#   Primera Divisional C (24 file letti): NESSUNA FRASE CHE LA NOMINI
-#   Divisional D (24 file letti): 4 frasi
+#   Primera Divisional C (24 file letti): 3 frasi
+#       [competition_candidates/URU.json pilotResearchAudits.regulation] Due percorsi separati fino agli ottavi: percorso professionistico (24 club di Primera e Segunda División in 6 gironi da 4 a gara unica, passano le prime 2 e le 4 migliori terze, poi turno eliminatorio a 16 squadre per 8 posti) e percorso di
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione (Plaza Colonia) e 2ª classificata (Rentistas) promosse direttamente in Primera División; 3ª-6ª ai play-off per il 3° posto promozione (vinto da Colón). Ultime 2 della tabella promedios (Cerrito e Uruguay Montevideo) retrocesse in P
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Prime 8 della Fase Regolare ai Play-off; il campione assoluto (vincente finale tra Keguay, 1° Fase Regolare con 29 pts, e Rincón, vincitore Play-off) ottiene la promozione in Primera Divisional C.
+#   Divisional D (24 file letti): 5 frasi
+#       [competition_candidates/URU.json pilotResearchAudits.regulation] Due percorsi separati fino agli ottavi: percorso professionistico (24 club di Primera e Segunda División in 6 gironi da 4 a gara unica, passano le prime 2 e le 4 migliori terze, poi turno eliminatorio a 16 squadre per 8 posti) e percorso di
 #       [competition_candidates/URU.json cooperRestorationAndFinalHistoricAudit20261209.D.note] Actual calendar appears two-leg playoff final unlike original published format; 12 Dec future scheduled. No scores or future entrants imported. 2025 historical two promotions, regular winner and playoff winner, source https://www.auf.org.uy
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione (Plaza Colonia) e 2ª classificata (Rentistas) promosse direttamente in Primera División; 3ª-6ª ai play-off per il 3° posto promozione (vinto da Colón). Ultime 2 della tabella promedios (Cerrito e Uruguay Montevideo) retrocesse in P
 #       [2627/LEAGUE_DIVISION.json 2ffdd7286b7a76d825.deepEvidence.ruleAndTableEvidence.excerpt] NB: Villa Española excluded and relegated to the Segunda Divisional
-#       [2627/LEAGUE_DIVISION.json 8c12d5b88a3543dacb.deepEvidence.ruleAndTableEvidence.excerpt] NB: Basáñez and La Luz were relegated to the Segunda Divisional
-#       [competition_candidates/URU.json scopeAudit20261209.matrix.missingIndependentRows] OFI Divisional A/B if approved scope
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Prime 8 della Fase Regolare ai Play-off; il campione assoluto (vincente finale tra Keguay, 1° Fase Regolare con 29 pts, e Rincón, vincitore Play-off) ottiene la promozione in Primera Divisional C.
 # --- RICETTE GIA SCRITTE nel file precedente (coppe e altro, non campionati): erano valide, sono qui
 # per non rifarle; controllale e lasciale se vanno bene.
 RICETTA {"template":"coppa","name":"Copa AUF Uruguay","clubs":["@NACIONAL","@JUVENTUD","@MONTEVIDEO CITY TORQUE","@DANUBIO","@BOSTON RIVER","@DEPORTIVO MALDONADO","@LITO","@LIVERPOOL","@SAN CARLOS","@LIBERTAD","@PORONGOS","@FERRO CARRIL","@MONTEVIDEO WANDERERS","@WANDERERS DURAZNO","@GLADIADOR","@NACIONAL FLORIDA","@PEÑAROL","@CERRITO","@PLAZA COLONIA","@RIVER PLATE","@ALBION","@CENTRAL ESPAÑOL","@RENTISTAS","@CERRO LARGO","@ATENAS","@DEFENSOR SPORTING","@CERRO","@RACING","@ORIENTAL","@PROGRESO","@FÉNIX","@COLÓN","@DEPORTIVO ITALIANO","@BELLA VISTA","@DURAZNO","@DEUTSCHER","@RAMPLA JUNIORS","@TERREMOTO","@DEPORTIVO COLONIA","@RINCÓN","@SPORTIVO BARRACAS","@REAL MONTEVIDEO","@RÍO NEGRO","@RACING DURAZNO"],"groups":6,"qualify":2,"best_thirds":4,"legs":1,"season":["08-25","12-05"],"every":1,"modules":{"neutral":true,"extra_time":false,"penalties":true}}
@@ -420,79 +434,3 @@ RICETTA {"template":"coppa","name":"Supercopa Uruguaya","clubs":["@PEÑAROL","@N
 #   CCutoffLedger20261209.games#A: 45 gare, 10 club, girone completo (1 volta/e)
 #   CCutoffLedger20261209.games#B: 45 gare, 10 club, girone completo (1 volta/e)
 #   CCutoffLedger20261209.games#C: 36 gare, 9 club, girone completo (1 volta/e)
-# --- legacy:scopeAudit20261209/pyramid/A (legacy:scopeAudit20261209/pyramid/A)
-# participants: elenco delle squadre partecipanti
-{"target": "legacy:scopeAudit20261209/pyramid/A", "edition": "2026", "field": "participants", "state": "?", "value": null, "sources": [{"url": ""}]}
-# regulation: punti, spareggi in caso di parita, panchina e sostituzioni
-{"target": "legacy:scopeAudit20261209/pyramid/A", "edition": "2026", "field": "regulation", "state": "?", "value": null, "sources": [{"url": ""}]}
-# qualification: chi si qualifica e a cosa
-{"target": "legacy:scopeAudit20261209/pyramid/A", "edition": "2026", "field": "qualification", "state": "?", "value": null, "sources": [{"url": ""}]}
-# july1: situazione al 1 luglio 2026 (classifica e risultati)
-{"target": "legacy:scopeAudit20261209/pyramid/A", "edition": "2026", "field": "july1", "state": "?", "value": null, "sources": [{"url": ""}]}
-# roundDates: date dei turni
-{"target": "legacy:scopeAudit20261209/pyramid/A", "edition": "2026", "field": "roundDates", "state": "?", "value": null, "sources": [{"url": ""}]}
-# competitionDays: giorni della settimana in cui si gioca
-{"target": "legacy:scopeAudit20261209/pyramid/A", "edition": "2026", "field": "competitionDays", "state": "?", "value": null, "sources": [{"url": ""}]}
-# --- legacy:scopeAudit20261209/pyramid/B (legacy:scopeAudit20261209/pyramid/B)
-# participants: elenco delle squadre partecipanti
-{"target": "legacy:scopeAudit20261209/pyramid/B", "edition": "2026", "field": "participants", "state": "?", "value": null, "sources": [{"url": ""}]}
-# regulation: punti, spareggi in caso di parita, panchina e sostituzioni
-{"target": "legacy:scopeAudit20261209/pyramid/B", "edition": "2026", "field": "regulation", "state": "?", "value": null, "sources": [{"url": ""}]}
-# qualification: chi si qualifica e a cosa
-{"target": "legacy:scopeAudit20261209/pyramid/B", "edition": "2026", "field": "qualification", "state": "?", "value": null, "sources": [{"url": ""}]}
-# july1: situazione al 1 luglio 2026 (classifica e risultati)
-{"target": "legacy:scopeAudit20261209/pyramid/B", "edition": "2026", "field": "july1", "state": "?", "value": null, "sources": [{"url": ""}]}
-# roundDates: date dei turni
-{"target": "legacy:scopeAudit20261209/pyramid/B", "edition": "2026", "field": "roundDates", "state": "?", "value": null, "sources": [{"url": ""}]}
-# competitionDays: giorni della settimana in cui si gioca
-{"target": "legacy:scopeAudit20261209/pyramid/B", "edition": "2026", "field": "competitionDays", "state": "?", "value": null, "sources": [{"url": ""}]}
-# --- legacy:scopeAudit20261209/pyramid/C (legacy:scopeAudit20261209/pyramid/C)
-# participants: elenco delle squadre partecipanti
-{"target": "legacy:scopeAudit20261209/pyramid/C", "edition": "2026", "field": "participants", "state": "?", "value": null, "sources": [{"url": ""}]}
-# regulation: punti, spareggi in caso di parita, panchina e sostituzioni
-{"target": "legacy:scopeAudit20261209/pyramid/C", "edition": "2026", "field": "regulation", "state": "?", "value": null, "sources": [{"url": ""}]}
-# qualification: chi si qualifica e a cosa
-{"target": "legacy:scopeAudit20261209/pyramid/C", "edition": "2026", "field": "qualification", "state": "?", "value": null, "sources": [{"url": ""}]}
-# july1: situazione al 1 luglio 2026 (classifica e risultati)
-{"target": "legacy:scopeAudit20261209/pyramid/C", "edition": "2026", "field": "july1", "state": "?", "value": null, "sources": [{"url": ""}]}
-# roundDates: date dei turni
-{"target": "legacy:scopeAudit20261209/pyramid/C", "edition": "2026", "field": "roundDates", "state": "?", "value": null, "sources": [{"url": ""}]}
-# competitionDays: giorni della settimana in cui si gioca
-{"target": "legacy:scopeAudit20261209/pyramid/C", "edition": "2026", "field": "competitionDays", "state": "?", "value": null, "sources": [{"url": ""}]}
-# --- legacy:scopeAudit20261209/pyramid/D (legacy:scopeAudit20261209/pyramid/D)
-# regulation: punti, spareggi in caso di parita, panchina e sostituzioni
-{"target": "legacy:scopeAudit20261209/pyramid/D", "edition": "2026", "field": "regulation", "state": "?", "value": null, "sources": [{"url": ""}]}
-# qualification: chi si qualifica e a cosa
-{"target": "legacy:scopeAudit20261209/pyramid/D", "edition": "2026", "field": "qualification", "state": "?", "value": null, "sources": [{"url": ""}]}
-# july1: situazione al 1 luglio 2026 (classifica e risultati)
-{"target": "legacy:scopeAudit20261209/pyramid/D", "edition": "2026", "field": "july1", "state": "?", "value": null, "sources": [{"url": ""}]}
-# roundDates: date dei turni
-{"target": "legacy:scopeAudit20261209/pyramid/D", "edition": "2026", "field": "roundDates", "state": "?", "value": null, "sources": [{"url": ""}]}
-# competitionDays: giorni della settimana in cui si gioca
-{"target": "legacy:scopeAudit20261209/pyramid/D", "edition": "2026", "field": "competitionDays", "state": "?", "value": null, "sources": [{"url": ""}]}
-# --- legacy:scopeAudit20261209/cups/CopaAUF (legacy:scopeAudit20261209/cups/CopaAUF)
-# regulation: punti, spareggi in caso di parita, panchina e sostituzioni
-{"target": "legacy:scopeAudit20261209/cups/CopaAUF", "edition": "2026", "field": "regulation", "state": "?", "value": null, "sources": [{"url": ""}]}
-# movement: promozioni e retrocessioni
-{"target": "legacy:scopeAudit20261209/cups/CopaAUF", "edition": "2026", "field": "movement", "state": "?", "value": null, "sources": [{"url": ""}]}
-# qualification: chi si qualifica e a cosa
-{"target": "legacy:scopeAudit20261209/cups/CopaAUF", "edition": "2026", "field": "qualification", "state": "?", "value": null, "sources": [{"url": ""}]}
-# july1: situazione al 1 luglio 2026 (classifica e risultati)
-{"target": "legacy:scopeAudit20261209/cups/CopaAUF", "edition": "2026", "field": "july1", "state": "?", "value": null, "sources": [{"url": ""}]}
-# competitionDays: giorni della settimana in cui si gioca
-{"target": "legacy:scopeAudit20261209/cups/CopaAUF", "edition": "2026", "field": "competitionDays", "state": "?", "value": null, "sources": [{"url": ""}]}
-# --- legacy:scopeAudit20261209/cups/Supercopa (legacy:scopeAudit20261209/cups/Supercopa)
-# participants: elenco delle squadre partecipanti
-{"target": "legacy:scopeAudit20261209/cups/Supercopa", "edition": "2026", "field": "participants", "state": "?", "value": null, "sources": [{"url": ""}]}
-# regulation: punti, spareggi in caso di parita, panchina e sostituzioni
-{"target": "legacy:scopeAudit20261209/cups/Supercopa", "edition": "2026", "field": "regulation", "state": "?", "value": null, "sources": [{"url": ""}]}
-# movement: promozioni e retrocessioni
-{"target": "legacy:scopeAudit20261209/cups/Supercopa", "edition": "2026", "field": "movement", "state": "?", "value": null, "sources": [{"url": ""}]}
-# qualification: chi si qualifica e a cosa
-{"target": "legacy:scopeAudit20261209/cups/Supercopa", "edition": "2026", "field": "qualification", "state": "?", "value": null, "sources": [{"url": ""}]}
-# july1: situazione al 1 luglio 2026 (classifica e risultati)
-{"target": "legacy:scopeAudit20261209/cups/Supercopa", "edition": "2026", "field": "july1", "state": "?", "value": null, "sources": [{"url": ""}]}
-# roundDates: date dei turni
-{"target": "legacy:scopeAudit20261209/cups/Supercopa", "edition": "2026", "field": "roundDates", "state": "?", "value": null, "sources": [{"url": ""}]}
-# competitionDays: giorni della settimana in cui si gioca
-{"target": "legacy:scopeAudit20261209/cups/Supercopa", "edition": "2026", "field": "competitionDays", "state": "?", "value": null, "sources": [{"url": ""}]}

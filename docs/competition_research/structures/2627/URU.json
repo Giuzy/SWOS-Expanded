@@ -138,7 +138,7 @@
       ],
       "sources": [
         {
-          "url": "https://en.wikipedia.org/wiki/Liga_AUF_Uruguaya"
+          "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisi%C3%B3n_2026"
         }
       ]
     },
@@ -278,7 +278,7 @@
       ],
       "sources": [
         {
-          "url": "https://en.wikipedia.org/wiki/Copa_Uruguay"
+          "url": "https://auf.org.uy/copa-auf-uruguay-2026/"
         }
       ]
     },
@@ -313,7 +313,7 @@
       ],
       "sources": [
         {
-          "url": "https://en.wikipedia.org/wiki/Supercopa_Uruguaya"
+          "url": "https://es.wikipedia.org/wiki/Supercopa_Uruguaya_2026"
         }
       ]
     }
@@ -376,18 +376,14 @@
             "Libertad",
             "CA San Carlos",
             "Río Negro",
-            "Arsenal",
-            "Atenas (Tala)",
-            "Huracán (Treinta y Tres)",
-            "Bella Vista",
-            "Lavalleja",
-            "Universitario",
-            "Laureles",
-            "Estudiantes",
             "Ituzaingó",
-            "Campana",
-            "Vida Nueva San Bautista",
-            "Polancos"
+            "Racing (Durazno)",
+            "Lavalleja",
+            "Polancos",
+            "Nacional (Florida)",
+            "Laureles",
+            "Independiente",
+            "Arsenal"
           ]
         }
       }

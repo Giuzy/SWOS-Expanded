@@ -242,6 +242,12 @@ def write_questions(root, country, rows, folder=None, names=None):
         lines += ['ALBO ' + json.dumps({'competition': n, 'records': (have.get(n) or {}).get('records') or [],
                                          'sources': [{'url': ''}]}, ensure_ascii=False) for n in wanted]
     doubts = saved.get('clubDoubts') or {}
+    if saved.get('scope'):
+        now = dict(saved['scope'])
+        lines += ['# PIRAMIDE ATTUALE di questo Stato (valori veri: se scrivi la riga PIRAMIDE copia questi, non l esempio): '
+                  + json.dumps({'campionati': now.get('campionati'), 'coppe': now.get('coppe'),
+                                'supercoppe': now.get('supercoppe'), 'pool': now.get('pool'),
+                                **({'movements': now['movements']} if now.get('movements') else {})}, ensure_ascii=False)]
     if saved.get('leagueTemplate'):
         lines += ['# --- CAMPIONATI CHE MANCANO: ' + '; '.join(saved.get('leagueMissing') or []),
                   '# Completa la riga RICETTA qui sotto, senza # davanti, e togli "name" da ogni divisione: una divisione',
@@ -370,7 +376,8 @@ RECIPE = 'RICETTA '
 PYRAMID = 'PIRAMIDE '
 RECIPE_HELP = [
     '# --- PIRAMIDE approvata (facoltativo): una riga sola, senza # davanti.',
-    '# PIRAMIDE {"campionati":["Liga1","Liga2"],"coppe":["Copa"],"supercoppe":[],"pool":16,"movements":[[0,2],[2,0]]}',
+    '# PIRAMIDE {"campionati":["Liga1","Liga2"],"coppe":["Copa"],"supercoppe":[],"pool":0,"movements":[[0,2],[2,0]]}',
+    '# ATTENZIONE: i numeri qui sopra sono SOLO un esempio. Se usi la riga, copia i valori veri del perimetro (qui sotto o nel dossier).',
     '# movements (facoltativo): [su, giu] per ogni campionato dall alto, quello che ha deciso l utente; entra nella ricetta del campionato.',
     '# --- ALBO D ORO (facoltativo): una riga per competizione, senza # davanti, anni dal piu recente.',
     '# ALBO {"competition":"Liga1","records":[{"year":2025,"winner":"Club","runnerUp":"Club"}],"sources":[{"url":"..."}]}',

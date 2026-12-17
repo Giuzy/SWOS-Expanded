@@ -597,6 +597,12 @@ def create_missing_clubs(root, country, read=None, write=print):
     wanted_names = recipes.new_club_names(s.get('recipes') or [], adopt.country_dossier(root, country))
     have = adopt.country_clubs(root, adopt.definition_number(country, root))
     aliases = dict(s.get('clubAliases') or {})
+    # a club made by an earlier run (listed as new in the approval) is the club that exists now: not a new one, and
+    # its 16-letter game name must not be taken for a clash with itself
+    sys.path.insert(0, str(root / 'tools/competition_research'))
+    import country_operational
+    created = set((country_operational.approval(root, country, '2627') or {}).get('testClubs') or [])
+    wanted_names = [n for n in wanted_names if n not in created and aliases.get(n) not in created]
     matched = top_division_matches(root, s, source)
     new_matches = {n: c for n, c in matched.items() if n not in aliases and n not in have and n != c}
     if new_matches:

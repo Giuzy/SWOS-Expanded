@@ -37,6 +37,42 @@ def match_club(name, source_id, clubs, aliases):
     return hits.pop() if len(hits) == 1 else None
 
 
+GENERIC = NOISE | {'ASOCIACION', 'CORPORACION', 'FUTBOL', 'FOOTBALL', 'FUT', 'BOL', 'ESCUELA', 'SOCIAL', 'CULTURAL',
+                   'CENTRO', 'ACADEMIA', 'UNIVERSIDAD', 'COLLEGE', 'REAL', 'FBC', 'CSD', 'AD', 'CDS'}
+
+
+def confident_pairs(names, free):
+    """Pair a source name with a game club only when every meaningful word of the game name is in the source name
+    (the last word of a name cut at 16 letters may be the start of a source word). A wrong pairing would put the
+    players of another club in a club, so a doubt is left out: two candidates, acronyms, one short word.
+    -> {source name: game name}"""
+    cores = {}
+    for native in free:
+        core = [w for w in words(native) if w not in GENERIC]
+        if len(core) >= 2 and len(core[-1]) < 3:
+            core = core[:-1]                       # "JUVENTUD SANTO D": the cut tail says nothing
+        if len(core) >= 2 or (core and len(core[0]) >= 5):
+            cores[native] = core
+    found = {}
+    for name in names:
+        source = words(name)
+        hits = []
+        for native, core in cores.items():
+            head, last = core[:-1], core[-1]
+            if all(w in source for w in head) and (last in source or (len(last) >= 4 and any(
+                    x.startswith(last) for x in source))):
+                hits.append((len(core), native))
+        if hits:
+            best = max(n for n, _ in hits)
+            top = [native for n, native in hits if n == best]
+            if len(top) == 1:
+                found[name] = top[0]
+    owners = {}
+    for name, native in found.items():
+        owners.setdefault(native, []).append(name)
+    return {name: native for native, ns in owners.items() if len(ns) == 1 for name in ns}
+
+
 def position_code(text):
     for part in re.split(r'[/,() ]+', (text or '').upper()):
         if part in POSITIONS:
@@ -136,7 +172,20 @@ def publish(root, country, number, apply=False, files=None):
     table = native_clubs.nationality_table()
     names = nation_names(Path(__file__).resolve().parents[2])
     squads, lines = {}, []
-    for path, obj in (files if files is not None else standard_files(root, country)):
+    files = list(files if files is not None else standard_files(root, country))
+    # names of the source that match no club of the game by the plain rules are paired by themselves, one to one,
+    # with the clubs of the game that no other source name took (same rules as the other club names of the importer)
+    unmatched = sorted({c['name'] for _, obj in files for c in obj['clubs']
+                        if c.get('players') and not match_club(c['name'], c['id'], clubs, aliases)})
+    if unmatched:
+        taken = {match_club(c['name'], c['id'], clubs, aliases) for _, obj in files for c in obj['clubs']
+                 if c.get('players') and match_club(c['name'], c['id'], clubs, aliases)}
+        free = {native for native, key in clubs.items() if key not in taken}
+        paired = confident_pairs(unmatched, free)
+        if paired:
+            aliases = dict(aliases, **paired)
+            lines.append('GIOCATORI %s: %d nomi di club abbinati da soli' % (country, len(paired)))
+    for path, obj in files:
         for club in obj['clubs']:
             if not club.get('players'):
                 continue

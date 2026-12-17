@@ -1261,6 +1261,17 @@ def coppa(recipe, country, year, dossier=None):
     season = recipe.get('season') or ['08-01', '05-31']
     group_games = ((count + ng - 1) // ng - 1) * recipe.get('meetings', 1) if ng else 0
     slots = _split_year(season[0], season[1], ([max(group_games, 1)] if ng else []) + legs)
+    # an edition whose whole window lies before the 1 July cutoff (e.g. a Supercup played in February) is already
+    # history: the first edition to play is the next year's, and its entrants come from `entry` (the results of
+    # the season that ends after the cutoff), never from the clubs that played the past edition
+    shifted = (not rows and not ko_played and not recipe.get('results') and recipe.get('first_year') is None
+               and season[0] < '07-01' and season[0] <= season[1] < '07-01')
+    if shifted:
+        if not recipe.get('entry') and not recipe.get('pool_draw'):
+            raise ValueError('%s: edizione gia giocata prima del 1 luglio (%s-%s): la prima da giocare e la %d e i club '
+                             'scritti sono quelli del %d. Scrivi "entry" con chi entra (fonti), non i club'
+                             % (recipe['name'], season[0], season[1], year + 1, year))
+        recipe = dict(recipe, first_year=year + 1)
     # never from zero a cup already being played on 1 July: its matches must be there
     if not rows and not ko_played and recipe.get('first_year', year) == 2026 and season[0] < '07-01':
         raise ValueError('%s: gia iniziata al 1 luglio: servono le partite vere' % recipe['name'])
@@ -1354,7 +1365,8 @@ def coppa(recipe, country, year, dossier=None):
         of = {c: g + 1 for g, clubs in enumerate(groups) for c in clubs}
         for e in entrants:
             e['group'] = of[e.get('club') or e.get('nation')]
-    d['first_edition'] = {'year': year, 'entrants': entrants} if field else {'year': year, 'from_sources': True}
+    d['first_edition'] = ({'year': year, 'entrants': entrants} if field and not shifted
+                          else {'year': year, 'from_sources': True})
     d['next_entrants'] = recipe.get('entry') or [
         {'source': 'LISTED', 'competition': 0, 'clubs': field, 'count': len(field)}]
     if recipe.get('every', 1) > 1:

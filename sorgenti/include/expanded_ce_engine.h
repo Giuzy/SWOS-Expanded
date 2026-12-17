@@ -867,6 +867,8 @@ int ExpCe_InterimRanking(const ExpandedUniversalRegistry *r,const ExpCeHost *hos
  * through ExpCe_InterimRanking even after archive/prune. */
 int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
     ExpandedEditionKey second,ExpCeTableRow *rows,uint32_t cap,uint32_t *n);
+int ExpCe_AnnualTableAfterMid(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
+    ExpandedEditionKey second,ExpCeTableRow *rows,uint32_t cap,uint32_t *n);
 /* Durable complete regular-season totals, independent of fixture pruning.
  * Opt-in annual_average_years on a paired annual table or a single regular table. */
 typedef struct ExpCeAnnualTotal { uint32_t club,points,played; } ExpCeAnnualTotal;

@@ -7137,8 +7137,8 @@ static int exact_season_members(uint32_t comp,const ExpCeEdition *target,const E
 /* A completed annual table has exactly the same membership in both
  * tournaments. Expected counts are calculated from the actual durable
  * group membership and certified RR rules, never from observed results. */
-int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
-    ExpandedEditionKey second,ExpCeTableRow *rows,uint32_t cap,uint32_t *n)
+static int annual_table_impl(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
+    ExpandedEditionKey second,ExpCeTableRow *rows,uint32_t cap,uint32_t *n,uint32_t partial)
 {
     const ExpCeEdition *e=ed_find(second),*first=NULL;
     const ExpCeDef *d=e?def_find(e->def_id):NULL,*sd;
@@ -7167,7 +7167,8 @@ int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
            midEd->nentrants!=e->nentrants || midEd->nfinal!=midEd->nentrants ||
            midEd->rules_hash!=md->rules_hash || midEd->phase_ready==2u)return 0;
         eds[1]=midEd;eds[2]=e;defs[1]=md;defs[2]=d;nh=3u;
-    }
+        if(partial)nh=2u;       /* the table after the intermediate tournament: first half + intermediate only */
+    } else if(partial)return 0;
     for(i=0u;i<e->nentrants;++i) {
         members[i]=e->entrants[i].club;
         if(e->entrants[i].join_phase)return 0;
@@ -7204,6 +7205,19 @@ int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
     }
     return ExpCeTable_ComputeAggregate(r,sources,ns,members,games,e->nentrants,
         &d->annual_table,host?host->name_cmp:NULL,host?host->user:NULL,rows,cap,n);
+}
+
+int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
+    ExpandedEditionKey second,ExpCeTableRow *rows,uint32_t cap,uint32_t *n)
+{
+    return annual_table_impl(r,host,second,rows,cap,n,0u);
+}
+/* The annual table of a three-half league taken after the intermediate tournament (first half + intermediate,
+ * the second half not played yet): `second` is the edition of the league with annual_mid. */
+int ExpCe_AnnualTableAfterMid(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
+    ExpandedEditionKey second,ExpCeTableRow *rows,uint32_t cap,uint32_t *n)
+{
+    return annual_table_impl(r,host,second,rows,cap,n,1u);
 }
 
 static const CeAnnualSummary *annual_summary_find(ExpandedEditionKey key)

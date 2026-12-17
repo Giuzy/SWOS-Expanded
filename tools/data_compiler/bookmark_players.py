@@ -21,6 +21,24 @@ def words(name):
     return [w for w in re.sub(r'[^A-Z0-9 ]', ' ', text).split()]
 
 
+def slug_name(club):
+    """The short name of a club in the address of its page ("303815-Melgar" -> "Melgar")."""
+    tail = (club.get('url') or '').rstrip('/').rsplit('/', 1)[-1]
+    from urllib.parse import unquote
+    tail = re.sub(r'^\d+-', '', unquote(tail))
+    tail = re.sub(r'\s*\(.*?\)', '', tail.replace('-', ' ').replace('_', ' '))
+    return ' '.join(tail.split())
+
+
+def club_match(club, clubs, aliases):
+    """match_club on the full name, then on the short name of the page address."""
+    key = match_club(club['name'], club['id'], clubs, aliases)
+    if key:
+        return key
+    slug = slug_name(club)
+    return match_club(slug, club['id'], clubs, aliases) if slug and slug.lower() != club['name'].lower() else None
+
+
 def match_club(name, source_id, clubs, aliases):
     """clubs: {native name: key}. aliases: {source id or source name: native name}. One exact answer or None."""
     for ref in (str(source_id), name):
@@ -41,32 +59,49 @@ GENERIC = NOISE | {'ASOCIACION', 'CORPORACION', 'FUTBOL', 'FOOTBALL', 'FUT', 'BO
                    'CENTRO', 'ACADEMIA', 'UNIVERSIDAD', 'COLLEGE', 'REAL', 'FBC', 'CSD', 'AD', 'CDS'}
 
 
-def confident_pairs(names, free):
+ABBREVIATIONS = {'DEP': 'DEPORTIVO', 'ATL': 'ATLETICO', 'UNIV': 'UNIVERSIDAD', 'NAC': 'NACIONAL'}
+STOP_WORDS = {'DE', 'DEL', 'LA', 'EL', 'Y', 'LOS', 'LAS'}
+
+
+def confident_pairs(names, free, slugs=None):
     """Pair a source name with a game club only when every meaningful word of the game name is in the source name
-    (the last word of a name cut at 16 letters may be the start of a source word). A wrong pairing would put the
-    players of another club in a club, so a doubt is left out: two candidates, acronyms, one short word.
+    (the last word of a name cut at 16 letters may be the start of a source word; a short form of the page address
+    counts as part of the source name; DEP./ATL. are the full words; an acronym of 3 or more letters is the initials
+    of the source name). A wrong pairing would put the players of another club in a club, so a doubt is left out:
+    two candidates, one short word. A reserve side ("MELGAR B") never takes the place of its first team.
     -> {source name: game name}"""
-    cores = {}
+    cores, cut = {}, set()
     for native in free:
-        core = [w for w in words(native) if w not in GENERIC]
+        core = [ABBREVIATIONS.get(w, w) for w in words(native)]
+        core = [w for w in core if w not in GENERIC]
         if len(core) >= 2 and len(core[-1]) < 3:
-            core = core[:-1]                       # "JUVENTUD SANTO D": the cut tail says nothing
-        if len(core) >= 2 or (core and len(core[0]) >= 5):
+            core = core[:-1]                       # "JUVENTUD SANTO D" or "MELGAR B": the cut tail says nothing
+            cut.add(native)
+        if len(core) >= 2 or (core and len(core[0]) >= 4):
             cores[native] = core
     found = {}
     for name in names:
-        source = words(name)
+        source = words(name) + words((slugs or {}).get(name, ''))
         hits = []
         for native, core in cores.items():
             head, last = core[:-1], core[-1]
-            if all(w in source for w in head) and (last in source or (len(last) >= 4 and any(
+            if all(w in source for w in head) and (last in source or (len(last) >= (5 if not head else 4) and any(
                     x.startswith(last) for x in source))):
                 hits.append((len(core), native))
         if hits:
             best = max(n for n, _ in hits)
             top = [native for n, native in hits if n == best]
+            whole = [n for n in top if n not in cut]
+            top = whole or top
             if len(top) == 1:
                 found[name] = top[0]
+    for name in names:                                       # acronyms: UTC = Universidad Tecnica de Cajamarca
+        if name in found:
+            continue
+        initials = ''.join(w[0] for w in words(name) if w not in STOP_WORDS)
+        hits = [n for n in free if len(n) >= 3 and n.isalpha() and n.isupper() and n == initials]
+        if len(hits) == 1:
+            found[name] = hits[0]
     owners = {}
     for name, native in found.items():
         owners.setdefault(native, []).append(name)
@@ -197,12 +232,14 @@ def publish(root, country, number, apply=False, files=None):
     # names of the source that match no club of the game by the plain rules are paired by themselves, one to one,
     # with the clubs of the game that no other source name took (same rules as the other club names of the importer)
     unmatched = sorted({c['name'] for _, obj in files for c in obj['clubs']
-                        if c.get('players') and not match_club(c['name'], c['id'], clubs, aliases)})
+                        if c.get('players') and not club_match(c, clubs, aliases)})
+    slugs = {c['name']: slug_name(c) for _, obj in files for c in obj['clubs']}
+    free, paired, not_found = set(), {}, []
     if unmatched:
-        taken = {match_club(c['name'], c['id'], clubs, aliases) for _, obj in files for c in obj['clubs']
-                 if c.get('players') and match_club(c['name'], c['id'], clubs, aliases)}
+        taken = {club_match(c, clubs, aliases) for _, obj in files for c in obj['clubs']
+                 if c.get('players') and club_match(c, clubs, aliases)}
         free = {native for native, key in clubs.items() if key not in taken}
-        paired = confident_pairs(unmatched, free)
+        paired = confident_pairs(unmatched, free, slugs)
         if paired:
             aliases = dict(aliases, **paired)
             lines.append('GIOCATORI %s: %d nomi di club abbinati da soli' % (country, len(paired)))
@@ -210,9 +247,9 @@ def publish(root, country, number, apply=False, files=None):
         for club in obj['clubs']:
             if not club.get('players'):
                 continue
-            key = match_club(club['name'], club['id'], clubs, aliases)
+            key = club_match(club, clubs, aliases)
             if not key:
-                lines.append('GIOCATORI %s: club non riconosciuto "%s" (aggiungere clubAliases)' % (country, club['name']))
+                not_found.append(club)
                 continue
             rows = squads.setdefault(key, {})
             for p in club['players']:
@@ -226,6 +263,16 @@ def publish(root, country, number, apply=False, files=None):
                     continue
                 ability = int(fields['ca']) if str(fields.get('ca', '')).isdigit() else 0
                 rows[name] = {'name': name, 'nationality': nationality, 'position': position, 'order': ability}
+    if not_found:
+        # a source club with no club of the game is simply not in the game (e.g. amateur sides of a cup); only one that
+        # shares a word with a game club still without a source is a possible alias and is named
+        left = free - set(paired.values())
+        left_words = {w for n in left for w in words(n) if w not in GENERIC and len(w) >= 4}
+        doubts = [c for c in not_found if left_words & {w for w in words(c['name']) + words(slug_name(c)) if len(w) >= 4}]
+        lines.append('GIOCATORI %s: %d club della fonte non sono nel gioco, nessun alias da cercare' % (
+            country, len(not_found) - len(doubts)))
+        for c in doubts:
+            lines.append('GIOCATORI %s: club della fonte "%s" forse e un club del gioco: aggiungere clubAliases' % (country, c['name']))
     # third source, only for clubs that no favourite file filled: EA FC27 (names, position, nationality)
     ea = ea_clubs(root)
     if ea:

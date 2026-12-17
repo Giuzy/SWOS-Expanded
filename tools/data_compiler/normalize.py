@@ -616,10 +616,16 @@ def _reviewed_audits(audits, field_states=None):
         unmapped.setdefault('identity', []).append(
             'codice paese CE numerico e ID/slot nativo non derivabili dal codice ISO della ricerca')
     participants = audit.get('participants') or {}
+    if isinstance(participants, list):                 # a plain list of names: evidence, not a verified registration
+        participants = {}
+        unmapped.setdefault('participants', []).append('elenco di nomi: non sono binding UUID/slot nativi CE')
     if participants and not participants.get('nativeRegistrationVerified', False):
         unmapped.setdefault('participants', []).append(
             'nomi e ID delle fonti non sono binding UUID/slot nativi CE')
     fmt = audit.get('format') or {}
+    if fmt and not isinstance(fmt, dict):               # a text description: evidence, no stage structure
+        unmapped.setdefault('format', []).append('formato scritto a testo: struttura di fase CE non dimostrata')
+        fmt = {}
     if fmt:
         if fmt.get('stage2') or fmt.get('stages'):
             unmapped.setdefault('format', []).append(

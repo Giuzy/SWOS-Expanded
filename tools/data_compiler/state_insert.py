@@ -944,6 +944,12 @@ def insert_state(country, years=3, game=True):
         return call
 
     step(log, 'File scaricati', files)
+
+    def manifest_check():
+        import native_clubs
+        lines = native_clubs.register_orphan_segments('2627')       # a club file the manifest lost is registered again
+        return True, ' | '.join(lines) or 'club file tutti registrati'
+    step(log, 'Registro dei file club', manifest_check)
     if step(log, 'Controllo definizioni', run((0,), '--check-definitions', country)):
         step(log, 'Inserimento dati verificati', run((0, 2), '--batch-countries', country, '--apply-verified'))
         step(log, 'Competizioni dalle definizioni', run((0,), '--build-definitions', country))

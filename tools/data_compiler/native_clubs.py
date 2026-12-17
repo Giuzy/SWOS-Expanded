@@ -259,6 +259,39 @@ def read_manifest(world, path=None):
     return {'files': [], 'aliases': []}
 
 
+def register_orphan_segments(world, apply=True):
+    """A segment file "<NAME>_2.json" that is on disk but not in the manifest (the manifest was put back to an older
+    state while the file stayed) is registered again, with the logical country of the base file of the same name.
+    The game reads clubs only through the manifest, so such clubs would exist and not be found. -> list of lines"""
+    manifest = read_manifest(world)
+    known = {e['number'] for e in manifest.get('files', [])}
+    docs = {}
+    for f in sorted(teams_dir(world).glob('*.json')):
+        try:
+            docs[f.name] = json.loads(f.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+    lines = []
+    for name, d in docs.items():
+        if not re.search(r'_\d+\.json$', name) or d.get('country') in known or not isinstance(d.get('country'), int):
+            continue
+        base = docs.get(re.sub(r'_\d+\.json$', '.json', name))
+        if not base or base.get('country') == d['country'] or d.get('country_name') != base.get('country_name'):
+            continue
+        entry = {'number': d['country'], 'name': d['country_name'], 'file': 'teams/' + name,
+                 'teams': len(d.get('teams', [])), 'country': base['country']}
+        manifest.setdefault('files', []).append(entry)
+        known.add(d['country'])
+        lines.append('MANIFEST: %s registrato di nuovo (numero %d, Stato %d, %d club)' % (name, entry['number'], entry['country'], entry['teams']))
+    if lines and apply:
+        path = manifest_path(world)
+        text = json.dumps(manifest, ensure_ascii=False, indent=2) + '\n'
+        tmp = path.with_name(path.name + '.swos_tmp')
+        tmp.write_text(text, encoding='utf-8')
+        os.replace(tmp, path)
+    return lines
+
+
 def used_file_numbers(world, manifest=None):
     """Every team-file number in use: the files on disk, the baked guest files and the manifest's."""
     used = set(GUEST_FILES)

@@ -777,7 +777,7 @@ def compiler_inputs(root, converted):
             lines.append('C INPUT %s | row=%s | campi con valori=%s | puntatori=%d | decisioni=%s' %
                          (name, rid, ','.join(present) or '-', len(audit.get('legacySourcePointers',{})),
                           ','.join(sorted(audit.get('legacyApprovedDecisionRefs',{}))) or '-'))
-            shape=mixed_preliminary_shape((audit.get('format') or {}).get('phaseDetails'))
+            shape=mixed_preliminary_shape((audit.get('format') if isinstance(audit.get('format'), dict) else {}).get('phaseDetails'))
             if shape is not None:
                 lines.append('  MODULO TABLE/KO PARALLELI: %d entranti, %d incontri, %d fasi + terzo posto=%s (forma, non attivazione)' %
                              (shape['totalEntrants'],shape['nominalMatches'],len(shape['stages']),shape['thirdPlace']))
@@ -850,7 +850,9 @@ def compiler_inputs(root, converted):
                 for reason in reasons:
                     lines.append('  %s: %s' % (field,reason))
         except (ValueError,KeyError,TypeError,IndexError,OSError,AttributeError) as exc:
-            lines.append('C INPUT %s | normalizzazione parziale/bloccata: %s' % (name,exc))
+            import traceback
+            where=traceback.extract_tb(exc.__traceback__)[-1]
+            lines.append('C INPUT %s | normalizzazione parziale/bloccata: %s (%s:%d)' % (name,exc,Path(where.filename).name,where.lineno))
     lines.append('C INPUT TOTALI: %d/%d audit passati al normalizzatore (non READY)' % (normalized,len(converted)))
     return lines
 

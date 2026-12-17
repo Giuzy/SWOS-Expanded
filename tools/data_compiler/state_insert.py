@@ -79,6 +79,62 @@ def collected_lines(root, country):
         ['#   ' + line for line in found]
 
 
+EVIDENCE_SKIP = {'cup', 'copa', 'liga', 'division', 'divisional', 'primera', 'segunda', 'campeonato', 'torneo'}
+
+
+def country_files(root, country):
+    """Every JSON of the project that belongs to a country: the dossier, the matrix rows, sheets, lifecycle, history,
+    approvals, the state's definition and closure."""
+    import os
+    root = Path(root)
+    out = []
+    dossier = root / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
+    if dossier.is_file():
+        out.append(dossier)
+    base = root / 'docs/competition_research'
+    for folder, dirs, files in os.walk(base):
+        parts = Path(folder).relative_to(base).parts
+        if parts and parts[0] in ('bulk',):
+            dirs[:] = []
+            continue
+        for name in files:
+            if name.endswith('.json') and (country in parts or name == country + '.json' or name.startswith(country + '_')
+                                           or name.startswith(country + '.')):
+                out.append(Path(folder) / name)
+    return out
+
+
+def evidence_hits(root, country, name, per=5):
+    """What the project already holds about a competition, found in EVERY file of the country (not only where a
+    reader expects it): [(file, path, text)] of the strings that name it, longest rule-like ones first."""
+    import re
+    import recipes
+    words = [w for w in recipes.plain(name).split() if len(w) > 3 and w not in EVIDENCE_SKIP] or recipes.plain(name).split()
+    hits, seen = [], set()
+
+    def walk(o, path, file):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                walk(v, path + '.' + k if path else k, file)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, path, file)
+        elif isinstance(o, str) and 25 <= len(o) <= 500 and not o.startswith('http') and not any(
+                x in path for x in ('cupMissing', 'leagueMissing', 'leagueTemplate')):       # not the importer's own notes
+            plain_text = recipes.plain(o)
+            if all(w in plain_text for w in words) and o not in seen:
+                seen.add(o)
+                hits.append((len(o) + 40 * sum(plain_text.count(w) for w in words) - (60 if re.search(r'^\W*$', o) else 0),
+                             file, path, o))
+    for f in country_files(root, country):
+        try:
+            walk(json.loads(f.read_text(encoding='utf-8-sig')), '', f)
+        except (OSError, ValueError):
+            continue
+    hits.sort(key=lambda h: -h[0])
+    return [('%s/%s' % (h[1].parent.name, h[1].name), h[2][-60:], h[3]) for h in hits[:per]], len(country_files(root, country))
+
+
 def kept_recipes(path):
     """RICETTA lines (not leagues) already written in the previous questions file: they would be lost when it is rewritten."""
     if not Path(path).is_file():
@@ -163,6 +219,14 @@ def write_questions(root, country, rows, folder=None, names=None):
         facts = dossier_dates(root, country)
         if facts:
             lines += ['# Date trovate nel dossier (calendari): usale per "first" e "last" delle divisioni:'] + ['#   ' + f for f in facts]
+    asked = [n for n in (saved.get('cupMissing') or {})] + [d['name'] for d in
+                                                              (saved.get('leagueTemplate') or {}).get('divisions') or [] if d.get('name')]
+    if asked:
+        lines += ['# --- DOVE HO CERCATO: in tutti i file JSON dello Stato (dossier, matrice, schede, calendari, storia, approvazioni)']
+        for name in asked:
+            hits, scanned = evidence_hits(root, country, name)
+            lines.append('#   %s (%d file letti): %s' % (name, scanned, '%d frasi' % len(hits) if hits else 'NESSUNA FRASE CHE LA NOMINI'))
+            lines += ['#       [%s %s] %s' % (f, p, t.replace('\n', ' ')[:240]) for f, p, t in hits]
     kept = kept_recipes(path)
     if kept:
         lines += ['# --- RICETTE GIA SCRITTE nel file precedente (coppe e altro, non campionati): erano valide, sono qui',

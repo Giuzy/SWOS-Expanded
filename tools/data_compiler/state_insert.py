@@ -152,6 +152,22 @@ def tested_fingerprint(root):
     return h.hexdigest()
 
 
+def previous_league_recipe(path, saved):
+    """The league RICETTA line already written in the previous questions file (the work of the agent, not accepted yet
+    because something is still missing) stays, active, instead of an empty template: it is not lost when the file is
+    rewritten. Otherwise the template of what is known, commented."""
+    if Path(path).is_file():
+        for line in Path(path).read_text(encoding='utf-8-sig').splitlines():
+            if line.startswith('RICETTA '):
+                try:
+                    recipe = json.loads(line[len('RICETTA '):])
+                except ValueError:
+                    continue
+                if isinstance(recipe, dict) and recipe.get('template') == 'league':
+                    return ['# (la ricetta del file precedente e rimasta qui sotto, attiva: completa quello che manca)', line]
+    return ['# RICETTA ' + json.dumps(saved['leagueTemplate'], ensure_ascii=False)]
+
+
 def kept_recipes(path):
     """RICETTA lines (not leagues) already written in the previous questions file: they would be lost when it is rewritten."""
     if not Path(path).is_file():
@@ -231,7 +247,24 @@ def write_questions(root, country, rows, folder=None, names=None):
                   '# Completa la riga RICETTA qui sotto, senza # davanti, e togli "name" da ogni divisione: una divisione',
                   '# senza risultati (non ancora iniziata) vuole "first" e "last" (MM-DD), "days" e "clubs" (@NOME CLUB);',
                   '# se ha piu gironi scrivi in "then" il nome delle fasi finali, o toglilo se si decidono altrove.',
-                  '# RICETTA ' + json.dumps(saved['leagueTemplate'], ensure_ascii=False)]
+                  ] + previous_league_recipe(path, saved)
+    wanted_finals = [m[len('fasi finali di '):].split(' (')[0] for m in saved.get('leagueMissing') or []
+                     if m.startswith('fasi finali di ')]
+    if wanted_finals:
+        lines += ['# --- FASI FINALI DA SCRIVERE (la prossima corsa le richiede): ' + '; '.join(wanted_finals),
+                  '# Per ogni divisione con piu gironi cerca nel regolamento come si assegna il titolo dopo i gironi',
+                  '# (spareggi, finali, gironi finali) e scrivi, senza # davanti, UNA riga FINALI con le fasi del CE;',
+                  '# poi metti lo stesso nome in "then" della divisione nella RICETTA. Non inventare: senza fonte lascia vuoto.',
+                  '# FINALI {"name":"Fasi finali ' + wanted_finals[0] + '","qualify":1,"source":"URL del regolamento",'
+                  '"phases":[{"kind":"KNOCKOUT","name":"FINAL","window":{"first":"MM-DD","last":"MM-DD"},'
+                  '"match":{"legs":2,"extra_time":false,"penalties":true,"away_goals":0}}]}']
+    pool_sizes = (saved.get('scope') or {}).get('pool')
+    if pool_sizes and saved.get('leagueTemplate') and (saved.get('scope') or {}).get('coppe'):
+        lines += ['# --- COPPE CHE PRENDONO CLUB DAL POOL: se una coppa ogni anno ammette club estratti dal pool',
+                  '# (regolamento), nella sua RICETTA coppa scrivi "pool_draw": {"league": "%s", "count": N, "join_phase": 0}'
+                  % saved['leagueTemplate'].get('name', 'NOME DEL CAMPIONATO'),
+                  '# con N = posti estratti ogni edizione; i club estraibili sono il pool piu quelli della divisione piu bassa.',
+                  '# Coppe del perimetro: ' + '; '.join((saved.get('scope') or {}).get('coppe') or [])]
     if saved.get('leagueTemplate'):
         facts = dossier_dates(root, country)
         if facts:
@@ -517,6 +550,43 @@ def pick_pyramid(root, country, folder=None):
             structure['scope'] = scope
             adopt._write(path, structure)
     return bool(scope), problems
+
+
+FINALS = 'FINALI '
+
+
+def pick_finals(root, country, folder=None):
+    """FINALI lines of the answer files: the finals a league with several groups decides its title with, written in the
+    state's definition (`finals`) under their name; the division's recipe then names them in "then". A line is
+    {"name", "qualify", "phases": [CE phases], "source", optional "promote"/"relegate"}; the rule names of the phases
+    must exist in the CE. -> (taken, problems)"""
+    import adopt
+    import recipes
+    folder = Path(folder or downloads_folder())
+    found, problems = {}, []
+    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+        for line in source.read_text(encoding='utf-8-sig').splitlines():
+            if not line.strip().startswith(FINALS):
+                continue
+            try:
+                value = json.loads(line.strip()[len(FINALS):])
+                name, phases = value['name'], value['phases']
+                if not isinstance(name, str) or not name or not isinstance(phases, list) or not phases:
+                    raise ValueError('servono "name" e "phases"')
+                bad = recipes.unknown_keys(phases, Path(root))
+                if bad:
+                    raise ValueError('regole non presenti nel CE: ' + ', '.join(bad))
+                found[name] = {k: v for k, v in value.items() if k != 'name'}
+            except (ValueError, KeyError, TypeError) as exc:
+                problems.append('%s: fasi finali non leggibili: %s' % (source.name, exc))
+    if found:
+        path = adopt.structure_path(country, Path(root))
+        structure = adopt._load(path)
+        finals = dict(structure.get('finals') or {}, **found)
+        if finals != structure.get('finals'):
+            structure['finals'] = finals
+            adopt._write(path, structure)
+    return len(found), problems
 
 
 def pick_recipes(root, country, folder=None):
@@ -1234,6 +1304,7 @@ def insert_state(country, years=3, game=True):
     log, output = [], []
     pick_pyramid(ROOT, country)               # a pyramid handed over in the answer file is proposed first
     scope = ask_scope(ROOT, country)          # asked before anything is written
+    pick_finals(ROOT, country)                # finals written in the answer file, before the recipes that name them
     pick_recipes(ROOT, country)               # the recipes of the answer file say which clubs are needed
     pick_honours(ROOT, country)               # past winners of the answer file are kept for later
     decide_conflicts(ROOT, country)           # what the answers change in held values: the user decides
@@ -1245,6 +1316,8 @@ def insert_state(country, years=3, game=True):
     def files():
         copied = ins.fetch_downloaded_exports(ROOT)
         accepted, rejected = pick_answers(ROOT, country)
+        _taken, wrong_finals = pick_finals(ROOT, country)
+        rejected += wrong_finals
         described, wrong = pick_recipes(ROOT, country)
         rejected += wrong
         skipped = []

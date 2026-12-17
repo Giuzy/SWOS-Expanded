@@ -325,8 +325,20 @@ def apply_structure(work, country, notes, root=ROOT):
                 notes.append('NOMI ABBINATI DA SOLI (%d): %s' % (len(same), ', '.join('%s = %s' % kv for kv in sorted(same.items()))))
                 s, unknown = resolve_all(dict(expanded.get('clubAliases') or {}, **same))
         if unknown:
-            notes.append('BLOCCATO struttura %s: %d nomi di club sconosciuti (aggiungerli a clubAliases): %s'
-                         % (country, len(unknown), ', '.join(sorted(unknown))))
+            new_clubs = set()          # clubs that the approval lists as new: they exist from the next step on
+            try:
+                sys.path.insert(0, str(root / 'tools/competition_research'))
+                import country_operational
+                new_clubs = set((country_operational.approval(root, country, '2627') or {}).get('testClubs') or [])
+            except (ImportError, OSError, ValueError, KeyError):
+                pass
+            if unknown <= new_clubs:
+                notes.append('STRUTTURA %s RIMANDATA, non e un errore: %d club nuovi ancora da creare, la struttura si applica '
+                             'nel passo "Competizioni dalle definizioni" (es. %s)'
+                             % (country, len(unknown), ', '.join(sorted(unknown)[:4])))
+            else:
+                notes.append('BLOCCATO struttura %s: %d nomi di club sconosciuti (aggiungerli a clubAliases): %s'
+                             % (country, len(unknown), ', '.join(sorted(unknown))))
             return 0
         problems = recipes.check(s['parts'].get('ce_competitions.json') or [], set(country_clubs(squads, number).values()),
                                  number)

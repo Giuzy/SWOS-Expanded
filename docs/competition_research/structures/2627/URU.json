@@ -365,8 +365,83 @@
           "@CLUB"
         ],
         "up": 2,
-        "down": 2
+        "down": 2,
+        "pool": {
+          "clubs": [
+            "Ferro Carril",
+            "Gladiador",
+            "Wanderers (Durazno)",
+            "Porongos",
+            "Barracas",
+            "Libertad",
+            "CA San Carlos",
+            "Río Negro",
+            "Arsenal",
+            "Atenas (Tala)",
+            "Huracán (Treinta y Tres)",
+            "Bella Vista",
+            "Lavalleja",
+            "Universitario",
+            "Laureles",
+            "Estudiantes",
+            "Ituzaingó",
+            "Campana",
+            "Vida Nueva San Bautista",
+            "Polancos"
+          ]
+        }
       }
     ]
+  },
+  "poolDraw": {
+    "seed": 194863555316951,
+    "clubs": [
+      "Ferro Carril",
+      "Gladiador",
+      "Wanderers (Durazno)",
+      "Porongos",
+      "Barracas",
+      "Libertad",
+      "CA San Carlos",
+      "Río Negro",
+      "Arsenal",
+      "Atenas (Tala)",
+      "Huracán (Treinta y Tres)",
+      "Bella Vista",
+      "Lavalleja",
+      "Universitario",
+      "Laureles",
+      "Estudiantes",
+      "Ituzaingó",
+      "Campana",
+      "Vida Nueva San Bautista",
+      "Polancos"
+    ],
+    "mandatory": [
+      "Ferro Carril",
+      "Gladiador",
+      "Wanderers (Durazno)",
+      "Porongos",
+      "Barracas",
+      "Libertad",
+      "CA San Carlos",
+      "Río Negro"
+    ],
+    "drawn": [
+      "Arsenal",
+      "Atenas (Tala)",
+      "Huracán (Treinta y Tres)",
+      "Bella Vista",
+      "Lavalleja",
+      "Universitario",
+      "Laureles",
+      "Estudiantes",
+      "Ituzaingó",
+      "Campana",
+      "Vida Nueva San Bautista",
+      "Polancos"
+    ],
+    "candidates": 32,
+    "date": "2026-12-17"
   }
 }

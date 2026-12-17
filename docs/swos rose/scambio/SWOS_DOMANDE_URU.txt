@@ -4,7 +4,8 @@ SWOS_GAP_ANSWERS_V1	2627	URU
 # "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.
 # Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella del progetto docs/swos rose/scambio.
 # --- PIRAMIDE approvata (facoltativo): una riga sola, senza # davanti.
-# PIRAMIDE {"campionati":["Liga1","Liga2"],"coppe":["Copa"],"supercoppe":[],"pool":16}
+# PIRAMIDE {"campionati":["Liga1","Liga2"],"coppe":["Copa"],"supercoppe":[],"pool":16,"movements":[[0,2],[2,0]]}
+# movements (facoltativo): [su, giu] per ogni campionato dall alto, quello che ha deciso l utente; entra nella ricetta del campionato.
 # --- ALBO D ORO (facoltativo): una riga per competizione, senza # davanti, anni dal piu recente.
 # ALBO {"competition":"Liga1","records":[{"year":2025,"winner":"Club","runnerUp":"Club"}],"sources":[{"url":"..."}]}
 # --- COMPETIZIONI (facoltativo): una riga RICETTA per competizione, senza # davanti. Nomi dei club con @.
@@ -29,7 +30,7 @@ ALBO {"competition": "Supercopa Uruguaya", "records": [{"year": 2026, "winner": 
 # Completa la riga RICETTA qui sotto, senza # davanti, e togli "name" da ogni divisione: una divisione
 # senza risultati (non ancora iniziata) vuole "first" e "last" (MM-DD), "days" e "clubs" (@NOME CLUB);
 # se ha piu gironi scrivi in "then" il nome delle fasi finali, o toglilo se si decidono altrove.
-# RICETTA {"template": "league", "name": "PRIMERA DIVISIÓN", "replace": true, "divisions": [{"results": "ACutoffLedger20261209.apertura", "first": "02-06", "last": "11-30", "days": "SUN", "up": 0, "down": 3, "name": "Primera División"}, {"results": "BCutoffLedgerAndCerroResolution20261209.B.regular", "first": "05-08", "last": "11-30", "days": "SUN", "up": 3, "down": 2, "name": "Segunda División"}, {"results": "CCutoffLedger20261209.games", "first": "05-02", "last": "11-30", "days": "SUN", "up": 2, "down": 2, "name": "Primera Divisional C", "then": "NOME FINALI"}, {"name": "Divisional D", "results": "TOGLI se non ha risultati", "first": "MM-DD", "last": "MM-DD", "days": "SUN", "clubs": ["@CLUB"], "up": 2, "down": 2}]}
+# RICETTA {"template": "league", "name": "PRIMERA DIVISIÓN", "replace": true, "divisions": [{"results": "ACutoffLedger20261209.apertura", "first": "02-06", "last": "11-30", "days": "SUN", "up": 0, "down": 3, "name": "Primera División"}, {"results": "BCutoffLedgerAndCerroResolution20261209.B.regular", "first": "05-08", "last": "11-30", "days": "SUN", "up": 3, "down": 2, "name": "Segunda División"}, {"results": "CCutoffLedger20261209.games", "first": "05-02", "last": "11-30", "days": "SUN", "up": 2, "down": 2, "name": "Primera Divisional C", "then": "NOME FINALI"}, {"name": "Divisional D", "results": "TOGLI se non ha risultati", "first": "MM-DD", "last": "MM-DD", "days": "SUN", "clubs": ["@CLUB"], "up": 2, "down": 2, "pool": {"clubs": ["Ferro Carril", "Gladiador", "Wanderers (Durazno)", "Porongos", "Barracas", "Libertad", "CA San Carlos", "Río Negro", "Arsenal", "Atenas (Tala)", "Huracán (Treinta y Tres)", "Bella Vista", "Lavalleja", "Universitario", "Laureles", "Estudiantes", "Ituzaingó", "Campana", "Vida Nueva San Bautista", "Polancos"]}}]}
 # Date trovate nel dossier (calendari): usale per "first" e "last" delle divisioni:
 #   calendarAndPoolAudit20261209.calendar.A.clausuraAnchors: 2026-08-08 .. 2026-11-19 (15 date)
 #   calendarAndPoolAudit20261209.calendar.A.intermedio.pendingR2: 2026-07-05

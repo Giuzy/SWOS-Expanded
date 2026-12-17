@@ -347,6 +347,47 @@ def mark_matrix_inserted(root, country, apply=True):
         return process()
 
 
+def cup_entry_issues(built):
+    """For every cup of the expanded recipes: the participants of the later editions (what its entrant sources give)
+    against the participants of the first edition. A cup whose later editions would not have the same number of clubs
+    cannot be formed: the answer file is asked for the entrant sources. -> [text]"""
+    import recipes
+    parts = built.get('parts') or {}
+    size = {}
+    for row in parts.get('leagues.json') or []:
+        comp, number = row['comp']['comp_id'], row['comp']['team_number']
+        for level, d in enumerate(row.get('divisions') or []):
+            ident = recipes.league_id(number, comp, level)
+            size[ident] = d['teams']
+            if not level:
+                size[(ident & ~0xFF) + 2] = d['teams']        # the second half of a paired league: same clubs
+    issues = []
+    for row in parts.get('ce_competitions.json') or []:
+        if row.get('type') not in (1, 2) or not row.get('first_edition') or 'phases' not in row:
+            continue
+        first = len((row['first_edition'] or {}).get('entrants') or [])
+        sources = row.get('next_entrants') or []
+        if not first or not sources:
+            continue
+        total, known = 0, True
+        for x in sources:
+            kind = x.get('source')
+            if kind == 'LISTED':
+                total += x.get('count') or len(x.get('clubs') or [])
+            elif kind == 'LEAGUE_MEMBERS':
+                n = x.get('expected_count') or size.get(x.get('competition'))
+                known = known and bool(n)
+                total += n or 0
+            elif kind in ('INTERIM_RANK', 'LEAGUE_RANK') and x.get('from') and x.get('to'):
+                total += x['to'] - x['from'] + 1
+            else:
+                known = False
+        if known and total != first:
+            issues.append('%s: la prima edizione ha %d partecipanti, le fonti d ingresso delle edizioni successive ne danno %d'
+                          % (row.get('name'), first, total))
+    return issues
+
+
 def kept_recipes(path):
     """RICETTA lines (not leagues) already written in the previous questions file: they would be lost when it is rewritten."""
     if not Path(path).is_file():
@@ -434,6 +475,14 @@ def write_questions(root, country, rows, folder=None, names=None):
                   '# se ha piu gironi scrivi in "then" il nome delle fasi finali, o toglilo se si decidono altrove.',
                   ] + previous_league_recipe(path, saved)
     lines += side_tournament_lines(adopt.country_dossier(root, country), saved)
+    if saved.get('cupChecks'):
+        lines += ['# --- COPPE: CONTROLLO DEI PARTECIPANTI (la ricetta della coppa va completata)'] + ['# ! ' + x for x in saved['cupChecks']] + [
+            '# Per le edizioni successive alla prima scrivi nella RICETTA coppa da dove entra ogni club, secondo il regolamento:',
+            '#   "entry_leagues": [{"league":"NOME CAMPIONATO","division":0,"members":true},',
+            '#                     {"league":"NOME CAMPIONATO","division":1,"interim_rank":[1,8]}]   (divisione con "rank_after_round": N',
+            '#                     o "end_of_season": true nella voce), e "pool_draw": {"league":"NOME CAMPIONATO","count":N} per i posti dal pool;',
+            '# per altre regole scrivi "entry" con le fonti del CE (LEAGUE_RANK con "not_members_of" e "skip_qualified", LISTED con',
+            '# "draw_sample", ...). Il totale deve tornare con la prima edizione.']
     wanted_finals = [m[len('fasi finali di '):].split(' (')[0] for m in saved.get('leagueMissing') or []
                      if m.startswith('fasi finali di ')]
     if wanted_finals:
@@ -806,13 +855,18 @@ def pick_recipes(root, country, folder=None):
         source = Path(root) / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
         own = adopt.competitions_dir(Path(root)) / 'leagues.json'
         rows = adopt._load(own).get('leagues', []) if own.is_file() else []
-        recipes.expand(dict(structure, recipes=merged),
+        built = recipes.expand(dict(structure, recipes=merged),
                        existing=next((r for r in rows if r['comp']['team_number'] == structure.get('number')), None),
                        dossier=adopt.country_dossier(root, country))
     except (ValueError, KeyError, TypeError) as exc:
         return 0, problems + ['ricetta non valida: %s' % exc]
-    if merged != structure.get('recipes'):
+    issues = cup_entry_issues(built)
+    if merged != structure.get('recipes') or issues != structure.get('cupChecks', []):
         structure['recipes'] = merged
+        if issues:
+            structure['cupChecks'] = issues
+        else:
+            structure.pop('cupChecks', None)
         adopt._write(path, structure)
     return len(found), problems
 

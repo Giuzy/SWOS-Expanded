@@ -1565,6 +1565,12 @@ def fasi(recipe, country, year, dossier=None):
         raise ValueError('%s: nessuna fase' % recipe['name'])
     d['phases'] = phases
     ents = recipe.get('entrants') or []
+    if recipe.get('from_sources'):      # the first edition waits for the rankings it depends on (positional entrants)
+        if ents or not recipe.get('entry'):
+            raise ValueError('%s: from_sources vuole "entry" e nessun partecipante scritto' % recipe['name'])
+        d['first_edition'] = {'year': recipe.get('first_year', year), 'from_sources': True}
+        d['next_entrants'] = recipe['entry']
+        return d
     if not ents:
         raise ValueError('%s: nessun partecipante della prima edizione' % recipe['name'])
     d['first_edition'] = {'year': recipe.get('first_year', year),
@@ -1721,6 +1727,21 @@ def expand(structure, year=2026, existing=None, dossier=None):
                               annual=top(recipe.get('annual')))
             row = (TEMPLATES[kind](recipe, structure['number'], year, dossier) if kind in ('coppa', 'fasi') else
                    TEMPLATES[kind](recipe, structure['number'], year))
+            if kind == 'fasi':          # entrant sources: leagues by the name of their recipe ("league", "division")
+                for x in row['next_entrants']:
+                    if x.get('league'):
+                        if x['league'] not in leagues_done:
+                            raise ValueError('%s: entry cita il campionato %r che non e tra le ricette'
+                                             % (recipe['name'], x['league']))
+                        comp, divisions, halves = leagues_done[x.pop('league')]
+                        level = x.pop('division', 0)
+                        ident = league_id(structure['number'], comp, level)
+                        if halves and not level and x.get('source') == 'ANNUAL_AFTER_MID':
+                            ident = (ident & ~0xFF) + 2            # the league with annual_mid is the second half
+                        x['competition'] = ident
+                    if x.get('not_members_of_leagues'):
+                        x['not_members_of'] = [league_id(structure['number'], leagues_done[n][0], lv)
+                                               for n, lv in x.pop('not_members_of_leagues')]
             if kind == 'fasi':          # host rule by league: leagues written by the name of their recipe
                 for phase in row['phases']:
                     rule = phase.get('host_rule') or {}

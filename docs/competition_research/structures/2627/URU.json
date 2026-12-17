@@ -81,7 +81,7 @@
     "supercoppe": [
       "Supercopa Uruguaya"
     ],
-    "pool": 16
+    "pool": 20
   },
   "cupMissing": {
     "Copa AUF Uruguay": "partite dei gironi di Copa AUF Uruguay: scrivi la riga RICETTA coppa",
@@ -301,9 +301,7 @@
     }
   },
   "leagueMissing": [
-    "risultati di Primera División",
-    "risultati di Segunda División",
-    "risultati di Primera Divisional C",
+    "fasi finali di Primera Divisional C (ha piu gironi)",
     "risultati di Divisional D"
   ],
   "leagueTemplate": {
@@ -312,38 +310,30 @@
     "replace": true,
     "divisions": [
       {
-        "name": "Primera División",
-        "results": "SCEGLI UNO: BCutoffLedgerAndCerroResolution20261209.B.regular (14 club) | ACutoffLedger20261209.apertura (16 club) | CCutoffLedger20261209.games (29 club)",
-        "first": "MM-DD",
-        "last": "MM-DD",
+        "results": "ACutoffLedger20261209.apertura",
+        "first": "02-06",
+        "last": "11-30",
         "days": "SUN",
-        "clubs": [
-          "@CLUB"
-        ]
+        "name": "Primera División"
       },
       {
-        "name": "Segunda División",
-        "results": "SCEGLI UNO: BCutoffLedgerAndCerroResolution20261209.B.regular (14 club) | ACutoffLedger20261209.apertura (16 club) | CCutoffLedger20261209.games (29 club)",
-        "first": "MM-DD",
-        "last": "MM-DD",
+        "results": "BCutoffLedgerAndCerroResolution20261209.B.regular",
+        "first": "05-08",
+        "last": "11-30",
         "days": "SUN",
-        "clubs": [
-          "@CLUB"
-        ]
+        "name": "Segunda División"
       },
       {
+        "results": "CCutoffLedger20261209.games",
+        "first": "05-02",
+        "last": "11-30",
+        "days": "SUN",
         "name": "Primera Divisional C",
-        "results": "SCEGLI UNO: BCutoffLedgerAndCerroResolution20261209.B.regular (14 club) | ACutoffLedger20261209.apertura (16 club) | CCutoffLedger20261209.games (29 club)",
-        "first": "MM-DD",
-        "last": "MM-DD",
-        "days": "SUN",
-        "clubs": [
-          "@CLUB"
-        ]
+        "then": "NOME FINALI"
       },
       {
         "name": "Divisional D",
-        "results": "SCEGLI UNO: BCutoffLedgerAndCerroResolution20261209.B.regular (14 club) | ACutoffLedger20261209.apertura (16 club) | CCutoffLedger20261209.games (29 club)",
+        "results": "TOGLI se non ha risultati",
         "first": "MM-DD",
         "last": "MM-DD",
         "days": "SUN",

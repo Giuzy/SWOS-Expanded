@@ -141,7 +141,7 @@
       ],
       "sources": [
         {
-          "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisi%C3%B3n_2026"
+          "url": ""
         }
       ]
     },
@@ -176,7 +176,7 @@
       ],
       "sources": [
         {
-          "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2026"
+          "url": ""
         }
       ]
     },
@@ -211,7 +211,7 @@
       ],
       "sources": [
         {
-          "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisional_C_2026"
+          "url": ""
         }
       ]
     },
@@ -281,7 +281,7 @@
       ],
       "sources": [
         {
-          "url": "https://auf.org.uy/copa-auf-uruguay-2026/"
+          "url": ""
         }
       ]
     },
@@ -316,7 +316,7 @@
       ],
       "sources": [
         {
-          "url": "https://es.wikipedia.org/wiki/Supercopa_Uruguaya_2026"
+          "url": ""
         }
       ]
     }
@@ -442,5 +442,475 @@
     ],
     "candidates": 32,
     "date": "2026-12-17"
+  },
+  "finals": {
+    "Fasi finali Primera Divisional C": {
+      "qualify": 2,
+      "source": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisional_C_2026",
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "name": "SEMIFINALS",
+          "window": {
+            "first": "07-04",
+            "last": "07-12"
+          },
+          "match": {
+            "legs": 1,
+            "extra_time": false,
+            "penalties": true,
+            "away_goals": 0
+          }
+        },
+        {
+          "kind": "KNOCKOUT",
+          "name": "FINAL",
+          "window": {
+            "first": "07-18",
+            "last": "07-19"
+          },
+          "match": {
+            "legs": 1,
+            "extra_time": false,
+            "penalties": true,
+            "away_goals": 0
+          }
+        },
+        {
+          "kind": "GROUP_TABLE",
+          "name": "TORNEO FINAL",
+          "window": {
+            "first": "07-25",
+            "last": "11-25"
+          },
+          "match": {
+            "legs": 1,
+            "extra_time": false,
+            "penalties": false,
+            "away_goals": 0
+          }
+        },
+        {
+          "kind": "KNOCKOUT",
+          "name": "PLAYOFF ASCENSO",
+          "window": {
+            "first": "12-06",
+            "last": "12-13"
+          },
+          "match": {
+            "legs": 2,
+            "extra_time": false,
+            "penalties": true,
+            "away_goals": 0
+          }
+        }
+      ]
+    },
+    "Definicion del Campeonato": {
+      "qualify": 1,
+      "source": "Regolamento Campeonato Uruguayo (utente 17/12/2026): semifinale tra vincitori di Apertura e Clausura, finale con la prima della Tabla Anual; date PROVVISORIE (finale 3 e 6 dicembre da dossier, semifinale da confermare)",
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "name": "SEMIFINAL",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "skip_same_club": true,
+          "ties": [
+            {
+              "home": {
+                "half": 1
+              },
+              "away": {
+                "half": 2
+              }
+            }
+          ],
+          "match": {
+            "legs": 1,
+            "needs_winner": 1,
+            "extra_time": 0,
+            "penalties": 1,
+            "away_goals": 0
+          },
+          "window": {
+            "first": "11-29",
+            "last": "12-02",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 0
+          }
+        },
+        {
+          "kind": "KNOCKOUT",
+          "name": "FINAL",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "skip_same_club": true,
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  1,
+                  1
+                ]
+              },
+              "away": {
+                "annual": 1
+              }
+            }
+          ],
+          "match": {
+            "legs": 2,
+            "needs_winner": 1,
+            "extra_time": 0,
+            "penalties": 1,
+            "away_goals": 0
+          },
+          "window": {
+            "first": "12-03",
+            "last": "12-06",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 0
+          },
+          "title": true
+        }
+      ]
+    }
+  },
+  "recipes": [
+    {
+      "template": "league",
+      "name": "PRIMERA DIVISIÓN",
+      "replace": true,
+      "divisions": [
+        {
+          "first": "02-06",
+          "last": "12-06",
+          "days": "SUN",
+          "up": 0,
+          "down": 3,
+          "clubs": [
+            "@PEÑAROL",
+            "@LIVERPOOL",
+            "@NACIONAL",
+            "@RACING",
+            "@DEPORTIVO MALDONADO",
+            "@MONTEVIDEO CITY TORQUE",
+            "@MONTEVIDEO WANDERERS",
+            "@ALBION",
+            "@CENTRAL ESPAÑOL",
+            "@DEFENSOR SPORTING",
+            "@CERRO",
+            "@JUVENTUD",
+            "@BOSTON RIVER",
+            "@CERRO LARGO",
+            "@DANUBIO",
+            "@PROGRESO"
+          ],
+          "apertura_clausura": {
+            "apertura": [
+              "02-06",
+              "05-11"
+            ],
+            "clausura": [
+              "08-08",
+              "11-23"
+            ],
+            "results": "ACutoffLedger20261209.apertura"
+          },
+          "modules": {
+            "annual_table": true,
+            "annual_average_years": 2
+          },
+          "teams": 16
+        },
+        {
+          "results": "BCutoffLedgerAndCerroResolution20261209.B.regular",
+          "first": "05-08",
+          "last": "12-05",
+          "days": "SUN",
+          "up": 3,
+          "down": 2,
+          "clubs": [
+            "@PLAZA COLONIA",
+            "@RENTISTAS",
+            "@COLÓN",
+            "@ATENAS",
+            "@ORIENTAL",
+            "@HURACÁN",
+            "@LA LUZ",
+            "@CERRITO",
+            "@FÉNIX",
+            "@PAYSANDÚ",
+            "@RIVER PLATE",
+            "@MIRAMAR MISIONES",
+            "@URUGUAY MONTEVIDEO",
+            "@TACUAREMBÓ"
+          ],
+          "modules": {
+            "annual_table": true,
+            "annual_average_years": 2,
+            "pyramid_exchange": {
+              "up": 3,
+              "playoff_teams": 4
+            }
+          },
+          "teams": 14
+        },
+        {
+          "results": "CCutoffLedger20261209.games",
+          "first": "05-02",
+          "last": "12-13",
+          "days": "SUN",
+          "up": 2,
+          "down": 2,
+          "then": "Fasi finali Primera Divisional C",
+          "clubs": [
+            "@BELLA VISTA",
+            "@BELLA ITALIA",
+            "@DEPORTIVO COLONIA",
+            "@SALTO",
+            "@DEPORTIVO LSM",
+            "@ARTIGAS",
+            "@DURAZNO",
+            "@LITO",
+            "@SALUS",
+            "@DEPORTIVO ITALIANO",
+            "@MAR DE FONDO",
+            "@TERREMOTO",
+            "@HURACÁN BUCEO",
+            "@SUD AMÉRICA",
+            "@DEUTSCHER",
+            "@PLATENSE",
+            "@RAMPLA JUNIORS",
+            "@LOS HALCONES",
+            "@ROCHA",
+            "@PARQUE DEL PLATA",
+            "@LOS GORRIONES",
+            "@BASÁÑEZ",
+            "@FRONTERA RIVERA",
+            "@VILLA ESPAÑOLA",
+            "@VILLA TERESA",
+            "@POTENCIA",
+            "@ALTO PERÚ",
+            "@CANADIAN",
+            "@COOPER"
+          ],
+          "modules": {
+            "split": {
+              "qualify": 18
+            },
+            "title": true
+          },
+          "teams": 29
+        },
+        {
+          "first": "08-27",
+          "last": "12-20",
+          "days": "SUN",
+          "clubs": [
+            "@KEGUAY",
+            "@RINCÓN",
+            "@PASO DE LA ARENA",
+            "@REAL MONTEVIDEO",
+            "@DILIO SPORT",
+            "@MELILLA",
+            "@ESTUDIANTES DEL PLATA",
+            "@LIFFA",
+            "@ACADEMIA",
+            "@NUEVO CASABÓ",
+            "@BOCA JUNIORS",
+            "@DEPORTIVO CEM"
+          ],
+          "up": 2,
+          "down": 2,
+          "pool": {
+            "clubs": [
+              "Ferro Carril",
+              "Gladiador",
+              "Wanderers (Durazno)",
+              "Porongos",
+              "Barracas",
+              "Libertad",
+              "CA San Carlos",
+              "Río Negro",
+              "Arsenal",
+              "Atenas (Tala)",
+              "Huracán (Treinta y Tres)",
+              "Bella Vista",
+              "Lavalleja",
+              "Universitario",
+              "Laureles",
+              "Estudiantes",
+              "Ituzaingó",
+              "Campana",
+              "Vida Nueva San Bautista",
+              "Polancos"
+            ]
+          },
+          "modules": {
+            "finals": {
+              "teams": 8
+            }
+          },
+          "teams": 12
+        }
+      ],
+      "apertura_clausura": {
+        "intermedio": {
+          "dates": [
+            "05-15",
+            "08-05"
+          ],
+          "results": "ACutoffLedger20261209.intermedio"
+        },
+        "then": "Definicion del Campeonato",
+        "annual": true,
+        "apertura": [
+          "02-06",
+          "05-11"
+        ],
+        "clausura": [
+          "08-08",
+          "11-23"
+        ],
+        "results": "ACutoffLedger20261209.apertura",
+        "names": {}
+      }
+    },
+    {
+      "template": "coppa",
+      "name": "Copa AUF Uruguay",
+      "clubs": [
+        "@NACIONAL",
+        "@JUVENTUD",
+        "@MONTEVIDEO CITY TORQUE",
+        "@DANUBIO",
+        "@BOSTON RIVER",
+        "@DEPORTIVO MALDONADO",
+        "@LITO",
+        "@LIVERPOOL",
+        "@SAN CARLOS",
+        "@LIBERTAD",
+        "@PORONGOS",
+        "@FERRO CARRIL",
+        "@MONTEVIDEO WANDERERS",
+        "@WANDERERS DURAZNO",
+        "@GLADIADOR",
+        "@NACIONAL FLORIDA",
+        "@PEÑAROL",
+        "@CERRITO",
+        "@PLAZA COLONIA",
+        "@RIVER PLATE",
+        "@ALBION",
+        "@CENTRAL ESPAÑOL",
+        "@RENTISTAS",
+        "@CERRO LARGO",
+        "@ATENAS",
+        "@DEFENSOR SPORTING",
+        "@CERRO",
+        "@RACING",
+        "@ORIENTAL",
+        "@PROGRESO",
+        "@FÉNIX",
+        "@COLÓN",
+        "@DEPORTIVO ITALIANO",
+        "@BELLA VISTA",
+        "@DURAZNO",
+        "@DEUTSCHER",
+        "@RAMPLA JUNIORS",
+        "@TERREMOTO",
+        "@DEPORTIVO COLONIA",
+        "@RINCÓN",
+        "@SPORTIVO BARRACAS",
+        "@REAL MONTEVIDEO",
+        "@RÍO NEGRO",
+        "@RACING DURAZNO"
+      ],
+      "groups": 6,
+      "qualify": 2,
+      "best_thirds": 4,
+      "legs": 1,
+      "season": [
+        "08-25",
+        "12-05"
+      ],
+      "every": 1,
+      "pool_draw": {
+        "league": "PRIMERA DIVISIÓN",
+        "join_phase": 0,
+        "count": 10
+      },
+      "modules": {
+        "neutral": true,
+        "extra_time": false,
+        "penalties": true
+      }
+    },
+    {
+      "template": "supercup",
+      "name": "SUPERCOPA URUGUAYA",
+      "cup": "PRIMERA DIVISIÓN:intermedio",
+      "champions": [
+        "PRIMERA DIVISIÓN"
+      ],
+      "annual": "PRIMERA DIVISIÓN",
+      "runner_up": true,
+      "first_year": 2027,
+      "season_offset": 1,
+      "window": {
+        "first": "01-20",
+        "last": "01-20",
+        "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+        "rest": 0
+      }
+    }
+  ],
+  "clubAliases": {
+    "Albion": "ALBION",
+    "Boston River": "BOSTON RIVER",
+    "Central Español": "CENTRAL ESPANOL",
+    "Cerro": "CERRO",
+    "Cerro Largo": "CERRO LARGO",
+    "Danubio": "DANUBIO",
+    "Juventud": "JUVENTUD",
+    "Liverpool": "LIVERPOOL FC",
+    "Maldonado": "MALDONADO",
+    "Nacional": "NACIONAL",
+    "Peñarol": "PENAROL",
+    "Progreso": "PROGRESO",
+    "Racing": "RACING CLUB",
+    "Wanderers": "WANDERERS",
+    "Defensor Sporting": "DEFENSOR",
+    "Montevideo City Torque": "MVD CITY TORQUE",
+    "Atenas": "ATENAS",
+    "Cerrito": "CERRITO",
+    "Fénix": "FENIX",
+    "Huracán FC": "HURACAN",
+    "Miramar Misiones": "MIRAMAR MISIONES",
+    "Oriental": "ORIENTAL",
+    "Paysandú": "PAYSANDU",
+    "Plaza Colonia": "PLAZA COLONIA",
+    "Rentistas": "RENTISTAS",
+    "River Plate": "RIVER PLATE",
+    "Tacuarembó": "TACUAREMBO",
+    "Colón": "COLON URUGUAY",
+    "Uruguay Montevideo": "URUGUAY FC",
+    "La Luz": "LUZ",
+    "PEÑAROL": "PENAROL",
+    "LIVERPOOL": "LIVERPOOL FC",
+    "RACING": "RACING CLUB",
+    "DEPORTIVO MALDONADO": "MALDONADO",
+    "MONTEVIDEO CITY TORQUE": "MVD CITY TORQUE",
+    "MONTEVIDEO WANDERERS": "WANDERERS",
+    "CENTRAL ESPAÑOL": "CENTRAL ESPANOL",
+    "DEFENSOR SPORTING": "DEFENSOR",
+    "COLÓN": "COLON URUGUAY",
+    "HURACÁN": "HURACAN",
+    "FÉNIX": "FENIX",
+    "PAYSANDÚ": "PAYSANDU",
+    "URUGUAY MONTEVIDEO": "URUGUAY FC",
+    "TACUAREMBÓ": "TACUAREMBO",
+    "LA LUZ": "LUZ"
   }
 }

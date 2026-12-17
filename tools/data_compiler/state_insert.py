@@ -1118,6 +1118,7 @@ def create_missing_clubs(root, country, read=None, write=print):
     created |= already
     # an alias to a game name that does not exist (left by a run that did not finish) is dropped: it is worked out again
     aliases = {k: v for k, v in aliases.items() if v in have or v in created}
+    all_wanted = set(wanted_names)       # a club registered by an earlier run that the recipes still name stays registered
     wanted_names = [n for n in wanted_names if n not in created and aliases.get(n) not in created]
     matched = top_division_matches(root, s, source)
     def save_approval(missing):
@@ -1128,7 +1129,8 @@ def create_missing_clubs(root, country, read=None, write=print):
         approval = json.loads(json.dumps(current)) if current else {
             'schema': 'SWOS_USER_APPROVALS_1', 'world': '2627', 'country': country, 'competitions': {},
             'approvedBy': 'utente 15/12/2026: club reali con rosa TEST; elenco confermato nell importatore'}
-        approval['testClubs'] = [n for n in (approval.get('testClubs') or []) if n in already or n in have or n in missing]
+        approval['testClubs'] = [n for n in (approval.get('testClubs') or [])
+                                 if n in already or n in have or n in missing or n in all_wanted]
         approval['testClubs'] += [n for n in sorted(already) + missing if n not in approval['testClubs']]
         # a club of another country with the same name is a different club: declared, or it would be skipped
         elsewhere = {t['team']['team_name'] for f in (root / 'data_json/worlds/2627/teams').glob('*.json')

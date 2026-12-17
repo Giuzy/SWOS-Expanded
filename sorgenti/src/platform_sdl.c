@@ -3839,7 +3839,7 @@ void Platform_SetFrameHook(void (*hook)(void))
  * Escape, Up, Down, Left, Right, Space ...). For driving a menu with nobody at the
  * keyboard: pair it with SWOS_PRESENT_CAPTURE to see what the keys did. Frame counts
  * depend on load times, so leave generous gaps. */
-enum { kKeyScriptMax = 128 };
+enum { kKeyScriptMax = 512 };
 static struct { uint32_t frame; SDL_Keycode key; } s_key_script[kKeyScriptMax];
 static int      s_key_script_len = -1;      /* -1 = not read yet */
 static uint32_t s_key_script_frame;

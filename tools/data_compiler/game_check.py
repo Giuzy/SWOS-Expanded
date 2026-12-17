@@ -227,6 +227,27 @@ def weeks_until_offer(log, steps, probe_weeks=12):
     return None
 
 
+MAX_KEYS = 126                 # the game reads at most 128 keys per run (kKeyScriptMax); a build with a larger list can take more
+
+
+def with_shots(script, gap=900):
+    """One screenshot (key F9) a little after each Return that opens a screen, so every menu the run passes has its own
+    picture: swos_debugNNN.png in the game folder. Added only while the whole script stays under MAX_KEYS."""
+    items = [(int(t), key) for t, key in (x.split(':') for x in script.split())]
+    free = MAX_KEYS - len(items)
+    out = list(items)
+    for i, (t, key) in enumerate(items):
+        if key != 'Return' or free <= 0:
+            continue
+        nxt = items[i + 1][0] if i + 1 < len(items) else t + gap + 300
+        when = min(t + gap, nxt - 150)
+        if when > t + 200:
+            out.append((when, 'F9'))
+            free -= 1
+    out.sort(key=lambda x: x[0])
+    return ' '.join('%d:%s' % i for i in out)
+
+
 KEEP_SHOTS = 10                # screenshots kept for each scenario: first, last and evenly spaced ones; a run replaces the last one
 
 
@@ -297,22 +318,25 @@ def check(code):
             for i, shot in enumerate(sorted(d.glob('swos_present*.*'))):
                 shutil.copy2(shot, out / ('%s_%02d%s' % (prefix, i, shot.suffix)))
                 shot.unlink()
+            for i, shot in enumerate(sorted(d.glob('swos_debug*.png'))):     # one per menu passed (key F9)
+                shutil.copy2(shot, out / ('%sm_%02d%s' % (prefix, i, shot.suffix)))
+                shot.unlink()
 
         def career():
             # new career, save, close, open again and continue; then the squad and the three menus, each on its own copy
             # of the saved career, side by side
             print('Nuova carriera in %s...' % country, flush=True)
-            _, first = run(folder, country, PLAY, 110, 17000, 3000, grace=8,
+            _, first = run(folder, country, with_shots(PLAY), 110, 17000, 3000, grace=8,
                            until=['boot-diag', '[region-map] READY', 'at first-contract', ('[autosave] saved', 2),
                                   '[viewer-audit] when=first-contract', '[offers-audit] country=%d ' % n])
             grab(folder, '1')
             (out / 'avvio.log').write_text(first, encoding='utf-8', errors='replace')
             print('Riapro il gioco e continuo la carriera...', flush=True)
-            _, second = run(folder, country, AGAIN, 60, 4000, 2500, until='[autosave] restored career', grace=3)
+            _, second = run(folder, country, with_shots(AGAIN), 60, 4000, 2500, until='[autosave] restored career', grace=3)
             grab(folder, '2')
             (out / 'continua.log').write_text(second, encoding='utf-8', errors='replace')
-            jobs = [('rosa', SQUAD, 40, 5000, 2500, '3')] + [
-                (label, keys, 30, 8000, 3000, str(4 + i)) for i, (label, keys) in enumerate(MENUS)]
+            jobs = [('rosa', with_shots(SQUAD), 40, 5000, 2500, '3')] + [
+                (label, with_shots(keys), 30, 8000, 3000, str(4 + i)) for i, (label, keys) in enumerate(MENUS)]
             texts = {}
 
             def one(job):
@@ -332,7 +356,7 @@ def check(code):
         def offers():
             print('Aspetto un\'offerta di lavoro...', flush=True)
             d = tree('offerte')
-            offered = run(d, country, OFFERS, 60, 33000, 2000, until='OFFER_READY', grace=2)[1]
+            offered = run(d, country, with_shots(OFFERS), 60, 33000, 2000, until='OFFER_READY', grace=2)[1]
             grab(d, '8')
             (out / 'offerte.log').write_text(offered, encoding='utf-8', errors='replace')
             res['offered'] = offered
@@ -352,7 +376,7 @@ def check(code):
 
             def played():
                 d = tree('partita')
-                res['run'] = run(d, country, fit_forwards(MATCH, steps), 110 + extra, 36000, 3000,
+                res['run'] = run(d, country, with_shots(fit_forwards(MATCH, steps)), 110 + extra, 36000, 3000,
                                  until='at universal-fixture-complete', grace=4)
                 grab(d, '7')
 
@@ -364,7 +388,7 @@ def check(code):
                 weeks = weeks_until_offer(found, steps)
                 res['weeks'] = weeks
                 d = tree('esonero')
-                res['sack'] = run(d, country, sack_script(steps, weeks or 7), 185 + extra + 4 * (weeks or 7), 60000, 5000,
+                res['sack'] = run(d, country, with_shots(sack_script(steps, weeks or 7)), 185 + extra + 4 * (weeks or 7), 60000, 5000,
                                   until='at new-contract', grace=6)
                 grab(d, '9')
             threads = [threading.Thread(target=played), threading.Thread(target=sack)]

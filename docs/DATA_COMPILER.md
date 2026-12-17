@@ -1488,3 +1488,7 @@ Causa VERIFICATA nel sorgente: `world_data.c` aveva ancora per il Perù (65) una
 `game_check`: tiene al massimo 10 screenshot per scenario (primi due, ultimi due, quelli in mezzo a intervalli uguali); ogni esecuzione sostituisce la cartella `diagnostica/RISULTATI_DIAGNOSTICI/game_check_<CC>`. Ripuliti i due esistenti (462 file a 199).
 Calendario con pannello corto (Paraguay, club di Primera B Nacional con 5 righe): il pannello corto con sotto uno spazio vuoto e il comportamento v239 per meno di 14 righe; che quel club abbia solo 5 righe fino al 19/07 NON e verificato come corretto.
 
+## 17/12/2026 — Prova nel gioco: uno screenshot per ogni menu; limite dei tasti
+
+Richiesta utente: uno screenshot per ogni menu che la prova attraversa. `game_check.with_shots` mette un tasto F9 (screenshot dell immagine finale, `swos_debugNNN.png` nella cartella del gioco) 900 fotogrammi dopo ogni Return che apre una schermata, solo finche lo script resta sotto 126 tasti; `grab` le copia in `diagnostica/RISULTATI_DIAGNOSTICI/game_check_<CC>/<scenario>m_NN.png` (non toccate dal limite di 10 delle immagini a intervallo). Il gioco leggeva al massimo 128 tasti per esecuzione (`kKeyScriptMax` in `platform_sdl.c`, la grandezza della lista statica, nessuna regola di gioco); portato a 512 (richiede ricompilare; fino ad allora `MAX_KEYS` resta 126 nel test, che con 3-4 FORWARD arriva a 68-72 tasti per esonero). Non provato nel gioco.
+

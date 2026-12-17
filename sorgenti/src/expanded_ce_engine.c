@@ -417,21 +417,30 @@ static uint32_t area_of(const CeArea *a,uint32_t club)
 static int32_t *s_busy;
 static uint32_t s_busy_n,s_busy_cap;
 static void ranking_reset(void);
-/* The final of a cup of the season before, for the league points it gives (table "cup_bonus"). */
-static int prior_cup_final(ExpandedEditionKey edition,uint32_t competition,ExpandedClubKey out[2])
+/* The cup of the season before that gives league points (its "league_bonus") to the table being computed. */
+static int prior_cup_final(ExpandedEditionKey edition,int aggregate,uint8_t points[2],ExpandedClubKey out[2])
 {
-    uint32_t i;
+    uint32_t i,j,k;
     const ExpCeEdition *mine=NULL;
     for(i=0u;i<s_ce.neds && !mine;++i)
         if(ExpandedEditionKey_Equal(s_ce.eds[i].key,edition))mine=&s_ce.eds[i];
     if(!mine)return 0;
-    for(i=0u;i<s_ce.neds;++i) {
-        const ExpCeEdition *x=&s_ce.eds[i];
-        if(x->key.competition.stable_competition!=competition || x->key.competition.world!=edition.competition.world ||
-           x->year+1u!=mine->year || x->state<EXP_CE_ED_COMPLETED || x->nfinal<2u)continue;
-        out[0]=(ExpandedClubKey){edition.competition.world,x->final_order[0],EXP_PARTICIPANT_CLUB};
-        out[1]=(ExpandedClubKey){edition.competition.world,x->final_order[1],EXP_PARTICIPANT_CLUB};
-        return 1;
+    for(k=0u;k<s_ce.ndefs;++k) {
+        const ExpCeDef *d=&s_ce.defs[k];
+        int hit=0;
+        if(d->world!=edition.competition.world || (!d->lb_nt && !d->lb_na))continue;
+        if(aggregate) {for(j=0u;j<d->lb_na;++j)if(d->lb_annual[j]==edition.competition.stable_competition)hit=1;}
+        else {for(j=0u;j<d->lb_nt;++j)if(d->lb_table[j]==edition.competition.stable_competition)hit=1;}
+        if(!hit)continue;
+        for(i=0u;i<s_ce.neds;++i) {
+            const ExpCeEdition *x=&s_ce.eds[i];
+            if(x->key.competition.stable_competition!=d->id || x->year+1u!=mine->year ||
+               x->state<EXP_CE_ED_COMPLETED || x->nfinal<2u)continue;
+            out[0]=(ExpandedClubKey){edition.competition.world,x->final_order[0],EXP_PARTICIPANT_CLUB};
+            out[1]=(ExpandedClubKey){edition.competition.world,x->final_order[1],EXP_PARTICIPANT_CLUB};
+            points[0]=d->lb_points[0];points[1]=d->lb_points[1];
+            return 1;
+        }
     }
     return 0;
 }
@@ -14069,6 +14078,20 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
         }
         {int sb=0;if(mjson_get_bool(c,vl,"$.seeded_bracket",&sb)>0)d->seeded_bracket=(uint8_t)(sb!=0);}
         {double sn=0;if(mjson_get_number(c,vl,"$.seeded_phases",&sn)>0 && sn>0 && sn<100)d->seeded_n=(uint8_t)sn;}
+        {const char *lo=NULL;int ll=0;
+         if(mjson_find(c,vl,"$.league_bonus",&lo,&ll)==MJSON_TOK_OBJECT) {
+             double w=0,f=0,id=0;char key[24];int z;
+             if(mjson_get_number(lo,ll,"$.points[0]",&w)<=0 || mjson_get_number(lo,ll,"$.points[1]",&f)<=0 ||
+                w<0 || w>20 || f<0 || f>20){if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"league_bonus.points");}
+             else {d->lb_points[0]=(uint8_t)w;d->lb_points[1]=(uint8_t)f;}
+             for(z=0;z<4;++z) {
+                 snprintf(key,sizeof key,"$.table[%d]",z);
+                 if(mjson_get_number(lo,ll,key,&id)>0 && id>=1)d->lb_table[d->lb_nt++]=(uint32_t)id;
+                 snprintf(key,sizeof key,"$.annual[%d]",z);
+                 if(mjson_get_number(lo,ll,key,&id)>0 && id>=1)d->lb_annual[d->lb_na++]=(uint32_t)id;
+             }
+             if(!d->lb_nt && !d->lb_na && !d->missing[0])snprintf(d->missing,sizeof d->missing,"league_bonus: no competition");
+         }}
         {double sn=0;if(mjson_get_number(c,vl,"$.first_edition_phase",&sn)>0 && sn>0 && sn<100)d->first_start_phase=(uint8_t)sn;}
         if(mjson_find(c,vl,"$.entry_draw",&o,&ol)==MJSON_TOK_ARRAY) {
             int off=0,k2,kl2,v2,vl3,t2;

@@ -1400,3 +1400,10 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 - Prova: 105 competizioni ricostruite con `come` sotto il proprio id, risultato identico in 3 stagioni (0 differenze). `like` e `modules` provati solo come copia dei dati, non nel motore.
 - Le 27 coppe del conteggio precedente sono le schede di tutti gli Stati con dati; le coppe dei 13 Stati implementati sono gia nel gioco e non vanno preparate.
 
+## 17/12/2026 — Velocita, bonus dalla coppa e supercoppe (v00.13.458)
+
+- Bonus: non piu regola di tabella ma `league_bonus` {table, annual, points} sulla DEFINIZIONE DELLA COPPA: vale anche per campionati gia nel gioco, senza toccarne i record. Calcolato dalla finale dell anno prima ad ogni calcolo della tabella, nulla di nuovo nel salvataggio. Provato nel motore sul Peru (Liga1 annuale, Liga2).
+- Supercoppe: la regola (coppa contro campione, finalista se coincidono) si riconosce in piu lingue da tutti i testi che nominano la competizione; se non c e finisce nel file domande.
+- Velocita misurata (Peru, 3 anni): prova del motore: test compilato conservato in `tools/data_compiler/.cache/gate` (meno 18 s) e risposta salvata per stessi sorgenti, dati e orizzonte (da 103 s a 0,1 s se nulla e cambiato; `SWOS_GATE_NO_CACHE=1` la esclude). Intestazioni degli archivi lette una volta per versione di file (6 s a 3 s), schede della matrice lette una volta per esecuzione, archivi gia letti per lo Stato non riletti (circa 25 s). Inserimento dati 62 s a circa 30 s a regime.
+- Non fatto: controllo definizioni (1 s) invariato, perche non vale una cache.
+

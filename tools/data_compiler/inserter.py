@@ -1429,7 +1429,29 @@ def acquire_bookmark_country(country, call=None):
         raise ValueError('Invalid country archive scope')
     cmd=[sys.executable,'-u',str(ROOT/'SWOS_Roster_Research/collect_names.py'),
          '--bookmark-gaps','--country',country,'--restart-from-json']
-    return (call or subprocess.call)(cmd,cwd=ROOT)
+    # the same archives already ingested for this country: nothing new to read (saves about 25 s)
+    remembered = ROOT / 'tools/data_compiler/.cache/archives_ingested.json'
+    key = None
+    if call is None:
+        try:
+            sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
+            import bookmark_discovery
+            key = country + '|' + '|'.join('%s:%d:%d' % (p.name, p.stat().st_size, p.stat().st_mtime_ns)
+                                           for p in bookmark_discovery.archive_paths(ROOT))
+            if json.loads(remembered.read_text(encoding='utf-8')).get(country) == key:
+                return 0
+        except (OSError, ValueError, ImportError):
+            pass
+    rc = (call or subprocess.call)(cmd,cwd=ROOT)
+    if rc == 0 and key:
+        try:
+            done = json.loads(remembered.read_text(encoding='utf-8')) if remembered.is_file() else {}
+            done[country] = key
+            remembered.parent.mkdir(parents=True, exist_ok=True)
+            remembered.write_text(json.dumps(done), encoding='utf-8')
+        except (OSError, ValueError):
+            pass
+    return rc
 
 
 def acquire_batch_archives(codes, acquire, refresh, notify):

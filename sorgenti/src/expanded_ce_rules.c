@@ -245,15 +245,6 @@ int ExpCeRules_ParseTable(const char *json,int len,const ExpCeTableRules *base,
                               "VERIFIED|GAME_TEMPLATE|OG_NATIVE");
     }
     t.bonus_from=t.bonus_n=0;memset(t.bonus,0,sizeof t.bonus);
-    t.prior_cup=0;t.prior_points[0]=t.prior_points[1]=0;
-    if(mjson_find(json,len,"$.cup_bonus",&arr,&alen)!=MJSON_TOK_INVALID) {
-        double id=0,first=0,second=0;
-        if(mjson_get_number(arr,alen,"$.competition",&id)<=0 || id<1 || id>4294967295.0 ||
-           mjson_get_number(arr,alen,"$.points[0]",&first)<=0 || mjson_get_number(arr,alen,"$.points[1]",&second)<=0 ||
-           first<0 || first>20 || second<0 || second>20)
-            return rule_fail(err,"table.cup_bonus","competition and points [winner,finalist]");
-        t.prior_cup=(uint32_t)id;t.prior_points[0]=(uint8_t)first;t.prior_points[1]=(uint8_t)second;
-    }
     if(mjson_find(json,len,"$.bonus",&arr,&alen)!=MJSON_TOK_INVALID) {
         const char *list=NULL;
         int ll=0,off=0,ko,kl,vo,vl,vt;

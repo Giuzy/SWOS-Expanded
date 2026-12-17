@@ -55,7 +55,37 @@ def archive_paths(root):
     return [p for _,p in sorted(found,key=lambda r:(r[0], not r[1].relative_to(root).is_relative_to(PREFERRED_ARCHIVES),str(r[1].relative_to(root)).casefold(),str(r[1])))]
 
 
+_HINTS = None
+
+
+def _hint_cache_path():
+    return Path(__file__).resolve().parents[1] / 'tools/data_compiler/.cache/archive_hints.json'
+
+
 def archive_hint(path):
+    """archive_header(path) remembered while the file (size, mtime) stays the same."""
+    global _HINTS
+    if _HINTS is None:
+        try:
+            _HINTS = json.loads(_hint_cache_path().read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            _HINTS = {}
+    try:
+        st = path.stat()
+        key = '%s|%d|%d' % (path.resolve(), st.st_size, st.st_mtime_ns)
+    except OSError:
+        return archive_header(path)
+    if key not in _HINTS:
+        _HINTS[key] = archive_header(path)
+        try:
+            _hint_cache_path().parent.mkdir(parents=True, exist_ok=True)
+            _hint_cache_path().write_text(json.dumps(_HINTS), encoding='utf-8')
+        except OSError:
+            pass
+    return _HINTS[key]
+
+
+def archive_header(path):
     try:
         with path.open('rb') as f:magic=f.read(2)
         with (gzip.open(path,'rb') if magic==b'\x1f\x8b' else path.open('rb')) as f:

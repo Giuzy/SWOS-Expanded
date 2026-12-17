@@ -777,26 +777,17 @@ def _cup_match(rule, size):
     return out
 
 
-def add_cup_bonus(parts, cup, entry, points):
-    """League points the next season for the winner and the finalist of `cup`: written on the table of every
-    division that enters the cup (the whole-year table where the season is played in two halves)."""
-    records = {}
-    for name, rows in parts.items():
-        for row in rows or []:
-            record = row.get('native_ce_definition') if isinstance(row, dict) else None
-            record = record or row
-            if isinstance(record, dict) and record.get('phases') and isinstance(record.get('id'), int):
-                records[record['id']] = record
-    rule = {'competition': cup, 'points': list(points)}
-    for ident in entry:
-        halves = records.get(ident + 1)
-        if halves and halves.get('annual_table'):
-            halves['annual_table']['cup_bonus'] = rule
-        elif ident in records:
-            record = records[ident]
-            where = record['phases'][0] if record['phases'][0].get('table') else record
-            if where.get('table'):
-                where['table'] = dict(where['table'], cup_bonus=rule)
+def cup_bonus_rule(entry, points, root=GAME):
+    """The cup's "league_bonus": league points the next season for its winner and finalist, given on the table of every
+    division the cup takes its clubs from (on the whole-year table when the season is played in two halves).
+    The league records are not touched, so it works for championships the game already has."""
+    world = Path(root) / 'data_json/worlds/2627/competitions/ce_competitions.json'
+    annual = set()
+    if world.is_file():
+        annual = {d['id'] for d in json.loads(world.read_text(encoding='utf-8-sig')).get('competitions', [])
+                  if d.get('annual_table')}
+    return {'points': list(points), 'table': [i for i in entry if i + 1 not in annual and i not in annual],
+            'annual': [i for i in entry if i + 1 in annual]}
 
 
 def cup_id(country, name):
@@ -1081,9 +1072,12 @@ def propose_supercup(name, dossier, league_competition, cup):
         said = ' '.join(t for _, t in mine).lower()
         hit = [c for c in cup if all(w in said for w in plain(c).split() if len(w) > 3)]
         cup = hit[0] if len(hit) >= 1 else (cup[0] if cup else None)
-    rule = next((t for p, t in mine if p.lower().endswith('rule') and
-                 re.search(r'\b(cup|copa|coupe|coppa)\b', t, re.I) and re.search(r'winner|champion', t, re.I) and
-                 re.search(r'league|liga', t, re.I)), None)
+    cup_word = r'\b(cup|copa|coppa|coupe|pokal|taca|kupa)\b'
+    league_word = r'\b(league|liga|campionato|championnat|campeonato|ligue|liga1|serie)\b'
+    winner_word = r'(winner|champion|campe|vencedor|ganador|vincitor|titular|holder)'
+    rules = [t for p, t in mine if re.search(cup_word, t, re.I) and re.search(winner_word, t, re.I) and
+             re.search(league_word, t, re.I) and len(t) < 700]
+    rule = ' '.join(rules) or None
     if not rule or cup is None:
         return None, ['chi gioca %s (regola scritta)' % name]
     first = 2026
@@ -1101,7 +1095,7 @@ def propose_supercup(name, dossier, league_competition, cup):
                 year_of(v)
     year_of(dossier or {})
     recipe = {'template': 'supercup', 'name': name.upper(), 'cup': cup, 'champions': [league_competition],
-              'annual': league_competition, 'runner_up': bool(re.search(r'runner-?up', rule, re.I))}
+              'annual': league_competition, 'runner_up': bool(re.search(r'runner-?up|finalist|subcampe|finalista|perdente|losing finalist', rule, re.I))}
     if first > 2026:                  # the first one is played at the start of that year, on last year's winners
         recipe.update(first_year=first, season_offset=1, window=window('01-03', '02-28', 0))
     else:
@@ -1491,8 +1485,15 @@ def expand(structure, year=2026, existing=None, dossier=None):
         cup = next((r for r in rows if r.get('name') == recipe['name']), None)
         entry = [x['competition'] for x in (cup or {}).get('next_entrants') or [] if x['source'] == 'LEAGUE_MEMBERS']
         if entry:
-            parts = copy.deepcopy(parts)
-            add_cup_bonus(parts, cup['id'], entry, recipe['next_bonus'])
+            halves = {r['id'] for r in rows if r.get('annual_table')}
+            for r in (parts.get('league_calendar.json') or []):
+                d = r.get('native_ce_definition') or {}
+                if d.get('annual_table'):
+                    halves.add(d['id'])
+            rule = cup_bonus_rule(entry, recipe['next_bonus'])
+            rule['annual'] = [i for i in entry if i + 1 in halves] or rule['annual']
+            rule['table'] = [i for i in entry if i not in rule['annual']]
+            cup['league_bonus'] = rule
     out = dict(structure, parts=parts)
     if divisions:
         out['clubDivisions'] = divisions
@@ -1624,6 +1625,10 @@ def selftest():
     made, lacking = propose_league(['Liga1'], blocks)
     assert not lacking and made['apertura_clausura']['clausura'] == ['07-17', '11-30']
     assert propose_league(['Liga9'], blocks) == (None, ['risultati di Liga9'])
+    note = {'recopaFollowup': {'name': 'Recopa X', 'rule': 'Campeón de la Liga contra vencedor de la Copa, el finalista de la Copa si coincide'}}
+    got, _ = propose_supercup('Recopa X', note, 7, 'COPA X')
+    assert got and got['runner_up'] and got['champions'] == [7]
+    assert propose_supercup('Recopa X', {'a': {'name': 'Recopa X', 'rule': 'a single match in January'}}, 7, 'C')[0] is None
     root = Path(__file__).resolve().parents[2]
     if engine_keys(root):
         assert unknown_keys([{'kind': 'KNOCKOUT', 'skip_same_clubs': True}], root) == ['skip_same_clubs']

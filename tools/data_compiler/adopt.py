@@ -209,15 +209,23 @@ def snapshot(country, number, root=ROOT):
     return out
 
 
+_DOSSIERS = {}
+
+
 def country_dossier(root, code):
     """Everything already collected on a state: its research dossier plus, under "sheets", the competition sheets of
     the matrix (docs/competition_research/<region>/<code>/2627/<SHEET>.json), so nothing is looked for twice."""
     root = Path(root)
     path = root / 'SWOS_Roster_Research/results_2627/competition_candidates' / (code + '.json')
+    files = [path] + sorted((root / 'docs/competition_research').glob('*/%s/2627/*.json' % code))
+    stamp = tuple((str(f), f.stat().st_mtime_ns) for f in files if f.is_file())
+    if _DOSSIERS.get((str(root), code, stamp)) is not None:          # the same files, read already
+        return _DOSSIERS[(str(root), code, stamp)]
     dossier = _load(path) if path.is_file() else {}
-    sheets = {p.stem: _load(p) for p in sorted((root / 'docs/competition_research').glob('*/%s/2627/*.json' % code))}
+    sheets = {p.stem: _load(p) for p in files[1:]}
     if sheets:
         dossier = dict(dossier, sheets=sheets)
+    _DOSSIERS[(str(root), code, stamp)] = dossier or None
     return dossier or None
 
 

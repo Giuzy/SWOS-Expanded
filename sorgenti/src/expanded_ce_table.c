@@ -470,13 +470,14 @@ static int table_compute(const ExpandedUniversalRegistry *r,
                        uint32_t *boundary_class);
 static ExpCePriorFinal s_prior_final;
 void ExpCeTable_SetPriorFinal(ExpCePriorFinal fn){s_prior_final=fn;}
-static void prior_cup_bonus(ExpandedEditionKey edition,const ExpCeTableRules *rules,ExpCeTableRow *rows,uint32_t n)
+static void prior_cup_bonus(ExpandedEditionKey edition,int aggregate,ExpCeTableRow *rows,uint32_t n)
 {
     ExpandedClubKey two[2];
-    if(!rules->prior_cup || !s_prior_final || !s_prior_final(edition,rules->prior_cup,two))return;
+    uint8_t points[2];
+    if(!s_prior_final || !s_prior_final(edition,aggregate,points,two))return;
     for(uint32_t a=0u;a<2u;++a)
         for(uint32_t k=0u;k<n;++k)
-            if(ExpandedClubKey_Equal(rows[k].club,two[a]))rows[k].points+=rules->prior_points[a];
+            if(ExpandedClubKey_Equal(rows[k].club,two[a]))rows[k].points+=points[a];
 }
 /* Points carried into a later phase for the places reached in an earlier one (rules->bonus). */
 static void position_bonus(const ExpandedUniversalRegistry *r,ExpandedEditionKey edition,
@@ -655,7 +656,7 @@ static int table_compute(const ExpandedUniversalRegistry *r,
     }
     if(rules->bonus_n && rules->bonus_from && EXP_CE_STAGE_PHASE(stage)!=(uint32_t)rules->bonus_from-1u)
         position_bonus(r,edition,rules,name_cmp,user,rows,n);
-    if(!EXP_CE_STAGE_PHASE(stage))prior_cup_bonus(edition,rules,rows,n);
+    if(!EXP_CE_STAGE_PHASE(stage))prior_cup_bonus(edition,0,rows,n);
     {   TbRows tr;uint32_t z;
     tb_rows(r,edition,stage,&tr);
     for(z=0;z<TB_COUNT(tr,r);++z) {   /* v00.13.358 opponents' totals (complete stats) */
@@ -849,7 +850,7 @@ int ExpCeTable_ComputeAggregate(const ExpandedUniversalRegistry *r,
         if(hi<0 || ai<0 || !aggregate_opponents(&rows[hi],&rows[ai]) ||
            !aggregate_opponents(&rows[ai],&rows[hi]))goto done;
     }
-    prior_cup_bonus(sources[0].edition,rules,rows,nmembers);
+    prior_cup_bonus(sources[0].edition,1,rows,nmembers);
     if(!rank_segment(&c,rows,0u,nmembers,0u))goto done;
     for(i=0u;i<nmembers;++i)rows[i].rank=i+1u;
     *used=nmembers;ok=1;

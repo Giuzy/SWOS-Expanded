@@ -108,9 +108,6 @@ typedef struct ExpCeTableRules {
      * `points`, the others `other`. Computed from the results each time, so nothing extra is saved. */
     uint8_t bonus_from,bonus_n;
     struct { uint8_t group,rank,groups; int8_t points,other; } bonus[12];
-    /* 17/12/2026 points for the winner and the finalist of a cup of the season before (0 = no rule). */
-    uint32_t prior_cup;
-    uint8_t prior_points[2];
 } ExpCeTableRules;
 
 typedef struct ExpCeMatchRules {

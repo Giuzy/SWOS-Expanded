@@ -471,6 +471,10 @@ typedef struct ExpCeDef {
     uint8_t rank_phase;
     uint8_t seeded_bracket; /* opt-in strict SOURCES graph: entry seeds + preceding-round winners */
     uint8_t first_start_phase; /* the FIRST edition (first_year) opens at this phase: the earlier rounds were played before START (0 = phase 0) */
+    /* 17/12/2026 league points this cup gives the next season to its winner and finalist, on the tables of the
+     * listed competitions (lb_table) or on the whole-year table started by them (lb_annual) */
+    uint32_t lb_table[4],lb_annual[4];
+    uint8_t lb_nt,lb_na,lb_points[2];
     uint8_t seeded_n;       /* with seeded_bracket: the graph covers only the first seeded_n phases, the rest are DRAW (0 = all) */
     /* Opt-in regional rank source for a seeded single-elimination path.
      * Explicit globally ranked slots; each path stores normal entrant provenance. */

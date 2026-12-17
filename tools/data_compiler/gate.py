@@ -35,6 +35,33 @@ def _env():
     return env
 
 
+def _sources_key():
+    """What the compiled test depends on: every C source, header and the test itself (path, size, mtime)."""
+    import hashlib
+    h = hashlib.sha1()
+    base = ROOT / 'sorgenti'
+    for folder, pattern in (('src', '*.c'), ('include', '*.h'), ('tests', '*.c')):
+        for f in sorted((base / folder).glob(pattern)):
+            st = f.stat()
+            h.update(('%s|%d|%d\n' % (f.name, st.st_size, st.st_mtime_ns)).encode())
+    return h.hexdigest()[:20]
+
+
+def _data_key(candidate_files, data_root):
+    import hashlib
+    h = hashlib.sha1()
+    for d in WORLD_DIRS:
+        src = Path(data_root or ROOT) / 'data_json/worlds/2627' / d
+        for f in sorted(src.rglob('*')) if src.is_dir() else []:
+            if f.is_file():
+                h.update(f.relative_to(src).as_posix().encode())
+                h.update(hashlib.sha1(f.read_bytes()).digest())
+    for rel in sorted(candidate_files):
+        h.update(rel.encode())
+        h.update(hashlib.sha1(candidate_files[rel]).digest())
+    return h.hexdigest()[:20]
+
+
 def active_year(root=ROOT):
     import sys
     path=str(Path(__file__).resolve().parents[2]/'SWOS_Roster_Research')
@@ -102,6 +129,19 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, st
     if (type(years) is not int or not 1 <= years <= 200 or type(start_year) is not int
             or not 2026 <= start_year <= 2098 or start_year+years>2200):
         return {'ok': False, 'error': 'invalid gate horizon or start year'}
+    cache = ROOT / 'tools/data_compiler/.cache/gate'
+    sources = _sources_key()
+    key = '%s_%s_%d_%d_%s' % (sources, _data_key(candidate_files, data_root), years, start_year,
+                             os.environ.get('SWOS_CE_RESTORE_EVERY') or RESTORE_EVERY)
+    if not os.environ.get('SWOS_GATE_NO_CACHE'):          # same sources, same data, same horizon: same answer
+        saved = cache / (key + '.json')
+        if saved.is_file():
+            try:
+                rep = json.loads(saved.read_text(encoding='utf-8'))
+                rep['cached'] = True
+                return rep
+            except (ValueError, OSError):
+                pass
     with tempfile.TemporaryDirectory(prefix='swos_ce_gate_') as td:
         root = Path(td)
         for d in WORLD_DIRS:
@@ -117,6 +157,7 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, st
         report = root / 'gate_report.json'
         env = _env()
         env.setdefault('SWOS_CE_RESTORE_EVERY', str(RESTORE_EVERY))
+        env.setdefault('SWOS_CE_BIN', str(cache / ('test_' + sources + '.exe')).replace('\\', '/'))
         env.update(SWOS_CE_DATA_ROOT=str(root).replace('\\', '/'), SWOS_CE_YEARS=str(years),
                    SWOS_CE_GATE_REPORT=str(report), SWOS_CE_START_YEAR=str(start_year))
         # CI supplies the actual MSYS2 bash, not Git-for-Windows bash.
@@ -152,6 +193,15 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, st
             seen.add(c['id'])
         rep['ok'] = report_cycle_ok(rep, years) and rep.get('startYear') == start_year
         rep['error'] = None if rep['ok'] else 'incomplete horizon, anti-replay or SAVE/CONTINUE mismatch'
+        if rep['ok']:
+            try:
+                cache.mkdir(parents=True, exist_ok=True)
+                (cache / (key + '.json')).write_text(json.dumps(rep), encoding='utf-8')
+                for old in sorted(cache.glob('test_*.exe*')):          # one compiled test is enough
+                    if sources not in old.name:
+                        old.unlink()
+            except OSError:
+                pass
         return rep
 
 

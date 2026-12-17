@@ -380,24 +380,35 @@ def extend_verified_value(old, new, path):
     return merged
 
 
-def write_conflicts(root,country,conflicts):
-    """Answers that disagree with a value already held are not applied: they are listed for the user to decide."""
-    path=Path(root)/'docs/swos rose/scambio'/('SWOS_CONFLITTI_%s.txt'%country)
-    if not conflicts:
+def conflicts_path(root,country):
+    return Path(root)/'docs/swos rose/scambio'/('SWOS_CONFLITTI_%s.json'%country)
+
+
+def load_conflicts(root,country):
+    path=conflicts_path(root,country)
+    return json.loads(path.read_text(encoding='utf-8-sig')) if path.is_file() else {}
+
+
+def conflict_key(a):
+    return a['target']+'|'+a['field']+'|'+value_digest(a['value'])[:16]
+
+
+def write_conflicts(root,country,found):
+    """Answers that disagree with a value already held. A decision of the user (keep / take the new one) is kept
+    with the conflict; a conflict that is gone is dropped. found: {key: record}"""
+    old=load_conflicts(root,country)
+    out={k:dict(v,**{'decision':old.get(k,{}).get('decision'),'seen':old.get(k,{}).get('seen',0)}) for k,v in found.items()}
+    for k,v in old.items():          # decided ones stay even when the answer is not met this time
+        if v.get('decision') and k not in out:
+            out[k]=v
+    path=conflicts_path(root,country)
+    if not out:
         if path.is_file():
             path.unlink()
         return
-    short=lambda v: json.dumps(v,ensure_ascii=False)[:400]
-    lines=['SWOS_CONFLITTI_V1\t2627\t'+country,
-           '# Risposte NON applicate: dicono una cosa diversa da quella che il progetto ha gia. Decidi tu, solo su queste.',
-           '# Per accettare la risposta nuova: nel file SWOS_DOMANDE_%s.txt metti "state":"V" nella riga con lo stesso target e campo.'%country,
-           '# Per tenere il valore attuale: non fare nulla (la risposta resta fuori ad ogni lancio).','']
-    for target,field,state,held,new,urls in conflicts:
-        lines+=['TARGET '+target+' | CAMPO '+field+' | stato risposta '+state,'  ATTUALE: '+short(held),'  NUOVO:   '+short(new),
-                '  FONTI:   '+', '.join(u for u in urls if u),'']
     path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    print('CONFLITTI DA DECIDERE (%d): %s'%(len(conflicts),path))
+    path.write_text(json.dumps(out,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+    print('CONFLITTI DA DECIDERE (%d), li chiede l importatore: %s'%(sum(1 for v in out.values() if not v.get('decision')),path))
 
 
 def add_answer(audit,a):
@@ -508,7 +519,8 @@ def prepare(root,country,apply=False,*,row_overrides=None,frozen_out=None):
                 audit['legacyBindingStatus']='EXPLICIT_EXISTING_CROSSWALK_PRESERVED'
                 rid=None
             converted[target]=(rid,audit)
-        conflicts=[]
+        found={}
+        decided=load_conflicts(root,country)
         for a in answers(ap,country):
             target=a['target']
             if target not in converted:
@@ -533,16 +545,21 @@ def prepare(root,country,apply=False,*,row_overrides=None,frozen_out=None):
                     elif old.get('legacyConversionId')!=target:
                         raise ValueError('Existing reviewed audit must be used by its exact target')
                     converted[target]=(rid,deepcopy(old))
+            key=conflict_key(a)
+            decision=(decided.get(key) or {}).get('decision')
+            if decision=='nuovo':
+                a=dict(a,state='V')           # the user took the new value
             try:
                 add_answer(converted[target][1],a)
             except ValueError as exc:
                 if not str(exc).startswith('Unverified extension'):
                     raise
-                # one answer that disagrees with a value already held and is not verified: kept out, the rest goes on
-                print('RISPOSTA NON APPLICATA (conflitto con un valore gia presente, stato non V): %s %s'%(a['target'],a['field']))
-                held=converted[target][1].get(a['field'])
-                conflicts.append((a['target'],a['field'],a['state'],held,a['value'],[x.get('url') or x.get('ref') for x in a['sources']]))
-        write_conflicts(root,country,conflicts)
+                # a real conflict: the rest goes on; the user decides (the importer asks, see state_insert)
+                if decision!='tieni':
+                    print('RISPOSTA NON APPLICATA (conflitto con un valore gia presente): %s %s'%(a['target'],a['field']))
+                    found[key]={'target':a['target'],'field':a['field'],'state':a['state'],'held':converted[target][1].get(a['field']),
+                                'new':a['value'],'sources':[x.get('url') or x.get('ref') for x in a['sources']]}
+        write_conflicts(root,country,found)
         if not converted:
             return {},0
         existing=dossier.get('pilotResearchAudits',[])
@@ -944,7 +961,7 @@ def selftest():
     add_answer(partial,full)
     assert partial==before
     for bad in (dict(answer,value={'firstMatch':'2026-07-05'}),
-                dict(answer,state='P',value={'newKey':1}),
+                dict(answer,state='P',value={'firstMatch':'2026-07-06'}),
                 dict(answer,value={'lastMatch':['2026-11-29']})):
         try:add_answer(partial,bad)
         except ValueError:pass

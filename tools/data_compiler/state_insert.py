@@ -97,6 +97,12 @@ def write_questions(root, country, rows, folder=None, names=None):
     saved = adopt._load(definition) if definition.is_file() else {}
     wanted = [n for key in ('campionati', 'coppe', 'supercoppe') for n in (saved.get('scope') or {}).get(key) or []]
     if wanted:
+        import gap_exchange
+        for c in gap_exchange.load_conflicts(root, country).values():
+            if not c.get('decision'):
+                lines += ['# CONFLITTO: la risposta cambia un valore gia presente (target %s, campo %s). ATTUALE: %s | NUOVO: %s.' % (
+                    c['target'], c['field'], json.dumps(c['held'], ensure_ascii=False)[:160], json.dumps(c['new'], ensure_ascii=False)[:160]),
+                    '# Se hai una fonte che decide, rispondi con una riga {...} stato V per lo stesso target e campo; altrimenti decide l utente.']
         lines += ['# --- ALBO D ORO: per ogni competizione l elenco dei vincitori di tutte le edizioni passate (e, se c e,',
                   '# del finalista o secondo classificato). Riempi "records" lasciando la riga; senza dati lasciala vuota.']
         have = saved.get('honoursRoll') or {}
@@ -191,7 +197,46 @@ RECIPE_HELP = [
 
 
 def recipe_lines(text):
-    return [json.loads(line.strip()[len(RECIPE):]) for line in text.splitlines() if line.strip().startswith(RECIPE)]
+    # an example of the help ("..." placeholders), left without its # by a copy through an agent, is not a recipe
+    return [json.loads(line.strip()[len(RECIPE):]) for line in text.splitlines()
+            if line.strip().startswith(RECIPE) and '...' not in line]
+
+
+def decide_conflicts(root, country, read=input, write=print):
+    """Conflicts left by the previous run (a sourced answer that changes a value the project has): still not healed
+    by a verified answer -> the user is asked, one by one. Invio = keep the value held, n = take the new one."""
+    import gap_exchange
+    found = gap_exchange.load_conflicts(root, country)
+    pending = {k: v for k, v in found.items() if not v.get('decision')}
+    if not pending:
+        return 0
+    healed = set()
+    store = Path(root) / ANSWERS / (country + '.txt')
+    if store.is_file():
+        for line in store.read_text(encoding='utf-8-sig').splitlines()[1:]:
+            try:
+                x = json.loads(line)
+            except ValueError:
+                continue
+            if x.get('state') == 'V':
+                healed.add((x['target'], x['field']))
+    asked = 0
+    for key, c in pending.items():
+        if (c['target'], c['field']) in healed:
+            found.pop(key)
+            continue
+        short = lambda v: json.dumps(v, ensure_ascii=False)[:300]
+        write('\nCONFLITTO %s, campo %s\n  ATTUALE: %s\n  NUOVO:   %s\n  FONTI:   %s' % (
+            c['target'], c['field'], short(c['held']), short(c['new']), ', '.join(u for u in c['sources'] if u)))
+        answer = read('Invio = tengo l attuale, n = prendo il nuovo\n> ').strip().lower()
+        c['decision'] = 'nuovo' if answer.startswith('n') else 'tieni'
+        asked += 1
+    path = gap_exchange.conflicts_path(root, country)
+    if found:
+        path.write_text(json.dumps(found, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    elif path.is_file():
+        path.unlink()
+    return asked
 
 
 HONOURS = 'ALBO '
@@ -846,6 +891,7 @@ def insert_state(country, years=3, game=True):
     scope = ask_scope(ROOT, country)          # asked before anything is written
     pick_recipes(ROOT, country)               # the recipes of the answer file say which clubs are needed
     pick_honours(ROOT, country)               # past winners of the answer file are kept for later
+    decide_conflicts(ROOT, country)           # what the answers change in held values: the user decides
     if not auto_recipe(ROOT, country):
         add_cups(ROOT, country)
     create_missing_clubs(ROOT, country)
@@ -934,6 +980,15 @@ def selftest():
         assert recipe_lines(path.read_text(encoding='utf-8')) == []       # the examples are comments
         assert recipe_lines('RICETTA {"name": "X"}') == [{'name': 'X'}]
         assert pick_pyramid(td, 'ZZZ', folder=td) == (False, [])
+        import gap_exchange
+        c1 = {'k1': {'target': 't', 'field': 'f', 'state': 'P', 'held': {'a': 1}, 'new': {'a': 2}, 'sources': ['u']}}
+        gap_exchange.write_conflicts(td, 'ZZZ', c1)
+        assert gap_exchange.load_conflicts(td, 'ZZZ')['k1']['decision'] is None
+        assert decide_conflicts(td, 'ZZZ', read=lambda _: 'n', write=lambda *x: None) == 1
+        assert gap_exchange.load_conflicts(td, 'ZZZ')['k1']['decision'] == 'nuovo'
+        assert decide_conflicts(td, 'ZZZ', read=lambda _: 'n', write=lambda *x: None) == 0      # not asked twice
+        gap_exchange.write_conflicts(td, 'ZZZ', {})                                                # decided ones stay
+        assert gap_exchange.load_conflicts(td, 'ZZZ')['k1']['decision'] == 'nuovo'
         got, wrong = honours_lines('ALBO {"competition":"Liga1","records":[{"year":2025,"winner":"A","runnerUp":"B"}]}\n'
                                    'ALBO {"competition":"Copa","records":[{"year":2025}]}\n')
         assert list(got) == ['Liga1'] and len(wrong) == 1

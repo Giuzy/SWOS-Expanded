@@ -456,6 +456,14 @@ def proposal(root, country):
         doc = json.loads(dossier.read_text(encoding='utf-8-sig'))
         for key in sorted(k for k in doc if k.startswith('scopeDecision')):
             decided = doc[key] if isinstance(doc[key], dict) else decided
+    if dossier.is_file():                       # the last approved scope that lists its competitions and its pool (Uruguay)
+        approved = [doc[k]['scope'] for k in sorted(doc) if isinstance(doc[k], dict) and isinstance(doc[k].get('scope'), dict)
+                    and doc[k]['scope'].get('competitions') and isinstance(doc[k]['scope'].get('pool'), int)]
+        if approved:
+            for name in approved[-1]['competitions']:
+                out[kind_of(name)].append(str(name))
+            out['pool'] = approved[-1]['pool']
+            return out
     if decided.get('playableLeagues'):
         out['campionati'] = [str(n) for n in decided['playableLeagues']]
     elif row:

@@ -401,6 +401,12 @@ def league_modules(division, root=GAME):
             raise ValueError('like %s: divisione non trovata' % division['like'])
         out.update({k: copy.deepcopy(row[k]) for k in LEAGUE_MODULES if k in row})
     out.update(copy.deepcopy(division.get('modules') or {}))
+    interim = out.get('interim')
+    if interim is not None and not (isinstance(interim, dict) and interim.get('tiers') and interim.get('cross')):
+        # in the CE "interim" is the ranking that seeds the pots of a tiered draw ({"phase","tiers","cross"}), not a
+        # mid-season tournament (the Uruguayan Intermedio): without tiers and cross the definition is rejected as missing
+        raise ValueError('modules.interim vuole "tiers" e "cross" (classifica che forma le fasce di un sorteggio), non e '
+                         'un torneo intermedio: un torneo a meta stagione non ha ancora un modulo nel CE')
     return out
 
 

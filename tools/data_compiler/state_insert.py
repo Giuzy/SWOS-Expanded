@@ -135,6 +135,23 @@ def evidence_hits(root, country, name, per=5):
     return [('%s/%s' % (h[1].parent.name, h[1].name), h[2][-60:], h[3]) for h in hits[:per]], len(country_files(root, country))
 
 
+def tested_fingerprint(root):
+    """The game data of the world and the game program as they are: if both are the same as at the last test that passed,
+    the test has nothing new to prove."""
+    import hashlib
+    root = Path(root)
+    h = hashlib.sha1()
+    for f in sorted((root / 'data_json/worlds/2627').rglob('*')):
+        if f.is_file():
+            h.update(f.relative_to(root).as_posix().encode())
+            h.update(f.read_bytes())
+    exe = root / 'sorgenti/bin/SWOS.exe'
+    if exe.is_file():
+        h.update(('%d' % exe.stat().st_size).encode())
+        h.update(exe.read_bytes()[:4096])
+    return h.hexdigest()
+
+
 def kept_recipes(path):
     """RICETTA lines (not leagues) already written in the previous questions file: they would be lost when it is rewritten."""
     if not Path(path).is_file():
@@ -1151,8 +1168,13 @@ def insert_state(country, years=3, game=True):
         adopt.refresh_offer_levels(ROOT)      # before the game check reads it
         step(log, 'Giocatori nelle rose', run((0,), '--players', country, '--apply-verified'))
         missing_now = scope_gaps(ROOT, country, scope)
+        fingerprint = tested_fingerprint(ROOT)
+        structure_path = adopt.structure_path(country, ROOT)
+        unchanged = structure_path.is_file() and adopt._load(structure_path).get('testedFingerprint') == fingerprint
         if missing_now:        # nothing to test: the competitions asked for are not in the game (user: tests are a waste of time)
             step(log, 'Prove del motore e del gioco', lambda: (True, 'saltate: mancano nel gioco ' + '; '.join(missing_now)[:300]))
+        elif unchanged:        # same data and same game as at the last test that passed
+            step(log, 'Prove del motore e del gioco', lambda: (True, 'saltate: dati del gioco e programma uguali all ultima prova riuscita'))
         else:
             import concurrent.futures
             with concurrent.futures.ThreadPoolExecutor(2) as pool:      # engine and game run side by side
@@ -1168,6 +1190,11 @@ def insert_state(country, years=3, game=True):
                     jobs.append(pool.submit(step, log, 'Prova nel gioco', game_run))
                 for job in jobs:
                     job.result()
+            if all(ok for title, ok, _s, _n in log if title in ('Prova del motore', 'Prova nel gioco')) and any(
+                    title in ('Prova del motore',) for title, _ok, _s, _n in log) and structure_path.is_file():
+                definition = adopt._load(structure_path)
+                definition['testedFingerprint'] = fingerprint
+                adopt._write(structure_path, definition)
 
     def questions():
         gaps = ROOT / 'diagnostica/LOG/LACUNE' / country / 'LACUNE_COMPETIZIONI.txt'

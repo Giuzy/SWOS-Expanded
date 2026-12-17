@@ -1162,11 +1162,37 @@ def insert_state(country, years=3, game=True):
         adopt._write(path, definition)
         return True, 'impostato: le voci originali del paese escono dai menu'
     step(log, 'Competizioni del CE', own_competitions)
+    def questions():
+        gaps = ROOT / 'diagnostica/LOG/LACUNE' / country / 'LACUNE_COMPETIZIONI.txt'
+        rows = question_rows(gaps.read_text(encoding='utf-8')) if gaps.is_file() else []
+        answered = answered_keys(ROOT, country)          # what an accepted answer already holds is not asked again
+        asked = len(rows)
+        rows = [r for r in rows if (r[0], r[2]) not in answered]
+        path = write_questions(ROOT, country, rows, names=row_names(ROOT, country))
+        return True, '%d domande in %s (%d gia risposte, non richieste)' % (len(rows), path, asked - len(rows))
+
+    def skip_list():
+        path, doc = wanted(ROOT, country)
+        return True, '%d rose complete, %d da scaricare: %s' % (len(doc['players']['done']),
+                                                               len(doc['players']['todo']), path)
+
+    def requested():
+        missing = scope_gaps(ROOT, country, scope)
+        return not missing, '; '.join(missing) or 'tutte le competizioni richieste sono nel gioco'
+
+    def once(title, fn):
+        if not any(t == title for t, _ok, _s, _n in log):
+            step(log, title, fn)
+
     if step(log, 'Controllo definizioni', run((0,), '--check-definitions', country)):
         step(log, 'Inserimento dati verificati', run((0, 2), '--batch-countries', country, '--apply-verified'))
         step(log, 'Competizioni dalle definizioni', run((0,), '--build-definitions', country))
         adopt.refresh_offer_levels(ROOT)      # before the game check reads it
         step(log, 'Giocatori nelle rose', run((0,), '--players', country, '--apply-verified'))
+        # the questions for the agent first: they are what the operator needs, whatever the tests say
+        once('Competizioni richieste', requested)
+        once('Domande per l\'agente', questions)
+        once('Elenco per i preferiti', skip_list)
         missing_now = scope_gaps(ROOT, country, scope)
         fingerprint = tested_fingerprint(ROOT)
         structure_path = adopt.structure_path(country, ROOT)
@@ -1196,27 +1222,9 @@ def insert_state(country, years=3, game=True):
                 definition['testedFingerprint'] = fingerprint
                 adopt._write(structure_path, definition)
 
-    def questions():
-        gaps = ROOT / 'diagnostica/LOG/LACUNE' / country / 'LACUNE_COMPETIZIONI.txt'
-        rows = question_rows(gaps.read_text(encoding='utf-8')) if gaps.is_file() else []
-        answered = answered_keys(ROOT, country)          # what an accepted answer already holds is not asked again
-        asked = len(rows)
-        rows = [r for r in rows if (r[0], r[2]) not in answered]
-        path = write_questions(ROOT, country, rows, names=row_names(ROOT, country))
-        return True, '%d domande in %s (%d gia risposte, non richieste)' % (len(rows), path, asked - len(rows))
-
-    def skip_list():
-        path, doc = wanted(ROOT, country)
-        return True, '%d rose complete, %d da scaricare: %s' % (len(doc['players']['done']),
-                                                               len(doc['players']['todo']), path)
-
-    def requested():
-        missing = scope_gaps(ROOT, country, scope)
-        return not missing, '; '.join(missing) or 'tutte le competizioni richieste sono nel gioco'
-
-    step(log, 'Competizioni richieste', requested)
-    step(log, 'Domande per l\'agente', questions)
-    step(log, 'Elenco per i preferiti', skip_list)
+    once('Competizioni richieste', requested)
+    once('Domande per l\'agente', questions)
+    once('Elenco per i preferiti', skip_list)
     total = round(time.time() - started)
     report = ['INSERIMENTO %s: %d min %02d s' % (country, total // 60, total % 60)]
     report += ['%s  %-32s %4d s  %s' % ('OK' if ok else 'NO', title, seconds, note)

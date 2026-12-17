@@ -1535,3 +1535,7 @@ Richiesta utente 17/12: quando l importatore non trova una competizione o una re
 
 `state_insert.tested_fingerprint`: impronta dei file di `data_json/worlds/2627` (nome e contenuto) e del programma `sorgenti/bin/SWOS.exe` (dimensione e primi 4 KB). Dopo una prova del motore e del gioco entrambe riuscite viene salvata nella definizione dello Stato (`testedFingerprint`); un inserimento successivo con la stessa impronta salta le prove ("saltate: dati del gioco e programma uguali all ultima prova riuscita"). Cambiare dati o ricompilare il gioco le fa ripartire. L impronta costa circa 0,5 s. Non provato in un giro completo.
 
+## 17/12/2026 — Il file delle domande si scrive PRIMA delle prove (richiesta utente)
+
+`insert_state`: i passi "Competizioni richieste", "Domande per l agente" ed "Elenco per i preferiti" ora girano subito dopo "Giocatori nelle rose", prima della prova del motore e della prova nel gioco (funzione `once`, che non ripete un passo gia fatto); il file `SWOS_DOMANDE_<CC>.txt` esiste quindi anche se l operatore ferma le prove. Le tre funzioni sono definite prima del blocco delle prove.
+

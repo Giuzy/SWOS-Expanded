@@ -420,6 +420,46 @@ def honours_lines(text):
     return found, problems
 
 
+def check_honours(root, country, found):
+    """A page of another country or another competition must not become an honours roll: the latest winners of a
+    competition have to include a club of the state (ours in the game or in the matrix), and two competitions must not
+    carry the same list. -> (kept, problems)"""
+    import recipes
+    try:
+        number = adopt_number(root, country)
+        names = {recipes.plain(c)[:9] for _i, clubs in game_divisions(root, number) for c in clubs}
+    except Exception:
+        return found, []
+    if not names:
+        return found, []
+    kept, problems, lists = {}, [], {}
+    for name, rec in found.items():
+        records = rec.get('records') if isinstance(rec, dict) else None
+        if not records:
+            kept[name] = rec
+            continue
+        latest = [recipes.plain(r.get('winner') or '')[:9] for r in records[:6] if r.get('winner')]
+        key = tuple(r.get('winner') for r in records[:5])
+        conflicts = sum(1 for r in records if r.get('alt'))
+        if conflicts * 2 > len(records):
+            problems.append('albo d oro di %s scartato: le due fonti non concordano su %d edizioni su %d (una delle pagine e di un altro paese?)'
+                            % (name, conflicts, len(records)))
+        elif latest and not any(w in names for w in latest):
+            problems.append('albo d oro di %s scartato: gli ultimi vincitori (%s) non sono club dello Stato, pagina di un altro paese?'
+                            % (name, ', '.join(str(r.get('winner')) for r in records[:3])))
+        elif key in lists:
+            problems.append('albo d oro di %s scartato: stesso elenco di %s (pagina della competizione sbagliata?)' % (name, lists[key]))
+        else:
+            lists[key] = name
+            kept[name] = rec
+    return kept, problems
+
+
+def adopt_number(root, country):
+    import adopt
+    return adopt.definition_number(country, Path(root))
+
+
 def pick_honours(root, country, folder=None):
     """Lines "ALBO {...}" of the answer files: the honours roll (winners of past editions) of a competition. It is
     kept in the state's definition file as it is; nothing is put in the game yet. -> (competitions, problems)"""
@@ -430,6 +470,8 @@ def pick_honours(root, country, folder=None):
         got, wrong = honours_lines(source.read_text(encoding='utf-8-sig'))
         found.update(got)
         problems += wrong
+    found, wrong_pages = check_honours(root, country, found)
+    problems += wrong_pages
     if found:
         path = adopt.structure_path(country, Path(root))
         structure = adopt._load(path) if path.is_file() else {

@@ -381,12 +381,29 @@ def extend_verified_value(old, new, path):
 
 
 def conflicts_path(root,country):
-    return Path(root)/'docs/swos rose/scambio'/('SWOS_CONFLITTI_%s.json'%country)
+    """The registry lives in the state's definition file (key answerConflicts): no file of its own."""
+    import adopt
+    return adopt.structure_path(country,Path(root))
 
 
 def load_conflicts(root,country):
     path=conflicts_path(root,country)
-    return json.loads(path.read_text(encoding='utf-8-sig')) if path.is_file() else {}
+    return (json.loads(path.read_text(encoding='utf-8-sig')).get('answerConflicts') or {}) if path.is_file() else {}
+
+
+def save_conflicts(root,country,registry):
+    import adopt
+    path=conflicts_path(root,country)
+    if not path.is_file():
+        return
+    doc=adopt._load(path)
+    if (doc.get('answerConflicts') or {})==registry:
+        return
+    if registry:
+        doc['answerConflicts']=registry
+    else:
+        doc.pop('answerConflicts',None)
+    adopt._write(path,doc)
 
 
 def conflict_key(a):
@@ -401,14 +418,9 @@ def write_conflicts(root,country,found):
     for k,v in old.items():          # decided ones stay even when the answer is not met this time
         if v.get('decision') and k not in out:
             out[k]=v
-    path=conflicts_path(root,country)
-    if not out:
-        if path.is_file():
-            path.unlink()
-        return
-    path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(out,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
-    print('CONFLITTI DA DECIDERE (%d), li chiede l importatore: %s'%(sum(1 for v in out.values() if not v.get('decision')),path))
+    save_conflicts(root,country,out)
+    if out:
+        print('CONFLITTI DA DECIDERE (%d), li chiede l importatore (registro nel file dello Stato)'%sum(1 for v in out.values() if not v.get('decision')))
 
 
 def add_answer(audit,a):

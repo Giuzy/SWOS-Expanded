@@ -231,11 +231,7 @@ def decide_conflicts(root, country, read=input, write=print):
         answer = read('Invio = tengo l attuale, n = prendo il nuovo\n> ').strip().lower()
         c['decision'] = 'nuovo' if answer.startswith('n') else 'tieni'
         asked += 1
-    path = gap_exchange.conflicts_path(root, country)
-    if found:
-        path.write_text(json.dumps(found, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    elif path.is_file():
-        path.unlink()
+    gap_exchange.save_conflicts(root, country, found)
     return asked
 
 
@@ -981,6 +977,8 @@ def selftest():
         assert recipe_lines('RICETTA {"name": "X"}') == [{'name': 'X'}]
         assert pick_pyramid(td, 'ZZZ', folder=td) == (False, [])
         import gap_exchange
+        (Path(td) / 'docs/competition_research/structures/2627').mkdir(parents=True)
+        (Path(td) / 'docs/competition_research/structures/2627/ZZZ.json').write_text('{"schema":"x"}', encoding='utf-8')
         c1 = {'k1': {'target': 't', 'field': 'f', 'state': 'P', 'held': {'a': 1}, 'new': {'a': 2}, 'sources': ['u']}}
         gap_exchange.write_conflicts(td, 'ZZZ', c1)
         assert gap_exchange.load_conflicts(td, 'ZZZ')['k1']['decision'] is None

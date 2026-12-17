@@ -1873,3 +1873,7 @@ Dal tabellone della competizione (campionato o coppa: vale per TUTTE le competiz
 
 Perimetro approvato nel dossier URU (`finalPoolScopeDecision20261209`): Primera División 16, Segunda División 14, Primera Divisional C 29, Divisional D 12 (71 giocabili) e pool di 20 club non giocabile (10 partecipano alla Copa AUF); coppe Copa AUF Uruguay e Supercopa Uruguaya; scambi bilanciati (2 su/giù tra C e D e tra D e pool), quindi i numeri restano fissi. L utente il 17/12/2026 ha confermato ("va bene"). Un riepilogo a memoria con C 28 nel 2026 non vale. Promozioni A-B 3/3 e B-C 2/2 come scritto nel dossier.
 
+## 17/12/2026 — Uruguay: movimenti tra le divisioni (conferma utente)
+
+Soluzione SWOS approvata dall utente il 17/12/2026: A-B 3 su e 3 giù, B-C 2/2, C-D 2/2, D-pool 2/2. La realtà 2026 era A-B 3/3, B-C 2/2, C-D 1/0, D-pool 0/0: C-D e D-pool sono l adattamento di gioco gia deciso (numeri fissi C 29, D 12, pool 20).
+

@@ -160,6 +160,8 @@ def new_club_names(recipes_list, dossier):
         if recipe.get('template') == 'fasi':
             out += [e['club'][1:] for e in recipe.get('entrants') or []
                     if str(e.get('club')).startswith('@') and e['club'][1:] not in out]
+            out += [c[1:] for x in recipe.get('entry') or [] for c in x.get('clubs') or []
+                    if str(c).startswith('@') and c[1:] not in out]
             continue
         if recipe.get('template') == 'coppa':
             blocks = collected(dossier or {})

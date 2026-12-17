@@ -1539,3 +1539,7 @@ Richiesta utente 17/12: quando l importatore non trova una competizione o una re
 
 `insert_state`: i passi "Competizioni richieste", "Domande per l agente" ed "Elenco per i preferiti" ora girano subito dopo "Giocatori nelle rose", prima della prova del motore e della prova nel gioco (funzione `once`, che non ripete un passo gia fatto); il file `SWOS_DOMANDE_<CC>.txt` esiste quindi anche se l operatore ferma le prove. Le tre funzioni sono definite prima del blocco delle prove.
 
+## 17/12/2026 — Risultati senza il nome della divisione: abbinamento per dimensioni e per club del gioco
+
+`recipes.propose_league(..., hints=)`: un blocco di risultati senza il nome della divisione si abbina (mai per ordine di comparsa) 1) al numero di club che lo scope approvato del dossier da a ogni divisione (`state_insert.scope_sizes`: una lista di interi lunga quanto la piramide, es. Uruguay `AUF: [16,14,29,12]`), solo se un unico blocco ha quel numero di club, 2) altrimenti ai club che il gioco ha gia in quel livello (almeno il 70% dei club del blocco). Sull Uruguay: Primera División ← `ACutoffLedger...apertura` (16 club), Segunda División ← `B.regular` (14), Primera Divisional C ← `games` (29); restano la Divisional D (non iniziata: `TOGLI se non ha risultati`, da completare con date e club) e le finali della C (3 gironi, nome delle fasi finali). Il Perù non cambia. Nessun abbinamento se ne' dimensioni ne' club del gioco bastano: la lacuna resta nel file delle domande.
+

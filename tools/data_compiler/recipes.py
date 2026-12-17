@@ -190,7 +190,7 @@ def new_club_names(recipes_list, dossier):
     return out
 
 
-def propose_league(names, dossier, finals=None, template=None):
+def propose_league(names, dossier, finals=None, template=None, hints=None):
     """The league recipe of a pyramid built from what is already there: the collected results block of each
     division and the finals written for it. -> (recipe or None, what is missing). Nothing is invented: a division
     without results, or with groups and no written finals, is reported instead."""
@@ -213,14 +213,41 @@ def propose_league(names, dossier, finals=None, template=None):
         if top not in by_entry or (len(clubs), len(rows)) > by_entry[top][0]:
             by_entry[top] = ((len(clubs), len(rows)), path)
     used = {path.split('.')[0] for n in named for path in blocks if '#' not in path and key(n) in re.sub(r'[^a-z0-9]', '', path.lower())}
+    # blocks that carry no division name: paired by what is known of the divisions (never by guess of order):
+    # 1) the number of clubs the approved scope gives each division, 2) the clubs the game already has at each level
+    hints = hints or {}
+    pairing = {}
+    free = {v[1]: {x for r in blocks[v[1]] for x in (r['home'], r['away'])} for k, v in by_entry.items() if k not in used}
+    sizes, levels = hints.get('sizes') or [], hints.get('levels') or []
+    for i, name in enumerate(names):
+        if name in named or not free:
+            continue
+        choice = None
+        if i < len(sizes) and sizes[i]:
+            same = [p for p, cl in free.items() if len(cl) == sizes[i]]
+            if len(same) == 1:
+                choice = same[0]
+        if choice is None and i < len(levels) and levels[i]:
+            scored = []
+            for p, cl in free.items():
+                hit = sum(1 for c in cl if any(plain(c)[:10] == g[:10] for g in levels[i]))
+                scored.append((hit / float(len(cl)), p))
+            best = max(scored) if scored else None
+            if best and best[0] >= 0.7:
+                choice = best[1]
+        if choice:
+            pairing[name] = choice
+            free.pop(choice)
     for i, name in enumerate(names):
         found = [(len(rows), 'apertura' in path.lower(), path) for path, rows in blocks.items()
                  if '#' not in path and key(name) in re.sub(r'[^a-z0-9]', '', path.lower())]
+        if not found and name in pairing:
+            found = [(len(blocks[pairing[name]]), 'apertura' in pairing[name].lower(), pairing[name])]
         if not found:
             missing.append('risultati di %s' % name)
             if template is not None:        # a division with no results (not started): what the operator must fill in
                 # the blocks no division name points at, with their number of clubs: the operator picks the right one
-                options = ' | '.join('%s (%d club)' % (v[1], v[0][0]) for k, v in by_entry.items() if k not in used)
+                options = ' | '.join('%s (%d club)' % (p, len(cl)) for p, cl in free.items())
                 template.setdefault('divisions', []).append(
                     {'name': name, 'results': ('SCEGLI UNO: ' + options) if options else 'TOGLI se non ha risultati',
                      'first': 'MM-DD', 'last': 'MM-DD', 'days': 'SUN', 'clubs': ['@CLUB']})

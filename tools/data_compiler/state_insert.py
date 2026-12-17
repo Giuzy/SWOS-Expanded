@@ -887,6 +887,24 @@ def add_cups(root, country, write=print):
     return len(cups)
 
 
+def scope_sizes(dossier, count):
+    """The number of clubs of each division when an approved scope of the dossier lists them (a list of integers as long as
+    the pyramid, e.g. "AUF": [16, 14, 29, 12]). [] when it does not."""
+    found = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if isinstance(v, list) and len(v) == count and all(isinstance(x, int) and 4 <= x <= 40 for x in v):
+                    found.append(v)
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(dossier or {})
+    return found[-1] if found else []
+
+
 def auto_recipe(root, country, read=None, write=print):
     """Prepare the league recipe from the confirmed pyramid, the collected results and the written finals, so the
     operator does not have to. -> True when a recipe was accepted"""
@@ -907,7 +925,9 @@ def auto_recipe(root, country, read=None, write=print):
         return False                                        # the pyramid is already in the game
     dossier = adopt.country_dossier(root, country)
     partial = {}
-    recipe, missing = recipes.propose_league(names, dossier, s.get('finals'), partial)
+    hints = {'sizes': scope_sizes(dossier, len(names)), 'levels': [
+        {recipes.plain(c) for c in clubs} for _id, clubs in game_divisions(root, number)]}
+    recipe, missing = recipes.propose_league(names, dossier, s.get('finals'), partial, hints)
     if not recipe:
         write('\nCampionati non preparabili da soli, mancano: ' + '; '.join(missing))
         if partial.get('divisions'):       # the questions file gets a recipe already filled with what is known

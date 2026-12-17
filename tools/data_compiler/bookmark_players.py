@@ -12,7 +12,7 @@ import native_clubs
 
 # favourite position codes (EFEM/FM) -> native position
 POSITIONS = {'GK': 0, 'RB': 1, 'RWB': 1, 'LB': 2, 'LWB': 2, 'CB': 3, 'SW': 3, 'D': 3, 'RW': 4, 'RM': 4, 'LW': 5,
-             'LM': 5, 'DM': 6, 'CM': 6, 'AM': 6, 'M': 6, 'ST': 7, 'CF': 7, 'F': 7}
+             'LM': 5, 'DM': 6, 'CM': 6, 'AM': 6, 'M': 6, 'ST': 7, 'CF': 7, 'F': 7, 'CDM': 6, 'CAM': 6, 'LF': 7, 'RF': 7}
 NOISE = {'CLUB', 'CA', 'CD', 'CS', 'FC', 'SC', 'DE', 'DEL', 'LA', 'EL', 'DEPORTIVO', 'SPORTIVO', 'ATLETICO', 'SPORT'}
 
 
@@ -88,6 +88,10 @@ def nationality_index(table, fields, names):
     return native_clubs.nat_index(table, code) if code else None
 
 
+def nation_code(table, text, names):
+    return text.upper() if re.fullmatch(r'[A-Za-z]{3}', text or '') else names.get(' '.join(words(text or '')), '')
+
+
 def nation_names(root):
     """{NATION NAME: FIFA code} from the game's own national table."""
     out = {}
@@ -96,6 +100,23 @@ def nation_names(root):
         for code, name in re.findall(r'"([A-Z]{3})",\s*"([^"]+)"', header.read_text(encoding='utf-8', errors='replace')):
             out[' '.join(words(name))] = code
     return out
+
+
+def ea_clubs(root):
+    """EA FC27 men's players grouped by the club they play for. Third source, used only when no favourite file has
+    the club: names, position and nationality only, never skills (user 17/12/2026). -> {club name: [player rows]}"""
+    folder = Path(root) / 'SWOS_Roster_Research/ea_local/countries/fc27'
+    groups = {}
+    for path in sorted(folder.glob('*.json')) if folder.is_dir() else []:
+        try:
+            rows = json.loads(path.read_text(encoding='utf-8-sig'))
+        except (OSError, ValueError):
+            continue
+        for r in rows if isinstance(rows, list) else []:
+            club = (r.get('club') or '').strip()
+            if club and "Men" in str(r.get('gender') or "Men") and r.get('name'):
+                groups.setdefault(club, {})[r['name']] = r
+    return {club: list(players.values()) for club, players in groups.items()}
 
 
 def standard_files(root, country):
@@ -205,6 +226,43 @@ def publish(root, country, number, apply=False, files=None):
                     continue
                 ability = int(fields['ca']) if str(fields.get('ca', '')).isdigit() else 0
                 rows[name] = {'name': name, 'nationality': nationality, 'position': position, 'order': ability}
+    # third source, only for clubs that no favourite file filled: EA FC27 (names, position, nationality)
+    ea = ea_clubs(root)
+    if ea:
+        names_ea = sorted(ea)
+        known = {n: match_club(n, 'EA:' + n, clubs, aliases) for n in names_ea}
+        loose = [n for n in names_ea if not known[n]]
+        taken_keys = set(squads) | {k for k in known.values() if k}
+        free_ea = {native for native, key in clubs.items() if key not in taken_keys}
+        for n, native in confident_pairs(loose, free_ea).items():
+            known[n] = clubs[native]
+        from_ea = 0
+        def domestic(players):
+            # EA names a club but not its country: the same name exists in many countries (Juventus, Nacional, UD Las
+            # Palmas). A club of this country has mostly players of this country; anything else is not taken.
+            mine = sum(1 for p in players if nation_code(table, p.get('nationality'), names) == country)
+            return mine >= 5 and mine * 5 >= len(players) * 2
+        for n in names_ea:
+            key = known[n]
+            if not key or key in squads or not domestic(ea[n]):
+                continue
+            rows = {}
+            for p in ea[n]:
+                fields = {'position': p.get('position'), 'nationality': p.get('nationality'),
+                          'ca': 0}
+                position = position_code(fields['position'])
+                nationality = nationality_index(table, fields, names)
+                name = native_clubs.ascii_upper(p['name'], 22)
+                if position is None or nationality is None or not name:
+                    continue
+                rows[name] = {'name': name, 'nationality': nationality, 'position': position,
+                              'order': int(p.get('overall_rating') or 0) if str(p.get('overall_rating') or '').isdigit() else 0}
+            if rows:
+                squads[key] = rows
+                from_ea += 1
+        if from_ea:
+            lines.append('GIOCATORI %s: %d club con rosa da EA FC27 (terza fonte: nome, ruolo, nazionalita; abilita 0)'
+                         % (country, from_ea))
     if not squads:
         return lines
     manifest = adopt._load(world / 'competitions/team_files.json')

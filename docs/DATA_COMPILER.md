@@ -1428,3 +1428,7 @@ Sintomo (log `diagnostica/LOG/INSERIMENTO_PER.txt`): la fase competizioni cadeva
 3. `adopt.apply_structure`: nomi comparsi nei risultati o nelle risposte con varianti di club gia nel gioco (Binacional, Estudiantes CNI, Universidad César Vallejo) bloccavano la struttura. Ora si abbinano con le stesse regole di `match_top_division` e si dice `NOMI ABBINATI DA SOLI`; senza scrivere nulla nel file di Stato.
 Prova: giro completo in copia con le 35 risposte vere: 6 competizioni, 0 problemi, tutte le richieste nel gioco. Il file `SWOS_DOMANDE_PER.txt` viene riscritto con le sole domande aperte: le risposte accettate stanno in `docs/competition_research/gap_answers/2627/PER.txt`.
 
+## 17/12/2026 — Conflitti delle risposte: decide l'utente, solo su quelli
+
+Decisione utente 17/12/2026: le risposte non devono bloccare uno Stato per un conflitto e non si saltano in silenzio. `gap_exchange`: una risposta non V che AGGIUNGE campi mancanti (i valori gia presenti restano uguali) si applica come dato P; una che cambia un valore gia presente non si applica e viene elencata in `docs/swos rose/scambio/SWOS_CONFLITTI_<CC>.txt` (target, campo, ATTUALE, NUOVO, fonti). Per accettare il nuovo: `"state":"V"` nella riga del file risposte; per tenere l attuale non si fa nulla. Il file si cancella da solo quando non ci sono piu conflitti. Perù con le 35 risposte: il solo caso (`roundDates` Liga 3) era un'aggiunta, quindi nessun conflitto reale.
+

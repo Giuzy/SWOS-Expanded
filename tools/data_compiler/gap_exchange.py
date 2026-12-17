@@ -380,6 +380,26 @@ def extend_verified_value(old, new, path):
     return merged
 
 
+def write_conflicts(root,country,conflicts):
+    """Answers that disagree with a value already held are not applied: they are listed for the user to decide."""
+    path=Path(root)/'docs/swos rose/scambio'/('SWOS_CONFLITTI_%s.txt'%country)
+    if not conflicts:
+        if path.is_file():
+            path.unlink()
+        return
+    short=lambda v: json.dumps(v,ensure_ascii=False)[:400]
+    lines=['SWOS_CONFLITTI_V1\t2627\t'+country,
+           '# Risposte NON applicate: dicono una cosa diversa da quella che il progetto ha gia. Decidi tu, solo su queste.',
+           '# Per accettare la risposta nuova: nel file SWOS_DOMANDE_%s.txt metti "state":"V" nella riga con lo stesso target e campo.'%country,
+           '# Per tenere il valore attuale: non fare nulla (la risposta resta fuori ad ogni lancio).','']
+    for target,field,state,held,new,urls in conflicts:
+        lines+=['TARGET '+target+' | CAMPO '+field+' | stato risposta '+state,'  ATTUALE: '+short(held),'  NUOVO:   '+short(new),
+                '  FONTI:   '+', '.join(u for u in urls if u),'']
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    print('CONFLITTI DA DECIDERE (%d): %s'%(len(conflicts),path))
+
+
 def add_answer(audit,a):
     """Store typed evidence in the existing audit; never certify an entire rule from a fragment."""
     if audit['season'] in ('?', '', None):
@@ -399,8 +419,13 @@ def add_answer(audit,a):
     else:
         if field in audit:
             if value_digest(audit[field])!=value_digest(a['value']) and a['state']!='V':
-                raise ValueError('Unverified extension or conflict: '+field)
-            audit[field]=extend_verified_value(audit[field],a['value'],field)
+                # only what is missing is added; a key that already has another value is a real conflict
+                try:
+                    audit[field]=extend_verified_value(audit[field],a['value'],field)
+                except ValueError:
+                    raise ValueError('Unverified extension or conflict: '+field)
+            else:
+                audit[field]=extend_verified_value(audit[field],a['value'],field)
         else:
             audit[field]=deepcopy(a['value'])
     evidence=audit.setdefault('gapAnswerEvidence',[])
@@ -483,6 +508,7 @@ def prepare(root,country,apply=False,*,row_overrides=None,frozen_out=None):
                 audit['legacyBindingStatus']='EXPLICIT_EXISTING_CROSSWALK_PRESERVED'
                 rid=None
             converted[target]=(rid,audit)
+        conflicts=[]
         for a in answers(ap,country):
             target=a['target']
             if target not in converted:
@@ -514,6 +540,9 @@ def prepare(root,country,apply=False,*,row_overrides=None,frozen_out=None):
                     raise
                 # one answer that disagrees with a value already held and is not verified: kept out, the rest goes on
                 print('RISPOSTA NON APPLICATA (conflitto con un valore gia presente, stato non V): %s %s'%(a['target'],a['field']))
+                held=converted[target][1].get(a['field'])
+                conflicts.append((a['target'],a['field'],a['state'],held,a['value'],[x.get('url') or x.get('ref') for x in a['sources']]))
+        write_conflicts(root,country,conflicts)
         if not converted:
             return {},0
         existing=dossier.get('pilotResearchAudits',[])

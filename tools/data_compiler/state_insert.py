@@ -337,7 +337,8 @@ RECIPE = 'RICETTA '
 PYRAMID = 'PIRAMIDE '
 RECIPE_HELP = [
     '# --- PIRAMIDE approvata (facoltativo): una riga sola, senza # davanti.',
-    '# PIRAMIDE {"campionati":["Liga1","Liga2"],"coppe":["Copa"],"supercoppe":[],"pool":16}',
+    '# PIRAMIDE {"campionati":["Liga1","Liga2"],"coppe":["Copa"],"supercoppe":[],"pool":16,"movements":[[0,2],[2,0]]}',
+    '# movements (facoltativo): [su, giu] per ogni campionato dall alto, quello che ha deciso l utente; entra nella ricetta del campionato.',
     '# --- ALBO D ORO (facoltativo): una riga per competizione, senza # davanti, anni dal piu recente.',
     '# ALBO {"competition":"Liga1","records":[{"year":2025,"winner":"Club","runnerUp":"Club"}],"sources":[{"url":"..."}]}',
     '# --- COMPETIZIONI (facoltativo): una riga RICETTA per competizione, senza # davanti. Nomi dei club con @.',
@@ -498,11 +499,20 @@ def pick_pyramid(root, country, folder=None):
                 value = json.loads(line.strip()[len(PYRAMID):])
                 scope = {k: [str(n) for n in value.get(k, [])] for k, _ in KINDS}
                 scope['pool'] = int(value.get('pool', 0))
+                moves = value.get('movements')
+                if moves is not None:        # [[up, down], ...] one per championship, from the top: decided by the user
+                    if not (isinstance(moves, list) and len(moves) == len(scope['campionati']) and all(
+                            isinstance(m, list) and len(m) == 2 and all(isinstance(n, int) and 0 <= n <= 20 for n in m)
+                            for m in moves)):
+                        raise ValueError('movements: una coppia [su, giu] per ogni campionato')
+                    scope['movements'] = moves
             except (ValueError, TypeError, AttributeError) as exc:
                 problems.append('%s: piramide non leggibile: %s' % (source.name, exc))
     if scope:
         path = adopt.structure_path(country, Path(root))
         structure = adopt._load(path)
+        if 'movements' not in scope and (structure.get('scope') or {}).get('movements'):
+            scope['movements'] = structure['scope']['movements']        # decided earlier: kept
         if structure.get('scope') != scope:
             structure['scope'] = scope
             adopt._write(path, structure)

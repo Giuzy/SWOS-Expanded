@@ -32,6 +32,11 @@ def _env():
     tmp = env.get('LOCALAPPDATA')
     if tmp and Path(tmp, 'Temp').is_dir():   # gcc needs a writable TEMP on Windows
         env['TMP'] = env['TEMP'] = str(Path(tmp, 'Temp'))
+    # the importer's launcher keeps the state code (URU) in a variable named CC, which the test script takes for the
+    # C compiler ("URU: command not found"): a CC that is not a program is dropped
+    cc = env.get('CC', '').split()
+    if cc and not shutil.which(cc[0], path=env.get('PATH')):
+        env.pop('CC')
     return env
 
 

@@ -625,7 +625,9 @@ def main(baseline=None):
             print("RESULT BOOKMARK IMPORT",args.country,"archives",len(archives),"processed",matched,
                   "duplicates",duplicates,"other country or empty",outside,"failed",failed,flush=True)
         finally:store.close()
-        if failed:raise SystemExit(2)
+        if failed and not matched:raise SystemExit(2)
+        if failed:      # a refused archive is reported and left out; the archives that were read are in (user: no all-or-nothing)
+            print("BOOKMARK WARNING",args.country,failed,"archive(s) refused and skipped, the others were imported",flush=True)
         return
     cp.update(results,status="CANONICAL_NOMINAL_RESEARCH_NOT_RUNTIME",map_sha256=hashlib.sha256(raw).hexdigest(),researchYear=YEAR)
     cp.ensure(results,"existing_club_gaps",{})

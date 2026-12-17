@@ -964,7 +964,13 @@ def insert_state(country, years=3, game=True):
             output.append(text)
             tail = [x for x in text.strip().splitlines() if x.strip()]
             bad = [x for x in tail if 'BLOCCAT' in x or x.startswith('NO  ')]
-            return code in ok_codes, ' | '.join(bad[:4] or tail[-1:])[:600]
+            note = ' | '.join(bad[:4] or tail[-1:])[:600]
+            if 'COMPILABILI: 0' in note and 'BLOCCATI' in note and code in ok_codes:
+                note = ('schede della matrice: nessun pacchetto pronto da pubblicare (restano come prova, nulla viene '
+                        'sovrascritto); i dati inseriti vengono dalle definizioni e dalle risposte')
+            elif note.startswith('ELENCO INTERNO') and 'non toccato' in note:
+                note = 'elenco interno del gioco non modificato: il gioco lo allarga da solo dalle definizioni'
+            return code in ok_codes, note
         return call
 
     step(log, 'File scaricati', files)

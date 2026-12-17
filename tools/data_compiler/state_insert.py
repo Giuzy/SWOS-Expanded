@@ -168,6 +168,23 @@ def previous_league_recipe(path, saved):
     return ['# RICETTA ' + json.dumps(saved['leagueTemplate'], ensure_ascii=False)]
 
 
+def apply_pool_draws(recipes_list, structure):
+    """The places a cup draws from the pool, decided by the user (scope poolDraws), are written in the cup recipe whatever
+    an answer says: the league is the first league recipe, `count` the decided number. A cup that names its own
+    pool_draw keeps its league and join_phase; only the count is the user's."""
+    decided = (structure.get('scope') or {}).get('poolDraws') or {}
+    if not decided:
+        return recipes_list
+    leagues = [r['name'] for r in recipes_list if r.get('template') == 'league']
+    out = []
+    for r in recipes_list:
+        if r.get('template') == 'coppa' and r.get('name') in decided and leagues:
+            r = dict(r, pool_draw=dict({'league': leagues[0], 'join_phase': 0}, **dict(r.get('pool_draw') or {},
+                                                                                        count=decided[r['name']])))
+        out.append(r)
+    return out
+
+
 def kept_recipes(path):
     """RICETTA lines (not leagues) already written in the previous questions file: they would be lost when it is rewritten."""
     if not Path(path).is_file():
@@ -546,13 +563,20 @@ def pick_pyramid(root, country, folder=None):
                             for m in moves)):
                         raise ValueError('movements: una coppia [su, giu] per ogni campionato')
                     scope['movements'] = moves
+                draws = value.get('poolDraws')
+                if draws is not None:         # {"cup name": places drawn from the pool every edition}: decided by the user
+                    if not (isinstance(draws, dict) and all(isinstance(k, str) and isinstance(n, int) and 1 <= n <= 64
+                                                            for k, n in draws.items())):
+                        raise ValueError('poolDraws: {"nome coppa": posti} con interi 1-64')
+                    scope['poolDraws'] = draws
             except (ValueError, TypeError, AttributeError) as exc:
                 problems.append('%s: piramide non leggibile: %s' % (source.name, exc))
     if scope:
         path = adopt.structure_path(country, Path(root))
         structure = adopt._load(path)
-        if 'movements' not in scope and (structure.get('scope') or {}).get('movements'):
-            scope['movements'] = structure['scope']['movements']        # decided earlier: kept
+        for kept in ('movements', 'poolDraws'):
+            if kept not in scope and (structure.get('scope') or {}).get(kept):
+                scope[kept] = structure['scope'][kept]        # decided earlier: kept
         if structure.get('scope') != scope:
             structure['scope'] = scope
             adopt._write(path, structure)
@@ -614,6 +638,7 @@ def pick_recipes(root, country, folder=None):
     path = adopt.structure_path(country, Path(root))
     structure = adopt._load(path)
     merged = [r for r in structure.get('recipes') or [] if r['name'] not in found] + list(found.values())
+    merged = apply_pool_draws(merged, structure)
     try:
         source = Path(root) / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
         own = adopt.competitions_dir(Path(root)) / 'leagues.json'

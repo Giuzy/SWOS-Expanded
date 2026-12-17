@@ -99,7 +99,10 @@
         2,
         2
       ]
-    ]
+    ],
+    "poolDraws": {
+      "Copa AUF Uruguay": 10
+    }
   },
   "cupMissing": {
     "Copa AUF Uruguay": "partite dei gironi di Copa AUF Uruguay: scrivi la riga RICETTA coppa",

@@ -524,6 +524,9 @@ def league(recipe, country, year, dossier=None, finals=None):
                     raise ValueError('%s: campionato a %d gironi: servono in "then" le fasi vere che assegnano il titolo'
                                      % (name, len(block['groups'])))
         record['phases'] += d.get('then') or []          # play-offs, finals: the real rules, written as they are
+        if d.get('rank_after_round'):       # the ranking after N matches per club, for other competitions to read
+            record['interim'] = {'phase': 0, 'after_round': int(d['rank_after_round']),
+                                 'tiers': [record['phases'][0].get('groups', 1)], 'cross': ['GROUP_POSITION']}
         for key in ('promote', 'relegate'):              # places that are not simply top or bottom of a table
             if d.get(key):
                 record[key] = d[key]
@@ -1534,6 +1537,35 @@ def model_lines(root=GAME):
 TEMPLATES = {'cup': cup, 'supercup': supercup, 'tournament': tournament, 'coppa': coppa, 'come': come}
 
 
+def league_entry(spec, country, leagues_done, cup):
+    """Entrants of a cup taken from the divisions of a league recipe: {"league": name, "division": 0, "members": true}
+    (all clubs of that division) or {"league": name, "division": 1, "interim_rank": [1, 8]} (places 1..8 of the ranking
+    that division's definition takes after `rank_after_round` matches, or at the end of its season)."""
+    name = spec.get('league')
+    if name not in leagues_done:
+        raise ValueError('%s: entry cita il campionato %r che non e tra le ricette' % (cup, name))
+    comp, divisions = leagues_done[name][:2]
+    level = spec.get('division', 0)
+    if not isinstance(level, int) or not 0 <= level < len(divisions):
+        raise ValueError('%s: entry: divisione %r inesistente in %s' % (cup, level, name))
+    ident = league_id(country, comp, level)
+    if spec.get('members'):
+        entry = {'source': 'LEAGUE_MEMBERS', 'competition': ident}
+    elif isinstance(spec.get('interim_rank'), list) and len(spec['interim_rank']) == 2:
+        first, last = spec['interim_rank']
+        if not (isinstance(first, int) and isinstance(last, int) and 1 <= first <= last <= 64):
+            raise ValueError('%s: entry: interim_rank [da, a] interi' % cup)
+        if not divisions[level].get('rank_after_round') and not spec.get('end_of_season'):
+            raise ValueError('%s: entry: la divisione %d non ha rank_after_round (classifica dopo N giornate); '
+                             'senza, scrivi end_of_season: true per la classifica finale' % (cup, level + 1))
+        entry = {'source': 'INTERIM_RANK', 'competition': ident, 'from': first, 'to': last}
+    else:
+        raise ValueError('%s: entry: serve members o interim_rank' % cup)
+    if spec.get('join_phase'):
+        entry['join_phase'] = spec['join_phase']
+    return entry
+
+
 def pool_draw_entry(spec, country, leagues_done, cup):
     """Entrants of a cup drawn every edition from the reserve pool of a league (a module the CE already has:
     LISTED + draw_sample + not_members_of). spec = {"league": name of the league recipe, "count": places,
@@ -1648,6 +1680,9 @@ def expand(structure, year=2026, existing=None, dossier=None):
                               annual=top(recipe.get('annual')))
             row = (TEMPLATES[kind](recipe, structure['number'], year, dossier) if kind == 'coppa' else
                    TEMPLATES[kind](recipe, structure['number'], year))
+            if kind == 'coppa' and recipe.get('entry_leagues'):     # the places that come from the league divisions
+                row['next_entrants'] = [league_entry(x, structure['number'], leagues_done, recipe['name'])
+                                        for x in recipe['entry_leagues']]
             if kind == 'coppa' and recipe.get('pool_draw'):
                 row['next_entrants'] = list(row.get('next_entrants') or []) + [
                     pool_draw_entry(recipe['pool_draw'], structure['number'], leagues_done, recipe['name'])]

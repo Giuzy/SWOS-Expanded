@@ -4992,6 +4992,25 @@ static int src_phase_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef 
                 uint32_t m=0u;
                 if(!title_clubs(r,d,e,host,ph->title_rank,set,&m) || !m || !x[1] || !x[2])return 0;
                 c=set[(x[1]<=m?x[1]:(x[2]<=m?x[2]:m))-1u];seed=x[1];
+            } else if(x[0]==13u || x[0]==14u) {
+                /* a paired league (annual_table): the winner of a half, or a place of the annual table, once the
+                 * regular table is complete; a tie with the same club on both sides is skipped by skip_same_club */
+                ExpCeTableRow ar[EXP_CE_MAX_ENTRANTS];
+                const ExpCeEdition *firstHalf=NULL;
+                uint32_t na=0u;
+                if(!d->annual_aggregate || phase_complete_table(r,d,e)!=1)return 0;
+                if(x[0]==14u) {
+                    if(!ExpCe_AnnualTable(r,host,e->key,ar,EXP_CE_MAX_ENTRANTS,&na) || x[1]>na)return 0;
+                    c=ar[x[1]-1u].club;
+                } else if(x[1]==1u) {
+                    if(exact_season_members(d->sources[0].competition,e,&firstHalf)!=1 || !firstHalf->nfinal)return 0;
+                    c=(ExpandedClubKey){e->key.competition.world,firstHalf->final_order[0],EXP_PARTICIPANT_CLUB};
+                } else {
+                    if(!ExpCeTable_Compute(r,e->key,EXP_CE_STAGE(0u,1u),&d->phases[0].table,
+                           host?host->name_cmp:NULL,host?host->user:NULL,ar,EXP_CE_MAX_ENTRANTS,&na) || !na)return 0;
+                    c=ar[0].club;
+                }
+                seed=x[1];
             } else if(x[0]==12u) {
                 /* k-th best record of the edition so far among the qualifiers of the source table phase */
                 ExpCeEntrant qv[EXP_CE_MAX_ENTRANTS];
@@ -12449,6 +12468,8 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
                 else if(mjson_get_number(sp,sl,"$.third",&a)>0 && a>=0 && a<=3){x[0]=5u;x[1]=(uint8_t)a;}
                 else if(mjson_get_number(sp,sl,"$.title[0]",&a)>0 && mjson_get_number(sp,sl,"$.title[1]",&b)>0 &&
                         a>=1 && a<=4 && b>=1 && b<=4){x[0]=11u;x[1]=(uint8_t)a;x[2]=(uint8_t)b;}
+                else if(mjson_get_number(sp,sl,"$.half",&a)>0 && a>=1 && a<=2 && a==(uint32_t)a){x[0]=13u;x[1]=(uint8_t)a;}   /* winner of the paired half: 1 = the first tournament, 2 = this one */
+                else if(mjson_get_number(sp,sl,"$.annual",&a)>0 && a>=1 && a<=48 && a==(uint32_t)a){x[0]=14u;x[1]=(uint8_t)a;}   /* k-th of the annual table of the paired halves */
                 else if(mjson_get_number(sp,sl,"$.campaign",&a)>0 && a>=1 && a<=48 && a==(uint32_t)a){x[0]=12u;x[1]=(uint8_t)a;}
                 else if((mjson_get_number(sp,sl,"$.best[0]",&a)>0 && mjson_get_number(sp,sl,"$.best[1]",&b)>0) &&
                         a>=1 && a<=EXP_CE_MAX_PHASES-1u && b>=1 && b<=48){x[0]=7u;x[1]=(uint8_t)a;x[2]=(uint8_t)b;}

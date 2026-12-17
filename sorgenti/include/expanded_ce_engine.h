@@ -126,6 +126,8 @@ typedef enum ExpCeSource {
     EXP_CE_SRC_KEPT_NO_MOVEMENT = 14, /* previous edition was partial (began
                                         before START): same clubs, no
                                         promotion/relegation applied */
+    EXP_CE_SRC_ANNUAL_AFTER_MID = 19, /* rank in the annual table of a three-half league after its intermediate
+                                         tournament (waits until it is closed): rank_from..rank_to or fill_to */
     EXP_CE_SRC_LEAGUE_POOL = 18,  /* clubs of a league's reserve pool that are in no division this season */
     EXP_CE_SRC_CUP_ACCESS = 17,     /* every club of the member leagues, split into two joining rounds */
     EXP_CE_SRC_LEAGUE_MEMBERS = 16 /* v00.13.388 member of a competition's edition of the SAME season

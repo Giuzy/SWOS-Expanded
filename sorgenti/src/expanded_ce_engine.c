@@ -7686,6 +7686,8 @@ static int annual_rank_source(const ExpCeSourceSpec *sp,const ExpCeEdition *ie,
 }
 static int pyramid_pools(const CePyramid *cfg,const ExpCeEdition *const *cur,
                         uint32_t *pool,uint32_t cap,uint32_t sizes[2]);
+static const ExpandedUniversalRegistry *s_res_r;     /* set around the entrant resolution of an edition */
+static const ExpCeHost *s_res_host;
 static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl)
 {
     uint32_t s,k=0u,deficit=0u,duplicates=0u;
@@ -7932,6 +7934,32 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                 snprintf(why,wl,"league pool: %lu of %u clubs",(unsigned long)taken2,(unsigned)sp->count);
                 return -1;
             }
+            continue;
+        }
+        if(sp->source==EXP_CE_SRC_ANNUAL_AFTER_MID) {
+            /* annual table (first half + intermediate tournament) of the league edition of this season;
+             * waits until the intermediate tournament is closed. fill_to takes the next eligible clubs in order. */
+            const ExpCeEdition *le=NULL;
+            ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
+            uint32_t nr=0u,i2,taken3=0u,want3;
+            int ms;
+            if(!def_find(sp->competition)){snprintf(why,wl,"source %lu not defined",(unsigned long)sp->competition);return -1;}
+            ms=exact_season_members(sp->competition,e,&le);
+            if(ms<0){snprintf(why,wl,"annual after intermediate: league edition invalid");return -2;}
+            if(ms==0 || !s_res_r)return 0;
+            if(!ExpCe_AnnualTableAfterMid(s_res_r,s_res_host,le->key,rows,EXP_CE_MAX_ENTRANTS,&nr) || !nr)return 0;
+            if(sp->fill_to)want3=sp->fill_to>k?sp->fill_to-k:0u;
+            else if(sp->rank_from && sp->rank_to>=sp->rank_from)want3=sp->rank_to-sp->rank_from+1u;
+            else {snprintf(why,wl,"annual after intermediate: rank range invalid");return -1;}
+            for(i2=sp->fill_to?0u:sp->rank_from-1u;i2<nr && taken3<want3;++i2) {
+                const ExpandedClubKey c=rows[i2].club;
+                if(entrant_has(e->entrants,k,c))continue;
+                if(k>=EXP_CE_MAX_ENTRANTS)return -1;
+                e->entrants[k]=(ExpCeEntrant){c,EXP_CE_SRC_INTERIM_RANK,(uint8_t)(i2+1u),0u,(uint8_t)(k+1u),sp->join_phase,
+                                              sp->competition,le->key.start_day};
+                ++k;++taken3;
+            }
+            if(taken3<want3){snprintf(why,wl,"annual after intermediate: %lu of %lu clubs",(unsigned long)taken3,(unsigned long)want3);return -1;}
             continue;
         }
         if(sp->source==EXP_CE_SRC_INTERIM_RANK) {
@@ -10450,7 +10478,7 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                 else if(d->regional_rank_n)res=resolve_regional_rank(r,host,d,e,why,sizeof why);
                 else if(d->ranked_groups)res=resolve_ranked_playoff(r,host,d,e,why,sizeof why);
                 else if(d->access_n)res=resolve_access(r,host,d,e,why,sizeof why);
-                else res=resolve_sources(d,e,why,sizeof why);
+                else {s_res_r=r;s_res_host=host;res=resolve_sources(d,e,why,sizeof why);s_res_r=NULL;s_res_host=NULL;}
                 if(res<0){tick_rows_clear();ed_block(r,host,e,res==-2?EXP_CE_BLOCK_DEPENDENCY:
                                    EXP_CE_BLOCK_ENTRANTS,why);++moved;}
                 else if(res>0){
@@ -14019,6 +14047,7 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                 else if(strcmp(t,"CUP_RUNNER_UP")==0)sp->source=EXP_CE_SRC_CUP_RUNNER_UP;
                 else if(strcmp(t,"LISTED")==0)sp->source=EXP_CE_SRC_LISTED;
                 else if(strcmp(t,"INTERIM_RANK")==0)sp->source=EXP_CE_SRC_INTERIM_RANK;
+                else if(strcmp(t,"ANNUAL_AFTER_MID")==0)sp->source=EXP_CE_SRC_ANNUAL_AFTER_MID;
                 else if(strcmp(t,"LEAGUE_MEMBERS")==0)sp->source=EXP_CE_SRC_LEAGUE_MEMBERS;
                 else if(strcmp(t,"LEAGUE_POOL")==0)sp->source=EXP_CE_SRC_LEAGUE_POOL;
                 else continue;

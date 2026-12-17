@@ -123,7 +123,11 @@ def evidence_hits(root, country, name, per=5):
         elif isinstance(o, str) and 25 <= len(o) <= 500 and not o.startswith('http') and not any(
                 x in path for x in ('cupMissing', 'leagueMissing', 'leagueTemplate')):       # not the importer's own notes
             plain_text = recipes.plain(o)
-            if all(w in plain_text for w in words) and o not in seen:
+            # the competition is named in the text, or by a key of the path ("cups.Supercopa.format"): a sentence about
+            # it need not repeat its full name
+            keys = {recipes.plain(k) for k in re.split(r'[.\[\]]', path) if k}
+            by_path = any(len(w) > 4 and w in keys for w in words)
+            if (all(w in plain_text for w in words) or by_path) and o not in seen:
                 seen.add(o)
                 hits.append((len(o) + 40 * sum(plain_text.count(w) for w in words) - (60 if re.search(r'^\W*$', o) else 0),
                              file, path, o))

@@ -224,6 +224,56 @@ def side_tournament_lines(dossier, saved):
     return out
 
 
+THEMES = {
+    'formato': r'format|group|round|rueda|girone|turno|fase|phase|legs|andata|ida y vuelta|single|final',
+    'promozioni/retrocessioni': r'promot|relegat|ascens|descens|promoci|retrocess|promedio',
+    'qualificazioni': r'qualif|libertadores|sudamericana|access|clasific|cupo|berth',
+    'spareggi/classifica': r'tiebreak|desempate|tabla|table|points|punti|criteri|h2h|goal diff',
+    'calendario': r'calend|date|window|start|inicio|fecha|day|giorn|season',
+    'partecipanti': r'participants|entrants|clubs|equipos|teams|squadre|partecipanti',
+    'pool': r'pool|ofi|reserve',
+    'panchina/regole partita': r'bench|subs|sustitu|extra time|penalt|neutral|panchina',
+}
+USED = {   # what the importer turns into game data, by theme, read from the definition file
+    'formato': lambda r, s: bool(r),
+    'promozioni/retrocessioni': lambda r, s: 'up' in r or 'down' in r or 'movements' in s,
+    'qualificazioni': lambda r, s: 'next_entrants' in r or 'entry' in r or 'pool_draw' in r or 'champions' in r,
+    'spareggi/classifica': lambda r, s: 'table' in r or 'annual' in r or 'finals' in s,
+    'calendario': lambda r, s: 'first' in r or 'season' in r or 'window' in r,
+    'partecipanti': lambda r, s: bool(r.get('clubs') or r.get('entry') or r.get('results') or r.get('pool_draw')),
+    'pool': lambda r, s: 'pool' in r or 'pool_draw' in r or 'poolDraw' in s,
+    'panchina/regole partita': lambda r, s: 'modules' in r,
+}
+
+
+def dossier_coverage(root, country):
+    """For every competition of the state's scope: how many dossier sentences speak about each theme, and whether the
+    state's definition (recipes, finals, scope) carries something for that theme. A theme with sentences and nothing in
+    the definition is a candidate loss. -> lines. No search outside the state's own files."""
+    import adopt
+    path = adopt.structure_path(country, Path(root))
+    structure = adopt._load(path) if path.is_file() else {}
+    scope = structure.get('scope') or {}
+    flat = {}
+    for rec in structure.get('recipes') or []:
+        flat[rec.get('name', '').lower()] = rec
+        for d in rec.get('divisions') or []:
+            flat[(d.get('name') or '').lower()] = dict(d, **{k: v for k, v in rec.items() if k != 'divisions'})
+    lines = []
+    names = list(scope.get('campionati') or []) + list(scope.get('coppe') or []) + list(scope.get('supercoppe') or [])
+    for name in names:
+        hits, _ = evidence_hits(root, country, name, per=400)
+        rec = flat.get(name.lower()) or flat.get(name.upper().lower()) or {}
+        row = []
+        for theme, rx in THEMES.items():
+            n = sum(1 for _f, _p, t in hits if re.search(rx, t, re.I))
+            if n:
+                used = USED[theme](rec, structure)
+                row.append('%s %d%s' % (theme, n, '' if used else ' (NON nella definizione)'))
+        lines.append('%s: %d frasi; %s' % (name, len(hits), '; '.join(row) or 'nessun tema'))
+    return lines
+
+
 def kept_recipes(path):
     """RICETTA lines (not leagues) already written in the previous questions file: they would be lost when it is rewritten."""
     if not Path(path).is_file():
@@ -1505,6 +1555,15 @@ def insert_state(country, years=3, game=True):
     once('Competizioni richieste', requested)
     once('Domande per l\'agente', questions)
     once('Elenco per i preferiti', skip_list)
+
+    def coverage():
+        rows = dossier_coverage(ROOT, country)
+        target = ROOT / 'diagnostica/LOG' / ('COPERTURA_%s.txt' % country)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text('\n\n'.join(rows) + '\n', encoding='utf-8')
+        lost = sum(r.count('NON nella definizione') for r in rows)
+        return True, '%d temi con frasi nel dossier e nulla nella definizione (elenco: %s)' % (lost, target)
+    step(log, 'Dati del dossier non usati', coverage)
     total = round(time.time() - started)
     report = ['INSERIMENTO %s: %d min %02d s' % (country, total // 60, total % 60)]
     report += ['%s  %-32s %4d s  %s' % ('OK' if ok else 'NO', title, seconds, note)

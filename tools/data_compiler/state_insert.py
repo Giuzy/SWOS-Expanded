@@ -274,6 +274,79 @@ def dossier_coverage(root, country):
     return lines
 
 
+MATRIX_FIELD_OF = {'formato': 'format', 'promozioni/retrocessioni': 'movement', 'qualificazioni': 'qualification',
+                   'spareggi/classifica': 'regulation', 'calendario': 'calendar', 'partecipanti': 'participants'}
+
+
+def inserted_names(root, country):
+    """Competitions of the state's scope that are in the game now: a cup or supercup not reported missing, and the first
+    championships as many as the game has divisions of the state."""
+    import adopt
+    path = adopt.structure_path(country, Path(root))
+    structure = adopt._load(path) if path.is_file() else {}
+    scope = structure.get('scope') or {}
+    missing = ' '.join(scope_gaps(root, country, scope)) if scope else ''
+    number = structure.get('number')
+    levels = len(game_divisions(root, number)) if number is not None else 0
+    done = list((scope.get('campionati') or [])[:levels])
+    done += [n for n in (scope.get('coppe') or []) + (scope.get('supercoppe') or []) if 'manca ' + n not in missing]
+    return done, structure
+
+
+def mark_matrix_inserted(root, country, apply=True):
+    """After the competitions are in the game, the matrix rows of those competitions record it (`gameInsertion`: date,
+    definition file, matrix fields the definition carries), so the next run knows what was inserted. The V/P/I status of
+    a field is research knowledge and is left as it is. Written with the official matrix storage and the journaled
+    publisher of the research tools. -> (rows marked, files changed)"""
+    import recipes
+    import country_data
+    from matrix_storage import read_matrix, plan_matrix
+    from research_checkpoint import writer_lock, recover, publish
+    root = Path(root)
+    done, structure = inserted_names(root, country)
+    if not done:
+        return 0, 0
+    flat = {}
+    for rec in structure.get('recipes') or []:
+        flat[rec.get('name', '').lower()] = rec
+        for d in rec.get('divisions') or []:
+            flat[(d.get('name') or '').lower()] = dict(d, **{k: v for k, v in rec.items() if k != 'divisions'})
+    matrix_path = root / country_data.MATRIX
+    cache = root / 'tools/competition_research/cache/strict_online'
+    journal = cache / 'publication_pending.json'
+
+    def process():
+        matrix = read_matrix(matrix_path)
+        marked = 0
+        for row in matrix['rows']:
+            ident = row.get('technicalIdentity') or {}
+            if row.get('world') != '2627' or ident.get('country') != country:
+                continue
+            name = recipes.plain(row.get('name') or '')
+            hit = next((n for n in done if all(w in name.split() for w in recipes.plain(n).split())), None)
+            if not hit:
+                continue
+            rec = flat.get(hit.lower()) or {}
+            fields = sorted(MATRIX_FIELD_OF[t] for t in MATRIX_FIELD_OF if USED[t](rec, structure))
+            mark = {'importer': 'state_insert', 'competition': hit,
+                    'definition': 'docs/competition_research/structures/2627/%s.json' % country, 'fieldsInGame': fields}
+            if {k: v for k, v in (row.get('gameInsertion') or {}).items() if k != 'date'} == mark:
+                continue
+            row['gameInsertion'] = dict(mark, date=time.strftime('%Y-%m-%d'))
+            marked += 1
+        if not marked:
+            return 0, 0
+        pending = {}
+        for path, data in plan_matrix(matrix_path, matrix).items():
+            pending[path] = (path.read_bytes() if path.exists() else None, data)
+        return marked, (publish(root, journal, pending) if apply else len(pending))
+    if not apply:
+        return process()
+    with writer_lock(cache / 'publication.lock'):
+        recover(root, journal)
+        return process()
+
+
 def kept_recipes(path):
     """RICETTA lines (not leagues) already written in the previous questions file: they would be lost when it is rewritten."""
     if not Path(path).is_file():
@@ -1564,6 +1637,12 @@ def insert_state(country, years=3, game=True):
         lost = sum(r.count('NON nella definizione') for r in rows)
         return True, '%d temi con frasi nel dossier e nulla nella definizione (elenco: %s)' % (lost, target)
     step(log, 'Dati del dossier non usati', coverage)
+
+    def matrix_marks():
+        marked, files = mark_matrix_inserted(ROOT, country)
+        return True, ('%d righe della matrice segnate come inserite nel gioco (%d file)' % (marked, files)
+                      if marked else 'nessuna riga da segnare (competizioni non ancora nel gioco o gia segnate)')
+    step(log, 'Matrice: competizioni inserite', matrix_marks)
     total = round(time.time() - started)
     report = ['INSERIMENTO %s: %d min %02d s' % (country, total // 60, total % 60)]
     report += ['%s  %-32s %4d s  %s' % ('OK' if ok else 'NO', title, seconds, note)

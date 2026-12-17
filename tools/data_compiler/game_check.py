@@ -127,7 +127,7 @@ def run(folder, country, keys, seconds, capture_from, every, until=None, grace=3
     log = folder / 'diagnostica/log/SWOS.log'
     proc = subprocess.Popen([str(folder / 'SWOS_Expanded.exe'), '--fullscreen=off'], cwd=folder, env=env,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    start, found_at, offset, tail, code = time.time(), None, 0, '', 'chiuso'
+    start, found_at, offset, tail, code = time.time(), None, 0, b'', 'chiuso'
     needle = until.encode('utf-8') if until else None
     while proc.poll() is None:
         now = time.time()

@@ -131,6 +131,35 @@ def run(folder, country, keys, seconds, capture_from, every):
     return code, log.read_text(encoding='utf-8', errors='replace') if log.is_file() else ''
 
 
+FORWARD_STEPS = 4              # the weeks forward that the MATCH and SACK scripts below are written for (Paraguay)
+
+
+def forwards_needed(log):
+    """How many FORWARD TIME the manager needs before his first match is due, read from the game's own log
+    ("FORWARD_OK target=2026-07-05 next-manager=2026-07-17": first stop, then one week at a time, the last one shorter).
+    The first match falls on a different date in every country, so the keys cannot assume it. -> int or None"""
+    import datetime
+    import re
+    m = re.search(r'FORWARD_OK target=(\d{4}-\d\d-\d\d) next-manager=(\d{4}-\d\d-\d\d)', log)
+    if not m:
+        return None
+    first, due = (datetime.date.fromisoformat(x) for x in m.groups())
+    return 1 + max(0, -(-(due - first).days // 7))
+
+
+def fit_forwards(script, steps):
+    """The same key script for a country whose first match is due after `steps` FORWARD TIME instead of
+    FORWARD_STEPS: the forward presses (21000, 25000, ...) are as many as needed and everything after them moves by the
+    difference."""
+    items = [(int(t), key) for t, key in (x.split(':') for x in script.split())]
+    base, gap = 21000, 4000
+    head = [i for i in items if i[0] < base]
+    tail = [i for i in items if i[0] >= base + FORWARD_STEPS * gap]
+    shift = (steps - FORWARD_STEPS) * gap
+    forwards = [(base + gap * n, 'Return') for n in range(steps)]
+    return ' '.join('%d:%s' % i for i in head + forwards + [(t + shift, key) for t, key in tail])
+
+
 def screens(log, when='first-contract'):
     """the game's own list of competition screens: {field: text} per competition"""
     rows = []
@@ -163,19 +192,34 @@ def check(code):
         folder = Path(temp)
         print('Preparo una copia del gioco...', flush=True)
         game_tree(folder)
+        # the first match falls on a different date in every country: a short run reads it from the game's own log
+        print('Cerco la data della prima partita...', flush=True)
+        probe = folder / 'sonda'
+        probe.mkdir()
+        game_tree(probe)
+        _, probe_log = run(probe, country, CAREER + ' 21000:Return', 75, 99999999, 99999999)
+        steps = forwards_needed(probe_log)
+        if steps is None:
+            print('    data non letta: uso %d settimane avanti come per il Paraguay' % FORWARD_STEPS)
+            steps = FORWARD_STEPS
+        else:
+            print('    la prima partita del manager e dopo %d FORWARD TIME' % steps)
+        match_keys, sack_keys = fit_forwards(MATCH, steps), fit_forwards(SACK, steps)
+        extra = max(0, steps - FORWARD_STEPS) * 6
+        shutil.rmtree(probe, ignore_errors=True)
         # the first match needs its own career: a second copy, played at the same time
         other = folder / 'partita'
         other.mkdir()
         game_tree(other)
         import threading
         result = {}
-        played = threading.Thread(target=lambda: result.update(run=run(other, country, MATCH, 110, 36000, 3000)))
+        played = threading.Thread(target=lambda: result.update(run=run(other, country, match_keys, 110 + extra, 36000, 3000)))
         played.start()
         third_copy = folder / 'esonero'
         third_copy.mkdir()
         game_tree(third_copy)
         sacking = threading.Thread(target=lambda: result.update(
-            sack=run(third_copy, country, SACK, 185, 60000, 5000)))
+            sack=run(third_copy, country, sack_keys, 185 + extra, 60000, 5000)))
         sacking.start()
         print('Nuova carriera in %s...' % country, flush=True)
         _, first = run(folder, country, PLAY, 110, 17000, 3000)

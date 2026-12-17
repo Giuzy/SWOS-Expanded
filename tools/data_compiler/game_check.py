@@ -117,8 +117,9 @@ def game_tree(target):
 
 
 def run(folder, country, keys, seconds, capture_from, every, until=None, grace=3):
-    """Run the game with a key script. `seconds` is the limit; `until` is a text of the game's own log: when it
-    appears the game gets `grace` more seconds and is closed (the run no longer waits for its full time)."""
+    """Run the game with a key script. `seconds` is the limit; `until` is what the game's own log must say before the
+    run is closed `grace` seconds later: a text, or a list of (text, times) that must ALL be there. The run no longer
+    waits for its full time once its proofs are in the log."""
     import time
     env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_RENDER_DRIVER='software', SDL_AUDIODRIVER='dummy',
                SWOS_HARNESS_TURBO='1', SWOS_HARNESS_COUNTRY=country, SWOS_HARNESS_OFFER_AUDIT='1',
@@ -127,23 +128,23 @@ def run(folder, country, keys, seconds, capture_from, every, until=None, grace=3
     log = folder / 'diagnostica/log/SWOS.log'
     proc = subprocess.Popen([str(folder / 'SWOS_Expanded.exe'), '--fullscreen=off'], cwd=folder, env=env,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    start, found_at, offset, tail, code = time.time(), None, 0, b'', 'chiuso'
-    needle = until.encode('utf-8') if until else None
+    needles = [(x.encode('utf-8'), 1) if isinstance(x, str) else (x[0].encode('utf-8'), x[1])
+               for x in ([until] if isinstance(until, str) else (until or []))]
+    start, found_at, offset, seen, code = time.time(), None, 0, b'', 'chiuso'
     while proc.poll() is None:
         now = time.time()
         if now - start > seconds:
             code = 'fermato a tempo'
             break
-        if needle and found_at is None and log.is_file():
+        if needles and found_at is None and log.is_file():
             try:
                 with open(log, 'rb') as stream:
                     stream.seek(offset)
                     chunk = stream.read()
                 offset += len(chunk)
-                window = tail + chunk
-                if needle in window:
+                seen += chunk
+                if all(seen.count(n) >= times for n, times in needles):
                     found_at = now
-                tail = window[-len(needle):]
             except OSError:
                 pass
         if found_at is not None and now - found_at >= grace:
@@ -258,94 +259,103 @@ def check(code):
         folder = Path(temp)
         print('Preparo una copia del gioco...', flush=True)
         game_tree(folder)
-        # the first match falls on a different date in every country: a short run reads it from the game's own log
-        print('Cerco la data della prima partita...', flush=True)
-        probe = folder / 'sonda'
-        probe.mkdir()
-        game_tree(probe)
-        _, probe_log = run(probe, country, CAREER + ' 21000:Return', 75, 99999999, 99999999, until='FORWARD_OK', grace=1)
-        steps = forwards_needed(probe_log)
-        if steps is None:
-            print('    data non letta: uso %d settimane avanti come per il Paraguay' % FORWARD_STEPS)
-            steps = FORWARD_STEPS
-        else:
-            print('    la prima partita del manager e dopo %d FORWARD TIME' % steps)
-        match_keys = fit_forwards(MATCH, steps)
-        extra = max(0, steps - FORWARD_STEPS) * 6
-        shutil.rmtree(probe, ignore_errors=True)
-        # the first match needs its own career: a second copy, played at the same time
-        other = folder / 'partita'
-        other.mkdir()
-        game_tree(other)
         import threading
-        result = {}
-        played = threading.Thread(target=lambda: result.update(run=run(other, country, match_keys, 110 + extra, 36000, 3000,
-                                                until='at universal-fixture-complete', grace=4)))
-        played.start()
-        third_copy = folder / 'esonero'
-        third_copy.mkdir()
-        game_tree(third_copy)
-        offer_probe = folder / 'sonda_offerta'
-        offer_probe.mkdir()
-        game_tree(offer_probe)
+        n = number_of(code)
+        res = {}
 
-        def sack_sequence():
-            # the weeks until a club calls differ from country to country: a first run counts them, the second
-            # one presses the offer screen at the right moment
-            _, found = run(offer_probe, country, sack_script(steps, 12, nav=False), 175 + extra, 99999999, 99999999,
-                           until='eligible offer', grace=2)
-            weeks = weeks_until_offer(found, steps)
-            result['weeks'] = weeks
-            result.update(sack=run(third_copy, country, sack_script(steps, weeks or 7), 185 + extra + 4 * (weeks or 7),
-                                   60000, 5000, until='at new-contract', grace=6))
-        sacking = threading.Thread(target=sack_sequence)
-        sacking.start()
-        print('Nuova carriera in %s...' % country, flush=True)
-        _, first = run(folder, country, PLAY, 110, 17000, 3000)
-        for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
-            shutil.copy2(shot, out / ('1_%02d%s' % (i, shot.suffix)))
-            shot.unlink()
-        (out / 'avvio.log').write_text(first, encoding='utf-8', errors='replace')
-        print('Riapro il gioco e continuo la carriera...', flush=True)
-        _, second = run(folder, country, AGAIN, 60, 4000, 2500)
-        for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
-            shutil.copy2(shot, out / ('2_%02d%s' % (i, shot.suffix)))
-        (out / 'continua.log').write_text(second, encoding='utf-8', errors='replace')
-        for shot in folder.glob('swos_present*.*'):
-            shot.unlink()
-        print('Apro la rosa...', flush=True)
-        _, third = run(folder, country, SQUAD, 40, 5000, 2500)
-        for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
-            shutil.copy2(shot, out / ('3_%02d%s' % (i, shot.suffix)))
-        (out / 'rosa.log').write_text(third, encoding='utf-8', errors='replace')
-        others = []
-        for number, (label, keys) in enumerate(MENUS, 4):
-            for shot in folder.glob('swos_present*.*'):
+        def tree(name):
+            d = folder / name
+            d.mkdir()
+            game_tree(d)
+            return d
+
+        def grab(d, prefix):
+            for i, shot in enumerate(sorted(d.glob('swos_present*.*'))):
+                shutil.copy2(shot, out / ('%s_%02d%s' % (prefix, i, shot.suffix)))
                 shot.unlink()
-            print('Apro il menu %s...' % label, flush=True)
-            _, text = run(folder, country, keys, 30, 8000, 3000)
-            others.append((label, text))
-            for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
-                shutil.copy2(shot, out / ('%d_%02d%s' % (number, i, shot.suffix)))
-        shutil.rmtree(folder / 'save', ignore_errors=True)
-        for shot in folder.glob('swos_present*.*'):
-            shot.unlink()
-        print('Aspetto un\'offerta di lavoro...', flush=True)
-        _, offered = run(folder, country, OFFERS, 60, 33000, 2000)
-        for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
-            shutil.copy2(shot, out / ('8_%02d%s' % (i, shot.suffix)))
-        (out / 'offerte.log').write_text(offered, encoding='utf-8', errors='replace')
-        print('Aspetto la prima partita...', flush=True)
-        played.join()
-        match = result.get('run', ('', ''))[1]
-        for i, shot in enumerate(sorted(other.glob('swos_present*.*'))):
-            shutil.copy2(shot, out / ('7_%02d%s' % (i, shot.suffix)))
-        print('Aspetto esonero e nuovo incarico...', flush=True)
-        sacking.join()
-        print('    la prima offerta arriva dopo %s settimane da disoccupato' % result.get('weeks'))
-        sacked = result.get('sack', ('', ''))[1]
-        for i, shot in enumerate(sorted(third_copy.glob('swos_present*.*'))):
-            shutil.copy2(shot, out / ('9_%02d%s' % (i, shot.suffix)))
+
+        def career():
+            # new career, save, close, open again and continue; then the squad and the three menus, each on its own copy
+            # of the saved career, side by side
+            print('Nuova carriera in %s...' % country, flush=True)
+            _, first = run(folder, country, PLAY, 110, 17000, 3000, grace=8,
+                           until=['boot-diag', '[region-map] READY', 'at first-contract', ('[autosave] saved', 2),
+                                  '[viewer-audit] when=first-contract', '[offers-audit] country=%d ' % n])
+            grab(folder, '1')
+            (out / 'avvio.log').write_text(first, encoding='utf-8', errors='replace')
+            print('Riapro il gioco e continuo la carriera...', flush=True)
+            _, second = run(folder, country, AGAIN, 60, 4000, 2500, until='[autosave] restored career', grace=3)
+            grab(folder, '2')
+            (out / 'continua.log').write_text(second, encoding='utf-8', errors='replace')
+            jobs = [('rosa', SQUAD, 40, 5000, 2500, '3')] + [
+                (label, keys, 30, 8000, 3000, str(4 + i)) for i, (label, keys) in enumerate(MENUS)]
+            texts = {}
+
+            def one(job):
+                label, keys, seconds, start, every, prefix = job
+                d = tree('seq_' + prefix)
+                shutil.copytree(folder / 'save', d / 'save')
+                texts[label] = run(d, country, keys, seconds, start, every)[1]
+                grab(d, prefix)
+            print('Apro la rosa e i menu...', flush=True)
+            threads = [threading.Thread(target=one, args=(j,)) for j in jobs]
+            [t.start() for t in threads]
+            [t.join() for t in threads]
+            (out / 'rosa.log').write_text(texts['rosa'], encoding='utf-8', errors='replace')
+            res.update(first=first, second=second, third=texts['rosa'],
+                       others=[(label, texts[label]) for label, _ in MENUS])
+
+        def offers():
+            print('Aspetto un\'offerta di lavoro...', flush=True)
+            d = tree('offerte')
+            offered = run(d, country, OFFERS, 60, 33000, 2000, until='OFFER_READY', grace=2)[1]
+            grab(d, '8')
+            (out / 'offerte.log').write_text(offered, encoding='utf-8', errors='replace')
+            res['offered'] = offered
+
+        def first_match_and_sack():
+            # the first match falls on a different date in every country: a short run reads it from the game's own log
+            print('Cerco la data della prima partita...', flush=True)
+            probe = tree('sonda')
+            probe_log = run(probe, country, CAREER + ' 21000:Return', 75, 99999999, 99999999, until='FORWARD_OK', grace=1)[1]
+            steps = forwards_needed(probe_log)
+            if steps is None:
+                print('    data non letta: uso %d settimane avanti come per il Paraguay' % FORWARD_STEPS)
+                steps = FORWARD_STEPS
+            else:
+                print('    la prima partita del manager e dopo %d FORWARD TIME' % steps)
+            extra = max(0, steps - FORWARD_STEPS) * 6
+
+            def played():
+                d = tree('partita')
+                res['run'] = run(d, country, fit_forwards(MATCH, steps), 110 + extra, 36000, 3000,
+                                 until='at universal-fixture-complete', grace=4)
+                grab(d, '7')
+
+            def sack():
+                # the weeks until a club calls differ from country to country: a first run counts them, the second one
+                # presses the offer screen at the right moment
+                found = run(tree('sonda_offerta'), country, sack_script(steps, 12, nav=False), 175 + extra, 99999999,
+                            99999999, until='eligible offer', grace=2)[1]
+                weeks = weeks_until_offer(found, steps)
+                res['weeks'] = weeks
+                d = tree('esonero')
+                res['sack'] = run(d, country, sack_script(steps, weeks or 7), 185 + extra + 4 * (weeks or 7), 60000, 5000,
+                                  until='at new-contract', grace=6)
+                grab(d, '9')
+            threads = [threading.Thread(target=played), threading.Thread(target=sack)]
+            [t.start() for t in threads]
+            [t.join() for t in threads]
+
+        everything = [threading.Thread(target=f) for f in (career, offers, first_match_and_sack)]
+        [t.start() for t in everything]
+        [t.join() for t in everything]
+        print('    la prima offerta arriva dopo %s settimane da disoccupato' % res.get('weeks'))
+        first, second, third = res.get('first', ''), res.get('second', ''), res.get('third', '')
+        others = res.get('others') or [(label, '') for label, _ in MENUS]
+        offered = res.get('offered', '')
+        match = res.get('run', ('', ''))[1]
+        sacked = res.get('sack', ('', ''))[1]
         (out / 'esonero.log').write_text(sacked, encoding='utf-8', errors='replace')
         (out / 'partita.log').write_text(match, encoding='utf-8', errors='replace')
     steps = [('gioco avviato', 'boot-diag' in first),

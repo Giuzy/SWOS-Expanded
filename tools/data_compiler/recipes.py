@@ -563,6 +563,27 @@ def league(recipe, country, year, dossier=None, finals=None):
         second['annual_table'] = dict(table, tiebreak=halves.get('annual_tiebreak') or
                                       ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'LOT'])
     out['ce_competitions.json'] = [second]
+    inter = halves.get('intermedio')
+    if inter:       # a third paired tournament between the halves (Uruguay): groups by the Apertura order, final, and its
+        # points count in the annual table (annual_mid of the Clausura); the final carries no points
+        if not halves.get('annual'):
+            raise ValueError('%s: Intermedio solo con la tabella annuale (annual)' % recipe['name'])
+        dates = inter.get('dates') or []
+        if len(dates) != 2 or not (halves['apertura'][1] < dates[0] <= dates[1] < halves['clausura'][0]):
+            raise ValueError('%s: Intermedio tra la fine dell Apertura e l inizio della Clausura (dates)' % recipe['name'])
+        if not inter.get('results'):
+            raise ValueError('%s: Intermedio gia iniziato al 1 luglio: servono i risultati veri (results)' % recipe['name'])
+        fd = inter.get('final') or [dates[1], dates[1]]
+        final = {'kind': 'KNOCKOUT', 'name': 'FINAL', 'pairing': 'SOURCES', 'higher_home': 1,
+                 'ties': [{'home': {'group': [1, 1]}, 'away': {'group': [2, 1]}}],
+                 'match': {'legs': 1, 'extra_time': 0, 'penalties': 1, 'away_goals': 0}, 'window': window(fd[0], fd[1], 0)}
+        third = half(cup_id(country, recipe['name'] + ' Intermedio'), recipe['name'] + ' Intermedio', dates, inter.get('meetings', 1),
+                     dict(top, then=[final]), inter['results'], halves.get('names'))
+        third['viewer_button'] = True
+        third['next_entrants'] = [{'source': 'LEAGUE_MEMBERS', 'competition': first, 'expected_count': top['teams'],
+                                   'after_closed': True, 'rank_groups': True}]
+        second['annual_mid'] = third['id']
+        out['ce_competitions.json'] = [second, third]
     return out
 
 
@@ -1522,7 +1543,7 @@ def pool_draw_entry(spec, country, leagues_done, cup):
     name = spec.get('league')
     if name not in leagues_done:
         raise ValueError('%s: pool_draw cita il campionato %r che non e tra le ricette' % (cup, name))
-    comp, divisions = leagues_done[name]
+    comp, divisions = leagues_done[name][:2]
     count = spec.get('count')
     if not isinstance(count, int) or count < 1:
         raise ValueError('%s: pool_draw senza count' % cup)
@@ -1557,7 +1578,7 @@ def expand(structure, year=2026, existing=None, dossier=None):
             if existing:        # the country already has a league record: keep its identity and header
                 recipe = dict({'league_id': existing['id'], 'comp_id': existing['comp']['comp_id']}, **recipe)
             built = league(recipe, structure['number'], year, dossier, structure.get('finals'))
-            leagues_done[recipe['name']] = (recipe['comp_id'], recipe['divisions'])
+            leagues_done[recipe['name']] = (recipe['comp_id'], recipe['divisions'], recipe.get('apertura_clausura'))
             if existing:
                 row = built['leagues.json'][0]
                 row['comp'] = dict(existing['comp'])
@@ -1609,14 +1630,20 @@ def expand(structure, year=2026, existing=None, dossier=None):
             recipe = dict(recipe, id=cup_id(structure['number'], recipe['name']))
         if recipe['id'] not in have:
             if kind == 'supercup' and isinstance(recipe.get('cup'), str):     # the cup by its name
-                recipe = dict(recipe, cup=cup_id(structure['number'], recipe['cup']))
+                lname, _sep, tail = recipe['cup'].partition(':')
+                if tail.lower() == 'intermedio' and lname in leagues_done:     # "LEAGUE:intermedio": its third half
+                    recipe = dict(recipe, cup=cup_id(structure['number'], lname + ' Intermedio'))
+                else:
+                    recipe = dict(recipe, cup=cup_id(structure['number'], recipe['cup']))
             if kind == 'supercup':          # leagues by the name of their recipe: their top division
                 def top(x):
                     if not isinstance(x, str):
                         return x
                     if x not in leagues_done:
                         raise ValueError('%s: campionato %r non tra le ricette' % (recipe['name'], x))
-                    return league_id(structure['number'], leagues_done[x][0], 0)
+                    top_id = league_id(structure['number'], leagues_done[x][0], 0)
+                    # a league of two paired halves is won in the Clausura (id of the first + 2)
+                    return (top_id & ~0xFF) + 2 if leagues_done[x][2] else top_id
                 recipe = dict(recipe, champions=[top(c) for c in recipe.get('champions') or []],
                               annual=top(recipe.get('annual')))
             row = (TEMPLATES[kind](recipe, structure['number'], year, dossier) if kind == 'coppa' else

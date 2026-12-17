@@ -187,10 +187,11 @@ def apply_pool_draws(recipes_list, structure):
 
 
 def side_tournament_lines(dossier, saved):
-    """A mid-season tournament found in the dossier as a block of results (name ending in "intermedio" / "interim") is a
-    competition of its own in the CE, like the Peruvian Copa de la Liga: a `coppa` recipe built from the results block
-    (groups from who plays whom), and a supercup of the state can then take its winner and the league champion
-    (`supercup`, as the Peruvian Recopa). Commented templates for the agent: the rule (who plays) comes from a regulation."""
+    """A tournament in the middle of a league season found in the dossier as a block of results (name ending in
+    "intermedio" / "interim", e.g. the Uruguayan Torneo Intermedio) is a third paired half of the league, like Apertura and
+    Clausura: `apertura_clausura.intermedio` of the league recipe (groups from the Apertura order, final, points in the
+    annual table), and the supercup of the state takes its winner (`cup` = "<LEAGUE>:intermedio"). Commented templates
+    for the agent: the rule (who plays the supercup, dates) comes from a regulation."""
     import recipes
     league = (saved.get('leagueTemplate') or {}).get('name')
     supers = (saved.get('scope') or {}).get('supercoppe') or []
@@ -202,19 +203,20 @@ def side_tournament_lines(dossier, saved):
         if not played:
             continue
         first = min(r['date'] for r in played)[5:]
-        name = 'TORNEO INTERMEDIO'
-        out.append('# RICETTA ' + json.dumps({'template': 'coppa', 'name': name, 'results': path, 'season': [first, 'MM-DD'],
-                                               'qualify': 1}, ensure_ascii=False))
+        out.append('# nella RICETTA del campionato, dentro "apertura_clausura" (con "annual":true, "apertura", "clausura", '
+                   '"results" dell Apertura e "then"): "intermedio": ' + json.dumps(
+                       {'dates': [first, 'MM-DD'], 'results': path, 'final': ['MM-DD', 'MM-DD']}, ensure_ascii=False))
         for sup in supers:
             out.append('# RICETTA ' + json.dumps(
-                {'template': 'supercup', 'name': sup.upper(), 'cup': name, 'champions': [league or 'CAMPIONATO'],
-                 'annual': league or 'CAMPIONATO', 'runner_up': True, 'first_year': 2027, 'season_offset': 1,
+                {'template': 'supercup', 'name': sup.upper(), 'cup': '%s:intermedio' % (league or 'CAMPIONATO'),
+                 'champions': [league or 'CAMPIONATO'], 'annual': league or 'CAMPIONATO', 'runner_up': True,
+                 'first_year': 2027, 'season_offset': 1,
                  'window': {'first': 'MM-DD', 'last': 'MM-DD', 'weekdays': 'SUN', 'rest': 0}}, ensure_ascii=False))
     if out:
-        out = ['# --- TORNEO A META STAGIONE E SUPERCOPPA: nel dossier c e un blocco di risultati "intermedio". Nel CE un torneo',
-               '# e una competizione a se (come la Copa de la Liga del Peru) e la supercoppa prende il vincitore e il campione.',
-               '# Controlla nel regolamento chi gioca la supercoppa, poi togli # e completa le date MM-GG. Non usare "interim"',
-               '# dentro il campionato: nel CE e un altro modulo.'] + out
+        out = ['# --- TORNEO A META STAGIONE (INTERMEDIO) E SUPERCOPPA: nel dossier c e un blocco di risultati "intermedio".',
+               '# Il CE lo tratta come terza meta del campionato (come Apertura e Clausura): niente "interim" nel campionato,',
+               '# e il titolo si scrive con sorgenti {"half":1|2} e {"annual":N} nelle fasi finali (riga FINALI).',
+               '# Controlla nel regolamento chi gioca la supercoppa, poi togli # e completa le date MM-GG.'] + out
     return out
 
 

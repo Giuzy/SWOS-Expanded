@@ -1216,6 +1216,25 @@ def coppa(recipe, country, year, dossier=None):
         found = {}
         for r in rows:
             found.setdefault(r['part'], set()).update((r['home'], r['away']))
+        if list(found) == [''] and not recipe.get('no_split'):
+            # results with no group names: clubs that only meet among themselves are the groups (as for a league)
+            parent = {}
+            def root_of(x):
+                while parent.setdefault(x, x) != x:
+                    parent[x] = parent[parent[x]]
+                    x = parent[x]
+                return x
+            for r in rows:
+                parent[root_of(r['home'])] = root_of(r['away'])
+            parts_ = {}
+            for club in found['']:
+                parts_.setdefault(root_of(club), set()).add(club)
+            if len(parts_) > 1:
+                ordered = sorted(parts_.values(), key=lambda g: (-len(g), sorted(g)[0]))
+                names_ = ['GROUP %s' % chr(65 + i) for i in range(len(ordered))]
+                where = {c: names_[i] for i, g in enumerate(ordered) for c in g}
+                rows = [dict(r, part=where[r['home']]) for r in rows]
+                found = {n: set(g) for n, g in zip(names_, ordered)}
         if '' in found:
             raise ValueError('%s: risultati senza gironi' % recipe['name'])
         order = sorted(found, key=lambda g: (-len(found[g]), g))
@@ -1591,6 +1610,15 @@ def expand(structure, year=2026, existing=None, dossier=None):
         if recipe['id'] not in have:
             if kind == 'supercup' and isinstance(recipe.get('cup'), str):     # the cup by its name
                 recipe = dict(recipe, cup=cup_id(structure['number'], recipe['cup']))
+            if kind == 'supercup':          # leagues by the name of their recipe: their top division
+                def top(x):
+                    if not isinstance(x, str):
+                        return x
+                    if x not in leagues_done:
+                        raise ValueError('%s: campionato %r non tra le ricette' % (recipe['name'], x))
+                    return league_id(structure['number'], leagues_done[x][0], 0)
+                recipe = dict(recipe, champions=[top(c) for c in recipe.get('champions') or []],
+                              annual=top(recipe.get('annual')))
             row = (TEMPLATES[kind](recipe, structure['number'], year, dossier) if kind == 'coppa' else
                    TEMPLATES[kind](recipe, structure['number'], year))
             if kind == 'coppa' and recipe.get('pool_draw'):
@@ -1715,6 +1743,12 @@ def selftest():
     pooled = dict(two, divisions=[two['divisions'][0], dict(two['divisions'][1], down=1, pool={'clubs': ['X', 'Y']})])
     assert expand({'number': 9, 'recipes': [pooled]})['recipePools'][0]['nativeClubs'] == ['@X', '@Y']
     assert built['parts']['leagues.json'][0]['divisions'][1]['promoted'] == 1
+    named = expand({'number': 9, 'recipes': [pooled, {'template': 'coppa', 'name': 'COPA', 'clubs': ['9:1', '9:2'], 'size': 2},
+                                              {'template': 'supercup', 'name': 'SUPER', 'cup': 'COPA', 'champions': ['LIGA'],
+                                               'annual': 'LIGA', 'first_year': 2027, 'season_offset': 1,
+                                               'window': window('01-03', '02-28', 0)}]})
+    sup = [r for r in named['parts']['ce_competitions.json'] if r['name'] == 'SUPER'][0]
+    assert sup['next_entrants'][1]['only_ranks'][0]['competition'] == league_id(9, 99, 0) and sup['first_edition']['year'] == 2027
     drawn = expand({'number': 9, 'recipes': [pooled, {'template': 'coppa', 'name': 'COPA', 'clubs': ['9:1', '9:2'],
                                                       'size': 2, 'pool_draw': {'league': 'LIGA', 'count': 1}}]})
     src = [r for r in drawn['parts']['ce_competitions.json'] if r['name'] == 'COPA'][0]['next_entrants'][-1]

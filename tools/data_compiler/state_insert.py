@@ -967,8 +967,15 @@ def insert_state(country, years=3, game=True):
         accepted, rejected = pick_answers(ROOT, country)
         described, wrong = pick_recipes(ROOT, country)
         rejected += wrong
-        return not rejected, '%d file dai preferiti, %d risposte, %d ricette; %s' % (
-            len(copied or []), accepted, described, ' | '.join(rejected[:3]))
+        skipped = []
+        try:
+            import bookmark_players
+            there = [p.name for p, _ in bookmark_players.standard_files(ROOT, country)]
+            skipped = ['%s NON LETTO: %s' % kv for kv in bookmark_players.rejected_files(ROOT, country)]
+        except (OSError, ValueError, KeyError, ImportError):
+            there = []
+        return not rejected, '%d file dei preferiti presi dai Download, %d gia nella cartella (%s); %d risposte, %d ricette; %s' % (
+            len(copied or []), len(there), ', '.join(there) or 'nessuno', accepted, described, ' | '.join((rejected + skipped)[:3]))
 
     def run(ok_codes, *args):
         def call():

@@ -170,6 +170,30 @@ def standard_files(root, country):
             yield path, obj
 
 
+def rejected_files(root, country):
+    """[(file name, why)] of the favourite files of this state that the reader refuses: they were skipped without a word."""
+    import gzip
+    import sys
+    folder = str(Path(__file__).resolve().parents[2] / 'SWOS_Roster_Research')
+    if folder not in sys.path:
+        sys.path.insert(0, folder)
+    from bookmark_discovery import archive_paths
+    from efem_bookmark import read_archive
+    out = []
+    for path in archive_paths(root):
+        try:
+            obj, _ = read_archive(path)
+        except (OSError, ValueError, KeyError, TypeError, EOFError) as exc:
+            try:
+                raw = path.read_bytes()
+                head = json.loads(gzip.decompress(raw) if raw[:2] == b'\x1f\x8b' else raw)
+            except (OSError, ValueError, EOFError):
+                continue
+            if isinstance(head, dict) and head.get('country') == country:
+                out.append((path.name, str(exc)[:120]))
+    return out
+
+
 def club_aliases(root, country):
     out = {}
     targets = root / 'docs/competition_research/ROSTER_RESEARCH_TARGETS.json'

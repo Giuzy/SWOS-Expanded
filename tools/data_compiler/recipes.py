@@ -437,6 +437,8 @@ def league(recipe, country, year, dossier=None, finals=None):
 
     ident = recipe.get('league_id') or '_league%d' % country
     for i, d in enumerate(divisions):
+        if d.get('clubs') and 'teams' not in d:      # a division written with its clubs only: its size is their number
+            d['teams'] = len(d['clubs'])
         if d.get('clubs') and len(d['clubs']) != d['teams']:
             raise ValueError('%s: divisione %d con %d club, ne servono %d' % (recipe['name'], i + 1,
                                                                             len(d['clubs']), d['teams']))

@@ -238,6 +238,13 @@ def propose_league(names, dossier, finals=None, template=None, hints=None):
         if choice:
             pairing[name] = choice
             free.pop(choice)
+    moves = hints.get('moves') or []
+
+    def moved_by(i):
+        """promotions / relegations the user decided for this division (scope "movements": [[up, down], ...])"""
+        if i < len(moves) and isinstance(moves[i], (list, tuple)) and len(moves[i]) == 2:
+            return {'up': moves[i][0], 'down': moves[i][1]}
+        return {}
     for i, name in enumerate(names):
         found = [(len(rows), 'apertura' in path.lower(), path) for path, rows in blocks.items()
                  if '#' not in path and key(name) in re.sub(r'[^a-z0-9]', '', path.lower())]
@@ -248,9 +255,9 @@ def propose_league(names, dossier, finals=None, template=None, hints=None):
             if template is not None:        # a division with no results (not started): what the operator must fill in
                 # the blocks no division name points at, with their number of clubs: the operator picks the right one
                 options = ' | '.join('%s (%d club)' % (p, len(cl)) for p, cl in free.items())
-                template.setdefault('divisions', []).append(
+                template.setdefault('divisions', []).append(dict(
                     {'name': name, 'results': ('SCEGLI UNO: ' + options) if options else 'TOGLI se non ha risultati',
-                     'first': 'MM-DD', 'last': 'MM-DD', 'days': 'SUN', 'clubs': ['@CLUB']})
+                     'first': 'MM-DD', 'last': 'MM-DD', 'days': 'SUN', 'clubs': ['@CLUB']}, **moved_by(i)))
             continue
         _, apertura, path = max(found)
         rows = [r for r in blocks[path] if r['date'] and r['date'] < CUTOFF]
@@ -268,7 +275,7 @@ def propose_league(names, dossier, finals=None, template=None, hints=None):
                 group[c] = joined
         if len({frozenset(g) for g in group.values()}) > 1 and not phases:
             missing.append('fasi finali di %s (ha piu gironi)' % name)
-        d = {'results': path, 'first': min(r['date'] for r in rows)[5:], 'last': end, 'days': 'SUN'}
+        d = dict({'results': path, 'first': min(r['date'] for r in rows)[5:], 'last': end, 'days': 'SUN'}, **moved_by(i))
         if template is not None:
             template.setdefault('divisions', []).append(dict(d, name=name, **({'then': 'NOME FINALI'} if (
                 len({frozenset(g) for g in group.values()}) > 1 and not phases) else {})))

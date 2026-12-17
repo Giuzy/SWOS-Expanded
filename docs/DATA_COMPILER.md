@@ -1559,3 +1559,7 @@ Provato su una pagina locale con il file URU (2a, 2b, 3). Cause dei tre albi sba
 
 Confermata la scelta proposta: i 20 club del pool sono gli 8 club OFI gia qualificati alla Copa AUF 2026 (obbligatori nel dossier, `poolEightPreStartApproval20261209.mandatory`) piu 12 estratti a sorte dagli altri 24 dei 32 candidati (`calendarAndPoolAudit20261209.pool.candidates`); dal 2027 tutti e 10 i posti OFI della Copa AUF sono estratti dal pool (sorteggio persistito nel CAR come Argentina/Bolivia). NON ancora scritto nella ricetta (`pool.clubs`): l estrazione dei 12 va fatta una sola volta e salvata, non a ogni inserimento.
 
+## 17/12/2026 — Promozioni e retrocessioni decise dall utente nella ricetta del campionato
+
+Richiesta utente 17/12: l agente non deve cercare i movimenti gia decisi. La definizione dello Stato ha ora `scope.movements`: lista `[su, giu]` per divisione, nell ordine della piramide. `propose_league(hints={'moves': ...})` li scrive in `up`/`down` di ogni divisione della ricetta del campionato gia compilata nel file delle domande (e della ricetta automatica quando e preparabile). Uruguay: `[[0,3],[3,2],[2,2],[2,2]]` (A-B 3/3, B-C 2/2, C-D 2/2, D-pool 2/2, decisione 17/12). Per gli altri Stati la lista c e solo se salvata nella definizione: senza, `up`/`down` restano vuoti e li decide il file delle risposte. Nessuna modifica automatica agli Stati gia inseriti.
+

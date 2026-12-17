@@ -967,7 +967,7 @@ def auto_recipe(root, country, read=None, write=print):
         return False                                        # the pyramid is already in the game
     dossier = adopt.country_dossier(root, country)
     partial = {}
-    hints = {'sizes': scope_sizes(dossier, len(names)), 'levels': [
+    hints = {'sizes': scope_sizes(dossier, len(names)), 'moves': (s.get('scope') or {}).get('movements'), 'levels': [
         {recipes.plain(c) for c in clubs} for _id, clubs in game_divisions(root, number)]}
     recipe, missing = recipes.propose_league(names, dossier, s.get('finals'), partial, hints)
     if not recipe:

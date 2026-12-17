@@ -1877,3 +1877,11 @@ Perimetro approvato nel dossier URU (`finalPoolScopeDecision20261209`): Primera 
 
 Soluzione SWOS approvata dall utente il 17/12/2026: A-B 3 su e 3 giù, B-C 2/2, C-D 2/2, D-pool 2/2. La realtà 2026 era A-B 3/3, B-C 2/2, C-D 1/0, D-pool 0/0: C-D e D-pool sono l adattamento di gioco gia deciso (numeri fissi C 29, D 12, pool 20).
 
+## 17/12/2026 — La coppa nazionale e il fulcro del perimetro; pool per le leghe assenti; regola di campo per lega (decisioni utente)
+
+1. **Coppa nazionale = fulcro.** Di solito il numero di campionati e di pool giocabili di uno Stato si decide in base alla coppa nazionale, perche i partecipanti arrivano dalle divisioni inferiori e, in alcuni paesi, da vincitori di altre coppe. L utente sceglie le divisioni per portare alla coppa il maggior numero possibile di partecipanti; i campionati sono di solito semplici, i problemi nascono nella coppa. Nell analisi di uno Stato partire dal formato reale della coppa nazionale (da dove entrano i partecipanti) prima dei campionati. Non si lascia la coppa fuori dal gioco per chiudere lo Stato.
+2. **Pool anche per la coppa.** I pool servono a dare club alla coppa quando le leghe corrispondenti non sono presenti (es. interregionali/OFI). Uruguay: pool 20 (10 OFI in Copa AUF).
+3. **Regola di campo per lega (coppe con ingressi da leghe diverse).** Nessuna classe salvata per partecipante: si usa la lega di appartenenza; una lega e superiore alle altre, il club della lega inferiore (pool/OFI sotto la D, poi D, C, B, A) gioca in casa, a parita di lega il campo si sorteggia. Copa AUF reale: l amatore gioca in casa, tra due amatori l OFI, altrimenti sorteggio; semifinali e finale in campo neutro.
+4. **Tabella annuale parziale:** "dopo N giornate" (estensione di `interim.after_round` alla tabella annuale): Primera Uruguay dopo l Intermedio per le fasce dei gironi della Copa AUF, Segunda dopo la prima ruota.
+Stato: decisioni registrate, NON implementate (motore e ricetta della Copa AUF in lavorazione). Vedi DATA_COMPILER.md (formato reale della Copa AUF Uruguay 2026).
+

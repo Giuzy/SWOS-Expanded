@@ -1033,19 +1033,55 @@ def club_answers(country, folder=None):
 
 
 def top_division_matches(root, structure, source):
+    """Names of the collected results paired one to one with the clubs the game already has, division by division: the
+    results block of a division (the first one may sit in `apertura_clausura.results`) with the game's clubs of that
+    level. A level the game does not have gives nothing."""
     import adopt
     import recipes
     number = structure.get('number')
     league = next((r for r in structure.get('recipes') or [] if r.get('template') == 'league'), None)
-    block = ((league or {}).get('divisions') or [{}])[0].get('results')
-    if not block or not source.is_file():
+    if not league or not source.is_file():
         return {}
-    rows = recipes.collected(adopt._load(source)).get(block) or []
-    clubs = [t['team']['team_name'] for f in (Path(root) / 'data_json/worlds/2627/teams').glob('*.json')
-             if not f.name.endswith('_POOL.json')
-             for t in adopt._load(f).get('teams', [])
-             if t['team']['country_number'] == number and t['team']['league'] == 0]
-    return match_top_division([r[k] for r in rows for k in ('home', 'away')], clubs)
+    collected = recipes.collected(adopt._load(source))
+    game = {}
+    for f in (Path(root) / 'data_json/worlds/2627/teams').glob('*.json'):
+        if f.name.endswith('_POOL.json'):
+            continue
+        for t in adopt._load(f).get('teams', []):
+            if t['team']['country_number'] == number:
+                game.setdefault(t['team']['league'], []).append(t['team']['team_name'])
+    out = {}
+    for level, d in enumerate(league.get('divisions') or []):
+        block = d.get('results') or ((league.get('apertura_clausura') or {}).get('results') if not level else None)
+        rows = collected.get(block) or [] if block else []
+        if rows and game.get(level):
+            out.update(match_top_division([r[k] for r in rows for k in ('home', 'away')], game[level]))
+    return out
+
+
+GENERIC_CLUB_WORDS = {'fc', 'cf', 'club', 'ca', 'cd', 'sc', 'ac', 'atletico', 'deportivo', 'montevideo', 'de', 'del', 'la', 'el'}
+
+
+def equivalent_names(wanted, matched):
+    """Names written in other recipes (cups) for a club the results already paired with a game club: the same words
+    without the generic ones (FC, Club, Atlético, Deportivo, Montevideo ...) are the same club ("Deportivo Maldonado" =
+    "Maldonado"); any other word ("Racing Durazno", "Nacional Florida") makes it another club. Only when one paired
+    name fits. -> {wanted name: game club}"""
+    import recipes
+
+    def core(name):
+        return frozenset(w for w in recipes.plain(name).split() if w not in GENERIC_CLUB_WORDS)
+    by_core = {}
+    for rname, gname in matched.items():
+        by_core.setdefault(core(rname), set()).add(gname)
+    out = {}
+    for name in wanted:
+        if '(' in name or name in matched:
+            continue
+        found = by_core.get(core(name)) or set()
+        if len(found) == 1 and core(name):
+            out[name] = next(iter(found))
+    return out
 
 
 def create_missing_clubs(root, country, read=None, write=print):
@@ -1106,6 +1142,7 @@ def create_missing_clubs(root, country, read=None, write=print):
             write('Stesso nome di un club di un altro Stato (creati come club diversi): ' + ', '.join(twins))
         country_operational.refresh(root, country, '2627', new_approval=approval, expected_approval=current)
         return missing
+    matched = dict(matched, **equivalent_names(wanted_names, matched))
     new_matches = {n: c for n, c in matched.items() if n not in aliases and n not in have and n != c}
     if new_matches:
         write('\nCLUB GIA NEL GIOCO CON UN ALTRO NOME (%d), abbinati da soli: ' % len(new_matches) +

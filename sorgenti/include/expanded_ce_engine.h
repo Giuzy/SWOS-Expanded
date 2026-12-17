@@ -600,6 +600,9 @@ typedef struct ExpCeDef {
      * sizes inside a tier: results against the last-placed team are left out
      * for the other positions. ninterim_tiers 0 = none. */
     uint8_t interim_phase, ninterim_tiers, ninterim_cross, interim_exclude_last;
+    /* interim "after_round": the snapshot is taken as soon as every club of the interim phase has played that many
+     * matches (0 = when the phase is complete, the original behaviour; N >= the matches per club gives the same) */
+    uint8_t interim_round;
     uint8_t interim_tiers[8], interim_cross[12];
     /* v00.13.355 final ranking by buckets (in order); each bucket = up to 4
      * selectors, ordered FIXED (selector order) or by interim rank. */

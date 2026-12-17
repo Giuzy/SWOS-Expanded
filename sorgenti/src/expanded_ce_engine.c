@@ -724,6 +724,7 @@ static uint64_t def_hash(const ExpCeDef *d)
             for(i=0;i<sp->nmembers_of;++i)for(j=0;j<4u;++j){h^=(uint8_t)(sp->members_of[i]>>(8u*j));h*=UINT64_C(1099511628211);}
         }
     }
+    if(d->interim_round){h^=0xA995u;h*=UINT64_C(1099511628211);h^=d->interim_round;h*=UINT64_C(1099511628211);}
     if(d->annual_aggregate) {
         h^=0xA991u;h*=UINT64_C(1099511628211);
         h^=ExpCeRules_Hash(&d->annual_table,&d->phases[0].match);h*=UINT64_C(1099511628211);
@@ -2926,6 +2927,25 @@ static int xrow_cmp(const void *pa,const void *pb)
     }
     return 0;
 }
+/* "after_round": every club of every group of the interim phase has played at least `interim_round` matches. */
+static int interim_round_reached(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
+                                 const ExpCeEdition *e,const ExpCeHost *host)
+{
+    const uint32_t p=d->interim_phase;
+    const ExpCePhaseDef *ph;
+    uint32_t g,i;
+    if(!d->interim_round || p>=d->nphases)return 0;
+    ph=&d->phases[p];
+    if(ph->kind!=EXP_CE_PHASE_TABLE || !ph->groups)return 0;
+    for(g=1u;g<=ph->groups;++g) {
+        ExpCeTableRow tr[EXP_CE_MAX_ENTRANTS];
+        uint32_t used=0u;
+        if(!ExpCeTable_Compute(r,e->key,EXP_CE_STAGE(p,g),&ph->table,host?host->name_cmp:NULL,host?host->user:NULL,
+                               tr,EXP_CE_MAX_ENTRANTS,&used) || !used)return 0;
+        for(i=0u;i<used;++i)if(tr[i].played<d->interim_round)return 0;
+    }
+    return 1;
+}
 /* Interim ranking of edition e (all tiers, in order). 1 ok (out[0..*n)). */
 static int interim_ranking(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
                            const ExpCeEdition *e,const ExpCeHost *host,
@@ -2943,7 +2963,8 @@ static int interim_ranking(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
     }
     if(!d->ninterim_tiers || p>=d->nphases)return 0;
     ph=&d->phases[p];
-    if(ph->kind!=EXP_CE_PHASE_TABLE || phase_complete(r,d,e,p)!=1)return 0;
+    if(ph->kind!=EXP_CE_PHASE_TABLE ||
+       (d->interim_round?(!interim_round_reached(r,d,e,host) && phase_complete(r,d,e,p)!=1):phase_complete(r,d,e,p)!=1))return 0;
     for(tier=0;tier<d->ninterim_tiers;++tier) {
         XRow rows[EXP_CE_MAX_ENTRANTS];
         uint32_t nr=0u,g,maxsize=0u,minsize=255u,i;
@@ -10542,6 +10563,18 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                     if(gi>0)++moved;
                     e=&s_ce.eds[ed_index(e)];
                 }
+                if(d->interim_round && d->ninterim_tiers && !e->ninterim && e->phase==d->interim_phase) {
+                    /* snapshot of the ranking after N matches per club, while the phase is still being played */
+                    ExpandedClubKey ir[EXP_CE_MAX_ENTRANTS];
+                    uint32_t ni=0u,q;
+                    if(interim_round_reached(r,d,e,host) && interim_ranking(r,d,e,host,ir,&ni) && ni) {
+                        for(q=0;q<ni;++q)e->interim_order[q]=ir[q].stable_club;
+                        e->ninterim=ni;
+                        if(s_interim_test_hook)s_interim_test_hook(d->id,e->interim_order,ni);
+                        ed_log("INTERIM_SNAPSHOT",e,NULL);
+                        ++moved;
+                    }
+                }
                 if(pc<0) {
                     tick_rows_clear();
                     snprintf(why,sizeof why,"phase %u: tie level although a "
@@ -13770,6 +13803,10 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                 double pv=0;int eb=0;
                 if(mjson_get_number(io,iol,"$.phase",&pv)>0)d->interim_phase=(uint8_t)pv;
                 if(mjson_get_bool(io,iol,"$.exclude_last_unequal",&eb)>0)d->interim_exclude_last=(uint8_t)(eb!=0);
+                if(mjson_get_number(io,iol,"$.after_round",&pv)>0) {
+                    if(pv<1 || pv>64 || pv!=(double)(uint32_t)pv){if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"interim.after_round");}
+                    else d->interim_round=(uint8_t)pv;
+                }
                 if(mjson_find(io,iol,"$.tiers",&a,&al)==MJSON_TOK_ARRAY)
                     while((off=mjson_next(a,al,off,&ko,&kl,&vo,&vl2,&vt))>0 && d->ninterim_tiers<8u) {
                         char nb[8];if(vl2>=(int)sizeof nb)break;memcpy(nb,a+vo,(size_t)vl2);nb[vl2]=0;

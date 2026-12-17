@@ -5,6 +5,7 @@ Templates: cup (drawn knockout), supercup (cup winner v league champion), tourna
 redrawn from a pool every edition, optionally every N years), league (the divisions of a pyramid with promotions,
 relegations, dates; Apertura and Clausura when the Apertura results are there). `check` reports in seconds the mistakes that
 otherwise only show after an engine run."""
+import copy
 import datetime
 from pathlib import Path
 import json
@@ -753,6 +754,28 @@ def _cup_match(rule, size):
     return out
 
 
+def add_cup_bonus(parts, cup, entry, points):
+    """League points the next season for the winner and the finalist of `cup`: written on the table of every
+    division that enters the cup (the whole-year table where the season is played in two halves)."""
+    records = {}
+    for name, rows in parts.items():
+        for row in rows or []:
+            record = row.get('native_ce_definition') if isinstance(row, dict) else None
+            record = record or row
+            if isinstance(record, dict) and record.get('phases') and isinstance(record.get('id'), int):
+                records[record['id']] = record
+    rule = {'competition': cup, 'points': list(points)}
+    for ident in entry:
+        halves = records.get(ident + 1)
+        if halves and halves.get('annual_table'):
+            halves['annual_table']['cup_bonus'] = rule
+        elif ident in records:
+            record = records[ident]
+            where = record['phases'][0] if record['phases'][0].get('table') else record
+            if where.get('table'):
+                where['table'] = dict(where['table'], cup_bonus=rule)
+
+
 def cup_id(country, name):
     """The engine wants cup ids ending in 2; the same country and name always give the same one."""
     key = zlib.crc32(('%d %s' % (country, name.upper())).encode())
@@ -839,6 +862,9 @@ def propose_cup(name, dossier, leagues=()):
     shape = node.get('format') or {}
     if shape.get('semifinalLegs'):
         recipe['semifinal_legs'] = shape['semifinalLegs']
+    bonus = shape.get('bonusNextYear') or {}
+    if bonus.get('winner') or bonus.get('runnerUp'):
+        recipe['next_bonus'] = [bonus.get('winner') or 0, bonus.get('runnerUp') or 0]
     playing = {c for teams in size.values() for c in teams}
     import state_insert
     every = {c for _, clubs in leagues for c in clubs}
@@ -1342,6 +1368,14 @@ def expand(structure, year=2026, existing=None, dossier=None):
                         TEMPLATES[kind](recipe, structure['number'], year))
     if rows:
         parts['ce_competitions.json'] = rows
+    for recipe in recipes:                        # league points a cup gives for the next season
+        if recipe.get('template') != 'coppa' or not recipe.get('next_bonus'):
+            continue
+        cup = next((r for r in rows if r.get('name') == recipe['name']), None)
+        entry = [x['competition'] for x in (cup or {}).get('next_entrants') or [] if x['source'] == 'LEAGUE_MEMBERS']
+        if entry:
+            parts = copy.deepcopy(parts)
+            add_cup_bonus(parts, cup['id'], entry, recipe['next_bonus'])
     out = dict(structure, parts=parts)
     if divisions:
         out['clubDivisions'] = divisions

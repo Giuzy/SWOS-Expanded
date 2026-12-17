@@ -417,8 +417,27 @@ static uint32_t area_of(const CeArea *a,uint32_t club)
 static int32_t *s_busy;
 static uint32_t s_busy_n,s_busy_cap;
 static void ranking_reset(void);
+/* The final of a cup of the season before, for the league points it gives (table "cup_bonus"). */
+static int prior_cup_final(ExpandedEditionKey edition,uint32_t competition,ExpandedClubKey out[2])
+{
+    uint32_t i;
+    const ExpCeEdition *mine=NULL;
+    for(i=0u;i<s_ce.neds && !mine;++i)
+        if(ExpandedEditionKey_Equal(s_ce.eds[i].key,edition))mine=&s_ce.eds[i];
+    if(!mine)return 0;
+    for(i=0u;i<s_ce.neds;++i) {
+        const ExpCeEdition *x=&s_ce.eds[i];
+        if(x->key.competition.stable_competition!=competition || x->key.competition.world!=edition.competition.world ||
+           x->year+1u!=mine->year || x->state<EXP_CE_ED_COMPLETED || x->nfinal<2u)continue;
+        out[0]=(ExpandedClubKey){edition.competition.world,x->final_order[0],EXP_PARTICIPANT_CLUB};
+        out[1]=(ExpandedClubKey){edition.competition.world,x->final_order[1],EXP_PARTICIPANT_CLUB};
+        return 1;
+    }
+    return 0;
+}
 void ExpCe_Reset(void)
 {
+    ExpCeTable_SetPriorFinal(prior_cup_final);
     ranking_reset();
     free(s_area);s_area=NULL;s_narea=s_caparea=0u;
     free(s_busy);s_busy=NULL;s_busy_n=s_busy_cap=0u;

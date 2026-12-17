@@ -1388,3 +1388,8 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 - Utente: il primo anno il CE non sorteggia se i dati danno gli incroci. Primo turno gia sorteggiato ma non giocato: `first_year_pairs` letto dai dati (`drawn_lists`). Incroci per posizione di girone: `compose.later_draw` (reali la prima edizione, poi sorteggiati; `every_edition` li tiene fissi).
 - Provato: coppa sorteggiata e non giocata 4 edizioni senza blocchi, Peru 6 competizioni 0 problemi, controllo motore superato.
 
+## 17/12/2026 — Bonus punti della coppa nel campionato successivo (v00.13.457)
+
+- Regola di tabella `cup_bonus` {competition, points [vincitrice, finalista]}: punti calcolati dalla finale dell'edizione dell'anno prima, niente di nuovo nel salvataggio. Valida per tabella di divisione e classifica annuale. L'importatore la legge da `format.bonusNextYear` della scheda (`next_bonus`).
+- Provato in copia Peru: punti dati in Liga1 (annuale) e Liga2.
+

@@ -60,6 +60,10 @@ typedef int (*ExpCeNameCompare)(void *user,ExpandedClubKey a,ExpandedClubKey b);
 
 /* Table of (edition, stage). Rows include every club of the stage, also
  * those that have not played yet. 1 ok, 0 invalid/CLAIMED/overflow. */
+/* Who won and who lost the final of `competition` in the season before `edition` (1 = found). Set by the
+ * engine; the points are worked out from it at every computation, nothing is saved. */
+typedef int (*ExpCePriorFinal)(ExpandedEditionKey edition,uint32_t competition,ExpandedClubKey out[2]);
+void ExpCeTable_SetPriorFinal(ExpCePriorFinal fn);
 int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
                        ExpandedEditionKey edition,uint32_t stage,
                        const ExpCeTableRules *rules,

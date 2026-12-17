@@ -2275,12 +2275,10 @@ void Expanded_UI_BoliviaCalendarResetView(void)
 
 static int ui_fixture_panel_bottom=0;
 static int ui_fixture_bottom_for_count(unsigned n) {
-    if(n<1) n=1;
-    if(n>14) n=14;
-    /* 14px top margin, 12-15px below the last glyph. 14 rows still fit
-     * above the action buttons at y=195. */
-    int bottom=67+(int)n*9; /* 8 fixtures -> 139; 14 -> 190 */
-    return bottom>190?190:bottom;
+    /* 17/12/2026 (user): the fixture board always has the same full size (14 rows), with only the two red scroll
+     * arrows; weeks whose fixtures are not known yet stay empty. The row count no longer shortens the panel. */
+    (void)n;
+    return 190;
 }
 static void ui_draw_fixture_panel(unsigned requested) {
     int bottom=ui_fixture_bottom_for_count(requested);

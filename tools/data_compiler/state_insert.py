@@ -947,6 +947,62 @@ def scope_sizes(dossier, count):
     return found[-1] if found else []
 
 
+def pool_from_dossier(dossier):
+    """The clubs of the reserve pool the dossier holds as a draw: (mandatory, candidates), each a list of {name, city}.
+    Mandatory = clubs already in (a list under a key that says "mandatory"), candidates = the list under pool.candidates."""
+    mandatory, candidates = [], []
+
+    def walk(o, key):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                walk(v, k)
+        elif isinstance(o, list) and o and all(isinstance(x, dict) and x.get('name') for x in o):
+            if key == 'mandatory' and not mandatory:
+                mandatory.extend(o)
+            elif key == 'candidates' and not candidates:
+                candidates.extend(o)
+    walk(dossier or {}, '')
+    return mandatory, candidates
+
+
+def draw_pool(root, country, structure, dossier, wanted, taken):
+    """The pool of `wanted` clubs: the mandatory ones plus the rest drawn once from the candidates, and the draw is saved
+    in the state's definition (seed and clubs) so that it does not change at the next insertion.
+    -> (club names, note) or ([], reason). A club name that another club already has gets its town: "Nacional (Florida)"."""
+    import random
+    import secrets
+    import recipes
+    saved = structure.get('poolDraw')
+    if isinstance(saved, dict) and len(saved.get('clubs') or []) == wanted:
+        return list(saved['clubs']), 'sorteggio gia salvato (seme %s)' % saved.get('seed')
+    mandatory, candidates = pool_from_dossier(dossier)
+    if not candidates or len(candidates) < wanted:
+        return [], 'nel dossier ci sono %d candidati, ne servono %d' % (len(candidates), wanted)
+    key = lambda c: (recipes.plain(c['name']), recipes.plain(c.get('city') or ''))
+    chosen = []
+    for c in mandatory:
+        if key(c) not in [key(x) for x in chosen]:
+            chosen.append(c)
+    rest = [c for c in candidates if key(c) not in [key(x) for x in chosen]]
+    need = wanted - len(chosen)
+    if need < 0 or need > len(rest):
+        return [], 'gli obbligatori sono %d, il pool e %d, i restanti %d' % (len(chosen), wanted, len(rest))
+    seed = secrets.randbits(48)
+    drawn = random.Random(seed).sample(rest, need)
+    everyone = chosen + drawn
+    count = {}
+    for c in everyone:
+        count[recipes.plain(c['name'])[:9]] = count.get(recipes.plain(c['name'])[:9], 0) + 1
+    names = []
+    for c in everyone:
+        stem = recipes.plain(c['name'])[:9]
+        clash = count[stem] > 1 or stem in taken
+        names.append('%s (%s)' % (c['name'], c['city']) if clash and c.get('city') else c['name'])
+    structure['poolDraw'] = {'seed': seed, 'clubs': names, 'mandatory': [n for n in names[:len(chosen)]],
+                             'drawn': names[len(chosen):], 'candidates': len(candidates), 'date': time.strftime('%Y-%m-%d')}
+    return names, 'sorteggio fatto ora (seme %d): %d obbligatori + %d estratti su %d' % (seed, len(chosen), need, len(rest))
+
+
 def auto_recipe(root, country, read=None, write=print):
     """Prepare the league recipe from the confirmed pyramid, the collected results and the written finals, so the
     operator does not have to. -> True when a recipe was accepted"""
@@ -974,6 +1030,13 @@ def auto_recipe(root, country, read=None, write=print):
         write('\nCampionati non preparabili da soli, mancano: ' + '; '.join(missing))
         if partial.get('divisions'):       # the questions file gets a recipe already filled with what is known
             s['leagueMissing'] = missing
+            wanted_pool = (s.get('scope') or {}).get('pool') or 0
+            if wanted_pool and not recipes.pool_candidates(dossier):
+                taken = {recipes.plain(c)[:9] for _i, clubs in game_divisions(root, number) for c in clubs}
+                picked, why = draw_pool(root, country, s, dossier, wanted_pool, taken)
+                if picked:
+                    partial['divisions'][-1]['pool'] = {'clubs': picked}
+                write('  Pool da %d club: %s' % (wanted_pool, why))
             s['leagueTemplate'] = {'template': 'league', 'name': names[0].upper(), 'replace': True,
                                    'divisions': partial['divisions']}
             adopt._write(path, s)

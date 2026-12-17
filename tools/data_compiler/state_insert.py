@@ -454,8 +454,12 @@ def proposal(root, country):
     decided = {}
     if dossier.is_file():
         doc = json.loads(dossier.read_text(encoding='utf-8-sig'))
-        for key in sorted(k for k in doc if k.startswith('scopeDecision')):
-            decided = doc[key] if isinstance(doc[key], dict) else decided
+        # any dossier entry that lists the playable leagues is an approved scope (its name differs from state to state);
+        # the latest by the date at the end of its name wins
+        for key in sorted((k for k in doc if isinstance(doc[k], dict) and isinstance(doc[k].get('playableLeagues'), list)
+                           and doc[k]['playableLeagues'] and not any(str(n).strip().isdigit() for n in doc[k]['playableLeagues'])),
+                          key=lambda k: (k[-8:] if k[-8:].isdigit() else '0', k)):
+            decided = doc[key]
     if dossier.is_file():                       # the last approved scope that lists its competitions and its pool (Uruguay)
         approved = [doc[k]['scope'] for k in sorted(doc) if isinstance(doc[k], dict) and isinstance(doc[k].get('scope'), dict)
                     and doc[k]['scope'].get('competitions') and isinstance(doc[k]['scope'].get('pool'), int)]

@@ -660,6 +660,15 @@ def history(results, clubs, meetings, label, names=None, cutoff=None):
     meet among themselves form separate groups."""
     cutoff = cutoff or CUTOFF
     by_name = {plain(c): c for c in clubs}
+    # a name of the results that is no club of the division as written ("Wanderers" for "Montevideo Wanderers"):
+    # paired one to one with the clubs, the same way the first division is paired (equal names first, then the only
+    # look-alike, then the only one left); what is still uncertain stays unresolved and the error below names it
+    written = {x for r in results for x in ((r.get('home'), r.get('away')) if isinstance(r, dict) else r[1:3])}
+    loose = sorted(n for n in written if n and n not in clubs and plain(n) not in by_name and n not in (names or {}))
+    if loose and clubs:
+        import state_insert
+        paired = state_insert.match_top_division(sorted(written), list(clubs))
+        names = dict(names or {}, **{n: paired[n] for n in loose if n in paired})
     rows, round_date = [], {}
     for r in results:
         if isinstance(r, dict) and r.get('date') and r.get('round'):

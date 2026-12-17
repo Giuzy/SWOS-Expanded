@@ -1407,3 +1407,7 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 - Velocita misurata (Peru, 3 anni): prova del motore: test compilato conservato in `tools/data_compiler/.cache/gate` (meno 18 s) e risposta salvata per stessi sorgenti, dati e orizzonte (da 103 s a 0,1 s se nulla e cambiato; `SWOS_GATE_NO_CACHE=1` la esclude). Intestazioni degli archivi lette una volta per versione di file (6 s a 3 s), schede della matrice lette una volta per esecuzione, archivi gia letti per lo Stato non riletti (circa 25 s). Inserimento dati 62 s a circa 30 s a regime.
 - Non fatto: controllo definizioni (1 s) invariato, perche non vale una cache.
 
+## 17/12/2026 — Albo d'oro: formato predisposto (nulla ancora nel gioco)
+
+- Riga `ALBO {"competition":..,"records":[{"year":..,"winner":..,"runnerUp":..}],"sources":[..]}` nel file risposte: letta da `pick_honours` e conservata in `honoursRoll` del file di Stato. Il motore non ha ancora dove metterla: l'archivio edizioni (`expanded_edition_archive`) accetta solo edizioni chiuse dal CE con partite verificate. Inserimento nel gioco e lato preferiti restano da progettare (richiesta utente 17/12/2026).
+

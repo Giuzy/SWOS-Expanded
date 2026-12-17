@@ -164,6 +164,8 @@ PYRAMID = 'PIRAMIDE '
 RECIPE_HELP = [
     '# --- PIRAMIDE approvata (facoltativo): una riga sola, senza # davanti.',
     '# PIRAMIDE {"campionati":["Liga1","Liga2"],"coppe":["Copa"],"supercoppe":[],"pool":16}',
+    '# --- ALBO D ORO (facoltativo): una riga per competizione, senza # davanti, anni dal piu recente.',
+    '# ALBO {"competition":"Liga1","records":[{"year":2025,"winner":"Club","runnerUp":"Club"}],"sources":[{"url":"..."}]}',
     '# --- COMPETIZIONI (facoltativo): una riga RICETTA per competizione, senza # davanti. Nomi dei club con @.',
     '# Campionato che inizia dopo il 1 luglio (divisioni dall alto; up = salgono, down = scendono; date MM-GG):',
     '# RICETTA {"template":"league","name":"NOME","replace":true,"divisions":[{"teams":18,"up":0,"down":2,'
@@ -176,6 +178,50 @@ RECIPE_HELP = [
 
 def recipe_lines(text):
     return [json.loads(line.strip()[len(RECIPE):]) for line in text.splitlines() if line.strip().startswith(RECIPE)]
+
+
+HONOURS = 'ALBO '
+
+
+def honours_lines(text):
+    """-> ({competition: honours}, problems) from the ALBO lines of an answer file."""
+    found, problems = {}, []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith(HONOURS):
+            continue
+        try:
+            row = json.loads(line[len(HONOURS):])
+            records = row['records']
+            if not row['competition'] or not isinstance(records, list) or not all(
+                    isinstance(r.get('year'), (int, str)) and r.get('winner') for r in records):
+                raise ValueError('servono competition e, per ogni anno, year e winner')
+            found[row['competition']] = {k: row[k] for k in ('competition', 'records', 'sources') if k in row}
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            problems.append('%s: %s' % (line[:70], exc))
+    return found, problems
+
+
+def pick_honours(root, country, folder=None):
+    """Lines "ALBO {...}" of the answer files: the honours roll (winners of past editions) of a competition. It is
+    kept in the state's definition file as it is; nothing is put in the game yet. -> (competitions, problems)"""
+    import adopt
+    folder = Path(folder or downloads_folder())
+    found, problems = {}, []
+    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+        got, wrong = honours_lines(source.read_text(encoding='utf-8-sig'))
+        found.update(got)
+        problems += wrong
+    if found:
+        path = adopt.structure_path(country, Path(root))
+        structure = adopt._load(path) if path.is_file() else {
+            'schema': adopt.STRUCTURE_SCHEMA, 'world': '2627', 'country': country,
+            'number': adopt.definition_number(country, Path(root)), 'parts': {}}
+        roll = dict(structure.get('honoursRoll') or {}, **found)
+        if roll != structure.get('honoursRoll'):
+            structure['honoursRoll'] = roll
+            adopt._write(path, structure)
+    return len(found), problems
 
 
 def pick_pyramid(root, country, folder=None):
@@ -783,6 +829,7 @@ def insert_state(country, years=3, game=True):
     pick_pyramid(ROOT, country)               # a pyramid handed over in the answer file is proposed first
     scope = ask_scope(ROOT, country)          # asked before anything is written
     pick_recipes(ROOT, country)               # the recipes of the answer file say which clubs are needed
+    pick_honours(ROOT, country)               # past winners of the answer file are kept for later
     if not auto_recipe(ROOT, country):
         add_cups(ROOT, country)
     create_missing_clubs(ROOT, country)
@@ -871,6 +918,9 @@ def selftest():
         assert recipe_lines(path.read_text(encoding='utf-8')) == []       # the examples are comments
         assert recipe_lines('RICETTA {"name": "X"}') == [{'name': 'X'}]
         assert pick_pyramid(td, 'ZZZ', folder=td) == (False, [])
+        got, wrong = honours_lines('ALBO {"competition":"Liga1","records":[{"year":2025,"winner":"A","runnerUp":"B"}]}\n'
+                                   'ALBO {"competition":"Copa","records":[{"year":2025}]}\n')
+        assert list(got) == ['Liga1'] and len(wrong) == 1
         assert kind_of('Supercopa Paraguay') == 'supercoppe' and kind_of('Copa de la Liga') == 'coppe'
         assert kind_of('Division de Honor') == 'campionati'
         from gap_exchange import answers

@@ -382,6 +382,8 @@ def extend_verified_value(old, new, path):
 
 def add_answer(audit,a):
     """Store typed evidence in the existing audit; never certify an entire rule from a fragment."""
+    if audit['season'] in ('?', '', None):
+        audit['season'] = a['edition']      # edition not known yet: the sourced answer names it (as for a new row)
     if audit['season']!=a['edition']:
         raise ValueError('TXT edition mismatch: '+a['target'])
     field=a['field']
@@ -505,7 +507,13 @@ def prepare(root,country,apply=False,*,row_overrides=None,frozen_out=None):
                     elif old.get('legacyConversionId')!=target:
                         raise ValueError('Existing reviewed audit must be used by its exact target')
                     converted[target]=(rid,deepcopy(old))
-            add_answer(converted[target][1],a)
+            try:
+                add_answer(converted[target][1],a)
+            except ValueError as exc:
+                if not str(exc).startswith('Unverified extension'):
+                    raise
+                # one answer that disagrees with a value already held and is not verified: kept out, the rest goes on
+                print('RISPOSTA NON APPLICATA (conflitto con un valore gia presente, stato non V): %s %s'%(a['target'],a['field']))
         if not converted:
             return {},0
         existing=dossier.get('pilotResearchAudits',[])

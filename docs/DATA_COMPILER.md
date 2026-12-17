@@ -1419,3 +1419,12 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 - v1.1: la pagina viene scelta cosi: deve parlare di quella competizione (per le coppe contano tutte le parole), non essere una stagione, un altro Stato (il nome dello Stato compare nella pagina), altro livello (amateur, femminile...), avere una tabella con vincitori e un ultimo anno almeno 2023; se non e quella, segue i collegamenti della pagina fino all elenco dei campioni, accettato solo se la pagina che lo collega nomina gli ultimi tre vincitori. Meglio nessuna pagina che una sbagliata (nel menu resta scegliere a mano). Provato sul Peru: Liga1 (110 edizioni, 7 confermate da due fonti) e Liga2 (73) trovati, Liga3, Copa de la Liga e Recopa lasciati vuoti. Giro completo di salvataggio file e import non provato.
 
 - v1.2: ricerche in parallelo (quattro competizioni alla volta, en e lingua locale insieme): Peru cinque competizioni da 58 s a 12 s, stessi risultati. Tasto `Usa la pagina aperta` per ogni competizione: se hai gia sullo schermo la pagina con i vincitori, la legge direttamente senza cercare.
+
+## 17/12/2026 — Perù con 35 risposte: tre cause trovate nel primo inserimento reale
+
+Sintomo (log `diagnostica/LOG/INSERIMENTO_PER.txt`): la fase competizioni cadeva, nel gioco entrava solo 1 competizione su 6 e nulla veniva pubblicato.
+1. `gap_exchange.add_answer`: un audit con edizione `?` rifiutava ogni risposta (`TXT edition mismatch`). Ora l'edizione la fissa la risposta con fonte (come per una riga nuova).
+2. Una risposta non V in conflitto con un valore gia presente (`roundDates`) faceva fallire tutto lo Stato. Ora quella sola risposta non viene applicata e si stampa `RISPOSTA NON APPLICATA`; il resto continua.
+3. `adopt.apply_structure`: nomi comparsi nei risultati o nelle risposte con varianti di club gia nel gioco (Binacional, Estudiantes CNI, Universidad César Vallejo) bloccavano la struttura. Ora si abbinano con le stesse regole di `match_top_division` e si dice `NOMI ABBINATI DA SOLI`; senza scrivere nulla nel file di Stato.
+Prova: giro completo in copia con le 35 risposte vere: 6 competizioni, 0 problemi, tutte le richieste nel gioco. Il file `SWOS_DOMANDE_PER.txt` viene riscritto con le sole domande aperte: le risposte accettate stanno in `docs/competition_research/gap_answers/2627/PER.txt`.
+

@@ -304,16 +304,26 @@ def apply_structure(work, country, notes, root=ROOT):
         except (ValueError, KeyError) as exc:
             notes.append('BLOCCATO struttura %s: ricetta: %s' % (country, exc))
             return 0
-        unknown = set()
         squads = work if (work / 'data_json/worlds/2627/teams').is_dir() else root     # a copy may hold only competitions
-        s = dict(s, parts=resolve_club_names(s['parts'], country_clubs(squads, number),
-                                             s.get('clubAliases') or {}, unknown))
-        if s.get('clubDivisions'):
-            known, aliases = country_clubs(squads, number), s.get('clubAliases') or {}
-            s['clubDivisions'] = {resolve_club_names(k, known, aliases, unknown): v
-                                  for k, v in s['clubDivisions'].items()}
-        if s.get('recipePools'):
-            s['recipePools'] = resolve_club_names(s['recipePools'], known, aliases, unknown)
+        known_names = country_clubs(squads, number)
+        expanded = s
+
+        def resolve_all(aliases):
+            unknown = set()
+            out = dict(expanded, parts=resolve_club_names(expanded['parts'], known_names, aliases, unknown))
+            if expanded.get('clubDivisions'):
+                out['clubDivisions'] = {resolve_club_names(k, known_names, aliases, unknown): v
+                                        for k, v in expanded['clubDivisions'].items()}
+            if expanded.get('recipePools'):
+                out['recipePools'] = resolve_club_names(expanded['recipePools'], known_names, aliases, unknown)
+            return out, unknown
+        s, unknown = resolve_all(expanded.get('clubAliases') or {})
+        if unknown:       # spellings found in results or answers that name a club the game has: paired by themselves
+            import state_insert
+            same = state_insert.match_top_division(sorted(unknown), set(known_names))
+            if same:
+                notes.append('NOMI ABBINATI DA SOLI (%d): %s' % (len(same), ', '.join('%s = %s' % kv for kv in sorted(same.items()))))
+                s, unknown = resolve_all(dict(expanded.get('clubAliases') or {}, **same))
         if unknown:
             notes.append('BLOCCATO struttura %s: %d nomi di club sconosciuti (aggiungerli a clubAliases): %s'
                          % (country, len(unknown), ', '.join(sorted(unknown))))

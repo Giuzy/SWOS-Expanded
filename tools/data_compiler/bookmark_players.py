@@ -253,6 +253,15 @@ def publish(root, country, number, apply=False, files=None):
     names = nation_names(Path(__file__).resolve().parents[2])
     squads, lines = {}, []
     files = list(files if files is not None else standard_files(root, country))
+    def glued(obj):
+        # an FM export whose names run into the nationality ("Luis MejiaPanama"): the names are not usable
+        names = [p['name'] for c in obj['clubs'] for p in c.get('players') or [] if p.get('name')]
+        bad = sum(1 for n in names if re.search(r'[a-z\u00e0-\u00ff][A-Z\u00c0-\u00dd][a-z\u00e0-\u00ff]{3,}$', n))
+        return obj.get('provider') == 'FM' and names and bad / len(names) > 0.3
+    wrong = [p.name for p, obj in files if glued(obj)]
+    files = [(p, obj) for p, obj in files if not glued(obj)]
+    lines += ['GIOCATORI %s: %s NON USATO: i nomi sono attaccati alla nazionalita, rifare l estrazione FM' % (country, n)
+              for n in wrong]
     # names of the source that match no club of the game by the plain rules are paired by themselves, one to one,
     # with the clubs of the game that no other source name took (same rules as the other club names of the importer)
     unmatched = sorted({c['name'] for _, obj in files for c in obj['clubs']

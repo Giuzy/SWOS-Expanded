@@ -196,6 +196,8 @@ typedef struct ExpCePhaseDef {
      * of this competition (e.g. the A-League), the OTHER club hosts. 0 =
      * none. Never applied to the last phase (neutral final). */
     uint32_t host_nonmember_comp;
+    uint32_t host_prio_comp[8];   /* host_mode 4 LEAGUE_PRIORITY_HOSTS: league (competition id) -> priority */
+    uint8_t host_prio_val[8],nhost_prio;
     /* v00.13.388 generic KNOCKOUT mechanisms (Coppa Italia Serie C, any cup):
      * draw_in_groups 1: pairing DRAW pairs only entrants of the same `group` (the first_edition
      *   `group`, kept for later editions by club key); every group must have an even size.

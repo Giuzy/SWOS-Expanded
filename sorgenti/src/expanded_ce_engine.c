@@ -808,6 +808,7 @@ static uint64_t def_hash(const ExpCeDef *d)
         for(i=0;i<8u;++i){h^=b[i];h*=UINT64_C(1099511628211);}
         for(i=0;i<8u;++i){h^=(uint8_t)(r>>(8u*i));h*=UINT64_C(1099511628211);}
         for(i=0;i<4u;++i){h^=(uint8_t)(ph->host_nonmember_comp>>(8u*i));h*=UINT64_C(1099511628211);}
+        if(ph->nhost_prio){uint32_t q;h^=0xB4u;h*=UINT64_C(1099511628211);for(q=0u;q<ph->nhost_prio;++q){h^=ph->host_prio_comp[q];h*=UINT64_C(1099511628211);h^=ph->host_prio_val[q];h*=UINT64_C(1099511628211);}}
         if(ph->nfixed_pairs){uint32_t z;h^=0xB1u;h*=UINT64_C(1099511628211);for(z=0;z<ph->nfixed_pairs;++z){h^=((uint32_t)ph->fixed_pairs[z][0]<<8)|ph->fixed_pairs[z][1];h*=UINT64_C(1099511628211);}}
         if(ph->draw_in_groups || ph->draw_group_count || ph->host_mode){h^=0xA9u;h*=UINT64_C(1099511628211);h^=ph->draw_in_groups;h*=UINT64_C(1099511628211);h^=ph->draw_group_count;h*=UINT64_C(1099511628211);h^=ph->host_mode;h*=UINT64_C(1099511628211);}   /* only when used: historical hashes unchanged */
         if(ph->first_host_order){h^=0xECu;h*=UINT64_C(1099511628211);}
@@ -3687,10 +3688,31 @@ static int club_in_current_edition(uint32_t comp,ExpandedClubKey c)
     }
     return best && entrant_has(best->entrants,best->nentrants,c);
 }
+/* host_mode 4: the club of the league with the higher priority hosts; equal priority = host drawn per tie
+ * (a club that is in none of the listed leagues has priority 0). */
+static uint32_t host_priority_of(const ExpCePhaseDef *ph,ExpandedClubKey c)
+{
+    uint32_t q,best=0u;
+    for(q=0u;q<ph->nhost_prio;++q)
+        if(ph->host_prio_val[q]>best && club_in_current_edition(ph->host_prio_comp[q],c))best=ph->host_prio_val[q];
+    return best;
+}
 static void apply_host_rule(const ExpCeDef *d,const ExpCeEdition *e,uint32_t phase,KoPair *pairs,uint32_t np)
 {
     const ExpCePhaseDef *ph=&d->phases[phase];
     uint32_t i;
+    if(ph->host_mode==4u) {
+        for(i=0;i<np;++i) {
+            const uint32_t a=host_priority_of(ph,pairs[i].hi.club),b=host_priority_of(ph,pairs[i].lo.club);
+            int swap=(b>a);
+            if(a==b) {
+                uint64_t hs=draw_seed(e,phase)^((uint64_t)(i+1u)*UINT64_C(0x9E3779B97F4A7C15));
+                swap=(int)(draw_next(&hs)&1u);
+            }
+            if(swap){const ExpCeEntrant t=pairs[i].hi;pairs[i].hi=pairs[i].lo;pairs[i].lo=t;}
+        }
+        return;
+    }
     if(ph->host_mode==3u) {
         if(ph->first_host_order && e->year==d->first_year)return;
         for(i=0;i<np;++i)if(pairs[i].hi.seed>pairs[i].lo.seed) {
@@ -12435,6 +12457,28 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
             if(ph->kind!=EXP_CE_PHASE_KNOCKOUT){snprintf(ph->missing,sizeof ph->missing,"host_rule: KNOCKOUT only");return 0;}
             ph->host_mode=3u;
             if(mjson_get_bool(o,ol,"$.first_edition_order",&b)>0)ph->first_host_order=(uint8_t)(b!=0);
+        } else if(json_str(o,ol,"$.type",ht,sizeof ht) && strcmp(ht,"LEAGUE_PRIORITY_HOSTS")==0) {
+            const char *la=NULL;size_t lal=0;uint32_t li;
+            if(ph->kind!=EXP_CE_PHASE_KNOCKOUT || ph->match.legs!=1u) {
+                snprintf(ph->missing,sizeof ph->missing,"host_rule: single-leg KNOCKOUT only");return 0;
+            }
+            if(mjson_find(o,ol,"$.leagues",&la,&lal)!=MJSON_TOK_ARRAY){snprintf(ph->missing,sizeof ph->missing,"host_rule leagues");return 0;}
+            for(li=0u;li<8u;++li) {
+                char key[40];double lc=0,lcid=0,ld=0,lp=0;
+                snprintf(key,sizeof key,"$[%u].country",(unsigned)li);
+                if(mjson_get_number(la,lal,key,&lc)<=0)break;
+                snprintf(key,sizeof key,"$[%u].comp_id",(unsigned)li);
+                if(mjson_get_number(la,lal,key,&lcid)<=0){snprintf(ph->missing,sizeof ph->missing,"host_rule league");return 0;}
+                snprintf(key,sizeof key,"$[%u].division",(unsigned)li);
+                if(mjson_get_number(la,lal,key,&ld)<=0 && ld!=0.0){snprintf(ph->missing,sizeof ph->missing,"host_rule league");return 0;}
+                snprintf(key,sizeof key,"$[%u].priority",(unsigned)li);
+                if(mjson_get_number(la,lal,key,&lp)<=0 || lp<1 || lp>250){snprintf(ph->missing,sizeof ph->missing,"host_rule priority");return 0;}
+                ph->host_prio_comp[li]=ExpCe_LeagueCompetitionId((uint8_t)lc,(uint8_t)lcid,(uint8_t)ld);
+                ph->host_prio_val[li]=(uint8_t)lp;
+                ph->nhost_prio=(uint8_t)(li+1u);
+            }
+            if(!ph->nhost_prio){snprintf(ph->missing,sizeof ph->missing,"host_rule leagues empty");return 0;}
+            ph->host_mode=4u;
         } else if(json_str(o,ol,"$.type",ht,sizeof ht) &&
            (strcmp(ht,"SECOND_DRAWN_HOSTS")==0 || strcmp(ht,"LATE_ENTRANT_HOSTS")==0)) {
             if(ph->kind!=EXP_CE_PHASE_KNOCKOUT || ph->match.legs!=1u) {

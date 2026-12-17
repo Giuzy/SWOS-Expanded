@@ -1441,3 +1441,5 @@ Decisione utente 17/12/2026: le risposte non devono bloccare uno Stato per un co
 
 - 17/12/2026: il TXT delle domande non richiede piu cio che una risposta accettata ha gia (`answered_keys`, dall archivio `gap_answers/2627/<CC>.txt`): prima ricompariva uguale e vuoto dopo ogni giro. Perù: 34 lacune, 35 risposte accettate, 0 domande di campo rimaste (restano le righe ALBO e quelle di coppe/club).
 
+- 17/12/2026 (utente, albo d oro): nell albo restano TUTTE le edizioni concluse prima dell inizio carriera (1 luglio 2026); si esclude solo cio che finisce dopo. Per il Perù (campionati a anno solare, finali a novembre) le edizioni 2026 non entrano e l albo arriva al 2025; per una lega europea 2025/26 conclusa a maggio entra. Il taglio non e ancora nel codice perche l albo resta nel file dello Stato e non va nel gioco: va applicato al momento dell inserimento, confrontando la fine dell edizione (finestra di stagione della competizione) con il 30/06/2026. Non indovinare dal solo anno.
+

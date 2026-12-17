@@ -1885,3 +1885,7 @@ Soluzione SWOS approvata dall utente il 17/12/2026: A-B 3 su e 3 giù, B-C 2/2, 
 4. **Tabella annuale parziale:** "dopo N giornate" (estensione di `interim.after_round` alla tabella annuale): Primera Uruguay dopo l Intermedio per le fasce dei gironi della Copa AUF, Segunda dopo la prima ruota.
 Stato: decisioni registrate, NON implementate (motore e ricetta della Copa AUF in lavorazione). Vedi DATA_COMPILER.md (formato reale della Copa AUF Uruguay 2026).
 
+## 17/12/2026 — Regola generale: i partecipanti che dipendono da classifiche non ancora disponibili (decisione utente, vale per tutti gli Stati)
+
+Se i partecipanti o le fasce della PRIMA edizione di una competizione dipendono da una classifica o da risultati che al cutoff non esistono ancora (es. Copa AUF 2026: fasce dalla tabella annuale dopo l Intermedio 2026 e dalla Segunda dopo la prima ruota), NON si inventano e NON si usa una deroga: la competizione attende che la classifica sia disponibile e nel frattempo il posto e` un partecipante posizionale (segnaposto per posizione/fonte). Modulo CE esistente: `first_edition.from_sources` (la prima edizione attende la lega, `first_from_sources`) con fonti `LEAGUE_MEMBERS` / `INTERIM_RANK` / tabella annuale. Per le classifiche annuali dopo l Intermedio serve ancora la fonte d ingresso che legge `ExpCe_AnnualTableAfterMid`.
+

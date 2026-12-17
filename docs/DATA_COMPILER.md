@@ -1362,3 +1362,11 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 - `adopt.country_dossier`: dossier dello Stato piu le schede della matrice (`sheets.<SCHEDA>...`). Le 42 gare della Copa de la Liga del Peru erano gia in `NATIONAL_CUP.json` (`block63Research`, fonte RSSSF): tolta la copia scaricata, che coincideva su tutte.
 - `group_cup` ricava gironi, club e giornate dalle gare e rinomina i club come nei campionati; il tabellone resta scritto nella struttura dello Stato.
 - Nomi: mai chiesti all operatore. Abbinamenti certi applicati; i dubbi vanno nel file domande, risposta `CLUB <nome> = <club>` oppure `= NUOVO`.
+
+## 17/12/2026 — Modello unico di coppa (`coppa`)
+
+- Una sola descrizione per coppe di Stato, di club di un continente e per nazionali: partecipanti (`clubs`, `nations`, `size` o `results`), `entry` per le stagioni dopo, `groups`/`qualify`/`best`/`big_extra`, `legs`/`semifinal_legs`/`final_legs`/`extra_time`/`away_goals`, `season` MM-GG, `every`, `first_year`. Il tabellone non si scrive: il CE lo sorteggia (turni preliminari compresi). `group_cup` non esiste piu.
+- `propose_cup` la prepara dalla scheda della matrice (partite, chi passa da ogni girone, formato) e dalle divisioni per chi entra gli anni dopo.
+- Prova in copia: eliminazione a 64 e a 51, 8 gironi da 4, gironi disuguali, 24 nazionali ogni 4 anni: 5 stagioni senza blocchi. Perù: 6 competizioni, 3 stagioni, 0 problemi.
+- Limite: partite di turni a eliminazione giocate prima del 1 luglio non sono ancora gestite dal modello; una coppa gia iniziata senza partite dei gironi viene rifiutata.
+

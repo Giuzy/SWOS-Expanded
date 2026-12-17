@@ -80,6 +80,11 @@ def write_questions(root, country, rows, folder=None, names=None):
              '# "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.',
              '# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella Download.']
     lines += RECIPE_HELP
+    lines += ['# COPPA di qualsiasi tipo (di Stato, di club di un continente, per nazionali): una riga sola.',
+              '# RICETTA {"template":"coppa","name":"NOME","clubs":["@CLUB"],"groups":4,"qualify":2,"legs":1,'
+              '"season":["08-01","05-31"],"every":1}',
+              '# nazionali: "nations":["80:1"] al posto di "clubs". Senza "groups" e a eliminazione diretta; il',
+              '# tabellone non si scrive: lo sorteggia il gioco. "entry" = chi entra le stagioni dopo.']
     import adopt
     definition = adopt.structure_path(country, Path(root))
     doubts = (adopt._load(definition).get('clubDoubts') or {}) if definition.is_file() else {}
@@ -565,6 +570,7 @@ def auto_recipe(root, country, read=input, write=print):
             write('  Pool sotto l ultima divisione (%d club raccolti): %s' % (wanted, ', '.join(clubs[:wanted])))
         else:
             write('  Pool: servono %d club, nei dati ce ne sono %d' % (wanted, len(clubs)))
+    cups = auto_cups(root, country, recipe, write) if recipe else []
     write('Invio = li uso, n = no')
     try:
         if read('> ').strip().lower().startswith('n'):
@@ -572,9 +578,40 @@ def auto_recipe(root, country, read=input, write=print):
     except (EOFError, KeyboardInterrupt):
         return False
     # "afterLeague": cups and supercups of clubs that only exist once these championships are created
-    s['recipes'] = list(s.get('recipes') or []) + [recipe] + list(s.pop('afterLeague', []))
+    s['recipes'] = list(s.get('recipes') or []) + [recipe] + cups + list(s.pop('afterLeague', []))
     adopt._write(path, s)
     return True
+
+
+def auto_cups(root, country, league=None, write=print):
+    """Cups of the confirmed list that nobody described yet, prepared from the matrix sheets. `league` = the league
+    recipe just accepted. -> recipes"""
+    import adopt
+    import recipes
+    s = adopt._load(adopt.structure_path(country, Path(root)))
+    wanted = (s.get('scope') or {}).get('coppe') or []
+    described = {r.get('name', '').upper() for r in (s.get('recipes') or []) + (s.get('afterLeague') or [])}
+    missing = [n for n in wanted if n.upper() not in described]
+    if len(missing) != 1:
+        return []
+    number = s.get('number')
+    dossier = adopt.country_dossier(root, country)
+    leagues = []
+    blocks = recipes.collected(dossier or {})
+    rows_ = adopt._load(adopt.competitions_dir(Path(root)) / 'leagues.json').get('leagues', [])
+    have = next((r for r in rows_ if r['comp']['team_number'] == number), None)     # its id is kept
+    comp = have['comp']['comp_id'] if have else (league or {}).get('comp_id')
+    for level, d in enumerate((league or {}).get('divisions') or [] if comp else []):
+        rows = blocks.get(d.get('results')) or []
+        if rows:
+            leagues.append((recipes.league_id(number, comp, level),
+                            sorted({r[k] for r in rows for k in ('home', 'away')})))
+    recipe, why = recipes.propose_cup(missing[0], dossier, leagues)
+    if not recipe:
+        write('  Coppa non preparabile da sola, manca: ' + '; '.join(why))
+        return []
+    write('  %s: gironi e risultati dalla scheda, tabellone sorteggiato dal CE' % recipe['name'])
+    return [recipe]
 
 
 def ask_scope(root, country, read=input, write=print):

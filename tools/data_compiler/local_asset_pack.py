@@ -209,8 +209,8 @@ def interactive():
             req=Path(input('Review JSON or JSON.GZ path: ').strip().strip('"'))
             result=stage(ROOT,pack,read_review(req),apply=mode=='3')
     finally:pack.close()
-    dest=Path.home()/'Downloads'
-    if not dest.is_dir():dest=Path.home()
+    dest=ROOT/'docs/swos rose/scambio'          # user 17/12/2026: files of the importer stay in the repository
+    dest.mkdir(parents=True,exist_ok=True)
     stamp=datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
     name=dest/f'SWOS_graphics_{stamp}.json.gz'
     with name.open('xb') as file:

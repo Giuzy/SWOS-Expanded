@@ -1,8 +1,8 @@
 """One country from start to end (AVVIA_IMPORTATORE.bat, choice 1), and the two files that close the gaps.
 
-SWOS_DOMANDE_<CC>.txt (in Download): only the missing sporting data, one ready line per question, to paste into any
-agent. The filled file, saved back in Download, is picked up by the next run.
-SWOS_GIA_FATTI_<CC>.json (in Download): what the favourites can skip (complete squads, clubs already collected)."""
+SWOS_DOMANDE_<CC>.txt (in docs/swos rose/scambio): only the missing sporting data, one ready line per question, to paste into any
+agent. The filled file, saved back in the same folder, is picked up by the next run.
+SWOS_GIA_FATTI_<CC>.json (in docs/swos rose/scambio): what the favourites can skip (complete squads, clubs already collected)."""
 import difflib
 import json
 import os
@@ -29,8 +29,15 @@ ASK = {'participants': 'elenco delle squadre partecipanti', 'format': 'formula: 
        'competitionDays': 'giorni della settimana in cui si gioca'}
 
 
+EXCHANGE = 'docs/swos rose/scambio'
+
+
 def downloads_folder():
-    return Path.home() / 'Downloads'
+    """Where the question and answer files live: a folder of the project (user 17/12/2026: everything stays in the
+    repository so it can be pushed), no longer the Downloads folder."""
+    folder = ROOT / EXCHANGE
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
 
 
 # --------------------------------------------------------------- small gaps: questions for an agent, answers back
@@ -78,7 +85,7 @@ def write_questions(root, country, rows, folder=None, names=None):
              '# ISTRUZIONI PER L\'AGENTE (incolla tutto il file): cerca i dati reali della stagione 2026 o 2026/27.',
              '# Per ogni riga che comincia con { compila "value" (testo o elenco), "state" ("V" se la fonte e sicura,',
              '# "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.',
-             '# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella Download.']
+             '# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella del progetto docs/swos rose/scambio.']
     lines += RECIPE_HELP
     lines += ['# COPPA di qualsiasi tipo (di Stato, di club di un continente, per nazionali): una riga sola.',
               '# RICETTA {"template":"coppa","name":"NOME","clubs":["@CLUB"],"groups":4,"qualify":2,"legs":1,'
@@ -88,6 +95,13 @@ def write_questions(root, country, rows, folder=None, names=None):
     import adopt
     definition = adopt.structure_path(country, Path(root))
     saved = adopt._load(definition) if definition.is_file() else {}
+    wanted = [n for key in ('campionati', 'coppe', 'supercoppe') for n in (saved.get('scope') or {}).get(key) or []]
+    if wanted:
+        lines += ['# --- ALBO D ORO: per ogni competizione l elenco dei vincitori di tutte le edizioni passate (e, se c e,',
+                  '# del finalista o secondo classificato). Riempi "records" lasciando la riga; senza dati lasciala vuota.']
+        have = saved.get('honoursRoll') or {}
+        lines += ['ALBO ' + json.dumps({'competition': n, 'records': (have.get(n) or {}).get('records') or [],
+                                         'sources': [{'url': ''}]}, ensure_ascii=False) for n in wanted]
     doubts = saved.get('clubDoubts') or {}
     if saved.get('cupMissing'):
         lines += ['# --- COPPE CHE MANCANO: per ognuna scrivi la riga RICETTA coppa con quello che serve.',
@@ -193,6 +207,8 @@ def honours_lines(text):
         try:
             row = json.loads(line[len(HONOURS):])
             records = row['records']
+            if not records:
+                continue                                  # asked, not answered yet
             if not row['competition'] or not isinstance(records, list) or not all(
                     isinstance(r.get('year'), (int, str)) and r.get('winner') for r in records):
                 raise ValueError('servono competition e, per ogni anno, year e winner')

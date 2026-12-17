@@ -1236,15 +1236,15 @@ Nelle definizioni di Stato un club si puo scrivere `"@Olimpia"` invece della chi
 ## 16/12/2026 — Inserimento in un passaggio e file per chiudere le lacune
 
 - `AVVIA_INSERISCI_STATO.bat` (`state_insert.py CC`): prende i file da Download, controlla le definizioni, inserisce, poi prova motore e gioco in parallelo. Esito e tempi in `diagnostica/LOG/INSERIMENTO_<CC>.txt`. Peru: 4 min 14 s (7 min 05 s in sequenza).
-- `Download/SWOS_DOMANDE_<CC>.txt`: solo dati mancanti, da incollare a un agente; il file compilato salvato in Download viene ripreso al giro successivo (formato `SWOS_GAP_ANSWERS_V1`).
-- `Download/SWOS_GIA_FATTI_<CC>.json`: nei quattro preferiti il tasto "Salta quelli gia fatti" scarica solo il resto. Non provato sui siti.
+- `docs/swos rose/scambio/SWOS_DOMANDE_<CC>.txt`: solo dati mancanti, da incollare a un agente; il file compilato salvato in `docs/swos rose/scambio` viene ripreso al giro successivo (formato `SWOS_GAP_ANSWERS_V1`).
+- `docs/swos rose/scambio/SWOS_GIA_FATTI_<CC>.json`: nei quattro preferiti il tasto "Salta quelli gia fatti" scarica solo il resto. Non provato sui siti.
 - Peru: nessuna competizione aggiunta; mancano le definizioni (Liga2, Liga3, coppe) e tre decisioni: passaggio con il pool (Copa Peru), sostituzioni nel pool, regole Recopa 2027. Le risposte TXT chiudono dati, non creano definizioni.
 
 ## 16/12/2026 — Ricetta "league" e ricette dal TXT
 
 - Modello `league`: `divisions` (teams, up, down, first, last, clubs), `apertura_clausura` facoltativo, `replace: true` se lo Stato ha gia un campionato (identita e intestazione restano quelle). Provato nel motore su copia del Peru: una divisione divisa in due meta 4 edizioni; due divisioni con 2 promozioni 4 edizioni; le due cose insieme 3 edizioni e 4 Clausura.
 - Limiti: niente playoff/playout, spareggi, media retrocessioni o piramidi a gironi (restano scritti a mano come il Paraguay); i club nuovi si creano ancora con il dominio K.
-- Le righe `RICETTA {...}` di `SWOS_DOMANDE_<CC>.txt` salvato in Download entrano nel file di Stato e le competizioni vengono costruite dal giro successivo.
+- Le righe `RICETTA {...}` di `SWOS_DOMANDE_<CC>.txt` salvato in `docs/swos rose/scambio` entrano nel file di Stato e le competizioni vengono costruite dal giro successivo.
 
 ## 16/12/2026 — Tasti di menu e prova nel gioco a fine inserimento
 
@@ -1410,4 +1410,11 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 ## 17/12/2026 — Albo d'oro: formato predisposto (nulla ancora nel gioco)
 
 - Riga `ALBO {"competition":..,"records":[{"year":..,"winner":..,"runnerUp":..}],"sources":[..]}` nel file risposte: letta da `pick_honours` e conservata in `honoursRoll` del file di Stato. Il motore non ha ancora dove metterla: l'archivio edizioni (`expanded_edition_archive`) accetta solo edizioni chiuse dal CE con partite verificate. Inserimento nel gioco e lato preferiti restano da progettare (richiesta utente 17/12/2026).
+
+## 17/12/2026 — Cartella di scambio nel progetto e preferito dell'albo d'oro
+
+- I file che l'importatore scrive e legge (`SWOS_DOMANDE_<CC>.txt`, `SWOS_GIA_FATTI_<CC>.json`, uscita di `local_asset_pack`) stanno in `docs/swos rose/scambio` e si possono versionare. Gli export dei preferiti (`SWOS_GIOCATORI_*`, `SWOS_CLUB_*`, `SWOS_DOMANDE_*_ALBO.txt`) vengono copiati da li o da Download.
+- Il TXT delle domande contiene ora una riga `ALBO {"competition":..,"records":[],..}` per competizione dello Stato (vuota = non risposta, ignorata).
+- `docs/swos rose/SWOS_Albo_Oro_Preferito_v1.html`: preferito a parte, si usa su Wikipedia. Carica il TXT, per ogni competizione cerca in inglese e nella lingua del paese (query con nome della competizione e dello Stato), mostra le pagine trovate con righe e primo anno, raccoglie solo la pagina scelta, unisce le due fonti: stesso vincitore = V, solo una fonte = P, vincitori diversi = P con `alt`. Salva `SWOS_DOMANDE_<CC>_ALBO.txt`. RSSSF non e leggibile da un preferito (blocco CORS): non incluso.
+- Prova su Wikipedia vera (Peru): la scelta automatica della pagina NON e affidabile (pagina elenco campioni separata dal campionato, coppe recenti senza albo, omonimie). Vale la scelta dall elenco dopo il controllo; non ancora provato un giro completo con salvataggio file.
 

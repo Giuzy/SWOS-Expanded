@@ -1213,12 +1213,21 @@ def fetch_downloaded_exports(root, downloads=None):
     """Copy the new favourites' exports (SWOS_GIOCATORI_*, SWOS_CLUB_*) from the Downloads folder next to the other
     archives; a file already there with the same content is left alone, originals are never moved."""
     import shutil
-    downloads = Path(downloads) if downloads else Path.home() / 'Downloads'
+    # the project's exchange folder first (a browser can be set to save there), then the browser's Downloads
+    folders = [Path(downloads)] if downloads else [root / 'docs/swos rose/scambio', Path.home() / 'Downloads']
     target = root / 'docs/swos rose'
     copied = []
-    if not downloads.is_dir():
-        return copied
-    for src in sorted(list(downloads.glob('SWOS_GIOCATORI_*.json*')) + list(downloads.glob('SWOS_CLUB_*.json*'))):
+    found = []
+    for downloads in folders:
+        if downloads.is_dir():
+            found += list(downloads.glob('SWOS_GIOCATORI_*.json*')) + list(downloads.glob('SWOS_CLUB_*.json*'))
+            for src in downloads.glob('SWOS_DOMANDE_*_ALBO.txt'):       # honours roll from the dedicated favourite
+                dst = root / 'docs/swos rose/scambio' / src.name
+                if src.parent != dst.parent and not (dst.is_file() and dst.read_bytes() == src.read_bytes()):
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src, dst)
+                    copied.append(src.name)
+    for src in sorted(found):
         if not src.is_file() or not src.name.lower().endswith(('.json', '.json.gz')):
             continue
         dst = target / src.name

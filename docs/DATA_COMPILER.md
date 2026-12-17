@@ -1370,3 +1370,10 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 - Prova in copia: eliminazione a 64 e a 51, 8 gironi da 4, gironi disuguali, 24 nazionali ogni 4 anni: 5 stagioni senza blocchi. Perù: 6 competizioni, 3 stagioni, 0 problemi.
 - Limite: partite di turni a eliminazione giocate prima del 1 luglio non sono ancora gestite dal modello; una coppa gia iniziata senza partite dei gironi viene rifiutata.
 
+## 17/12/2026 — Incroci da regolamento, eliminazioni gia iniziate, supercoppe, piu coppe
+
+- Utente: "il CE deve tenere conto delle regole". `coppa` accetta `crossings` (sfide del primo turno per posizione di girone) e `later_crossings`; si scrivono in `cupRules` del file di Stato, con la fonte. Senza, il CE sorteggia.
+- `played: "knockout"`: i turni giocati prima del 1 luglio diventano sfide fisse con storico (`seeded_bracket`, `seeded_phases`; turno a meta: `first_edition_tie_days`, gare non ancora datate l 8 luglio). Solo tabelloni senza turni preliminari. Provato nel motore: 8 club, 4 edizioni, nessun blocco.
+- `propose_supercup`: dalla regola scritta nel dossier (vincitrice di coppa contro campione, riserva la finalista). `propose_cup` distingue piu schede di coppa dal nome.
+- Perù in copia con tutto automatico: 6 competizioni, 3 stagioni, 0 problemi.
+

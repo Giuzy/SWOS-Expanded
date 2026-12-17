@@ -751,6 +751,11 @@ def propose_cup(name, dossier, leagues=()):
     matches, who went through in each group and the format written next to them. -> (recipe or None, missing).
     `leagues` = [(competition id, club names)] of the divisions, to know who enters the later editions."""
     blocks = collected(dossier or {})
+    words = {w for w in plain(name).split() if len(w) > 3 and w not in ('copa', 'coppa', 'liga', 'cup')}
+
+    def names_it(path):             # does the sheet call itself like the wanted cup?
+        sheet = (dossier or {}).get('sheets', {}).get(path.split('.')[1].split('[')[0])
+        return bool(words & set(plain(json.dumps(sheet, ensure_ascii=False)[:20000]).split()))
     found = []
     for path, rows in blocks.items():
         if not path.startswith('sheets.') or '#' in path or 'CUP' not in path.split('[')[0].upper():
@@ -760,6 +765,11 @@ def propose_cup(name, dossier, leagues=()):
             found.append((len(played), path, played))
     if not found:
         return None, ['partite dei gironi di %s: scrivi la riga RICETTA coppa' % name]
+    named = [f for f in found if names_it(f[1])]
+    if len({f[1].split('[')[0] for f in found}) > 1 and words:
+        found = named or []
+        if not found:
+            return None, ['quale scheda descrive %s' % name]
     _, path, rows = max(found)
     node = _node(dossier, path)
     size = {}
@@ -796,6 +806,121 @@ def propose_cup(name, dossier, leagues=()):
     return recipe, []
 
 
+def _ref(name):
+    """A club written by name is resolved later (@); a club key stays as it is."""
+    return name if re.match(r'\d+:\d+$', name) else '@' + name
+
+
+def _played_knockout(d, recipe, rows, field):
+    """Knockout rounds already played before 1 July: the real pairs become the fixed ties of those rounds and the
+    results go in as history. Only a bracket without preliminary rounds (what the engine accepts)."""
+    name = recipe['name']
+    if len(field) != _next_power(len(field)):
+        raise ValueError('%s: partite gia giocate con turni preliminari: non gestite' % name)
+    seed = {c.lstrip('@'): i + 1 for i, c in enumerate(field)}
+    played, legs_of = {}, {}
+    for r in sorted(rows, key=lambda r: r['date']):
+        pair = frozenset((r['home'], r['away']))
+        legs_of.setdefault(pair, []).append(r)
+    for pair, matches in legs_of.items():
+        level = max(sum(1 for q in legs_of if c in q and legs_of[q][0]['date'] < matches[0]['date']) for c in pair)
+        played.setdefault(level, []).append(matches)
+    history, winners = [], {}
+    for level in sorted(played):
+        phase = d['phases'][level]
+        legs = phase['match']['legs']
+        ties = []
+        for number, matches in enumerate(played[level], 1):
+            a, b = matches[0]['home'], matches[0]['away']
+            if a not in seed or b not in seed:
+                raise ValueError('%s: %s o %s non e tra i partecipanti' % (name, a, b))
+            if level == 0:
+                ties.append({'home': {'entry_seed': seed[a]}, 'away': {'entry_seed': seed[b]}})
+            elif a in winners and b in winners:
+                ties.append({'home': {'winner': [level - 1, winners[a]]}, 'away': {'winner': [level - 1, winners[b]]}})
+            else:
+                raise ValueError('%s: manca il turno precedente di %s o %s' % (name, a, b))
+            total = {a: 0, b: 0}
+            for leg, m in enumerate(matches, 1):
+                total[m['home']] += m['homeGoals']
+                total[m['away']] += m['awayGoals']
+                row = {'club_start': True, 'pre_start': True, 'year': d['first_edition']['year'],
+                       'phase': level + 1, 'tie': number, 'date': m['date'], 'home': _ref(m['home']),
+                       'away': _ref(m['away']), 'hg': m['homeGoals'], 'ag': m['awayGoals']}
+                if legs == 2:
+                    row['leg'] = leg
+                history.append(row)
+            if len(matches) == legs:
+                if total[a] == total[b]:
+                    raise ValueError('%s: %s - %s in parita, manca chi e passato ai rigori' % (name, a, b))
+                winners[a if total[a] > total[b] else b] = number
+        expected = len(field) >> (level + 1)
+        if level == 0 and len(ties) != expected or len(ties) > expected:
+            raise ValueError('%s: turno %d, %d sfide invece di %d' % (name, level + 1, len(ties), expected))
+        used = {winners_tie for t in ties if level for winners_tie in (t['home']['winner'][1], t['away']['winner'][1])}
+        rest = [k for k in range(1, 2 * expected + 1) if k not in used] if level else []
+        ties += [{'home': {'winner': [level - 1, rest[i]]}, 'away': {'winner': [level - 1, rest[i + 1]]}}
+                 for i in range(0, len(rest), 2)]
+        phase.update(pairing='SOURCES', ties=ties)
+        done = sum(1 for h in history if h['phase'] == level + 1)
+        if done != len(ties) * legs:           # a round cut in half by 1 July: the engine wants a date for every tie
+            days = []
+            for number in range(1, len(ties) + 1):
+                for leg in range(1, legs + 1):
+                    found = [h['date'] for h in history
+                             if h['phase'] == level + 1 and h['tie'] == number and h.get('leg', 1) == leg]
+                    days.append(found[0] if found else
+                                (datetime.date(2026, 7, 8) + datetime.timedelta(days=7 * (leg - 1))).isoformat())
+            phase['first_edition_tie_days'] = days
+    d['historical'] = history
+    d['seeded_bracket'] = True             # the pairs are written ties: the engine keeps them
+    d['seeded_phases'] = max(played) + 1   # only the rounds already played; the later ones are drawn
+
+
+def propose_supercup(name, dossier, league_competition, cup):
+    """A supercup whose written rule is "cup winner against league champion". -> (recipe or None, missing)"""
+    texts = []
+
+    def walk(o, path):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                walk(v, path + '.' + k)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, path)
+        elif isinstance(o, str):
+            texts.append((path, o))
+    walk(dossier or {}, '')
+    words = [w for w in plain(name).split() if len(w) > 4 and w != 'liga']
+    mine = [(p, t) for p, t in texts if any(w in (p + ' ' + t).lower() for w in words)]
+    rule = next((t for p, t in mine if p.lower().endswith('rule') and
+                 re.search(r'\b(cup|copa|coupe|coppa)\b', t, re.I) and re.search(r'winner|champion', t, re.I) and
+                 re.search(r'league|liga', t, re.I)), None)
+    if not rule or cup is None:
+        return None, ['chi gioca %s (regola scritta)' % name]
+    first = 2026
+
+    def year_of(o):
+        nonlocal first
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == 'firstEdition' and isinstance(v, int) and v > first and any(w in json.dumps(o).lower()
+                                                                                     for w in words):
+                    first = v
+                year_of(v)
+        elif isinstance(o, list):
+            for v in o:
+                year_of(v)
+    year_of(dossier or {})
+    recipe = {'template': 'supercup', 'name': name.upper(), 'cup': cup, 'champions': [league_competition],
+              'annual': league_competition, 'runner_up': bool(re.search(r'runner-?up', rule, re.I))}
+    if first > 2026:                  # the first one is played at the start of that year, on last year's winners
+        recipe.update(first_year=first, season_offset=1, window=window('01-03', '02-28', 0))
+    else:
+        recipe.update(window=window('12-01', '12-31', 0))
+    return recipe, []
+
+
 def coppa(recipe, country, year, dossier=None):
     """One description for every cup: of a country, of clubs of a continent or of national teams.
 
@@ -821,13 +946,18 @@ def coppa(recipe, country, year, dossier=None):
         raise ValueError('%s: nessuna partita in %s' % (recipe['name'], recipe['results']))
     field = list(recipe.get('nations') if national else recipe.get('clubs') or [])
     groups = recipe.get('groups') or 0
+    ko_played = rows if recipe.get('played') == 'knockout' else []
+    if ko_played:
+        rows = []
     if rows:                    # groups and clubs from the matches themselves, bigger groups first
         found = {}
         for r in rows:
             found.setdefault(r['part'], set()).update((r['home'], r['away']))
         if '' in found:
             raise ValueError('%s: risultati senza gironi' % recipe['name'])
-        groups = [sorted(found[g]) for g in sorted(found, key=lambda g: (-len(found[g]), g))]
+        order = sorted(found, key=lambda g: (-len(found[g]), g))
+        recipe = dict(recipe, group_names=recipe.get('group_names') or order)
+        groups = [sorted(found[g]) for g in order]
         # the same club may be written differently here and in the championships: use the championship name
         import state_insert
         league = {r[k] for p, block in blocks.items() if not p.startswith('sheets.') for r in block
@@ -860,7 +990,7 @@ def coppa(recipe, country, year, dossier=None):
     group_games = ((count + ng - 1) // ng - 1) * recipe.get('meetings', 1) if ng else 0
     slots = _split_year(season[0], season[1], ([max(group_games, 1)] if ng else []) + legs)
     # never from zero a cup already being played on 1 July: its matches must be there
-    if not rows and recipe.get('first_year', year) == 2026 and season[0] < '07-01':
+    if not rows and not ko_played and recipe.get('first_year', year) == 2026 and season[0] < '07-01':
         raise ValueError('%s: gia iniziata al 1 luglio: servono le partite vere' % recipe['name'])
     group_dates = recipe.get('group_dates') or (slots[0] if ng else None)
     round_dates = recipe.get('round_dates') or slots[1 if ng else 0:]
@@ -908,6 +1038,21 @@ def coppa(recipe, country, year, dossier=None):
         if size == 2 and recipe.get('neutral_final', True) and phase['match']['legs'] == 1:
             phase['neutral'] = True
         phases.append(phase)
+    first_ko = 1 if ng else 0
+    if recipe.get('crossings'):        # fixed by the regulation: ties of the first round by group places
+        names = list(recipe.get('group_names') or [])
+        number = lambda g: names.index(g) + 1
+        side = lambda x: {'best': True} if x == 'best' else {'group': number(x[:-1]), 'rank': int(x[-1])}
+        rule = phases[first_ko]
+        rule['pairing'] = 'LISTED'
+        rule['compose'] = {'table_phase': 1, 'groups': [[side(a), side(b)] for a, b in recipe['crossings']]}
+        if best:
+            small = big and [g + 1 for g in range(ng) if g + 1 not in big]
+            rule['compose']['best'] = {'rank': qualify + 1, 'groups': small or list(range(1, ng + 1))}
+    for i, ties in enumerate(recipe.get('later_crossings') or []):   # [[winner of tie a, winner of tie b], ...]
+        phase = phases[first_ko + 1 + i]
+        phase.update(pairing='SOURCES', ties=[{'home': {'winner': [first_ko + i, a]},
+                                              'away': {'winner': [first_ko + i, b]}} for a, b in ties])
     d['phases'] = phases
     year = recipe.get('first_year', year)
     if national:
@@ -923,6 +1068,8 @@ def coppa(recipe, country, year, dossier=None):
         {'source': 'LISTED', 'competition': 0, 'clubs': field, 'count': len(field)}]
     if recipe.get('every', 1) > 1:
         d['cycle_years'] = recipe['every']
+    if ko_played:
+        _played_knockout(d, recipe, ko_played, field)
     if rows:
         d['type'] = 2                               # a cup whose group matches are already under way
         history = []
@@ -1007,7 +1154,7 @@ def expand(structure, year=2026, existing=None, dossier=None):
             continue
         if kind not in TEMPLATES:
             raise ValueError('unknown template %r (use %s, league)' % (kind, ', '.join(sorted(TEMPLATES))))
-        if kind == 'coppa' and not recipe.get('id'):
+        if kind in ('coppa', 'supercup') and not recipe.get('id'):
             recipe = dict(recipe, id=cup_id(structure['number'], recipe['name']))
         if recipe['id'] not in have:
             if kind == 'supercup' and isinstance(recipe.get('cup'), str):     # the cup by its name

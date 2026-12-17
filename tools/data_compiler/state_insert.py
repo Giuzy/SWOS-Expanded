@@ -589,10 +589,11 @@ def auto_cups(root, country, league=None, write=print):
     import adopt
     import recipes
     s = adopt._load(adopt.structure_path(country, Path(root)))
-    wanted = (s.get('scope') or {}).get('coppe') or []
-    described = {r.get('name', '').upper() for r in (s.get('recipes') or []) + (s.get('afterLeague') or [])}
-    missing = [n for n in wanted if n.upper() not in described]
-    if len(missing) != 1:
+    scope = s.get('scope') or {}
+    described = {r.get('name', '').upper(): r for r in (s.get('recipes') or []) + (s.get('afterLeague') or [])}
+    missing = [n for n in scope.get('coppe') or [] if n.upper() not in described]
+    supercups = [n for n in scope.get('supercoppe') or [] if n.upper() not in described]
+    if not missing and not supercups:
         return []
     number = s.get('number')
     dossier = adopt.country_dossier(root, country)
@@ -606,12 +607,30 @@ def auto_cups(root, country, league=None, write=print):
         if rows:
             leagues.append((recipes.league_id(number, comp, level),
                             sorted({r[k] for r in rows for k in ('home', 'away')})))
-    recipe, why = recipes.propose_cup(missing[0], dossier, leagues)
-    if not recipe:
-        write('  Coppa non preparabile da sola, manca: ' + '; '.join(why))
-        return []
-    write('  %s: gironi e risultati dalla scheda, tabellone sorteggiato dal CE' % recipe['name'])
-    return [recipe]
+    out = []
+    for name in missing:
+        recipe, why = recipes.propose_cup(name, dossier, leagues)
+        if not recipe:
+            write('  Coppa non preparabile da sola, manca: ' + '; '.join(why))
+            continue
+        rules = (s.get('cupRules') or {}).get(recipe['name'])           # regulation crossings of the state file
+        if rules:
+            recipe.update(rules)
+        write('  %s: gironi e risultati dalla scheda, %s' % (
+            recipe['name'], 'incroci da regolamento' if rules else 'tabellone sorteggiato dal CE'))
+        out.append(recipe)
+    cups = [r for r in out + list(described.values()) if r.get('template') == 'coppa']
+    top = leagues[0][0] if leagues else None
+    if top and (league or {}).get('apertura_clausura', {}).get('annual'):
+        top = (top & ~0xFF) + 2                       # the champion is decided in the Clausura competition
+    for name in supercups:
+        recipe, why = recipes.propose_supercup(name, dossier, top, cups[0]['name'] if len(cups) == 1 else None)
+        if not recipe:
+            write('  Supercoppa non preparabile da sola, manca: ' + '; '.join(why))
+            continue
+        write('  %s: campione contro vincitrice della coppa, dalla regola scritta' % recipe['name'])
+        out.append(recipe)
+    return out
 
 
 def ask_scope(root, country, read=input, write=print):

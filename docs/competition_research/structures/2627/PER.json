@@ -1018,25 +1018,79 @@
  "clubAliases": {
   "ADT": "TARMA"
  },
- "afterLeague": [
-  {
-   "template": "supercup",
-   "id": 4325890,
-   "name": "RECOPA DE LA LIGA",
-   "cup": "COPA DE LA LIGA",
-   "annual": 1113850114,
-   "champions": [
-    1113850114
+ "cupRules": {
+  "COPA DE LA LIGA": {
+   "source": "https://es.wikipedia.org/wiki/Copa_de_la_Liga_2026_(Per%C3%BA) letto il 16/12/2026: ottavi senza sorteggio",
+   "crossings": [
+    [
+     "A1",
+     "best"
+    ],
+    [
+     "C1",
+     "B1"
+    ],
+    [
+     "D1",
+     "A2"
+    ],
+    [
+     "I1",
+     "J2"
+    ],
+    [
+     "J1",
+     "best"
+    ],
+    [
+     "E1",
+     "G1"
+    ],
+    [
+     "F1",
+     "E2"
+    ],
+    [
+     "H1",
+     "F2"
+    ]
    ],
-   "runner_up": true,
-   "first_year": 2027,
-   "season_offset": 1,
-   "window": {
-    "first": "01-03",
-    "last": "02-28",
-    "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-    "rest": 0
-   }
+   "later_crossings": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      7,
+      8
+     ]
+    ],
+    [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ]
+    ]
+   ]
   }
- ]
+ }
 }

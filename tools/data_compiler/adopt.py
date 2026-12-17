@@ -190,7 +190,12 @@ def _write(path, doc):
     text = json.dumps(doc, ensure_ascii=False, indent=len(first.group(1)) if first else 2) + '\n'
     if b'\r\n' in data:
         text = text.replace('\n', '\r\n')
-    path.write_bytes(text.encode('utf-8'))
+    # written next to the file and put in place at once: never a half-written file, and it works also when Windows
+    # refuses to truncate a file that another program (an indexer, a scanner) has open (Errno 22, seen 17/12/2026)
+    import os
+    tmp = path.with_name(path.name + '.swos_tmp')
+    tmp.write_bytes(text.encode('utf-8'))
+    os.replace(tmp, path)
 
 
 def snapshot(country, number, root=ROOT):

@@ -116,18 +116,47 @@ def game_tree(target):
         shutil.copy2(dll, target / dll.name)
 
 
-def run(folder, country, keys, seconds, capture_from, every):
+def run(folder, country, keys, seconds, capture_from, every, until=None, grace=3):
+    """Run the game with a key script. `seconds` is the limit; `until` is a text of the game's own log: when it
+    appears the game gets `grace` more seconds and is closed (the run no longer waits for its full time)."""
+    import time
     env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_RENDER_DRIVER='software', SDL_AUDIODRIVER='dummy',
                SWOS_HARNESS_TURBO='1', SWOS_HARNESS_COUNTRY=country, SWOS_HARNESS_OFFER_AUDIT='1',
                SWOS_KEY_SCRIPT=keys,
                SWOS_PRESENT_CAPTURE=str(every), SWOS_PRESENT_CAPTURE_FROM=str(capture_from))
-    try:
-        subprocess.run([str(folder / 'SWOS_Expanded.exe'), '--fullscreen=off'], cwd=folder, env=env,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=seconds)
-        code = 'chiuso'
-    except subprocess.TimeoutExpired:
-        code = 'fermato a tempo'
     log = folder / 'diagnostica/log/SWOS.log'
+    proc = subprocess.Popen([str(folder / 'SWOS_Expanded.exe'), '--fullscreen=off'], cwd=folder, env=env,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    start, found_at, offset, tail, code = time.time(), None, 0, '', 'chiuso'
+    needle = until.encode('utf-8') if until else None
+    while proc.poll() is None:
+        now = time.time()
+        if now - start > seconds:
+            code = 'fermato a tempo'
+            break
+        if needle and found_at is None and log.is_file():
+            try:
+                with open(log, 'rb') as stream:
+                    stream.seek(offset)
+                    chunk = stream.read()
+                offset += len(chunk)
+                window = tail + chunk
+                if needle in window:
+                    found_at = now
+                tail = window[-len(needle):]
+            except OSError:
+                pass
+        if found_at is not None and now - found_at >= grace:
+            code = 'chiuso a prova trovata'
+            break
+        time.sleep(0.5)
+    if proc.poll() is None:
+        proc.terminate()
+        try:
+            proc.wait(15)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(15)
     return code, log.read_text(encoding='utf-8', errors='replace') if log.is_file() else ''
 
 
@@ -158,6 +187,43 @@ def fit_forwards(script, steps):
     shift = (steps - FORWARD_STEPS) * gap
     forwards = [(base + gap * n, 'Return') for n in range(steps)]
     return ' '.join('%d:%s' % i for i in head + forwards + [(t + shift, key) for t, key in tail])
+
+
+WEEKLY_AT = 24000              # the weekly FORWARD presses of an unemployed manager start this long after the match menu opens
+
+
+def sack_script(steps, weeks, nav=True):
+    """The sacking scenario written out for a country whose first match is due after `steps` FORWARD TIME and whose
+    first offer arrives after `weeks` weeks of unemployment (both differ from country to country). With steps=4 and
+    weeks=7 it is the script written for Paraguay."""
+    board = 21000 + 4000 * steps + 1000
+    keys = [CAREER + ' 19200:F12 19800:3 20400:F12']
+    keys += ['%d:Return' % (21000 + 4000 * i) for i in range(steps)]
+    keys += ['%d:Return %d:Right %d:Return %d:Return %d:Return' % (board, board + 6000, board + 7500, board + 12000,
+                                                                    board + 18000)]
+    first = board + WEEKLY_AT
+    keys += ['%d:Return' % (first + 4000 * j) for j in range(weeks)]
+    last = first + 4000 * (weeks - 1)
+    if nav:
+        keys += ['%d:Down %d:Right %d:Up %d:Up %d:Return %d:Up %d:Left %d:Down %d:Return %d:Return' % tuple(
+            last + d for d in (4000, 5000, 6000, 7000, 9000, 16000, 17000, 18000, 19000, 26000))]
+    return ' '.join(keys)
+
+
+def weeks_until_offer(log, steps, probe_weeks=12):
+    """After how many weekly FORWARD presses the game names an offer ("eligible offer team"), counted from the key
+    presses and the offer line in its own log. None if no offer came."""
+    import re
+    first = 21000 + 4000 * steps + 1000 + WEEKLY_AT
+    weekly = {first + 4000 * j for j in range(probe_weeks)}
+    count = 0
+    for line in log.splitlines():
+        m = re.match(r'\[keys\] frame (\d+): Return', line)
+        if m and int(m.group(1)) in weekly:
+            count += 1
+        elif 'eligible offer' in line:
+            return count or None
+    return None
 
 
 def screens(log, when='first-contract'):
@@ -197,14 +263,14 @@ def check(code):
         probe = folder / 'sonda'
         probe.mkdir()
         game_tree(probe)
-        _, probe_log = run(probe, country, CAREER + ' 21000:Return', 75, 99999999, 99999999)
+        _, probe_log = run(probe, country, CAREER + ' 21000:Return', 75, 99999999, 99999999, until='FORWARD_OK', grace=1)
         steps = forwards_needed(probe_log)
         if steps is None:
             print('    data non letta: uso %d settimane avanti come per il Paraguay' % FORWARD_STEPS)
             steps = FORWARD_STEPS
         else:
             print('    la prima partita del manager e dopo %d FORWARD TIME' % steps)
-        match_keys, sack_keys = fit_forwards(MATCH, steps), fit_forwards(SACK, steps)
+        match_keys = fit_forwards(MATCH, steps)
         extra = max(0, steps - FORWARD_STEPS) * 6
         shutil.rmtree(probe, ignore_errors=True)
         # the first match needs its own career: a second copy, played at the same time
@@ -213,13 +279,26 @@ def check(code):
         game_tree(other)
         import threading
         result = {}
-        played = threading.Thread(target=lambda: result.update(run=run(other, country, match_keys, 110 + extra, 36000, 3000)))
+        played = threading.Thread(target=lambda: result.update(run=run(other, country, match_keys, 110 + extra, 36000, 3000,
+                                                until='at universal-fixture-complete', grace=4)))
         played.start()
         third_copy = folder / 'esonero'
         third_copy.mkdir()
         game_tree(third_copy)
-        sacking = threading.Thread(target=lambda: result.update(
-            sack=run(third_copy, country, sack_keys, 185 + extra, 60000, 5000)))
+        offer_probe = folder / 'sonda_offerta'
+        offer_probe.mkdir()
+        game_tree(offer_probe)
+
+        def sack_sequence():
+            # the weeks until a club calls differ from country to country: a first run counts them, the second
+            # one presses the offer screen at the right moment
+            _, found = run(offer_probe, country, sack_script(steps, 12, nav=False), 175 + extra, 99999999, 99999999,
+                           until='eligible offer', grace=2)
+            weeks = weeks_until_offer(found, steps)
+            result['weeks'] = weeks
+            result.update(sack=run(third_copy, country, sack_script(steps, weeks or 7), 185 + extra + 4 * (weeks or 7),
+                                   60000, 5000, until='at new-contract', grace=6))
+        sacking = threading.Thread(target=sack_sequence)
         sacking.start()
         print('Nuova carriera in %s...' % country, flush=True)
         _, first = run(folder, country, PLAY, 110, 17000, 3000)
@@ -263,6 +342,7 @@ def check(code):
             shutil.copy2(shot, out / ('7_%02d%s' % (i, shot.suffix)))
         print('Aspetto esonero e nuovo incarico...', flush=True)
         sacking.join()
+        print('    la prima offerta arriva dopo %s settimane da disoccupato' % result.get('weeks'))
         sacked = result.get('sack', ('', ''))[1]
         for i, shot in enumerate(sorted(third_copy.glob('swos_present*.*'))):
             shutil.copy2(shot, out / ('9_%02d%s' % (i, shot.suffix)))

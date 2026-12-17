@@ -23,6 +23,46 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
+
+
+def install_safe_writes():
+    """Windows can refuse to truncate a file that another program has open (an indexer, a scanner): Errno 22 when a
+    file is rewritten (seen 17/12/2026 on PER.json and SWOS_GIA_FATTI_PER.json). Every Path.write_text/write_bytes of the
+    importer then writes the data aside and puts it in place at once, which also never leaves a half-written file."""
+    import os
+    import pathlib
+    if getattr(pathlib.Path, '_swos_safe_writes', False):
+        return
+    plain_bytes, plain_text = pathlib.Path.write_bytes, pathlib.Path.write_text
+
+    def aside(path, data):
+        tmp = path.with_name(path.name + '.swos_tmp')
+        plain_bytes(tmp, data)
+        os.replace(tmp, path)
+
+    def write_bytes(self, data):
+        try:
+            return plain_bytes(self, data)
+        except OSError as exc:
+            if exc.errno != 22:
+                raise
+            aside(self, data)
+            return len(data)
+
+    def write_text(self, data, encoding=None, errors=None, newline=None):
+        try:
+            return plain_text(self, data, encoding=encoding, errors=errors, newline=newline)
+        except OSError as exc:
+            if exc.errno != 22:
+                raise
+            text = data.replace('\n', os.linesep if newline is None else newline) if newline != '' else data
+            aside(self, text.encode(encoding or 'utf-8', errors or 'strict'))
+            return len(data)
+    pathlib.Path.write_bytes, pathlib.Path.write_text = write_bytes, write_text
+    pathlib.Path._swos_safe_writes = True
+
+
+install_safe_writes()
 import ce_contract  # noqa: E402
 import compile_ce  # noqa: E402
 import packets  # noqa: E402

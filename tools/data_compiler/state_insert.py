@@ -17,6 +17,7 @@ ROOT = HERE.parents[1]
 for folder in (HERE, ROOT / 'tools/competition_research', ROOT / 'SWOS_Roster_Research'):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
+import adopt  # noqa: E402,F401  (installs the safe file writes used by the whole importer)
 
 ANSWERS = 'docs/competition_research/gap_answers/2627'
 HEADER = 'SWOS_GAP_ANSWERS_V1\t2627\t'

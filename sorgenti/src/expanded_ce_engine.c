@@ -808,7 +808,7 @@ static uint64_t def_hash(const ExpCeDef *d)
         for(i=0;i<8u;++i){h^=b[i];h*=UINT64_C(1099511628211);}
         for(i=0;i<8u;++i){h^=(uint8_t)(r>>(8u*i));h*=UINT64_C(1099511628211);}
         for(i=0;i<4u;++i){h^=(uint8_t)(ph->host_nonmember_comp>>(8u*i));h*=UINT64_C(1099511628211);}
-        if(ph->nhost_prio){uint32_t q;h^=0xB4u;h*=UINT64_C(1099511628211);for(q=0u;q<ph->nhost_prio;++q){h^=ph->host_prio_comp[q];h*=UINT64_C(1099511628211);h^=ph->host_prio_val[q];h*=UINT64_C(1099511628211);}}
+        if(ph->nhost_prio){uint32_t q;h^=0xB4u+ph->host_prio_default;h*=UINT64_C(1099511628211);for(q=0u;q<ph->nhost_prio;++q){h^=ph->host_prio_comp[q];h*=UINT64_C(1099511628211);h^=ph->host_prio_val[q];h*=UINT64_C(1099511628211);}}
         if(ph->nfixed_pairs){uint32_t z;h^=0xB1u;h*=UINT64_C(1099511628211);for(z=0;z<ph->nfixed_pairs;++z){h^=((uint32_t)ph->fixed_pairs[z][0]<<8)|ph->fixed_pairs[z][1];h*=UINT64_C(1099511628211);}}
         if(ph->draw_in_groups || ph->draw_group_count || ph->host_mode){h^=0xA9u;h*=UINT64_C(1099511628211);h^=ph->draw_in_groups;h*=UINT64_C(1099511628211);h^=ph->draw_group_count;h*=UINT64_C(1099511628211);h^=ph->host_mode;h*=UINT64_C(1099511628211);}   /* only when used: historical hashes unchanged */
         if(ph->first_host_order){h^=0xECu;h*=UINT64_C(1099511628211);}
@@ -3695,7 +3695,7 @@ static uint32_t host_priority_of(const ExpCePhaseDef *ph,ExpandedClubKey c)
     uint32_t q,best=0u;
     for(q=0u;q<ph->nhost_prio;++q)
         if(ph->host_prio_val[q]>best && club_in_current_edition(ph->host_prio_comp[q],c))best=ph->host_prio_val[q];
-    return best;
+    return best?best:ph->host_prio_default;
 }
 static void apply_host_rule(const ExpCeDef *d,const ExpCeEdition *e,uint32_t phase,KoPair *pairs,uint32_t np)
 {
@@ -12492,6 +12492,9 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
                 ph->nhost_prio=(uint8_t)(li+1u);
             }
             if(!ph->nhost_prio){snprintf(ph->missing,sizeof ph->missing,"host_rule leagues empty");return 0;}
+            {double dp=0;if(mjson_get_number(o,ol,"$.default_priority",&dp)>0){
+                if(dp<1 || dp>250){snprintf(ph->missing,sizeof ph->missing,"host_rule default_priority");return 0;}
+                ph->host_prio_default=(uint8_t)dp;}}
             ph->host_mode=4u;
         } else if(json_str(o,ol,"$.type",ht,sizeof ht) &&
            (strcmp(ht,"SECOND_DRAWN_HOSTS")==0 || strcmp(ht,"LATE_ENTRANT_HOSTS")==0)) {

@@ -157,6 +157,10 @@ def new_club_names(recipes_list, dossier):
         if recipe.get('template') == 'come':
             out += [c[1:] for c in recipe.get('clubs') or [] if str(c).startswith('@') and c[1:] not in out]
             continue
+        if recipe.get('template') == 'fasi':
+            out += [e['club'][1:] for e in recipe.get('entrants') or []
+                    if str(e.get('club')).startswith('@') and e['club'][1:] not in out]
+            continue
         if recipe.get('template') == 'coppa':
             blocks = collected(dossier or {})
             names = list(recipe.get('clubs') or [])
@@ -1534,7 +1538,44 @@ def model_lines(root=GAME):
     return out
 
 
-TEMPLATES = {'cup': cup, 'supercup': supercup, 'tournament': tournament, 'coppa': coppa, 'come': come}
+def fasi(recipe, country, year, dossier=None):
+    """A cup described phase by phase, for formats that mix many things together (parallel branches, entries by
+    phase, groups with best thirds, mixed host rules): the phases are written as the CE reads them, the compiler
+    only adds dates, ids and the entrants.
+    {"template": "fasi", "name", "first_year", "entrants": [{"club": "@Name", "join_phase": 0, "group": 1}, ...],
+     "phases": [{"kind": "TABLE"|"KNOCKOUT", ..., "dates": ["MM-DD", "MM-DD"]}, ...],
+     "entry": [sources] (and/or entry_leagues / pool_draw as for "coppa")}"""
+    if not recipe.get('id'):
+        recipe = dict(recipe, id=cup_id(country, recipe['name']))
+    d = _base(recipe, country)
+    phases = []
+    for i, phase in enumerate(recipe.get('phases') or []):
+        phase = dict(phase)
+        if phase.get('kind') not in ('TABLE', 'KNOCKOUT'):
+            raise ValueError('%s: fase %d senza kind TABLE o KNOCKOUT' % (recipe['name'], i + 1))
+        dates = phase.pop('dates', None)
+        if dates:
+            phase['window'] = window(dates[0], dates[1], phase.pop('rest', 2))
+        if 'window' not in phase:
+            raise ValueError('%s: fase %d "%s" senza dates' % (recipe['name'], i + 1, phase.get('name')))
+        if phase['kind'] == 'KNOCKOUT' and 'match' not in phase:
+            phase['match'] = {'legs': 1, 'extra_time': 0, 'penalties': 1}
+        phases.append(phase)
+    if not phases:
+        raise ValueError('%s: nessuna fase' % recipe['name'])
+    d['phases'] = phases
+    ents = recipe.get('entrants') or []
+    if not ents:
+        raise ValueError('%s: nessun partecipante della prima edizione' % recipe['name'])
+    d['first_edition'] = {'year': recipe.get('first_year', year),
+                          'entrants': [dict({'source': 'VERIFIED'}, **e) for e in ents]}
+    d['next_entrants'] = recipe.get('entry') or [{'source': 'LISTED', 'competition': 0, 'count': len(ents),
+                                                   'clubs': [e['club'] for e in ents]}]
+    return d
+
+
+TEMPLATES = {'cup': cup, 'supercup': supercup, 'tournament': tournament, 'coppa': coppa, 'come': come,
+             'fasi': fasi}
 
 
 def league_entry(spec, country, leagues_done, cup):
@@ -1658,7 +1699,7 @@ def expand(structure, year=2026, existing=None, dossier=None):
             continue
         if kind not in TEMPLATES:
             raise ValueError('unknown template %r (use %s, league)' % (kind, ', '.join(sorted(TEMPLATES))))
-        if kind in ('coppa', 'supercup', 'come') and not recipe.get('id'):
+        if kind in ('coppa', 'supercup', 'come', 'fasi') and not recipe.get('id'):
             recipe = dict(recipe, id=cup_id(structure['number'], recipe['name']))
         if recipe['id'] not in have:
             if kind == 'supercup' and isinstance(recipe.get('cup'), str):     # the cup by its name
@@ -1678,12 +1719,28 @@ def expand(structure, year=2026, existing=None, dossier=None):
                     return (top_id & ~0xFF) + 2 if leagues_done[x][2] else top_id
                 recipe = dict(recipe, champions=[top(c) for c in recipe.get('champions') or []],
                               annual=top(recipe.get('annual')))
-            row = (TEMPLATES[kind](recipe, structure['number'], year, dossier) if kind == 'coppa' else
+            row = (TEMPLATES[kind](recipe, structure['number'], year, dossier) if kind in ('coppa', 'fasi') else
                    TEMPLATES[kind](recipe, structure['number'], year))
-            if kind == 'coppa' and recipe.get('entry_leagues'):     # the places that come from the league divisions
+            if kind == 'fasi':          # host rule by league: leagues written by the name of their recipe
+                for phase in row['phases']:
+                    rule = phase.get('host_rule') or {}
+                    if rule.get('leagues_by_name'):
+                        listed = []
+                        for x in rule.pop('leagues_by_name'):
+                            if x.get('league') not in leagues_done:
+                                raise ValueError('%s: host_rule cita il campionato %r che non e tra le ricette'
+                                                 % (recipe['name'], x.get('league')))
+                            comp = leagues_done[x['league']][0]
+                            listed.append({'country': structure['number'], 'comp_id': comp,
+                                           'division': x.get('division', 0), 'priority': x['priority']})
+                        rule['leagues'] = listed
+                bad = unknown_keys(row['phases'], GAME)
+                if bad:
+                    raise ValueError('%s: regole che il motore non legge: %s' % (recipe['name'], ', '.join(bad)))
+            if kind in ('coppa', 'fasi') and recipe.get('entry_leagues'):     # the places that come from the league divisions
                 row['next_entrants'] = [league_entry(x, structure['number'], leagues_done, recipe['name'])
                                         for x in recipe['entry_leagues']]
-            if kind == 'coppa' and recipe.get('pool_draw') and (recipe.get('entry') or recipe.get('entry_leagues')):
+            if kind in ('coppa', 'fasi') and recipe.get('pool_draw') and (recipe.get('entry') or recipe.get('entry_leagues')):
                 # only on top of written entrant sources: added to the default field it would count its clubs twice
                 row['next_entrants'] = list(row.get('next_entrants') or []) + [
                     pool_draw_entry(recipe['pool_draw'], structure['number'], leagues_done, recipe['name'])]

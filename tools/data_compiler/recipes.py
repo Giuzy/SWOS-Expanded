@@ -1173,6 +1173,8 @@ def coppa(recipe, country, year, dossier=None):
     legs, semifinal_legs, final_legs, extra_time, away_goals, neutral_final
     season              [first, last] MM-DD of the cup; group_dates / round_dates override single stages
     every, first_year   cycle (4 = World Cup, EURO ...)
+    pool_draw           {"league": name of the league recipe, "count": places drawn every edition from its reserve pool,
+                        "join_phase": 0}: added to `entry` (see pool_draw_entry)
     The bracket is never written: the CE draws it (group winners against runners-up when two go through)."""
     if not recipe.get('id'):
         recipe = dict(recipe, id=cup_id(country, recipe['name']))
@@ -1465,6 +1467,33 @@ def model_lines(root=GAME):
 TEMPLATES = {'cup': cup, 'supercup': supercup, 'tournament': tournament, 'coppa': coppa, 'come': come}
 
 
+def pool_draw_entry(spec, country, leagues_done, cup):
+    """Entrants of a cup drawn every edition from the reserve pool of a league (a module the CE already has:
+    LISTED + draw_sample + not_members_of). spec = {"league": name of the league recipe, "count": places,
+    "join_phase": 0, "clubs": optional names}. The field to draw from is the pool clubs and the clubs of the bottom
+    division (a club relegated into the pool becomes eligible, one promoted out of it is a member and is left out);
+    `not_members_of` lists every division of the league, so the draw never takes a club that plays in it."""
+    name = spec.get('league')
+    if name not in leagues_done:
+        raise ValueError('%s: pool_draw cita il campionato %r che non e tra le ricette' % (cup, name))
+    comp, divisions = leagues_done[name]
+    count = spec.get('count')
+    if not isinstance(count, int) or count < 1:
+        raise ValueError('%s: pool_draw senza count' % cup)
+    last = divisions[-1]
+    pool = [c.lstrip('@') for c in (last.get('pool') or {}).get('clubs') or []]
+    bottom = [c.lstrip('@') for c in last.get('clubs') or []]
+    field = [_ref(c) for c in (spec.get('clubs') or (pool + bottom))]
+    if len(field) < count + len(bottom):
+        raise ValueError('%s: pool_draw: %d club da cui estrarne %d (la divisione piu bassa ne ha %d)'
+                         % (cup, len(field), count, len(bottom)))
+    entry = {'source': 'LISTED', 'competition': 0, 'clubs': field, 'count': count, 'draw_sample': 1,
+             'not_members_of': [league_id(country, comp, level) for level in range(len(divisions))]}
+    if spec.get('join_phase'):
+        entry['join_phase'] = spec['join_phase']
+    return entry
+
+
 def expand(structure, year=2026, existing=None, dossier=None):
     """The structure with its recipes turned into ce_competitions records (existing ids win)."""
     recipes = structure.get('recipes') or []
@@ -1475,12 +1504,14 @@ def expand(structure, year=2026, existing=None, dossier=None):
     rows = list(parts.get('ce_competitions.json') or [])
     have = {r['id'] for r in rows}
     divisions = dict(structure.get('clubDivisions') or {})
+    leagues_done = {}                       # league recipe name -> (comp_id, its divisions), for cups that draw from its pool
     for recipe in recipes:
         kind = recipe.get('template')
         if kind == 'league':
             if existing:        # the country already has a league record: keep its identity and header
                 recipe = dict({'league_id': existing['id'], 'comp_id': existing['comp']['comp_id']}, **recipe)
             built = league(recipe, structure['number'], year, dossier, structure.get('finals'))
+            leagues_done[recipe['name']] = (recipe['comp_id'], recipe['divisions'])
             if existing:
                 row = built['leagues.json'][0]
                 row['comp'] = dict(existing['comp'])
@@ -1533,8 +1564,12 @@ def expand(structure, year=2026, existing=None, dossier=None):
         if recipe['id'] not in have:
             if kind == 'supercup' and isinstance(recipe.get('cup'), str):     # the cup by its name
                 recipe = dict(recipe, cup=cup_id(structure['number'], recipe['cup']))
-            rows.append(TEMPLATES[kind](recipe, structure['number'], year, dossier) if kind == 'coppa' else
-                        TEMPLATES[kind](recipe, structure['number'], year))
+            row = (TEMPLATES[kind](recipe, structure['number'], year, dossier) if kind == 'coppa' else
+                   TEMPLATES[kind](recipe, structure['number'], year))
+            if kind == 'coppa' and recipe.get('pool_draw'):
+                row['next_entrants'] = list(row.get('next_entrants') or []) + [
+                    pool_draw_entry(recipe['pool_draw'], structure['number'], leagues_done, recipe['name'])]
+            rows.append(row)
     if rows:
         parts['ce_competitions.json'] = rows
     for recipe in recipes:                        # league points a cup gives for the next season
@@ -1653,6 +1688,18 @@ def selftest():
     pooled = dict(two, divisions=[two['divisions'][0], dict(two['divisions'][1], down=1, pool={'clubs': ['X', 'Y']})])
     assert expand({'number': 9, 'recipes': [pooled]})['recipePools'][0]['nativeClubs'] == ['@X', '@Y']
     assert built['parts']['leagues.json'][0]['divisions'][1]['promoted'] == 1
+    drawn = expand({'number': 9, 'recipes': [pooled, {'template': 'coppa', 'name': 'COPA', 'clubs': ['9:1', '9:2'],
+                                                      'size': 2, 'pool_draw': {'league': 'LIGA', 'count': 1}}]})
+    src = [r for r in drawn['parts']['ce_competitions.json'] if r['name'] == 'COPA'][0]['next_entrants'][-1]
+    assert src['draw_sample'] == 1 and src['count'] == 1 and len(src['not_members_of']) == 2
+    assert src['not_members_of'][0] == league_id(9, 99, 0) and len(src['clubs']) == 6      # pool X, Y + the bottom four
+    try:
+        expand({'number': 9, 'recipes': [pooled, {'template': 'coppa', 'name': 'COPA', 'clubs': ['9:1', '9:2'], 'size': 2,
+                                                  'pool_draw': {'league': 'ALTRA', 'count': 1}}]})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('pool_draw on a league that is not there')
     assert built['clubDivisions']['9:3'] == 0
     res = [[1, 'a', 'b', '2026-02-01', 1, 0], [1, 'c', 'd', '2026-02-01', 2, 2], [2, 'a', 'c', '2026-02-08', 0, 0],
            [2, 'b', 'd', '2026-02-08', 1, 3], [3, 'd', 'a', '2026-02-15', 0, 1], [3, 'c', 'b', '2026-02-15', 1, 1]]

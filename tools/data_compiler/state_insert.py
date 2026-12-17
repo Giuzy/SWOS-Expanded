@@ -79,6 +79,49 @@ def collected_lines(root, country):
         ['#   ' + line for line in found]
 
 
+def kept_recipes(path):
+    """RICETTA lines (not leagues) already written in the previous questions file: they would be lost when it is rewritten."""
+    if not Path(path).is_file():
+        return []
+    out = []
+    for line in Path(path).read_text(encoding='utf-8-sig').splitlines():
+        if not line.startswith('RICETTA '):
+            continue
+        try:
+            recipe = json.loads(line[len('RICETTA '):])
+        except ValueError:
+            continue
+        if isinstance(recipe, dict) and recipe.get('name') and recipe.get('template') not in (None, 'league'):
+            out.append(line)
+    return out
+
+
+def dossier_dates(root, country, limit=30):
+    """Dates the dossier holds under a "calendar" entry: one line per list or group (path, first, last, how many)."""
+    import re
+    source = Path(root) / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
+    if not source.is_file():
+        return []
+    doc = json.loads(source.read_text(encoding='utf-8-sig'))
+    found = []
+
+    def walk(o, path):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                walk(v, path + '.' + k if path else k)
+        elif isinstance(o, list):
+            dates = [x for x in o if isinstance(x, str) and re.fullmatch(r'\d{4}-\d\d-\d\d', x)]
+            if len(dates) >= 2 and 'calendar' in path.lower():
+                found.append('%s: %s .. %s (%d date)' % (path[-70:], min(dates), max(dates), len(dates)))
+            for v in o:
+                if isinstance(v, (dict, list)):
+                    walk(v, path)
+        elif isinstance(o, str) and re.fullmatch(r'\d{4}-\d\d-\d\d', o) and 'calendar' in path.lower():
+            found.append('%s: %s' % (path[-70:], o))
+    walk(doc, '')
+    return found[:limit]
+
+
 def write_questions(root, country, rows, folder=None, names=None):
     folder = Path(folder or downloads_folder())
     path = folder / ('SWOS_DOMANDE_%s.txt' % country)
@@ -116,6 +159,14 @@ def write_questions(root, country, rows, folder=None, names=None):
                   '# senza risultati (non ancora iniziata) vuole "first" e "last" (MM-DD), "days" e "clubs" (@NOME CLUB);',
                   '# se ha piu gironi scrivi in "then" il nome delle fasi finali, o toglilo se si decidono altrove.',
                   '# RICETTA ' + json.dumps(saved['leagueTemplate'], ensure_ascii=False)]
+    if saved.get('leagueTemplate'):
+        facts = dossier_dates(root, country)
+        if facts:
+            lines += ['# Date trovate nel dossier (calendari): usale per "first" e "last" delle divisioni:'] + ['#   ' + f for f in facts]
+    kept = kept_recipes(path)
+    if kept:
+        lines += ['# --- RICETTE GIA SCRITTE nel file precedente (coppe e altro, non campionati): erano valide, sono qui',
+                  '# per non rifarle; controllale e lasciale se vanno bene.'] + kept
     if saved.get('cupMissing'):
         lines += ['# --- COPPE CHE MANCANO: per ognuna scrivi la riga RICETTA coppa con quello che serve.',
                   '# Se si gioca gia: "results" = blocco delle partite, "played":"knockout", "clubs" = TUTTI i',

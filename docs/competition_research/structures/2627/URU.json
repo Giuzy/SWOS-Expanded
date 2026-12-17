@@ -81,11 +81,276 @@
     "supercoppe": [
       "Supercopa Uruguaya"
     ],
-    "pool": 20
+    "pool": 16
   },
   "cupMissing": {
     "Copa AUF Uruguay": "partite dei gironi di Copa AUF Uruguay: scrivi la riga RICETTA coppa",
     "Supercopa Uruguaya": "chi gioca Supercopa Uruguaya (regola scritta)"
   },
-  "ceOwnsCompetitions": true
+  "ceOwnsCompetitions": true,
+  "honoursRoll": {
+    "Primera División": {
+      "competition": "Primera División",
+      "records": [
+        {
+          "year": 2026,
+          "winner": "Peñarol",
+          "runnerUp": "Liverpool"
+        },
+        {
+          "year": 2025,
+          "winner": "Nacional",
+          "runnerUp": "Peñarol"
+        },
+        {
+          "year": 2024,
+          "winner": "Peñarol",
+          "runnerUp": "Nacional"
+        },
+        {
+          "year": 2023,
+          "winner": "Liverpool",
+          "runnerUp": "Peñarol"
+        },
+        {
+          "year": 2022,
+          "winner": "Nacional",
+          "runnerUp": "Liverpool"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Liga_AUF_Uruguaya"
+        }
+      ]
+    },
+    "Segunda División": {
+      "competition": "Segunda División",
+      "records": [
+        {
+          "year": 2026,
+          "winner": "Plaza Colonia",
+          "runnerUp": "Rentistas"
+        },
+        {
+          "year": 2025,
+          "winner": "Albion",
+          "runnerUp": "Central Español"
+        },
+        {
+          "year": 2024,
+          "winner": "Plaza Colonia",
+          "runnerUp": "Montevideo City Torque"
+        },
+        {
+          "year": 2023,
+          "winner": "Miramar Misiones",
+          "runnerUp": "Progreso"
+        },
+        {
+          "year": 2022,
+          "winner": "Racing",
+          "runnerUp": "La Luz"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2026"
+        }
+      ]
+    },
+    "Primera Divisional C": {
+      "competition": "Primera Divisional C",
+      "records": [
+        {
+          "year": 2026,
+          "winner": "Bella Vista",
+          "runnerUp": "Bella Italia"
+        },
+        {
+          "year": 2025,
+          "winner": "Paysandú",
+          "runnerUp": "Huracán"
+        },
+        {
+          "year": 2024,
+          "winner": "Artigas",
+          "runnerUp": "Central Español"
+        },
+        {
+          "year": 2023,
+          "winner": "Colón",
+          "runnerUp": "Cooper"
+        },
+        {
+          "year": 2022,
+          "winner": "Tacuarembó",
+          "runnerUp": "Oriental"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisional_C_2026"
+        }
+      ]
+    },
+    "Divisional D": {
+      "competition": "Divisional D",
+      "records": [
+        {
+          "year": 2025,
+          "winner": "Deportivo LSM",
+          "runnerUp": "Los Gorriones"
+        },
+        {
+          "year": 2024,
+          "winner": "Deutscher",
+          "runnerUp": "Paso de la Arena"
+        },
+        {
+          "year": 2023,
+          "winner": "Lito",
+          "runnerUp": "Rincón"
+        },
+        {
+          "year": 2022,
+          "winner": "Cooper",
+          "runnerUp": "Lito"
+        },
+        {
+          "year": 2021,
+          "winner": "Cooper",
+          "runnerUp": "Paso de la Arena"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Uruguayan_Liga_Metropolitana_Amateur"
+        }
+      ]
+    },
+    "Copa AUF Uruguay": {
+      "competition": "Copa AUF Uruguay",
+      "records": [
+        {
+          "year": 2026,
+          "winner": "Nacional",
+          "runnerUp": "Juventud"
+        },
+        {
+          "year": 2025,
+          "winner": "Peñarol",
+          "runnerUp": "Plaza Colonia"
+        },
+        {
+          "year": 2024,
+          "winner": "Defensor Sporting",
+          "runnerUp": "Nacional"
+        },
+        {
+          "year": 2023,
+          "winner": "Defensor Sporting",
+          "runnerUp": "Montevideo City Torque"
+        },
+        {
+          "year": 2022,
+          "winner": "Defensor Sporting",
+          "runnerUp": "La Luz"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Copa_Uruguay"
+        }
+      ]
+    },
+    "Supercopa Uruguaya": {
+      "competition": "Supercopa Uruguaya",
+      "records": [
+        {
+          "year": 2026,
+          "winner": "Peñarol",
+          "runnerUp": "Nacional"
+        },
+        {
+          "year": 2025,
+          "winner": "Nacional",
+          "runnerUp": "Peñarol"
+        },
+        {
+          "year": 2024,
+          "winner": "Liverpool",
+          "runnerUp": "Defensor Sporting"
+        },
+        {
+          "year": 2023,
+          "winner": "Liverpool",
+          "runnerUp": "Nacional"
+        },
+        {
+          "year": 2022,
+          "winner": "Peñarol",
+          "runnerUp": "Plaza Colonia"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Supercopa_Uruguaya"
+        }
+      ]
+    }
+  },
+  "leagueMissing": [
+    "risultati di Primera División",
+    "risultati di Segunda División",
+    "risultati di Primera Divisional C",
+    "risultati di Divisional D"
+  ],
+  "leagueTemplate": {
+    "template": "league",
+    "name": "PRIMERA DIVISIÓN",
+    "replace": true,
+    "divisions": [
+      {
+        "name": "Primera División",
+        "results": "SCEGLI UNO: BCutoffLedgerAndCerroResolution20261209.B.regular (14 club) | ACutoffLedger20261209.apertura (16 club) | CCutoffLedger20261209.games (29 club)",
+        "first": "MM-DD",
+        "last": "MM-DD",
+        "days": "SUN",
+        "clubs": [
+          "@CLUB"
+        ]
+      },
+      {
+        "name": "Segunda División",
+        "results": "SCEGLI UNO: BCutoffLedgerAndCerroResolution20261209.B.regular (14 club) | ACutoffLedger20261209.apertura (16 club) | CCutoffLedger20261209.games (29 club)",
+        "first": "MM-DD",
+        "last": "MM-DD",
+        "days": "SUN",
+        "clubs": [
+          "@CLUB"
+        ]
+      },
+      {
+        "name": "Primera Divisional C",
+        "results": "SCEGLI UNO: BCutoffLedgerAndCerroResolution20261209.B.regular (14 club) | ACutoffLedger20261209.apertura (16 club) | CCutoffLedger20261209.games (29 club)",
+        "first": "MM-DD",
+        "last": "MM-DD",
+        "days": "SUN",
+        "clubs": [
+          "@CLUB"
+        ]
+      },
+      {
+        "name": "Divisional D",
+        "results": "SCEGLI UNO: BCutoffLedgerAndCerroResolution20261209.B.regular (14 club) | ACutoffLedger20261209.apertura (16 club) | CCutoffLedger20261209.games (29 club)",
+        "first": "MM-DD",
+        "last": "MM-DD",
+        "days": "SUN",
+        "clubs": [
+          "@CLUB"
+        ]
+      }
+    ]
+  }
 }

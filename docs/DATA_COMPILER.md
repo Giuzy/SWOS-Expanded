@@ -1518,3 +1518,8 @@ Causa probabile (dal codice, la pagina FM Blog non e raggiungibile da qui: Cloud
 2. `Prova del motore` "exit 127: URU: command not found": il lanciatore tiene la sigla dello Stato in una variabile chiamata `CC`, che lo script del gate prende per il compilatore C quando deve ricompilare (la prova compilata era in cache per Peru e Paraguay: le sorgenti sono cambiate). `gate._env` scarta un `CC` che non e un programma.
 3. I campionati dell Uruguay restano 2 su 4, senza Copa AUF, Supercopa e pool, perche il costruttore automatico non ha i blocchi di risultati abbinati: la ricetta compilata a meta e nel file delle domande al prossimo giro (vedi sezione precedente). I 30 club nativi hanno rosa completa (21 con giocatori EFEM); i 61 club nuovi nascono quando la ricetta e accettata.
 
+## 17/12/2026 — File delle domande: date del dossier e ricette gia scritte riportate
+
+Le date dei campionati non sono nella matrice (le righe URU hanno `roundDates` a "?") ma nel dossier (`calendarAndPoolAudit...`). `state_insert.dossier_dates` le elenca nel file delle domande sotto la ricetta del campionato da completare (percorso, prima e ultima data, quante) per aiutare a scrivere "first" e "last". `state_insert.kept_recipes` riporta nel file riscritto le righe RICETTA gia presenti nel file precedente che non sono campionati (coppe, supercoppe): prima si perdevano a ogni riscrittura. Provato in una cartella temporanea sul file URU di 17:43 (due ricette riportate, 31 righe di date), poi nessuna scrittura nella cartella vera.
+Supercopa Uruguaya e Copa AUF restano "non preparabili da sole": il dossier non ha la regola scritta di chi gioca la Supercopa (solo il risultato 2026 e la panchina) ne i gironi della coppa; le ricette scritte dall agente restano nel file.
+

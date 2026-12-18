@@ -4040,6 +4040,13 @@ void ContestMenuOnReturn(void)
      * Reuse original random/native eligible club generator and its
      * authentic queue writer; bypass only the chance/phase barrier.
      * A full queue or no real club is a reported failed DEBUG request. */
+    {   static int toldOuter;
+        if(_gameType==GAME_TYPE_CAREER && toldOuter<2 && !(_selTeamNumber!=0xffffu && !_youreSacked && _teamNoOfferAccepted==0xffffu)) {
+            ++toldOuter;
+            fprintf(stderr,"[debug-offer-week] OUTER selTeam=%04x sacked=%d offerAccepted=%04x\n",
+                    (unsigned)_selTeamNumber,(int)_youreSacked,(unsigned)_teamNoOfferAccepted);
+        }
+    }
     if(_gameType==GAME_TYPE_CAREER &&
        _selTeamNumber!=0xffffu && !_youreSacked &&
        _teamNoOfferAccepted==0xffffu) {
@@ -4049,6 +4056,13 @@ void ContestMenuOnReturn(void)
         extern void ExpandedDebug_OfferNativeForce(int);
         extern void Career_MaybeGenerateJobOffer(void);
         /* v342: the CE world binds the manager without an OG resident club */
+        {   static int toldOfferGate;      /* first entries only: why a DEBUG offer request may not be served (v00.13.462 diagnostic) */
+            if(toldOfferGate<3) {
+                ++toldOfferGate;
+                fprintf(stderr,"[debug-offer-week] GATE club-bound=%d manager-bound=%d midseason-join=%d\n",
+                        Expanded_OGWorld_ClubBound()!=0,ExpandedUniversalLive_ManagerBound()!=0,Expanded_MidseasonJoin_Active()!=0);
+            }
+        }
         if((Expanded_OGWorld_ClubBound() || ExpandedUniversalLive_ManagerBound()) &&
            !Expanded_MidseasonJoin_Active() &&
            ExpandedDebug_OfferWeekTake()) {

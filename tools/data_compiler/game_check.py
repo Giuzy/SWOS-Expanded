@@ -354,12 +354,44 @@ def check(code):
                        others=[(label, texts[label]) for label, _ in MENUS])
 
         def offers():
+            # F12+O arms an offer for a week from now; it is served at the first career menu on or after that day. The
+            # first match of a country can fall inside that week (FORWARD stops before it), so the run goes through the
+            # first match as the match test does, and the offer is read from the game's own log (user 18/12/2026:
+            # Uruguay's first match is due before the week is over, the old script only pressed FORWARD twice)
             print('Aspetto un\'offerta di lavoro...', flush=True)
-            d = tree('offerte')
-            offered = run(d, country, with_shots(OFFERS), 60, 33000, 2000, until='OFFER_READY', grace=2)[1]
+            probe = tree('sonda_offerte')
+            probe_log = run(probe, country, CAREER + ' 21000:Return', 75, 99999999, 99999999, until='FORWARD_OK', grace=1)[1]
+            steps = forwards_needed(probe_log) or FORWARD_STEPS
+            script = fit_forwards(MATCH, steps)             # the first match, as the match test plays it
+            last = max(int(x.split(':')[0]) for x in script.split())
+            # then arm the offer (a week from the day after the match) and go forward two weeks: the first career menu on or
+            # after the due day serves it
+            script += ' %d:F12 %d:O %d:F12 %d:Return %d:Return %d:Return' % (
+                last + 4000, last + 4600, last + 5200, last + 9000, last + 13000, last + 17000)
+            # the native generator offers only clubs inside the reputation window of the manager's own league position, which
+            # follows the first match: a manager who lost it can be told OFFER_UNAVAILABLE (genuine OG behaviour, not a
+            # fault). Up to three runs, the offer must come in one of them.
+            for attempt in range(3):
+                d = tree('offerte')
+                offered = run(d, country, with_shots(script), 170 + max(0, steps - FORWARD_STEPS) * 6, 33000, 2000,
+                              until='OFFER_READY', grace=2)[1]
+                if 'OFFER_READY' in offered or 'OFFER_UNAVAILABLE' not in offered:
+                    break
+                print('    nessuna offerta nella finestra di reputazione (partita persa?), riprovo', flush=True)
             grab(d, '8')
             (out / 'offerte.log').write_text(offered, encoding='utf-8', errors='replace')
             res['offered'] = offered
+
+        def title_screen():
+            # the real title is the modern overlay drawn by the renderer: only the PRESENTED frames show it, and only from
+            # the first frames (the other runs start capturing when the career is already open). A short run that
+            # does not touch a key: swos_present pictures from the start, kept as 0_NN.png (user 18/12/2026)
+            print('Schermata del titolo...', flush=True)
+            d = tree('titolo')
+            if (ROOT / 'SWOS.ini').is_file():       # the modern title is drawn only with the game's own video settings
+                shutil.copy2(ROOT / 'SWOS.ini', d / 'SWOS.ini')
+            run(d, country, '', 12, 1, 250)
+            grab(d, '0')
 
         def first_match_and_sack():
             # the first match falls on a different date in every country: a short run reads it from the game's own log
@@ -395,7 +427,7 @@ def check(code):
             [t.start() for t in threads]
             [t.join() for t in threads]
 
-        everything = [threading.Thread(target=f) for f in (career, offers, first_match_and_sack)]
+        everything = [threading.Thread(target=f) for f in (career, offers, first_match_and_sack, title_screen)]
         [t.start() for t in everything]
         [t.join() for t in everything]
         print('    la prima offerta arriva dopo %s settimane da disoccupato' % res.get('weeks'))

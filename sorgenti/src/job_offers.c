@@ -1052,6 +1052,13 @@ void Career_MaybeGenerateJobOffer(void)
      * Real native rank/reputation, duplicate, club and max5 checks below
      * remain authoritative. No artificial club or contract is created. */
     if(debugNativeOffer) {
+        static int toldNative;      /* once: the native candidate search inputs of a DEBUG offer (v00.13.462 diagnostic) */
+        if(toldNative<2) {
+            ++toldNative;
+            fprintf(stderr,"[debug-offer-week] NATIVE selTeam=%04x numTeams=%u selectedTeams=%u national=%u offers=%u new=%u\n",
+                    (unsigned)_selTeamNumber,(unsigned)_primaryCompetitionBuf.tourn.header.numTeams,
+                    (unsigned)_numSelectedTeams,(unsigned)_isNationalSelector,(unsigned)_numJobOffers,(unsigned)_numNewJobOffers);
+        }
         if(_isNationalSelector!=0 ||
            _primaryCompetitionBuf.tourn.header.numTeams<2u ||
            _numSelectedTeams<2u) return;
@@ -1162,6 +1169,24 @@ searchDomestic:
         repLow = (uint16_t)((uint16_t)(repHigh * 0) / 100);  /* mulu #0 */
     }
 
+#ifdef SWOS_SDL_BUILD
+    if(debugNativeOffer) {
+        static int toldRange;      /* once: the reputation window and the average prices of the candidates (v00.13.462 diagnostic) */
+        if(toldRange<2) {
+            unsigned lo=0xFFFFu,hi=0u,inr=0u,k;
+            ++toldRange;
+            for(k=0u;k<(unsigned)_numSelectedTeams && k<64u;++k) {
+                const uint16_t pr=GetAveragePlayerPrice((TeamFileEx *)(&_selTeamsPtr+(uint32_t)k*0x2AC));
+                if(pr<lo)lo=pr;
+                if(pr>hi)hi=pr;
+                if(pr>=repLow && pr<=repHigh)++inr;
+            }
+            fprintf(stderr,"[debug-offer-week] RANGE trophyBonus=%u repLow=%u repHigh=%u candidatePrice=%u..%u inRange=%u\n",
+                    (unsigned)(uint8_t)_primaryCompetitionBuf.tourn.header.trophyBonusValue,
+                    (unsigned)repLow,(unsigned)repHigh,lo,hi,inr);
+        }
+    }
+#endif
     if (_careerJobOfferMode == 1 && !debugNativeOffer)
         goto searchNational;
 

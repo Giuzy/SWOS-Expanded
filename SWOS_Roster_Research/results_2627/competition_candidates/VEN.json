@@ -14730,5 +14730,572 @@
       "runtime": "NP",
       "CAR": "NP"
     }
-  }
+  },
+  "userAcceptedNationalEvidenceAndCatalogueRegistration20261218": {
+    "status": "USER_APPROVED_REPORTED_DATA_AND_RESEARCH_CATALOGUE",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "userEvidence": "registtra anche questo e prendi i dati che ti passato per buoni no seconda verifica",
+    "acceptedData": {
+      "format": "Claim of combined interregional/national R16, 16 entrants; not a new game-design instruction.",
+      "dates": {
+        "statePhaseEnd": "13–17 Nov approximate example Falcón",
+        "R16": [
+          "2026-11-28",
+          "2026-11-29"
+        ],
+        "QF_SF": [
+          "2026-12-05",
+          "2026-12-13"
+        ],
+        "final": "2026-12-16"
+      },
+      "final": {
+        "home": "EF César Maita FC",
+        "away": "Academia HG Sport",
+        "score": [
+          3,
+          1
+        ],
+        "state": "P_SECONDARY_ONLY"
+      },
+      "roundOf16Claims": [
+        [
+          "EF César Maita FC",
+          "Jesús Yendis FC"
+        ],
+        [
+          "Academia HG Sport",
+          "Academia Puerto Cabello C"
+        ],
+        [
+          "Centauros de Caracas",
+          "Academia Jiménez"
+        ],
+        [
+          "Industriales de Ureña",
+          "EF William Uzcátegui"
+        ],
+        [
+          "RCF Palavecino",
+          "UAN Falcón"
+        ],
+        [
+          "Guerreros del Mercado",
+          "Deportivo La Popular"
+        ]
+      ],
+      "clubClaims": [
+        [
+          "EF César Maita FC",
+          "Monagas",
+          "winner"
+        ],
+        [
+          "Academia HG Sport",
+          "Yaracuy",
+          "runner-up"
+        ],
+        [
+          "Centauros de Caracas",
+          "Distrito Capital",
+          "QF"
+        ],
+        [
+          "Academia Jiménez",
+          "Miranda",
+          "R16"
+        ],
+        [
+          "Academia Puerto Cabello C",
+          "Carabobo",
+          "R16"
+        ],
+        [
+          "Jesús Yendis FC",
+          "Anzoátegui",
+          "R16"
+        ],
+        [
+          "Industriales de Ureña",
+          "Táchira",
+          "R16"
+        ],
+        [
+          "EF William Uzcátegui",
+          "Mérida",
+          "R16"
+        ],
+        [
+          "RCF Palavecino",
+          "Lara",
+          "R16"
+        ],
+        [
+          "UAN Falcón",
+          "Falcón",
+          "R16"
+        ],
+        [
+          "Guerreros del Mercado",
+          null,
+          "R16"
+        ],
+        [
+          "Deportivo La Popular",
+          null,
+          "R16"
+        ]
+      ],
+      "historicalAdditionalCandidates": [
+        [
+          "Parcell FC",
+          "Carabobo"
+        ],
+        [
+          "Guárico FC",
+          "Guárico"
+        ],
+        [
+          "Minet FC",
+          "Barinas"
+        ],
+        [
+          "Catia FC",
+          "Distrito Capital"
+        ],
+        [
+          "Atlético Turén",
+          "Portuguesa"
+        ],
+        [
+          "Minasoro FC",
+          "Bolívar"
+        ],
+        [
+          "Pellícanos FC",
+          "La Guaira"
+        ],
+        [
+          "Unión Lara SC",
+          "Lara"
+        ]
+      ],
+      "sourceLinksUserUnresolved": [
+        "https://www.google.com/goto?url=CAESYAHEIkXXZo6Ui7sBcJXSiLlv2BEniXyAE9uSop5Ni6gtcdKctEUMovO1CbHyL7FFl3LCcVl8zrYCOqHdoJRKAY87xaXP50xoFfycZ6OKYN8BjVEFenbhS0ZyFnV2bQnXbA",
+        "https://www.google.com/goto?url=CAESYAHEIkXXS89Qrswa8x4BHXsWm4BeOme3A5D9A2Cg1Ag2ddaGr7T3JQNRDD5xZtyUpyj1q5fNSpz9ck67pUJv-wT6nvPjS9NhM1StWeWJN69esHV4rjyzGP1LWjGxicDbrQ"
+      ]
+    },
+    "acceptedDataScope": "USER_ACCEPTED_V_NO_SECOND_SOURCE_REQUIRED; not independent official source certification; historical post-START dates, rounds, scores and outcomes never seeds. Missing names and native eligibility remain missing; conflicts from old crosscheck retained only as historical annotations, not blockers to accepted supplied facts.",
+    "registration": {
+      "B": {
+        "name": "Liga FUTVE 2",
+        "level": 2,
+        "count": 17
+      },
+      "C": {
+        "name": "Liga Nacional Masculina",
+        "level": 3,
+        "count": 24,
+        "poolIncludingActive": 36,
+        "historicNationalEntrants": 16
+      },
+      "Supercopa": {
+        "name": "Supercopa de Venezuela",
+        "category": "SUPERCUP_OR_INTERCONTINENTAL",
+        "2026Award": "UCV FC",
+        "2026Matches": 0
+      }
+    },
+    "gameFormat": {
+      "teams": 24,
+      "groupCount": 8,
+      "teamsPerGroup": 3,
+      "regionalGrouping": "geographic proximity",
+      "groupLegs": 1,
+      "groupFixtures": 24,
+      "gamesPerTeamGroup": 2,
+      "qualifiedPerGroup": 1,
+      "QF": {
+        "legs": 1,
+        "fixtures": 4
+      },
+      "SF": {
+        "legs": 1,
+        "fixtures": 2
+      },
+      "final": {
+        "legs": 1,
+        "fixtures": 1
+      },
+      "totalFixtures": 31,
+      "venues": "neutral-host or national bracket per user description; exact host/schedule not determined",
+      "promotion": "both eligible finalists, explicitly differs from real promotion policy",
+      "cupEligibility": "none"
+    },
+    "limits": [
+      "No runtime IDs/native bindings allocated.",
+      "2026 submitted 12 national names accepted, 14 with other source candidates; missing complete national 16 and exact 24+12 game membership not disguised as V.",
+      "User-approved final score is historical only; game format unchanged.",
+      "No additional web verification."
+    ]
+  },
+  "pilotResearchAudits": [
+    {
+      "country": "VEN",
+      "world": "2627",
+      "season": "2026",
+      "category": "LEAGUE_DIVISION",
+      "name": "Liga FUTVE 2",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "P",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "participants": {
+        "names": [
+          "Academia Puerto Cabello B",
+          "Atlético Barinas",
+          "Barquisimeto SC",
+          "Deportivo Lara",
+          "Atlético El Vigía",
+          "Real Frontera",
+          "Ureña SC",
+          "Yaracuyanos",
+          "Zamora B",
+          "Aragua",
+          "Ávila FC",
+          "Bolívar SC",
+          "Deportivo Miranda",
+          "Dynamo Puerto",
+          "Marítimo de La Guaira",
+          "Mineros de Guayana",
+          "Monagas B"
+        ],
+        "count": 17,
+        "scope": "nominal 2026 list; native binding and Maritimo licensing remain separate"
+      },
+      "format": {
+        "teams": 17,
+        "roundRobinCycles": 4,
+        "gamesPerClubWest": 32,
+        "gamesPerClubEast": 28,
+        "regularSlots": 256,
+        "finalQualifiers": "west top4 + east top3 + west5/east4 repechage; two-leg knockout; detail pending"
+      },
+      "movement": {
+        "promoted": 2,
+        "relegated": 2,
+        "promotion": "two eligible C finalists",
+        "relegation": "two lowest B regular-phase comparative points per game, prior approved criteria, unresolved exceptional ties/licence/filial handling unchanged",
+        "classification": "EXPLICIT_GAME_DESIGN_DEVIATION_FROM_REAL_NO_AUTOMATIC_PROMOTION"
+      },
+      "sources": [
+        "https://ligafutve.org/arranca-la-temporada-2026-de-la-liga-futve-2-apuestas-royal/",
+        "https://ligafutve.org/table/liga-futve-2-2026-fase-regular-centro-occidental/",
+        "https://ligafutve.org/table/liga-futve-2-2026-fase-regular-centro-oriental/",
+        "https://ligafutve.org/"
+      ],
+      "decisionRef": "userAcceptedNationalEvidenceAndCatalogueRegistration20261218",
+      "cutoffRef": "BFullCutoffLedgerAudit20261209"
+    },
+    {
+      "country": "VEN",
+      "world": "2627",
+      "season": "2026",
+      "category": "LEAGUE_DIVISION",
+      "name": "Liga Nacional Masculina",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "V",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "participants": {
+        "count": 24,
+        "sharedPool": 36,
+        "acceptedNational2026Names": [
+          "EF César Maita FC",
+          "Academia HG Sport",
+          "Centauros de Caracas",
+          "Academia Jiménez",
+          "Academia Puerto Cabello C",
+          "Jesús Yendis FC",
+          "Industriales de Ureña",
+          "EF William Uzcátegui",
+          "RCF Palavecino",
+          "UAN Falcón",
+          "Guerreros del Mercado",
+          "Deportivo La Popular"
+        ],
+        "acceptedNationalCount": 16,
+        "scope": "user-approved evidence, incomplete game 24/36 selection"
+      },
+      "format": {
+        "teams": 24,
+        "groupCount": 8,
+        "teamsPerGroup": 3,
+        "regionalGrouping": "geographic proximity",
+        "groupLegs": 1,
+        "groupFixtures": 24,
+        "gamesPerTeamGroup": 2,
+        "qualifiedPerGroup": 1,
+        "QF": {
+          "legs": 1,
+          "fixtures": 4
+        },
+        "SF": {
+          "legs": 1,
+          "fixtures": 2
+        },
+        "final": {
+          "legs": 1,
+          "fixtures": 1
+        },
+        "totalFixtures": 31,
+        "venues": "neutral-host or national bracket per user description; exact host/schedule not determined",
+        "promotion": "both eligible finalists, explicitly differs from real promotion policy",
+        "cupEligibility": "none"
+      },
+      "movement": {
+        "promoted": 2,
+        "relegated": 2,
+        "promotion": "two eligible C finalists",
+        "relegation": "two lowest B regular-phase comparative points per game, prior approved criteria, unresolved exceptional ties/licence/filial handling unchanged",
+        "classification": "EXPLICIT_GAME_DESIGN_DEVIATION_FROM_REAL_NO_AUTOMATIC_PROMOTION"
+      },
+      "qualification": {
+        "groupWinners": 8,
+        "CopaVenezuela": 0
+      },
+      "historicalActual2026": {
+        "acceptedByUser": true,
+        "format": "Claim of combined interregional/national R16, 16 entrants; not a new game-design instruction.",
+        "dates": {
+          "statePhaseEnd": "13–17 Nov approximate example Falcón",
+          "R16": [
+            "2026-11-28",
+            "2026-11-29"
+          ],
+          "QF_SF": [
+            "2026-12-05",
+            "2026-12-13"
+          ],
+          "final": "2026-12-16"
+        },
+        "final": {
+          "home": "EF César Maita FC",
+          "away": "Academia HG Sport",
+          "score": [
+            3,
+            1
+          ],
+          "state": "P_SECONDARY_ONLY"
+        },
+        "roundOf16Claims": [
+          [
+            "EF César Maita FC",
+            "Jesús Yendis FC"
+          ],
+          [
+            "Academia HG Sport",
+            "Academia Puerto Cabello C"
+          ],
+          [
+            "Centauros de Caracas",
+            "Academia Jiménez"
+          ],
+          [
+            "Industriales de Ureña",
+            "EF William Uzcátegui"
+          ],
+          [
+            "RCF Palavecino",
+            "UAN Falcón"
+          ],
+          [
+            "Guerreros del Mercado",
+            "Deportivo La Popular"
+          ]
+        ],
+        "clubClaims": [
+          [
+            "EF César Maita FC",
+            "Monagas",
+            "winner"
+          ],
+          [
+            "Academia HG Sport",
+            "Yaracuy",
+            "runner-up"
+          ],
+          [
+            "Centauros de Caracas",
+            "Distrito Capital",
+            "QF"
+          ],
+          [
+            "Academia Jiménez",
+            "Miranda",
+            "R16"
+          ],
+          [
+            "Academia Puerto Cabello C",
+            "Carabobo",
+            "R16"
+          ],
+          [
+            "Jesús Yendis FC",
+            "Anzoátegui",
+            "R16"
+          ],
+          [
+            "Industriales de Ureña",
+            "Táchira",
+            "R16"
+          ],
+          [
+            "EF William Uzcátegui",
+            "Mérida",
+            "R16"
+          ],
+          [
+            "RCF Palavecino",
+            "Lara",
+            "R16"
+          ],
+          [
+            "UAN Falcón",
+            "Falcón",
+            "R16"
+          ],
+          [
+            "Guerreros del Mercado",
+            null,
+            "R16"
+          ],
+          [
+            "Deportivo La Popular",
+            null,
+            "R16"
+          ]
+        ],
+        "historicalAdditionalCandidates": [
+          [
+            "Parcell FC",
+            "Carabobo"
+          ],
+          [
+            "Guárico FC",
+            "Guárico"
+          ],
+          [
+            "Minet FC",
+            "Barinas"
+          ],
+          [
+            "Catia FC",
+            "Distrito Capital"
+          ],
+          [
+            "Atlético Turén",
+            "Portuguesa"
+          ],
+          [
+            "Minasoro FC",
+            "Bolívar"
+          ],
+          [
+            "Pellícanos FC",
+            "La Guaira"
+          ],
+          [
+            "Unión Lara SC",
+            "Lara"
+          ]
+        ],
+        "sourceLinksUserUnresolved": [
+          "https://www.google.com/goto?url=CAESYAHEIkXXZo6Ui7sBcJXSiLlv2BEniXyAE9uSop5Ni6gtcdKctEUMovO1CbHyL7FFl3LCcVl8zrYCOqHdoJRKAY87xaXP50xoFfycZ6OKYN8BjVEFenbhS0ZyFnV2bQnXbA",
+          "https://www.google.com/goto?url=CAESYAHEIkXXS89Qrswa8x4BHXsWm4BeOme3A5D9A2Cg1Ag2ddaGr7T3JQNRDD5xZtyUpyj1q5fNSpz9ck67pUJv-wT6nvPjS9NhM1StWeWJN69esHV4rjyzGP1LWjGxicDbrQ"
+        ]
+      },
+      "sources": [
+        "https://www.google.com/goto?url=CAESYAHEIkXXZo6Ui7sBcJXSiLlv2BEniXyAE9uSop5Ni6gtcdKctEUMovO1CbHyL7FFl3LCcVl8zrYCOqHdoJRKAY87xaXP50xoFfycZ6OKYN8BjVEFenbhS0ZyFnV2bQnXbA",
+        "https://www.google.com/goto?url=CAESYAHEIkXXS89Qrswa8x4BHXsWm4BeOme3A5D9A2Cg1Ag2ddaGr7T3JQNRDD5xZtyUpyj1q5fNSpz9ck67pUJv-wT6nvPjS9NhM1StWeWJN69esHV4rjyzGP1LWjGxicDbrQ",
+        "https://elaragueno.com.ve/villa-sport-aragua-entre-los-16-mejores-equipos-del-pais-de-tercera-division/"
+      ],
+      "decisionRef": "userAcceptedNationalEvidenceAndCatalogueRegistration20261218"
+    },
+    {
+      "country": "VEN",
+      "world": "2627",
+      "season": "2026",
+      "category": "SUPERCUP_OR_INTERCONTINENTAL",
+      "name": "Supercopa de Venezuela",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "V",
+        "regulation": "P",
+        "movement": "NA",
+        "qualification": "V",
+        "july1": "V",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "participants": {
+        "names": [
+          "UCV FC"
+        ],
+        "count": 1,
+        "scope": "2026 double winner; no fixture"
+      },
+      "format": {
+        "teams": 2,
+        "legs": 1,
+        "2026Matches": 0,
+        "doubleWinner": "award without match"
+      },
+      "qualification": {
+        "entries": "previous league champion and cup winner",
+        "doubleWinner": "award without fixture"
+      },
+      "july1": {
+        "winner": "UCV FC",
+        "dateOfAward": "2026-05-30",
+        "matches": 0,
+        "reason": "2025 double winner, trophy assigned without match",
+        "source": "https://ligafutve.org/la-supercopa-de-venezuela-llega-a-las-vitrinas-de-ucv/"
+      },
+      "sources": [
+        "https://ligafutve.org/un-nuevo-objetivo-para-los-clubes-de-la-liga-futve-supercopa-de-venezuela/",
+        "https://ligafutve.org/la-supercopa-de-venezuela-llega-a-las-vitrinas-de-ucv/"
+      ],
+      "decisionRef": "userAcceptedNationalEvidenceAndCatalogueRegistration20261218"
+    }
+  ]
 }

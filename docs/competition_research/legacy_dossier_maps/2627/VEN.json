@@ -15,6 +15,16 @@
         "selection": "c98c3dddc2928f5425682bf117477c66b92889315183ed867b1984f1632a7ee7",
         "userEvidence": "68901dad149fbc6d3de19c12539a9de214e1086b63799a7583d1e56f367d05cd"
       }
+    },
+    {
+      "key": "ven2026UserAcceptedEvidenceAndCatalogue",
+      "block": "userAcceptedNationalEvidenceAndCatalogueRegistration20261218",
+      "status": "USER_APPROVED_REPORTED_DATA_AND_RESEARCH_CATALOGUE",
+      "fields": {
+        "acceptedData": "24bf9476b8b18a30620dc87933f2fb722be5f2b4dd4f35df9350052a0e8fcccb",
+        "registration": "9e880946882dcf397fc1bf48e0b335afd17cd1cd6a8eadf228faa1e890f5e64e",
+        "gameFormat": "0348fbb4561b5764045e91ad38605da9dafd30f33d55c54c2ae572d71444d238"
+      }
     }
   ]
 }

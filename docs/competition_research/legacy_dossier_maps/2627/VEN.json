@@ -25,6 +25,16 @@
         "registration": "9e880946882dcf397fc1bf48e0b335afd17cd1cd6a8eadf228faa1e890f5e64e",
         "gameFormat": "0348fbb4561b5764045e91ad38605da9dafd30f33d55c54c2ae572d71444d238"
       }
+    },
+    {
+      "key": "ven2026CListAndMatchRules",
+      "block": "userCParticipantsTieSubstitutionsAndAffiliate20261218",
+      "status": "USER_APPROVED_C_LIST_AND_SUPPLIED_MATCH_RULES",
+      "fields": {
+        "membership": "f9b14d9012366fd591d51c87132a9c32e1cd3b5e004b9d055a9943712fc5e7d1",
+        "rules": "ba2da928a5fabac5129da9d211d03ed434c60fdf64013b31d2aec7a1286cc446",
+        "affiliate": "527a85f1fc38e418ef85c0302dd479b1159d113a37f8e3d87edf63948c3cbaa8"
+      }
     }
   ]
 }

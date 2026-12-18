@@ -35,6 +35,15 @@
         "rules": "ba2da928a5fabac5129da9d211d03ed434c60fdf64013b31d2aec7a1286cc446",
         "affiliate": "527a85f1fc38e418ef85c0302dd479b1159d113a37f8e3d87edf63948c3cbaa8"
       }
+    },
+    {
+      "key": "ven2026CorrectedCEntrants",
+      "block": "userCorrectedCEntrantList20261218",
+      "status": "USER_APPROVED_C_ENTRANT_LIST_CORRECTION",
+      "fields": {
+        "membership": "20de17e73ddf2ac15479ef0b01c395ec936e94b91eddb88329eb836baa264f40",
+        "affiliate": "d7e44c882e11f0496b5273dfcffe641d2fef22f52e383f2dd6c918acc33e2bc5"
+      }
     }
   ]
 }

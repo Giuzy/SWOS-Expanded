@@ -15020,7 +15020,7 @@
       "fields": {
         "name": "V",
         "identity": "V",
-        "participants": "V",
+        "participants": "P",
         "format": "V",
         "regulation": "P",
         "movement": "P",
@@ -15049,33 +15049,31 @@
           "Deportivo La Popular"
         ],
         "acceptedNationalCount": 16,
-        "scope": "USER_APPROVED earlier explicit 24-name list; later national 12 separate; native bindings and exact groups remain open",
+        "scope": "Corrected user accepted 20 of 24; prior explicit 24 list is superseded, historical candidate evidence preserved.",
         "names": [
-          "Academia Emeritense",
-          "Academia Erick Ortega",
+          "EF César Maita FC",
+          "Academia HG Sport",
+          "Centauros de Caracas",
           "Academia Jiménez",
-          "Alianza Nueva Esparta",
-          "Catia FC",
-          "Centro Hispano FC",
-          "César Maita",
-          "Deportivo Zamora FC",
-          "El Guamo FC",
-          "El Morro FC",
-          "FundaUAM",
-          "Guárico FC",
-          "HG Sport",
-          "Industriales de Ureña",
+          "Academia Puerto Cabello C",
           "Jesús Yendis FC",
-          "JGD FC",
-          "Minasoro FC",
-          "Minet FC",
-          "Optidelpa FC",
+          "Industriales de Ureña",
+          "EF William Uzcátegui",
+          "RCF Palavecino",
+          "UAN Falcón",
+          "Guerreros del Mercado",
+          "Deportivo La Popular",
           "Parcell FC",
+          "Guárico FC",
+          "Minet FC",
+          "Catia FC",
+          "Atlético Turén",
+          "Minasoro FC",
           "Pellícanos FC",
-          "Talentos de Primera FC",
-          "Unión Lara SC",
-          "Yaritagua FC"
-        ]
+          "Unión Lara SC"
+        ],
+        "confirmedCount": 20,
+        "remainingCount": 4
       },
       "format": {
         "teams": 24,
@@ -15300,18 +15298,19 @@
         },
         "affiliate": {
           "name": "Academia Puerto Cabello C",
+          "includedInGameC": true,
           "parent": "Academia Puerto Cabello",
           "familyB": "Academia Puerto Cabello B",
           "participationEligible": true,
           "mayWinTitle": true,
-          "promotionBlockedIfParentOrOtherTeamOfFamilyOccupiesDestination": true,
-          "2026Decision": "PENDING inclusion or replacement; not in the earlier exact 24 list; no silent swap",
-          "promotionVacancy": "PENDING if a finalist cannot be promoted; no invented fallback"
+          "promotionBlockedIfFamilyOccupiesDestination": true,
+          "vacancyRule": "PENDING explicit user decision: replacement promotion in event of ineligible finalist"
         },
         "sourceState": "V_USER_SUPPLIED_PARTIAL_PROFILE",
         "limits": "bench/final/other match limits unresolved; aggregate regulation P"
       },
-      "matchRulesDecisionRef": "userCParticipantsTieSubstitutionsAndAffiliate20261218"
+      "matchRulesDecisionRef": "userCParticipantsTieSubstitutionsAndAffiliate20261218",
+      "membershipDecisionRef": "userCorrectedCEntrantList20261218"
     },
     {
       "country": "VEN",
@@ -15601,5 +15600,154 @@
       "native bindings and runtime"
     ],
     "limits": "No change to C24/pool36/31, no new research; user-provided data distinguished from official independent verification."
+  },
+  "userCorrectedCEntrantList20261218": {
+    "status": "USER_APPROVED_C_ENTRANT_LIST_CORRECTION",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "userEvidence": "È normale questi sono i 24 Club reali verificati (2025–2026): 12 names in the national-stage list plus the eight named additional state representatives. User corrects previous selection.",
+    "supersedes": [
+      "userCParticipantsTieSubstitutionsAndAffiliate20261218.membership (earlier list24 not current selection)",
+      "userCParticipantsTieSubstitutionsAndAffiliate20261218.affiliate.2026Decision (inclusion now explicitly confirmed)"
+    ],
+    "membership": {
+      "expected": 24,
+      "confirmedByUser": 20,
+      "remaining": 4,
+      "names": [
+        "EF César Maita FC",
+        "Academia HG Sport",
+        "Centauros de Caracas",
+        "Academia Jiménez",
+        "Academia Puerto Cabello C",
+        "Jesús Yendis FC",
+        "Industriales de Ureña",
+        "EF William Uzcátegui",
+        "RCF Palavecino",
+        "UAN Falcón",
+        "Guerreros del Mercado",
+        "Deportivo La Popular",
+        "Parcell FC",
+        "Guárico FC",
+        "Minet FC",
+        "Catia FC",
+        "Atlético Turén",
+        "Minasoro FC",
+        "Pellícanos FC",
+        "Unión Lara SC"
+      ],
+      "national12": [
+        [
+          "EF César Maita FC",
+          "Monagas",
+          "winner"
+        ],
+        [
+          "Academia HG Sport",
+          "Yaracuy",
+          "runner-up"
+        ],
+        [
+          "Centauros de Caracas",
+          "Distrito Capital",
+          "QF"
+        ],
+        [
+          "Academia Jiménez",
+          "Miranda",
+          "R16"
+        ],
+        [
+          "Academia Puerto Cabello C",
+          "Carabobo",
+          "R16"
+        ],
+        [
+          "Jesús Yendis FC",
+          "Anzoátegui",
+          "R16"
+        ],
+        [
+          "Industriales de Ureña",
+          "Táchira",
+          "R16"
+        ],
+        [
+          "EF William Uzcátegui",
+          "Mérida",
+          "R16"
+        ],
+        [
+          "RCF Palavecino",
+          "Lara",
+          "R16"
+        ],
+        [
+          "UAN Falcón",
+          "Falcón",
+          "R16"
+        ],
+        [
+          "Guerreros del Mercado",
+          null,
+          "R16"
+        ],
+        [
+          "Deportivo La Popular",
+          null,
+          "R16"
+        ]
+      ],
+      "additional8": [
+        [
+          "Parcell FC",
+          "Carabobo"
+        ],
+        [
+          "Guárico FC",
+          "Guárico"
+        ],
+        [
+          "Minet FC",
+          "Barinas"
+        ],
+        [
+          "Catia FC",
+          "Distrito Capital"
+        ],
+        [
+          "Atlético Turén",
+          "Portuguesa"
+        ],
+        [
+          "Minasoro FC",
+          "Bolívar"
+        ],
+        [
+          "Pellícanos FC",
+          "La Guaira"
+        ],
+        [
+          "Unión Lara SC",
+          "Lara"
+        ]
+      ],
+      "reserve12": null,
+      "groupAllocation": null,
+      "sourceState": "Approved user-supplied names, no second verification; not complete national or interregional actual membership nor complete game roster."
+    },
+    "affiliate": {
+      "name": "Academia Puerto Cabello C",
+      "includedInGameC": true,
+      "parent": "Academia Puerto Cabello",
+      "familyB": "Academia Puerto Cabello B",
+      "participationEligible": true,
+      "mayWinTitle": true,
+      "promotionBlockedIfFamilyOccupiesDestination": true,
+      "vacancyRule": "PENDING explicit user decision: replacement promotion in event of ineligible finalist"
+    },
+    "otherRules": "Prior userCParticipantsTieSubstitutionsAndAffiliate20261218.rules remain valid. No change to format C24/pool36/31.",
+    "limits": "Four active places and 12 reserve identities still missing user selection; no automatic addition or invented club, no native bindings, no sporting activation."
   }
 }

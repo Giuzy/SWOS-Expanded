@@ -15049,7 +15049,7 @@
           "Deportivo La Popular"
         ],
         "acceptedNationalCount": 16,
-        "scope": "User approved exact 24 initial participants; reserve12, native identifiers and exact group allocation pending",
+        "scope": "User approved 24 initial participants and 12 distinct reserves; native binding and exact group allocation pending",
         "names": [
           "EF César Maita FC",
           "Academia HG Sport",
@@ -15247,6 +15247,144 @@
             "stadium": "Estadio Santa Apolonia",
             "historicalStatus2026": "Rappresentante Fase Estadal 2026"
           }
+        ],
+        "reserveNames": [
+          "Villa Sport",
+          "Centro Hispano FC",
+          "El Guamo FC",
+          "El Morro FC",
+          "FundaUAM",
+          "Optidelpa FC",
+          "Talentos de Primera FC",
+          "Yaritagua FC",
+          "Academia Emeritense",
+          "Arroceros de Calabozo",
+          "Minervén SC",
+          "Academia Deportiva El Nula"
+        ],
+        "reserveDetails": [
+          {
+            "name": "Villa Sport",
+            "state": "Aragua",
+            "city": "Maracay",
+            "stadium": "Estadio Giuseppe Antonelli",
+            "historicalStatus2026": "Fase Estadal Aragua 2026"
+          },
+          {
+            "name": "Centro Hispano FC",
+            "state": "Aragua",
+            "city": "Maracay",
+            "stadium": "Estadio Joao Gervasio Matías",
+            "historicalStatus2026": "Fase Estadal Aragua 2026"
+          },
+          {
+            "name": "El Guamo FC",
+            "state": "Monagas",
+            "city": "Maturín",
+            "stadium": "Polideportivo de Maturín",
+            "historicalStatus2026": "Fase Estadal Monagas 2026"
+          },
+          {
+            "name": "El Morro FC",
+            "state": "Monagas",
+            "city": "Maturín",
+            "stadium": "Polideportivo Unerg",
+            "historicalStatus2026": "Fase Estadal Monagas 2026"
+          },
+          {
+            "name": "FundaUAM",
+            "state": "Zulia",
+            "city": "Maracaibo",
+            "stadium": "Cancha de fútbol FUNDAUAM",
+            "historicalStatus2026": "Fase Estadal Zulia 2026"
+          },
+          {
+            "name": "Optidelpa FC",
+            "state": "Delta Amacuro",
+            "city": "Tucupita",
+            "stadium": "Polideportivo de Tucupita",
+            "historicalStatus2026": "Rappresentante Delta Amacuro"
+          },
+          {
+            "name": "Talentos de Primera FC",
+            "state": "Bolívar",
+            "city": "Ciudad Bolívar",
+            "stadium": "Decanato de la UDO",
+            "historicalStatus2026": "Fase Estadal Bolívar 2026"
+          },
+          {
+            "name": "Yaritagua FC",
+            "state": "Yaracuy",
+            "city": "Yaritagua",
+            "stadium": "Estadio El Goajiro",
+            "historicalStatus2026": "Fase Estadal Yaracuy 2026"
+          },
+          {
+            "name": "Academia Emeritense",
+            "state": "Mérida",
+            "city": "Mérida",
+            "stadium": "Club Emeritense",
+            "historicalStatus2026": "Fase Estadal Mérida 2026"
+          },
+          {
+            "name": "Arroceros de Calabozo",
+            "state": "Guárico",
+            "city": "Calabozo",
+            "stadium": "Estadio Alfredo Simonpietri",
+            "historicalStatus2026": "Fase Estadal Guárico 2026"
+          },
+          {
+            "name": "Minervén SC",
+            "state": "Bolívar",
+            "city": "El Callao",
+            "stadium": "Estadio Héctor Thomas",
+            "historicalStatus2026": "Fase Estadal Bolívar 2026"
+          },
+          {
+            "name": "Academia Deportiva El Nula",
+            "state": "Apure",
+            "city": "El Nula",
+            "stadium": "Estadio Pedro Polanco",
+            "historicalStatus2026": "Rappresentante Apure 2026"
+          }
+        ],
+        "sharedPoolNames": [
+          "EF César Maita FC",
+          "Academia HG Sport",
+          "Centauros de Caracas",
+          "Academia Jiménez",
+          "Academia Puerto Cabello C",
+          "Jesús Yendis FC",
+          "Industriales de Ureña",
+          "EF William Uzcátegui",
+          "RCF Palavecino",
+          "UAN Falcón",
+          "Guerreros del Mercado",
+          "Deportivo La Popular",
+          "Parcell FC",
+          "Guárico FC",
+          "Minet FC",
+          "Catia FC",
+          "Atlético Turén",
+          "Minasoro FC",
+          "Pellícanos FC",
+          "Unión Lara SC",
+          "Deportivo Zamora FC",
+          "Alianza Nueva Esparta",
+          "JGD FC",
+          "Academia Erick Ortega",
+          "Villa Sport",
+          "Centro Hispano FC",
+          "El Guamo FC",
+          "El Morro FC",
+          "FundaUAM",
+          "Optidelpa FC",
+          "Talentos de Primera FC",
+          "Yaritagua FC",
+          "Academia Emeritense",
+          "Arroceros de Calabozo",
+          "Minervén SC",
+          "Academia Deportiva El Nula"
         ]
       },
       "format": {
@@ -15443,7 +15581,9 @@
         "https://elaragueno.com.ve/villa-sport-aragua-entre-los-16-mejores-equipos-del-pais-de-tercera-division/",
         "https://www.google.com/goto?url=CAESYAHEIkXXUxJtx__LDFycreEO2rJokq5J5snWegL7vYDLzcqXAONYaL5wMUSbfnSpOJ1aO_TK8JXs0TtxthRG84bmeiLOVP5qdOf4LEwQP3UJ2f_rX9wUgh8SG4mrYZs2nA",
         "https://www.google.com/goto?url=CAEScgHEIkXX14VONgbp1RBPajsKIsPpQWqXWTs0LqJgQ1l78H7Tv3I8GCQ_bHJA4W78INQmpwdTJc4b5VYF4bGwcgoLyTFZ7KsLCUKTyyK0a1IZd2Aifg7WySqKQtfp_DmsVJuzfxx2Hqx9TffwZvOXng5M6A",
-        "https://www.google.com/goto?url=CAESxAEBxCJF1zrCNG5fkZFZU-yfKx08hLgT84pPFagaAA-VT8_CktmjVB_NYIW6ZDQxXb0jHqWBjI1pzejYIrgE49RlBI0fO9jk1-DNLYLMCI0SMpq45qr36WOYj25OnxvhxfT54qQ9akCgUc49mIiixXgffLAWThOpX3HybQ2_gNWzhIGpuHWi-zek7h4x4Gg4jmz-55dmsqrvP6HENXu1HOJe3NUtiVaxpPy3GgOl9sS13rd1MnZHJGrxZqRcFaU3kjSjNlaf"
+        "https://www.google.com/goto?url=CAESxAEBxCJF1zrCNG5fkZFZU-yfKx08hLgT84pPFagaAA-VT8_CktmjVB_NYIW6ZDQxXb0jHqWBjI1pzejYIrgE49RlBI0fO9jk1-DNLYLMCI0SMpq45qr36WOYj25OnxvhxfT54qQ9akCgUc49mIiixXgffLAWThOpX3HybQ2_gNWzhIGpuHWi-zek7h4x4Gg4jmz-55dmsqrvP6HENXu1HOJe3NUtiVaxpPy3GgOl9sS13rd1MnZHJGrxZqRcFaU3kjSjNlaf",
+        "https://www.google.com/goto?url=CAESogEBxCJF17tFUFEBMAqD8jLhGnvIcQ0qsQnGbAFFWaYav4jdCCQL3yCY3cgAbNnjl8AITe5gm4aADsAKZ_I8-KtJXTvTBkFsB8iDsIWJY3Z0T_frmiq2sOABW1v3HwsNkIlgftSGdCDVarTTkJ3AOJY5Q-CcV3kmQpmtTAgdcuXDKCQFWjnkJVv5TpqaIQip3JnRbmZwM5g0I8NZOclh5FbzQUQ",
+        "https://www.google.com/goto?url=CAESdAHEIkXXWGNL1CGYdVzXOWu44UY3w_j5wpexJQfNCpjl4o0CORvCe0-MrBvFsiQVkI57E-EwKlR-WoWHZp9CK5GAR8Rl5vEv09U4ER1MehpXZDyQwxxedML0eKHu1JlXoAmexhzc71AjcfkC2fTe5ZYFnSyi"
       ],
       "decisionRef": "userAcceptedNationalEvidenceAndCatalogueRegistration20261218",
       "regulation": {
@@ -15484,7 +15624,7 @@
         "limits": "bench/final/other match limits unresolved; aggregate regulation P"
       },
       "matchRulesDecisionRef": "userCParticipantsTieSubstitutionsAndAffiliate20261218",
-      "membershipDecisionRef": "userFinalC24Membership20261218"
+      "membershipDecisionRef": "userFinalCSharedPool36Membership20261218"
     },
     {
       "country": "VEN",
@@ -16166,6 +16306,225 @@
       "group allocation",
       "exact schedule 31 matches",
       "remaining match rules / FM / promotion vacancy",
+      "native identities and CE integration"
+    ]
+  },
+  "userFinalCSharedPool36Membership20261218": {
+    "status": "USER_APPROVED_C_SHARED_POOL_36_FINAL_MEMBERSHIP",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "userEvidence": "User supplied complete numbered 12 additional real club table with state, city, stadium and status; accepted without secondary source verification.",
+    "membership": {
+      "expected": 36,
+      "confirmedByUser": 36,
+      "active24": [
+        "EF César Maita FC",
+        "Academia HG Sport",
+        "Centauros de Caracas",
+        "Academia Jiménez",
+        "Academia Puerto Cabello C",
+        "Jesús Yendis FC",
+        "Industriales de Ureña",
+        "EF William Uzcátegui",
+        "RCF Palavecino",
+        "UAN Falcón",
+        "Guerreros del Mercado",
+        "Deportivo La Popular",
+        "Parcell FC",
+        "Guárico FC",
+        "Minet FC",
+        "Catia FC",
+        "Atlético Turén",
+        "Minasoro FC",
+        "Pellícanos FC",
+        "Unión Lara SC",
+        "Deportivo Zamora FC",
+        "Alianza Nueva Esparta",
+        "JGD FC",
+        "Academia Erick Ortega"
+      ],
+      "reserve12": [
+        "Villa Sport",
+        "Centro Hispano FC",
+        "El Guamo FC",
+        "El Morro FC",
+        "FundaUAM",
+        "Optidelpa FC",
+        "Talentos de Primera FC",
+        "Yaritagua FC",
+        "Academia Emeritense",
+        "Arroceros de Calabozo",
+        "Minervén SC",
+        "Academia Deportiva El Nula"
+      ],
+      "reserveDetails": [
+        {
+          "name": "Villa Sport",
+          "state": "Aragua",
+          "city": "Maracay",
+          "stadium": "Estadio Giuseppe Antonelli",
+          "historicalStatus2026": "Fase Estadal Aragua 2026"
+        },
+        {
+          "name": "Centro Hispano FC",
+          "state": "Aragua",
+          "city": "Maracay",
+          "stadium": "Estadio Joao Gervasio Matías",
+          "historicalStatus2026": "Fase Estadal Aragua 2026"
+        },
+        {
+          "name": "El Guamo FC",
+          "state": "Monagas",
+          "city": "Maturín",
+          "stadium": "Polideportivo de Maturín",
+          "historicalStatus2026": "Fase Estadal Monagas 2026"
+        },
+        {
+          "name": "El Morro FC",
+          "state": "Monagas",
+          "city": "Maturín",
+          "stadium": "Polideportivo Unerg",
+          "historicalStatus2026": "Fase Estadal Monagas 2026"
+        },
+        {
+          "name": "FundaUAM",
+          "state": "Zulia",
+          "city": "Maracaibo",
+          "stadium": "Cancha de fútbol FUNDAUAM",
+          "historicalStatus2026": "Fase Estadal Zulia 2026"
+        },
+        {
+          "name": "Optidelpa FC",
+          "state": "Delta Amacuro",
+          "city": "Tucupita",
+          "stadium": "Polideportivo de Tucupita",
+          "historicalStatus2026": "Rappresentante Delta Amacuro"
+        },
+        {
+          "name": "Talentos de Primera FC",
+          "state": "Bolívar",
+          "city": "Ciudad Bolívar",
+          "stadium": "Decanato de la UDO",
+          "historicalStatus2026": "Fase Estadal Bolívar 2026"
+        },
+        {
+          "name": "Yaritagua FC",
+          "state": "Yaracuy",
+          "city": "Yaritagua",
+          "stadium": "Estadio El Goajiro",
+          "historicalStatus2026": "Fase Estadal Yaracuy 2026"
+        },
+        {
+          "name": "Academia Emeritense",
+          "state": "Mérida",
+          "city": "Mérida",
+          "stadium": "Club Emeritense",
+          "historicalStatus2026": "Fase Estadal Mérida 2026"
+        },
+        {
+          "name": "Arroceros de Calabozo",
+          "state": "Guárico",
+          "city": "Calabozo",
+          "stadium": "Estadio Alfredo Simonpietri",
+          "historicalStatus2026": "Fase Estadal Guárico 2026"
+        },
+        {
+          "name": "Minervén SC",
+          "state": "Bolívar",
+          "city": "El Callao",
+          "stadium": "Estadio Héctor Thomas",
+          "historicalStatus2026": "Fase Estadal Bolívar 2026"
+        },
+        {
+          "name": "Academia Deportiva El Nula",
+          "state": "Apure",
+          "city": "El Nula",
+          "stadium": "Estadio Pedro Polanco",
+          "historicalStatus2026": "Rappresentante Apure 2026"
+        }
+      ],
+      "allNames": [
+        "EF César Maita FC",
+        "Academia HG Sport",
+        "Centauros de Caracas",
+        "Academia Jiménez",
+        "Academia Puerto Cabello C",
+        "Jesús Yendis FC",
+        "Industriales de Ureña",
+        "EF William Uzcátegui",
+        "RCF Palavecino",
+        "UAN Falcón",
+        "Guerreros del Mercado",
+        "Deportivo La Popular",
+        "Parcell FC",
+        "Guárico FC",
+        "Minet FC",
+        "Catia FC",
+        "Atlético Turén",
+        "Minasoro FC",
+        "Pellícanos FC",
+        "Unión Lara SC",
+        "Deportivo Zamora FC",
+        "Alianza Nueva Esparta",
+        "JGD FC",
+        "Academia Erick Ortega",
+        "Villa Sport",
+        "Centro Hispano FC",
+        "El Guamo FC",
+        "El Morro FC",
+        "FundaUAM",
+        "Optidelpa FC",
+        "Talentos de Primera FC",
+        "Yaritagua FC",
+        "Academia Emeritense",
+        "Arroceros de Calabozo",
+        "Minervén SC",
+        "Academia Deportiva El Nula"
+      ],
+      "reserveCount": 12,
+      "activeCount": 24,
+      "sourceState": "USER_APPROVED_GAME_CATALOGUE; source and historical state-level activity claims retained as supplied, no independent re-verification or native identity binding.",
+      "reserveMissing": 0
+    },
+    "optionalAlternativesNotSelected": [
+      [
+        "Atlético Mérida FC",
+        "Mérida",
+        "Estadio Guillermo Soto Rosa"
+      ],
+      [
+        "Deportivo Colonia",
+        "Táchira",
+        "Estadio Polideportivo de Pueblo Nuevo"
+      ],
+      [
+        "Margarita FC",
+        "Nueva Esparta",
+        "Ciudad Deportiva"
+      ],
+      [
+        "Ciudad Vinotinto",
+        "Anzoátegui",
+        "Complejo Ciudad Vinotinto"
+      ]
+    ],
+    "sourcesUserSupplied": [
+      "https://www.google.com/goto?url=CAESogEBxCJF17tFUFEBMAqD8jLhGnvIcQ0qsQnGbAFFWaYav4jdCCQL3yCY3cgAbNnjl8AITe5gm4aADsAKZ_I8-KtJXTvTBkFsB8iDsIWJY3Z0T_frmiq2sOABW1v3HwsNkIlgftSGdCDVarTTkJ3AOJY5Q-CcV3kmQpmtTAgdcuXDKCQFWjnkJVv5TpqaIQip3JnRbmZwM5g0I8NZOclh5FbzQUQ",
+      "https://www.google.com/goto?url=CAESdAHEIkXXWGNL1CGYdVzXOWu44UY3w_j5wpexJQfNCpjl4o0CORvCe0-MrBvFsiQVkI57E-EwKlR-WoWHZp9CK5GAR8Rl5vEv09U4ER1MehpXZDyQwxxedML0eKHu1JlXoAmexhzc71AjcfkC2fTe5ZYFnSyi"
+    ],
+    "identityNotes": [
+      "Villa Sport vs Villa Sport Aragua, FundaUAM vs Fundación Unión Atlético Maracaibo, Optidelpa vs Optidelta are prior candidate aliases, not separate extra slots.",
+      "Minervén SC distinct from Minasoro FC and Mineros de Guayana by the supplied names; shared venue and potential native identity ambiguity must be reconciled, no automatic merge.",
+      "Arroceros de Calabozo and Guárico FC separate supplied names; shared venue not identity.",
+      "Academia Puerto Cabello C remains active, Optidelpa now selected reserve not replacement."
+    ],
+    "gameRules": "Use approved C24/shared pool36/31, 2 B/C reciprocal exchange, persisted annual selection. No extra competition for reserve clubs.",
+    "remaining": [
+      "group allocation",
+      "exact 31 dates",
+      "final/bench and FM",
+      "promotion vacancy if affiliate finalist, 2027 selection details",
       "native identities and CE integration"
     ]
   }

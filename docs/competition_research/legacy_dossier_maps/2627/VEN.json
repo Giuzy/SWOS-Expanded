@@ -54,6 +54,15 @@
         "affiliate": "d7e44c882e11f0496b5273dfcffe641d2fef22f52e383f2dd6c918acc33e2bc5",
         "optionalAlternative": "3fa13ef1318f4b8a01ea803b804ec923184f7a45eb41dfbff0c6b56c6cea4e4f"
       }
+    },
+    {
+      "key": "ven2026FinalCSharedPool36",
+      "block": "userFinalCSharedPool36Membership20261218",
+      "status": "USER_APPROVED_C_SHARED_POOL_36_FINAL_MEMBERSHIP",
+      "fields": {
+        "membership": "3bbeb10f3570cba41f40ff9d3e3271f332feb26783d6309018281402d4c724e5",
+        "optionalAlternativesNotSelected": "96239b7603c8bf29f1f1dcea3fca0bb4a73921235183761309fb532e83e1dd24"
+      }
     }
   ]
 }

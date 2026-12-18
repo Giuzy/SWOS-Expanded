@@ -2610,8 +2610,9 @@ static int ko_dead_gap(const ExpandedUniversalRegistry *r,const ExpCeDef *d,cons
     CeEditionRange range;
     /* "only_if_level" compares the points of the table the two clubs come from; "dead_gap" those of the first phase */
     const uint32_t base=(ph->dead_gap==EXP_CE_DEAD_ONLY_IF_LEVEL && ph->src_tphase)?ph->src_tphase-1u:0u;
+    const int legs_mode=ph->dead_gap==EXP_CE_DEAD_ONLY_IF_LEGS_LEVEL;   /* only the two legs of the phase before count */
     if(!ph->dead_gap || ph->kind!=EXP_CE_PHASE_KNOCKOUT || ph->pairing!=EXP_CE_PAIR_SOURCES || ph->nties!=1u ||
-       d->phases[0].kind!=EXP_CE_PHASE_TABLE || !r || !r->fixtures || r->fixture_count!=r->ledger.count)return 0;
+       (d->phases[0].kind!=EXP_CE_PHASE_TABLE && !legs_mode) || !phase || !r || !r->fixtures || r->fixture_count!=r->ledger.count)return 0;
     if(!src_phase_entrants(r,d,e,host,phase,ent,&n) || n!=2u)return 0;
     /* first-phase points of the two clubs (3 a win, 1 a draw), straight from the ledger */
     range=edition_range(r,e->key);
@@ -2621,7 +2622,7 @@ static int ko_dead_gap(const ExpandedUniversalRegistry *r,const ExpCeDef *d,cons
         const ExpandedFixtureLedgerEntry *x=&r->ledger.entries[pos];
         const uint32_t fp=EXP_CE_STAGE_PHASE(f->key.stage);
         if(!ExpandedEditionKey_Equal(f->key.edition,e->key) ||
-           (fp!=base && !(ph->match.rank_tiebreak==5u && fp+1u==phase)) ||  /* 5: second leg, the first one counts too */
+           (legs_mode?fp+1u!=phase:(fp!=base && !(ph->match.rank_tiebreak==5u && fp+1u==phase))) ||  /* 5: second leg, the first one counts too */
            x->state!=EXP_FIXTURE_PLAYED)continue;
         for(j=0;j<2u;++j) {
             const int home=ExpandedClubKey_Equal(f->home,ent[j].club);
@@ -2633,7 +2634,7 @@ static int ko_dead_gap(const ExpandedUniversalRegistry *r,const ExpCeDef *d,cons
     }
     if(!played)return 0;
     better=points[1]>points[0]?1u:0u;
-    if(points[better]-points[better^1u]<=(ph->dead_gap==EXP_CE_DEAD_ONLY_IF_LEVEL?0u:ph->dead_gap))return 0;
+    if(points[better]-points[better^1u]<=((ph->dead_gap==EXP_CE_DEAD_ONLY_IF_LEVEL || legs_mode)?0u:ph->dead_gap))return 0;
     if(w)*w=ent[better].club;
     if(l)*l=ent[better^1u].club;
     return 1;
@@ -12456,6 +12457,7 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
     {double tr_=0;if(mjson_get_number(j,l,"$.title_rank",&tr_)>0 && tr_>=1 && tr_<=64)ph->title_rank=(uint8_t)tr_;}
     {double dg=0;if(mjson_get_number(j,l,"$.dead_gap",&dg)>0 && dg>=1 && dg<200)ph->dead_gap=(uint8_t)dg;}
     {int lv=0;if(mjson_get_bool(j,l,"$.only_if_level",&lv)>0 && lv)ph->dead_gap=EXP_CE_DEAD_ONLY_IF_LEVEL;}
+    {int lv=0;if(mjson_get_bool(j,l,"$.legs_level",&lv)>0 && lv)ph->dead_gap=EXP_CE_DEAD_ONLY_IF_LEGS_LEVEL;}
     {int ug=0;if(mjson_get_bool(j,l,"$.uneven_groups",&ug)>0)ph->uneven_groups=(uint8_t)(ug!=0);}
     {int nv=0;if(mjson_get_bool(j,l,"$.neutral",&nv)>0)ph->neutral=(uint8_t)(nv!=0);}
     {   const char *ad=NULL;int al=0;

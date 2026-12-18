@@ -29,6 +29,10 @@
 #define EXP_CE_MAX_COMPOSE 40u
 /* "only_if_level": a one-tie decider played only when the two clubs finish level on points */
 #define EXP_CE_DEAD_ONLY_IF_LEVEL 255u
+/* "legs_level": the one-tie phase is played only if the two clubs are level on the POINTS of the two legs of the phase
+ * before (3 a win, 1 a draw, goals do not count); else the better one passes without a match (Uruguay: spareggio by points,
+ * third match on neutral ground only if the two legs are level). */
+#define EXP_CE_DEAD_ONLY_IF_LEGS_LEVEL 254u
 #define EXP_CE_EDRAW_RESERVED 0xFFFFFFFEu
 #define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
 #define EXP_CE_MAX_ENTRANTS 192u   /* Coppa Italia Serie D: 162 clubs; entry seeds stay uint8 */

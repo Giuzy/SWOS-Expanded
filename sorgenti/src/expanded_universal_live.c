@@ -332,8 +332,10 @@ static int exp_live_engine_start(ExpandedUniversalRegistry *r)
     int definitions_ok;
     fprintf(stderr,"[start-phase] ENTER fifa_seed\n");
     (void)exp_live_fifa_seed(r->scheduler.clock.day_index);
+    ExpStartPerf_Mark("fifa_seed_done");
     fprintf(stderr,"[start-phase] ENTER ce_definitions\n");
     definitions_ok=exp_live_engine_definitions();
+    ExpStartPerf_Mark("ce_definitions_done");
     if(definitions_ok)fprintf(stderr,"[start-phase] ENTER ce_begin_world\n");
     if(!definitions_ok ||
        !ExpCe_BeginWorld(r,&s_ce_host,(uint16_t)World_Current(),World_FirstYear())) {

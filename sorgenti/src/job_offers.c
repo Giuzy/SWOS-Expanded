@@ -1149,6 +1149,14 @@ searchDomestic:
         int16_t pos = FindTeamInDIY(_selTeamNumber, (DIYCompetition *)&_primaryCompetitionBuf);
 
         uint16_t posPct = (uint16_t)((uint16_t)((uint16_t)pos * 100) / (_primaryCompetitionBuf.tourn.header.numTeams - 1));
+#ifdef SWOS_SDL_BUILD
+        {   /* 2627 (CE world) - user 18/12/2026: the manager's reputation is the one he starts with and grows slowly; it
+             * does not follow the table position after each match. PROVISIONAL, until the algorithm is discussed:
+             * the starting window of a mid table club, the same all season. 9697, CLASSIC, DIY and SEASON are untouched. */
+            extern int ExpandedUniversalLive_ManagerBound(void);
+            if(ExpandedUniversalLive_ManagerBound())posPct=50u;
+        }
+#endif
         uint16_t invPct = 100 - posPct;
 
         uint16_t range = high150 - low75;

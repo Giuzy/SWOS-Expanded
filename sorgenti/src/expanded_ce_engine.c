@@ -12500,7 +12500,7 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
             ph->host_mode=3u;
             if(mjson_get_bool(o,ol,"$.first_edition_order",&b)>0)ph->first_host_order=(uint8_t)(b!=0);
         } else if(json_str(o,ol,"$.type",ht,sizeof ht) && strcmp(ht,"LEAGUE_PRIORITY_HOSTS")==0) {
-            const char *la=NULL;size_t lal=0;uint32_t li;
+            const char *la=NULL;int lal=0;uint32_t li;
             if(ph->kind!=EXP_CE_PHASE_KNOCKOUT || ph->match.legs!=1u) {
                 snprintf(ph->missing,sizeof ph->missing,"host_rule: single-leg KNOCKOUT only");return 0;
             }

@@ -16,6 +16,7 @@
 #include <string.h>
 #include "expanded_ce_geo.h"
 #include "mjson.h"
+#include "expanded_start_perf.h"
 
 /* Real-club roster coverage metadata (optional test_clubs.json). Called
  * before roster import for real cup clubs outside every league. Idempotent.
@@ -210,6 +211,27 @@ int ExpCe_StartLeagueHas(uint8_t country,uint32_t league,uint16_t slot)
         if(s_start.l[league].slot[i]==slot)return 1;
     return 0;
 }
+/* Drop the whitespace that is outside strings, in place (v00.13.462 START speed): league_calendar.json is read by about
+ * fifteen loaders that each scan the whole text, and the indented file is three times the size of its data. The result is
+ * the same JSON; the loaders only get fewer bytes to walk. Returns the new length. */
+static long ce_defs_compact(char *b,long n)
+{
+    long i,o=0;
+    int in=0,esc=0;
+    for(i=0;i<n;++i) {
+        const char c=b[i];
+        if(in) {
+            b[o++]=c;
+            if(esc)esc=0;
+            else if(c=='\\')esc=1;
+            else if(c=='"')in=0;
+        } else if(c=='"') {
+            b[o++]=c;in=1;
+        } else if(c!=' ' && c!='\n' && c!='\r' && c!='\t')b[o++]=c;
+    }
+    b[o]=0;
+    return o;
+}
 int ExpCe_BuildWorldDefinitions(uint16_t world)
 {
     uint32_t i,leagues=0u;
@@ -252,6 +274,7 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
         if(ExpCe_AddDefinition(d))++leagues;
         free(d);
     }
+    ExpStartPerf_Mark("defs_leagues_added");
     if(world==WORLD_2627) {
         char path[1024],*bytes=NULL;
         long size=0;
@@ -264,10 +287,12 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                (bytes=(char *)malloc((size_t)size+1u))!=NULL &&
                fread(bytes,1,(size_t)size,file)==(size_t)size) {
                 bytes[size]=0;
+                size=ce_defs_compact(bytes,size);
                 finals=ExpCe_LoadLeagueFinals(bytes,(int)size,world);
                 if(finals>=0) { /* v311: parallel levels, then v310 play-outs (same file) */
                     const int pl=ExpCe_LoadParallelLevels(bytes,(int)size,world);
                     int po=pl<0?-1:ExpCe_LoadLeaguePlayouts(bytes,(int)size,world);
+                    ExpStartPerf_Mark("defs_finals_parallel_playouts");
                     if(po>=0) {  /* v311: bottom pools of independent pyramids (config + shared pool clubs) */
                         const int pp=ExpCe_LoadLeaguePools(bytes,(int)size,world);
                         ExpCeSharedPoolData sp={0};
@@ -291,6 +316,7 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                         }
                         ExpCeSharedPool_Free(&sp);
                     }
+                    ExpStartPerf_Mark("defs_pools");
                     if(po>=0) {  /* v340: league exchange (top league <-> regional pyramids) */
                         const int xc=ExpCe_LoadLeagueExchanges(bytes,(int)size,world);
                         fprintf(stderr,"[ce-engine] LEAGUE_EXCHANGES definitions=%d\n",xc);
@@ -322,6 +348,7 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                         fprintf(stderr,"[ce-engine] LEAGUE_POSTSEASONS definitions=%d\n",post);
                         if(post<0)po=-1;
                     }
+                    ExpStartPerf_Mark("defs_overrides_limits_tables");
                     if(po>=0) {
                         const int graphs=ExpCe_LoadNativeGraphs(bytes,(int)size,world);
                         fprintf(stderr,"[ce-engine] NATIVE_GRAPHS definitions=%d\n",graphs);
@@ -349,13 +376,16 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                (bytes=(char *)malloc((size_t)size+1u))!=NULL &&
                fread(bytes,1,(size_t)size,file)==(size_t)size) {
                 bytes[size]=0;
+                size=ce_defs_compact(bytes,size);
                 json=ExpCe_LoadJsonDefinitions(bytes,(int)size,
                     world,"ce_competitions.json");
             } else json=-1;
             free(bytes);fclose(file);
         }
     }
+    ExpStartPerf_Mark("defs_ce_competitions");
     if(world==WORLD_2627 && !ExpCe_ValidatePostseasonLinks(world))return -2;
+    ExpStartPerf_Mark("defs_postseason_links");
     if(world==WORLD_2627){
         ExpCeHistoryData h={0};
         if(!ExpCeHistory_Load(&h))return -2;

@@ -1025,7 +1025,7 @@ def bare_name(name):
     return ' '.join(words)
 
 
-def match_top_division(names, clubs):
+def match_top_division(names, clubs, strict=False):
     """The collected first division and the game's first division are the same clubs: pair them one to one.
     Equal names first, then names equal without generic words, then the only look-alike, and at the end the only
     club left on each side. -> {collected name: game name}; what is not certain is left out."""
@@ -1048,6 +1048,8 @@ def match_top_division(names, clubs):
 
     take(lambda n, c: native_clubs.ascii_upper(n, 16) == c or recipes.plain(n) == recipes.plain(c))
     take(lambda n, c: bool(bare_name(n)) and bare_name(n) == bare_name(c))
+    if strict:      # outside the first division only the same name, or the same name without generic words
+        return out
     take(lambda n, c: difflib.SequenceMatcher(None, bare_name(n), bare_name(c)).ratio() >= 0.85)
     while take(lambda n, c: c in similar_clubs(n, free)):
         pass
@@ -1157,6 +1159,12 @@ def create_missing_clubs(root, country, read=None, write=print):
     s = adopt._load(structure)
     source = root / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
     wanted_names = recipes.new_club_names(s.get('recipes') or [], adopt.country_dossier(root, country))
+    seen_names, unique_names = set(), []      # "Bella Vista" and "BELLA VISTA" are one club, not two packets
+    for n in wanted_names:
+        if native_clubs.ascii_upper(n, 16) not in seen_names:
+            seen_names.add(native_clubs.ascii_upper(n, 16))
+            unique_names.append(n)
+    wanted_names = unique_names
     have = adopt.country_clubs(root, adopt.definition_number(country, root))
     aliases = dict(s.get('clubAliases') or {})
     # a club made by an earlier run (listed as new in the approval) is the club that exists now: not a new one, and

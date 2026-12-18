@@ -365,7 +365,7 @@ def apply_structure(work, country, notes, root=ROOT):
         s, unknown = resolve_all(expanded.get('clubAliases') or {})
         if unknown:       # spellings found in results or answers that name a club the game has: paired by themselves
             import state_insert
-            same = state_insert.match_top_division(sorted(unknown), set(known_names))
+            same = state_insert.match_top_division(sorted(unknown), set(known_names), strict=True)
             if same:
                 notes.append('NOMI ABBINATI DA SOLI (%d): %s' % (len(same), ', '.join('%s = %s' % kv for kv in sorted(same.items()))))
                 s, unknown = resolve_all(dict(expanded.get('clubAliases') or {}, **same))

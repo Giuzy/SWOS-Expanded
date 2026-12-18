@@ -15026,8 +15026,8 @@
         "movement": "P",
         "qualification": "V",
         "july1": "P",
-        "roundDates": "P",
-        "competitionDays": "P",
+        "roundDates": "V",
+        "competitionDays": "V",
         "evolution": "P",
         "seasonChange": "P"
       },
@@ -15411,14 +15411,104 @@
         "totalFixtures": 31,
         "venues": "neutral-host or national bracket per user description; exact host/schedule not determined",
         "promotion": "both eligible finalists, explicitly differs from real promotion policy",
-        "cupEligibility": "none"
+        "cupEligibility": "none",
+        "groupProposalRef": "userCGroupCalendarFinalAndAffiliatePackage20261218",
+        "groupProposal": {
+          "groups": [
+            {
+              "id": "A",
+              "macroRegion": "Oriente / Insular",
+              "clubs": [
+                "EF César Maita FC",
+                "Jesús Yendis FC",
+                "Alianza Nueva Esparta"
+              ]
+            },
+            {
+              "id": "B",
+              "macroRegion": "Sur / Guayana",
+              "clubs": [
+                "Minasoro FC",
+                "JGD FC",
+                "Optidelpa FC"
+              ]
+            },
+            {
+              "id": "C",
+              "macroRegion": "Capital",
+              "clubs": [
+                "Centauros de Caracas",
+                "Catia FC",
+                "Pellícanos FC"
+              ]
+            },
+            {
+              "id": "D",
+              "macroRegion": "Centro-Mirandino",
+              "clubs": [
+                "Academia Jiménez",
+                "Deportivo La Popular",
+                "Guárico FC"
+              ]
+            },
+            {
+              "id": "E",
+              "macroRegion": "Centro-Carabobo",
+              "clubs": [
+                "Academia Puerto Cabello C",
+                "Parcell FC",
+                "Deportivo Zamora FC"
+              ]
+            },
+            {
+              "id": "F",
+              "macroRegion": "Centro-Occidente",
+              "clubs": [
+                "Academia HG Sport",
+                "RCF Palavecino",
+                "Unión Lara SC"
+              ]
+            },
+            {
+              "id": "G",
+              "macroRegion": "Occidente / Llanos",
+              "clubs": [
+                "UAN Falcón",
+                "Guerreros del Mercado",
+                "Atlético Turén"
+              ]
+            },
+            {
+              "id": "H",
+              "macroRegion": "Los Andes",
+              "clubs": [
+                "Industriales de Ureña",
+                "EF William Uzcátegui",
+                "Academia Erick Ortega"
+              ]
+            }
+          ],
+          "state": "P_USER_PROVIDED_PENDING_CONFLICT_RESOLUTION",
+          "conflict": {
+            "missingConfirmedActive": "Minet FC",
+            "introducedConfirmedReserve": "Optidelpa FC",
+            "options": [
+              "swap active Minet FC with reserve Optidelpa FC",
+              "retain Minet FC in group B and Optidelpa in reserve"
+            ],
+            "noAutomaticSwap": true
+          }
+        },
+        "finalTieAfter90": "DIRECT_PENALTIES"
       },
       "movement": {
         "promoted": 2,
         "relegated": 2,
         "promotion": "two eligible C finalists",
         "relegation": "two lowest B regular-phase comparative points per game, prior approved criteria, unresolved exceptional ties/licence/filial handling unchanged",
-        "classification": "EXPLICIT_GAME_DESIGN_DEVIATION_FROM_REAL_NO_AUTOMATIC_PROMOTION"
+        "classification": "EXPLICIT_GAME_DESIGN_DEVIATION_FROM_REAL_NO_AUTOMATIC_PROMOTION",
+        "titleRetainedByIneligibleAffiliate": true,
+        "replacementPolicyPending": true
       },
       "qualification": {
         "groupWinners": 8,
@@ -15607,7 +15697,7 @@
           "R16": "DIRECT_PENALTIES_AFTER_90",
           "QF": "DIRECT_PENALTIES_AFTER_90",
           "SF": "DIRECT_PENALTIES_AFTER_90",
-          "final": null,
+          "final": "DIRECT_PENALTIES_AFTER_90",
           "awayGoals": false
         },
         "affiliate": {
@@ -15621,10 +15711,569 @@
           "vacancyRule": "PENDING explicit user decision: replacement promotion in event of ineligible finalist"
         },
         "sourceState": "V_USER_SUPPLIED_PARTIAL_PROFILE",
-        "limits": "bench/final/other match limits unresolved; aggregate regulation P"
+        "limits": "bench/final/other match limits unresolved; aggregate regulation P",
+        "benchOptions": [
+          7,
+          9
+        ],
+        "finalVenueOptions": [
+          "NEUTRAL_DESIGNATED",
+          "DRAW_BETWEEN_FINALISTS"
+        ]
       },
       "matchRulesDecisionRef": "userCParticipantsTieSubstitutionsAndAffiliate20261218",
-      "membershipDecisionRef": "userFinalCSharedPool36Membership20261218"
+      "membershipDecisionRef": "userFinalCSharedPool36Membership20261218",
+      "calendar": {
+        "kind": "USER_SUPPLIED_GAME_TEMPLATE_2026_NOT_REAL_OFFICIAL_DATES",
+        "status": "V_USER_APPROVED_TEMPLATE",
+        "fixtures": [
+          {
+            "phase": "GROUP",
+            "group": "A",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "A",
+              "slot": 1
+            },
+            "away": {
+              "group": "A",
+              "slot": 2
+            },
+            "bye": {
+              "group": "A",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "B",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "B",
+              "slot": 1
+            },
+            "away": {
+              "group": "B",
+              "slot": 2
+            },
+            "bye": {
+              "group": "B",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "C",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "C",
+              "slot": 1
+            },
+            "away": {
+              "group": "C",
+              "slot": 2
+            },
+            "bye": {
+              "group": "C",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "D",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "D",
+              "slot": 1
+            },
+            "away": {
+              "group": "D",
+              "slot": 2
+            },
+            "bye": {
+              "group": "D",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "E",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "E",
+              "slot": 1
+            },
+            "away": {
+              "group": "E",
+              "slot": 2
+            },
+            "bye": {
+              "group": "E",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "F",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "F",
+              "slot": 1
+            },
+            "away": {
+              "group": "F",
+              "slot": 2
+            },
+            "bye": {
+              "group": "F",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "G",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "G",
+              "slot": 1
+            },
+            "away": {
+              "group": "G",
+              "slot": 2
+            },
+            "bye": {
+              "group": "G",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "H",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "H",
+              "slot": 1
+            },
+            "away": {
+              "group": "H",
+              "slot": 2
+            },
+            "bye": {
+              "group": "H",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "A",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "A",
+              "slot": 3
+            },
+            "away": {
+              "group": "A",
+              "slot": 1
+            },
+            "bye": {
+              "group": "A",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "B",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "B",
+              "slot": 3
+            },
+            "away": {
+              "group": "B",
+              "slot": 1
+            },
+            "bye": {
+              "group": "B",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "C",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "C",
+              "slot": 3
+            },
+            "away": {
+              "group": "C",
+              "slot": 1
+            },
+            "bye": {
+              "group": "C",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "D",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "D",
+              "slot": 3
+            },
+            "away": {
+              "group": "D",
+              "slot": 1
+            },
+            "bye": {
+              "group": "D",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "E",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "E",
+              "slot": 3
+            },
+            "away": {
+              "group": "E",
+              "slot": 1
+            },
+            "bye": {
+              "group": "E",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "F",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "F",
+              "slot": 3
+            },
+            "away": {
+              "group": "F",
+              "slot": 1
+            },
+            "bye": {
+              "group": "F",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "G",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "G",
+              "slot": 3
+            },
+            "away": {
+              "group": "G",
+              "slot": 1
+            },
+            "bye": {
+              "group": "G",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "H",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "H",
+              "slot": 3
+            },
+            "away": {
+              "group": "H",
+              "slot": 1
+            },
+            "bye": {
+              "group": "H",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "A",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "A",
+              "slot": 2
+            },
+            "away": {
+              "group": "A",
+              "slot": 3
+            },
+            "bye": {
+              "group": "A",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "B",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "B",
+              "slot": 2
+            },
+            "away": {
+              "group": "B",
+              "slot": 3
+            },
+            "bye": {
+              "group": "B",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "C",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "C",
+              "slot": 2
+            },
+            "away": {
+              "group": "C",
+              "slot": 3
+            },
+            "bye": {
+              "group": "C",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "D",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "D",
+              "slot": 2
+            },
+            "away": {
+              "group": "D",
+              "slot": 3
+            },
+            "bye": {
+              "group": "D",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "E",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "E",
+              "slot": 2
+            },
+            "away": {
+              "group": "E",
+              "slot": 3
+            },
+            "bye": {
+              "group": "E",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "F",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "F",
+              "slot": 2
+            },
+            "away": {
+              "group": "F",
+              "slot": 3
+            },
+            "bye": {
+              "group": "F",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "G",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "G",
+              "slot": 2
+            },
+            "away": {
+              "group": "G",
+              "slot": 3
+            },
+            "bye": {
+              "group": "G",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "H",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "H",
+              "slot": 2
+            },
+            "away": {
+              "group": "H",
+              "slot": 3
+            },
+            "bye": {
+              "group": "H",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "QF",
+            "match": "QF1",
+            "date": "2026-11-29",
+            "home": {
+              "groupWinner": "A"
+            },
+            "away": {
+              "groupWinner": "B"
+            }
+          },
+          {
+            "phase": "QF",
+            "match": "QF2",
+            "date": "2026-11-29",
+            "home": {
+              "groupWinner": "C"
+            },
+            "away": {
+              "groupWinner": "D"
+            }
+          },
+          {
+            "phase": "QF",
+            "match": "QF3",
+            "date": "2026-11-29",
+            "home": {
+              "groupWinner": "E"
+            },
+            "away": {
+              "groupWinner": "F"
+            }
+          },
+          {
+            "phase": "QF",
+            "match": "QF4",
+            "date": "2026-11-29",
+            "home": {
+              "groupWinner": "G"
+            },
+            "away": {
+              "groupWinner": "H"
+            }
+          },
+          {
+            "phase": "SF",
+            "match": "SF1",
+            "date": "2026-12-06",
+            "home": {
+              "winner": "QF1"
+            },
+            "away": {
+              "winner": "QF2"
+            }
+          },
+          {
+            "phase": "SF",
+            "match": "SF2",
+            "date": "2026-12-06",
+            "home": {
+              "winner": "QF3"
+            },
+            "away": {
+              "winner": "QF4"
+            }
+          },
+          {
+            "phase": "FINAL",
+            "match": "FINAL",
+            "date": "2026-12-16",
+            "home": {
+              "winner": "SF1"
+            },
+            "away": {
+              "winner": "SF2"
+            }
+          }
+        ],
+        "total": 31,
+        "groupMatches": 24,
+        "knockoutMatches": 7,
+        "roundDates": [
+          "2026-11-08",
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-29",
+          "2026-12-06",
+          "2026-12-16"
+        ],
+        "weekdays": [
+          "SUN",
+          "WED"
+        ],
+        "future": "Annual template only; not future official fixtures. Actual group identity resolution and runtime collision/gate remain pending."
+      },
+      "roundDates": {
+        "dates": [
+          "2026-11-08",
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-29",
+          "2026-12-06",
+          "2026-12-16"
+        ],
+        "kind": "USER_SUPPLIED_GAME_TEMPLATE_2026_NOT_REAL_OFFICIAL_DATES",
+        "fixtureCount": 31
+      },
+      "competitionDays": {
+        "days": [
+          "SUN",
+          "WED"
+        ],
+        "kind": "USER_SUPPLIED_2026_TEMPLATE"
+      },
+      "calendarDecisionRef": "userCGroupCalendarFinalAndAffiliatePackage20261218"
     },
     {
       "country": "VEN",
@@ -16527,5 +17176,676 @@
       "promotion vacancy if affiliate finalist, 2027 selection details",
       "native identities and CE integration"
     ]
+  },
+  "userCGroupCalendarFinalAndAffiliatePackage20261218": {
+    "status": "USER_APPROVED_C_CALENDAR_FINAL_AND_PARTIAL_REGULATION_PACKAGE",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "userEvidence": "salva tutto in matrice e aggiungi; supplied group allocation, example Nov/Dec fixture dates, match list alternatives, final rule and affiliate scenarios",
+    "groupProposal": {
+      "groups": [
+        {
+          "id": "A",
+          "macroRegion": "Oriente / Insular",
+          "clubs": [
+            "EF César Maita FC",
+            "Jesús Yendis FC",
+            "Alianza Nueva Esparta"
+          ]
+        },
+        {
+          "id": "B",
+          "macroRegion": "Sur / Guayana",
+          "clubs": [
+            "Minasoro FC",
+            "JGD FC",
+            "Optidelpa FC"
+          ]
+        },
+        {
+          "id": "C",
+          "macroRegion": "Capital",
+          "clubs": [
+            "Centauros de Caracas",
+            "Catia FC",
+            "Pellícanos FC"
+          ]
+        },
+        {
+          "id": "D",
+          "macroRegion": "Centro-Mirandino",
+          "clubs": [
+            "Academia Jiménez",
+            "Deportivo La Popular",
+            "Guárico FC"
+          ]
+        },
+        {
+          "id": "E",
+          "macroRegion": "Centro-Carabobo",
+          "clubs": [
+            "Academia Puerto Cabello C",
+            "Parcell FC",
+            "Deportivo Zamora FC"
+          ]
+        },
+        {
+          "id": "F",
+          "macroRegion": "Centro-Occidente",
+          "clubs": [
+            "Academia HG Sport",
+            "RCF Palavecino",
+            "Unión Lara SC"
+          ]
+        },
+        {
+          "id": "G",
+          "macroRegion": "Occidente / Llanos",
+          "clubs": [
+            "UAN Falcón",
+            "Guerreros del Mercado",
+            "Atlético Turén"
+          ]
+        },
+        {
+          "id": "H",
+          "macroRegion": "Los Andes",
+          "clubs": [
+            "Industriales de Ureña",
+            "EF William Uzcátegui",
+            "Academia Erick Ortega"
+          ]
+        }
+      ],
+      "state": "P_USER_PROVIDED_PENDING_CONFLICT_RESOLUTION",
+      "conflict": {
+        "missingConfirmedActive": "Minet FC",
+        "introducedConfirmedReserve": "Optidelpa FC",
+        "options": [
+          "swap active Minet FC with reserve Optidelpa FC",
+          "retain Minet FC in group B and Optidelpa in reserve"
+        ],
+        "noAutomaticSwap": true
+      }
+    },
+    "calendar": {
+      "kind": "USER_SUPPLIED_GAME_TEMPLATE_2026_NOT_REAL_OFFICIAL_DATES",
+      "status": "V_USER_APPROVED_TEMPLATE",
+      "fixtures": [
+        {
+          "phase": "GROUP",
+          "group": "A",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "A",
+            "slot": 1
+          },
+          "away": {
+            "group": "A",
+            "slot": 2
+          },
+          "bye": {
+            "group": "A",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "B",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "B",
+            "slot": 1
+          },
+          "away": {
+            "group": "B",
+            "slot": 2
+          },
+          "bye": {
+            "group": "B",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "C",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "C",
+            "slot": 1
+          },
+          "away": {
+            "group": "C",
+            "slot": 2
+          },
+          "bye": {
+            "group": "C",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "D",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "D",
+            "slot": 1
+          },
+          "away": {
+            "group": "D",
+            "slot": 2
+          },
+          "bye": {
+            "group": "D",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "E",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "E",
+            "slot": 1
+          },
+          "away": {
+            "group": "E",
+            "slot": 2
+          },
+          "bye": {
+            "group": "E",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "F",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "F",
+            "slot": 1
+          },
+          "away": {
+            "group": "F",
+            "slot": 2
+          },
+          "bye": {
+            "group": "F",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "G",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "G",
+            "slot": 1
+          },
+          "away": {
+            "group": "G",
+            "slot": 2
+          },
+          "bye": {
+            "group": "G",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "H",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "H",
+            "slot": 1
+          },
+          "away": {
+            "group": "H",
+            "slot": 2
+          },
+          "bye": {
+            "group": "H",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "A",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "A",
+            "slot": 3
+          },
+          "away": {
+            "group": "A",
+            "slot": 1
+          },
+          "bye": {
+            "group": "A",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "B",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "B",
+            "slot": 3
+          },
+          "away": {
+            "group": "B",
+            "slot": 1
+          },
+          "bye": {
+            "group": "B",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "C",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "C",
+            "slot": 3
+          },
+          "away": {
+            "group": "C",
+            "slot": 1
+          },
+          "bye": {
+            "group": "C",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "D",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "D",
+            "slot": 3
+          },
+          "away": {
+            "group": "D",
+            "slot": 1
+          },
+          "bye": {
+            "group": "D",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "E",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "E",
+            "slot": 3
+          },
+          "away": {
+            "group": "E",
+            "slot": 1
+          },
+          "bye": {
+            "group": "E",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "F",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "F",
+            "slot": 3
+          },
+          "away": {
+            "group": "F",
+            "slot": 1
+          },
+          "bye": {
+            "group": "F",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "G",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "G",
+            "slot": 3
+          },
+          "away": {
+            "group": "G",
+            "slot": 1
+          },
+          "bye": {
+            "group": "G",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "H",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "H",
+            "slot": 3
+          },
+          "away": {
+            "group": "H",
+            "slot": 1
+          },
+          "bye": {
+            "group": "H",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "A",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "A",
+            "slot": 2
+          },
+          "away": {
+            "group": "A",
+            "slot": 3
+          },
+          "bye": {
+            "group": "A",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "B",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "B",
+            "slot": 2
+          },
+          "away": {
+            "group": "B",
+            "slot": 3
+          },
+          "bye": {
+            "group": "B",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "C",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "C",
+            "slot": 2
+          },
+          "away": {
+            "group": "C",
+            "slot": 3
+          },
+          "bye": {
+            "group": "C",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "D",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "D",
+            "slot": 2
+          },
+          "away": {
+            "group": "D",
+            "slot": 3
+          },
+          "bye": {
+            "group": "D",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "E",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "E",
+            "slot": 2
+          },
+          "away": {
+            "group": "E",
+            "slot": 3
+          },
+          "bye": {
+            "group": "E",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "F",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "F",
+            "slot": 2
+          },
+          "away": {
+            "group": "F",
+            "slot": 3
+          },
+          "bye": {
+            "group": "F",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "G",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "G",
+            "slot": 2
+          },
+          "away": {
+            "group": "G",
+            "slot": 3
+          },
+          "bye": {
+            "group": "G",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "H",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "H",
+            "slot": 2
+          },
+          "away": {
+            "group": "H",
+            "slot": 3
+          },
+          "bye": {
+            "group": "H",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "QF",
+          "match": "QF1",
+          "date": "2026-11-29",
+          "home": {
+            "groupWinner": "A"
+          },
+          "away": {
+            "groupWinner": "B"
+          }
+        },
+        {
+          "phase": "QF",
+          "match": "QF2",
+          "date": "2026-11-29",
+          "home": {
+            "groupWinner": "C"
+          },
+          "away": {
+            "groupWinner": "D"
+          }
+        },
+        {
+          "phase": "QF",
+          "match": "QF3",
+          "date": "2026-11-29",
+          "home": {
+            "groupWinner": "E"
+          },
+          "away": {
+            "groupWinner": "F"
+          }
+        },
+        {
+          "phase": "QF",
+          "match": "QF4",
+          "date": "2026-11-29",
+          "home": {
+            "groupWinner": "G"
+          },
+          "away": {
+            "groupWinner": "H"
+          }
+        },
+        {
+          "phase": "SF",
+          "match": "SF1",
+          "date": "2026-12-06",
+          "home": {
+            "winner": "QF1"
+          },
+          "away": {
+            "winner": "QF2"
+          }
+        },
+        {
+          "phase": "SF",
+          "match": "SF2",
+          "date": "2026-12-06",
+          "home": {
+            "winner": "QF3"
+          },
+          "away": {
+            "winner": "QF4"
+          }
+        },
+        {
+          "phase": "FINAL",
+          "match": "FINAL",
+          "date": "2026-12-16",
+          "home": {
+            "winner": "SF1"
+          },
+          "away": {
+            "winner": "SF2"
+          }
+        }
+      ],
+      "total": 31,
+      "groupMatches": 24,
+      "knockoutMatches": 7,
+      "roundDates": [
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-06",
+        "2026-12-16"
+      ],
+      "weekdays": [
+        "SUN",
+        "WED"
+      ],
+      "future": "Annual template only; not future official fixtures. Actual group identity resolution and runtime collision/gate remain pending."
+    },
+    "matchRules": {
+      "benchOptions": [
+        7,
+        9
+      ],
+      "matchListOptions": [
+        18,
+        20
+      ],
+      "benchStatus": "P_CHOICE_REQUIRED",
+      "substitutions": 5,
+      "windows": 3,
+      "halfTimeFree": true,
+      "final": {
+        "legs": 1,
+        "tieAfter90": "DIRECT_PENALTIES",
+        "extraTime": false,
+        "venueOptions": [
+          "NEUTRAL_DESIGNATED",
+          "DRAW_BETWEEN_FINALISTS"
+        ],
+        "venueStatus": "P_CHOICE_REQUIRED"
+      },
+      "previousGroupTieRule": "userCParticipantsTieSubstitutionsAndAffiliate20261218.rules.groupTieOrder unchanged"
+    },
+    "movement": {
+      "existingApprovedBC": {
+        "up": 2,
+        "down": 2
+      },
+      "title": "Affiliate may win trophy even if promotion-ineligible; do not reassign title",
+      "eligibility": "Block promotion if same family occupies destination; previous B affiliate rules remain",
+      "suppliedScenarioAssumesOnePromotion": true,
+      "approvedOnePromotion": false,
+      "oneIneligibleFinalist": "Eligible finalist receives one berth; second berth destination pending explicit user decision",
+      "bothIneligible": "User mentions best eligible semifinalist via playoff or separate table; not enough to determine two berths or tie/order, pending",
+      "noAutomaticQuotaChange": true
+    },
+    "remaining": [
+      "resolve group membership swap",
+      "choose bench7 or9",
+      "choose final venue",
+      "define replacement promotion for two-slot B-C movement and 2027 draw",
+      "FM CA/PA/REP",
+      "native binding and CE integration"
+    ],
+    "limits": "No further external source checks; dates are game template from examples, not official history. No future seed identities/results. No code change."
   }
 }

@@ -63,6 +63,17 @@
         "membership": "3bbeb10f3570cba41f40ff9d3e3271f332feb26783d6309018281402d4c724e5",
         "optionalAlternativesNotSelected": "96239b7603c8bf29f1f1dcea3fca0bb4a73921235183761309fb532e83e1dd24"
       }
+    },
+    {
+      "key": "ven2026GroupCalendarFinalPackage",
+      "block": "userCGroupCalendarFinalAndAffiliatePackage20261218",
+      "status": "USER_APPROVED_C_CALENDAR_FINAL_AND_PARTIAL_REGULATION_PACKAGE",
+      "fields": {
+        "groupProposal": "aa6aa2f60425b5882b96e09ea1d6e9baa69aa9e4a81736961849c35acf54e2f9",
+        "calendar": "03079f6dc8b3113d70b3f32a5d5e3e4d35b622618c634bd3cf420184c344ce1c",
+        "matchRules": "a50cf536c5111ece43e8310b57255f5dd000bfe407748366331b25d90fb99040",
+        "movement": "1d4d0d36174934d73eec669fb21c6d56da3aa47d1a5dc878a98a6cecbf81d5aa"
+      }
     }
   ]
 }

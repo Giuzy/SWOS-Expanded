@@ -1,0 +1,109 @@
+SWOS_GAP_ANSWERS_V1	2627	PER
+# SOLO LACUNE C; risposte JSON per riga nel file docs/competition_research/gap_answers/2627/PER.txt
+# Nessuna promozione automatica degli stati; fonti e edizione obbligatorie.
+# DATA_MISSING = cercare; CONVERSION_OR_VALIDATION = dati presenti; MODULE_UNSUPPORTED = codice.
+# legacy:scopeAudit20261209/pyramid/0 | Liga1 | edizione 2026 | riga None
+# SCOPE_EDITION_OR_IDENTITY_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | name | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | identity | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | participants | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | format | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | regulation | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | movement | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | qualification | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | july1 | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | roundDates | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | competitionDays | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | evolution | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/0 | seasonChange | ? | SCOPE_OR_BINDING_REVIEW
+# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto
+# legacy:scopeAudit20261209/pyramid/1 | Liga2 | edizione 2026 | riga None
+# SCOPE_EDITION_OR_IDENTITY_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | name | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | identity | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | participants | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | format | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | regulation | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | movement | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | qualification | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | july1 | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | roundDates | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | competitionDays | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | evolution | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/1 | seasonChange | ? | SCOPE_OR_BINDING_REVIEW
+# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto
+# legacy:scopeAudit20261209/pyramid/2 | Liga3 | edizione 2026 | riga None
+# SCOPE_EDITION_OR_IDENTITY_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | name | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | identity | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | participants | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | format | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | regulation | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | movement | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | qualification | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | july1 | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | roundDates | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | competitionDays | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | evolution | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/2 | seasonChange | ? | SCOPE_OR_BINDING_REVIEW
+# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto
+# legacy:scopeAudit20261209/pyramid/3 | Copa Peru (amateur pyramid) | edizione 2026 | riga None
+# SCOPE_EDITION_OR_IDENTITY_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | name | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | identity | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | participants | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | format | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | regulation | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | movement | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | qualification | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | july1 | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | roundDates | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | competitionDays | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | evolution | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/3 | seasonChange | ? | SCOPE_OR_BINDING_REVIEW
+# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto
+# legacy:scopeAudit20261209/cups/0 | Copa Caliente de la Liga | edizione 2026 | riga None
+# SCOPE_EDITION_OR_IDENTITY_REVIEW
+# legacy:scopeAudit20261209/cups/0 | name | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/cups/0 | identity | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/cups/0 | participants | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/cups/0 | format | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/cups/0 | regulation | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/cups/0 | movement | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/cups/0 | qualification | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/cups/0 | july1 | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/cups/0 | roundDates | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/cups/0 | competitionDays | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/cups/0 | evolution | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/cups/0 | seasonChange | ? | SCOPE_OR_BINDING_REVIEW
+# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto
+# row:284 | name | P | CONVERSION_OR_VALIDATION
+# row:284 | identity | P | CONVERSION_OR_VALIDATION
+# row:284 | participants | I | CONVERSION_OR_VALIDATION
+# row:284 | format | I | CONVERSION_OR_VALIDATION
+# row:284 | calendar | I | CONVERSION_OR_VALIDATION
+# row:284 | regulation | I | CONVERSION_OR_VALIDATION
+# row:284 | movement | I | CONVERSION_OR_VALIDATION
+# row:284 | qualification | I | CONVERSION_OR_VALIDATION
+# row:284 | july1 | I | CONVERSION_OR_VALIDATION
+# row:284 | evolution | I | CONVERSION_OR_VALIDATION
+# row:392 | name | P | CONVERSION_OR_VALIDATION
+# row:392 | identity | P | CONVERSION_OR_VALIDATION
+# row:392 | participants | I | CONVERSION_OR_VALIDATION
+# row:392 | format | I | CONVERSION_OR_VALIDATION
+# row:392 | calendar | I | CONVERSION_OR_VALIDATION
+# row:392 | regulation | I | CONVERSION_OR_VALIDATION
+# row:392 | qualification | I | CONVERSION_OR_VALIDATION
+# row:392 | july1 | ? | CONVERSION_OR_VALIDATION
+# row:392 | evolution | I | CONVERSION_OR_VALIDATION
+# row:473 | name | I | CONVERSION_OR_VALIDATION
+# row:473 | identity | I | CONVERSION_OR_VALIDATION
+# row:473 | participants | I | CONVERSION_OR_VALIDATION
+# row:473 | format | I | CONVERSION_OR_VALIDATION
+# row:473 | calendar | I | CONVERSION_OR_VALIDATION
+# row:473 | regulation | I | CONVERSION_OR_VALIDATION
+# row:473 | movement | I | CONVERSION_OR_VALIDATION
+# row:473 | qualification | I | CONVERSION_OR_VALIDATION
+# row:473 | july1 | ? | CONVERSION_OR_VALIDATION
+# row:473 | evolution | I | CONVERSION_OR_VALIDATION
+# 2627:PER:392 | DATI MANCANTI | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA

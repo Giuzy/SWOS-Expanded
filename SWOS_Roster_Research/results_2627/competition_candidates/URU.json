@@ -9251,5 +9251,1173 @@
       "CAR": "NP"
     },
     "limits": "No runtime, source calendar results after START, club invention, canonical matrix change, commit or build. Existing concurrent Claude work means commit deferred per previous instruction."
-  }
+  },
+  "pilotResearchAudits": [
+    {
+      "name": "A",
+      "country": "URU",
+      "world": "2627",
+      "season": "2026",
+      "category": "UNRESOLVED",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "legacyConversionId": "legacy:scopeAudit20261209/pyramid/A",
+      "fields": {
+        "name": "P",
+        "identity": "?",
+        "participants": "?",
+        "format": "P",
+        "regulation": "?",
+        "movement": "P",
+        "qualification": "?",
+        "july1": "?",
+        "roundDates": "?",
+        "competitionDays": "?",
+        "evolution": "?",
+        "seasonChange": "?"
+      },
+      "legacySourcePointers": {
+        "record": {
+          "path": [
+            "scopeAudit20261209",
+            "pyramid",
+            "A"
+          ],
+          "sha256": "c2688561b4443d7de161ecf462f437c1a22549df0e177249e8cea2a8b64fb41d"
+        }
+      },
+      "sources": [
+        "https://www.auf.org.uy/historico-temporadas/3/13/"
+      ],
+      "legacySourceLeads": [],
+      "legacySourceAssessment": {},
+      "legacySourceLabel": "A",
+      "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+      "format": {
+        "description": "Apertura 15, Intermedio 2x8 one round plus final, Clausura 15; annual table 37 games, title playoffs conditional",
+        "teams": 16
+      },
+      "movement": {
+        "promoted": 0,
+        "relegated": 3,
+        "downCriteria": "average, details to verify"
+      },
+      "participants": [
+        "Peñarol",
+        "Liverpool",
+        "Nacional",
+        "Racing",
+        "Deportivo Maldonado",
+        "Montevideo City Torque",
+        "Montevideo Wanderers",
+        "Albion",
+        "Central Español",
+        "Defensor Sporting",
+        "Cerro",
+        "Juventud",
+        "Boston River",
+        "Cerro Largo",
+        "Danubio",
+        "Progreso"
+      ],
+      "gapAnswerEvidence": [
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/A",
+          "edition": "2026",
+          "field": "participants",
+          "state": "V",
+          "value": [
+            "Peñarol",
+            "Liverpool",
+            "Nacional",
+            "Racing",
+            "Deportivo Maldonado",
+            "Montevideo City Torque",
+            "Montevideo Wanderers",
+            "Albion",
+            "Central Español",
+            "Defensor Sporting",
+            "Cerro",
+            "Juventud",
+            "Boston River",
+            "Cerro Largo",
+            "Danubio",
+            "Progreso"
+          ],
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisi%C3%B3n_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/A",
+          "edition": "2026",
+          "field": "regulation",
+          "state": "V",
+          "value": "3 punti vittoria, 1 pareggio, 0 sconfitta. Parita al 1° posto in Apertura/Clausura risolta con spareggio; altre posizioni per differenza reti, gol segnati, scontri diretti. Retrocessione su tabella promedios biennale (2025-2026), eventuale spareggio su 2 gare (piu terza eventuale). Panchina fino a 11 riserve, 5 sostituzioni in 3 finestre.",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisi%C3%B3n_2026"
+            },
+            {
+              "url": "https://www.365scores.com/es/news/descenso-uruguayo-tabla-promedios-2026/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/A",
+          "edition": "2026",
+          "field": "qualification",
+          "state": "V",
+          "value": "Campione Uruguayo (Peñarol) e vicecampione (Liverpool) alla fase a gironi di Copa Libertadores 2027; 3° e 4° Tabla Anual ai preliminari Libertadores; 5°-8° Tabla Anual a Copa Sudamericana 2027. Ultime 3 della tabella promedios (Cerro Largo, Danubio, Progreso) retrocesse in Segunda División.",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisi%C3%B3n_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/A",
+          "edition": "2026",
+          "field": "july1",
+          "state": "V",
+          "value": "Torneo Apertura concluso l'11 maggio 2026 (vincitore Racing con 31 pts davanti a Deportivo Maldonado 29, Albion 28, Peñarol 27). Torneo Intermedio sospeso durante la Coppa del Mondo FIFA 2026 dopo le prime giornate e ripreso il 5 luglio 2026.",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Torneo_Apertura_2026_(Uruguay)"
+            },
+            {
+              "url": "https://www.auf.org.uy/historico-temporadas/3/13/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/A",
+          "edition": "2026",
+          "field": "roundDates",
+          "state": "V",
+          "value": {
+            "apertura": [
+              "2026-02-06",
+              "2026-05-11"
+            ],
+            "intermedio": [
+              "2026-05-15",
+              "2026-08-05"
+            ],
+            "clausura": [
+              "2026-08-08",
+              "2026-11-23"
+            ],
+            "semifinal": "2026-11-27",
+            "finals": [
+              "2026-12-03",
+              "2026-12-06"
+            ]
+          },
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisi%C3%B3n_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/A",
+          "edition": "2026",
+          "field": "competitionDays",
+          "state": "V",
+          "value": [
+            "FRI",
+            "SAT",
+            "SUN",
+            "MON",
+            "THU"
+          ],
+          "sources": [
+            {
+              "url": "https://www.auf.org.uy/historico-temporadas/3/13/"
+            }
+          ]
+        }
+      ],
+      "regulation": "3 punti vittoria, 1 pareggio, 0 sconfitta. Parita al 1° posto in Apertura/Clausura risolta con spareggio; altre posizioni per differenza reti, gol segnati, scontri diretti. Retrocessione su tabella promedios biennale (2025-2026), eventuale spareggio su 2 gare (piu terza eventuale). Panchina fino a 11 riserve, 5 sostituzioni in 3 finestre.",
+      "qualification": "Campione Uruguayo (Peñarol) e vicecampione (Liverpool) alla fase a gironi di Copa Libertadores 2027; 3° e 4° Tabla Anual ai preliminari Libertadores; 5°-8° Tabla Anual a Copa Sudamericana 2027. Ultime 3 della tabella promedios (Cerro Largo, Danubio, Progreso) retrocesse in Segunda División.",
+      "july1": "Torneo Apertura concluso l'11 maggio 2026 (vincitore Racing con 31 pts davanti a Deportivo Maldonado 29, Albion 28, Peñarol 27). Torneo Intermedio sospeso durante la Coppa del Mondo FIFA 2026 dopo le prime giornate e ripreso il 5 luglio 2026.",
+      "roundDates": {
+        "apertura": [
+          "2026-02-06",
+          "2026-05-11"
+        ],
+        "intermedio": [
+          "2026-05-15",
+          "2026-08-05"
+        ],
+        "clausura": [
+          "2026-08-08",
+          "2026-11-23"
+        ],
+        "semifinal": "2026-11-27",
+        "finals": [
+          "2026-12-03",
+          "2026-12-06"
+        ]
+      },
+      "competitionDays": [
+        "FRI",
+        "SAT",
+        "SUN",
+        "MON",
+        "THU"
+      ]
+    },
+    {
+      "name": "B",
+      "country": "URU",
+      "world": "2627",
+      "season": "2026",
+      "category": "UNRESOLVED",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "legacyConversionId": "legacy:scopeAudit20261209/pyramid/B",
+      "fields": {
+        "name": "P",
+        "identity": "?",
+        "participants": "?",
+        "format": "P",
+        "regulation": "?",
+        "movement": "P",
+        "qualification": "?",
+        "july1": "?",
+        "roundDates": "?",
+        "competitionDays": "?",
+        "evolution": "?",
+        "seasonChange": "?"
+      },
+      "legacySourcePointers": {
+        "record": {
+          "path": [
+            "scopeAudit20261209",
+            "pyramid",
+            "B"
+          ],
+          "sha256": "16155b133be52bc5398c7d65bac554ec9baae35726c80cf333b7cd84a77a986c"
+        }
+      },
+      "sources": [
+        "https://www.auf.org.uy/se-sorteo-el-fixture-de-la-segunda-division-profesional-2026/"
+      ],
+      "legacySourceLeads": [],
+      "legacySourceAssessment": {},
+      "legacySourceLabel": "B",
+      "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+      "format": {
+        "teams": 14,
+        "regularRounds": 26,
+        "groups": [
+          7,
+          7
+        ]
+      },
+      "movement": {
+        "promoted": 3,
+        "relegated": 2,
+        "upPath": "2 direct plus playoff; exact Torneo Competencia winner eligibility to verify",
+        "downCriteria": "average"
+      },
+      "participants": [
+        "Plaza Colonia",
+        "Rentistas",
+        "Colón",
+        "Atenas",
+        "Oriental",
+        "Huracán",
+        "La Luz",
+        "Cerrito",
+        "Fénix",
+        "Paysandú",
+        "River Plate",
+        "Miramar Misiones",
+        "Uruguay Montevideo",
+        "Tacuarembó"
+      ],
+      "gapAnswerEvidence": [
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/B",
+          "edition": "2026",
+          "field": "participants",
+          "state": "V",
+          "value": [
+            "Plaza Colonia",
+            "Rentistas",
+            "Colón",
+            "Atenas",
+            "Oriental",
+            "Huracán",
+            "La Luz",
+            "Cerrito",
+            "Fénix",
+            "Paysandú",
+            "River Plate",
+            "Miramar Misiones",
+            "Uruguay Montevideo",
+            "Tacuarembó"
+          ],
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/B",
+          "edition": "2026",
+          "field": "regulation",
+          "state": "V",
+          "value": "3 punti vittoria, 1 pareggio, 0 sconfitta. Torneo Competencia iniziale (2 gironi da 7, finale vinta da Fénix 1-0 su Oriental) con punti sommati alla Fase Regular (26 giornate andata/ritorno). Retrocessioni su tabella promedios biennale (2025-2026). Panchina fino a 11 riserve, 5 sostituzioni in 3 finestre.",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2026"
+            },
+            {
+              "url": "https://www.auf.org.uy/se-sorteo-el-fixture-de-la-segunda-division-profesional-2026/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/B",
+          "edition": "2026",
+          "field": "qualification",
+          "state": "V",
+          "value": "Campione (Plaza Colonia) e 2ª classificata (Rentistas) promosse direttamente in Primera División; 3ª-6ª ai play-off per il 3° posto promozione (vinto da Colón). Ultime 2 della tabella promedios (Cerrito e Uruguay Montevideo) retrocesse in Primera Divisional C.",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2026"
+            },
+            {
+              "url": "https://www.elpais.com.uy/ovacion/futbol/segunda-division-profesional-se-voto-mantener-los-dos-descensos-y-el-que-resta-se-definira-en-la-ultima-fecha"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/B",
+          "edition": "2026",
+          "field": "july1",
+          "state": "V",
+          "value": "Torneo Competencia concluso (vincitore Fénix 1-0 su Oriental) e prime giornate della Fase Regular disputate; pausa invernale tra fine giugno e luglio.",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/B",
+          "edition": "2026",
+          "field": "roundDates",
+          "state": "V",
+          "value": {
+            "torneoCompetencia": [
+              "2026-03-13",
+              "2026-05-03"
+            ],
+            "faseRegular": [
+              "2026-05-10",
+              "2026-11-12"
+            ],
+            "playoffSemifinals": [
+              "2026-11-15",
+              "2026-11-18"
+            ],
+            "playoffFinals": [
+              "2026-11-25",
+              "2026-12-05"
+            ]
+          },
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/B",
+          "edition": "2026",
+          "field": "competitionDays",
+          "state": "V",
+          "value": [
+            "FRI",
+            "SAT",
+            "SUN",
+            "WED",
+            "THU"
+          ],
+          "sources": [
+            {
+              "url": "https://www.auf.org.uy/comienza-la-temporada-2026-de-la-segunda-division-profesional/"
+            }
+          ]
+        }
+      ],
+      "regulation": "3 punti vittoria, 1 pareggio, 0 sconfitta. Torneo Competencia iniziale (2 gironi da 7, finale vinta da Fénix 1-0 su Oriental) con punti sommati alla Fase Regular (26 giornate andata/ritorno). Retrocessioni su tabella promedios biennale (2025-2026). Panchina fino a 11 riserve, 5 sostituzioni in 3 finestre.",
+      "qualification": "Campione (Plaza Colonia) e 2ª classificata (Rentistas) promosse direttamente in Primera División; 3ª-6ª ai play-off per il 3° posto promozione (vinto da Colón). Ultime 2 della tabella promedios (Cerrito e Uruguay Montevideo) retrocesse in Primera Divisional C.",
+      "july1": "Torneo Competencia concluso (vincitore Fénix 1-0 su Oriental) e prime giornate della Fase Regular disputate; pausa invernale tra fine giugno e luglio.",
+      "roundDates": {
+        "torneoCompetencia": [
+          "2026-03-13",
+          "2026-05-03"
+        ],
+        "faseRegular": [
+          "2026-05-10",
+          "2026-11-12"
+        ],
+        "playoffSemifinals": [
+          "2026-11-15",
+          "2026-11-18"
+        ],
+        "playoffFinals": [
+          "2026-11-25",
+          "2026-12-05"
+        ]
+      },
+      "competitionDays": [
+        "FRI",
+        "SAT",
+        "SUN",
+        "WED",
+        "THU"
+      ]
+    },
+    {
+      "name": "C",
+      "country": "URU",
+      "world": "2627",
+      "season": "2026",
+      "category": "UNRESOLVED",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "legacyConversionId": "legacy:scopeAudit20261209/pyramid/C",
+      "fields": {
+        "name": "P",
+        "identity": "?",
+        "participants": "?",
+        "format": "P",
+        "regulation": "?",
+        "movement": "P",
+        "qualification": "?",
+        "july1": "?",
+        "roundDates": "?",
+        "competitionDays": "?",
+        "evolution": "?",
+        "seasonChange": "?"
+      },
+      "legacySourcePointers": {
+        "record": {
+          "path": [
+            "scopeAudit20261209",
+            "pyramid",
+            "C"
+          ],
+          "sha256": "83b7e2bc756942b1282175152ab9b0d20144b7b03469aeb4b4361a414b22e077"
+        }
+      },
+      "sources": [
+        "https://www.auf.org.uy/se-sorteo-el-fixture-de-la-primera-divisional-c-2026/"
+      ],
+      "legacySourceLeads": [],
+      "legacySourceAssessment": {},
+      "legacySourceLabel": "C",
+      "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+      "format": {
+        "description": "Initial group winners and best second to semifinal/final; top six each group to Final 18 single RR",
+        "teams": 29,
+        "groups": [
+          [
+            "Deportivo Italiano",
+            "Deutscher",
+            "Rampla Juniors",
+            "Mar de Fondo",
+            "Alto Perú",
+            "Cooper",
+            "Rocha",
+            "Frontera Rivera",
+            "Bella Vista",
+            "Los Halcones"
+          ],
+          [
+            "Potencia",
+            "Salus",
+            "Durazno",
+            "Parque del Plata",
+            "Basáñez",
+            "Artigas",
+            "Canadian",
+            "Deportivo LSM",
+            "Lito",
+            "Platense"
+          ],
+          [
+            "Villa Teresa",
+            "Huracán Buceo",
+            "Deportivo Colonia",
+            "Salto",
+            "Los Gorriones",
+            "Villa Española",
+            "Terremoto",
+            "Sportivo Bella Italia",
+            "Sud América"
+          ]
+        ]
+      },
+      "movement": {
+        "promoted": 2,
+        "relegated": 0,
+        "upPath": "Final winner and winner of second-place vs Initial champion definition; duplicate rule verify"
+      },
+      "participants": [
+        "Bella Vista",
+        "Sportivo Bella Italia",
+        "Deportivo Colonia",
+        "Salto",
+        "Deportivo LSM",
+        "Artigas",
+        "Durazno",
+        "Lito",
+        "Salus",
+        "Deportivo Italiano",
+        "Mar de Fondo",
+        "Terremoto",
+        "Huracán Buceo",
+        "Sud América",
+        "Deutscher",
+        "Platense",
+        "Rampla Juniors",
+        "Los Halcones",
+        "Rocha",
+        "Parque del Plata",
+        "Los Gorriones",
+        "Basáñez",
+        "Frontera Rivera",
+        "Villa Española",
+        "Villa Teresa",
+        "Potencia",
+        "Alto Perú",
+        "Canadian",
+        "Cooper"
+      ],
+      "gapAnswerEvidence": [
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/C",
+          "edition": "2026",
+          "field": "participants",
+          "state": "V",
+          "value": [
+            "Bella Vista",
+            "Sportivo Bella Italia",
+            "Deportivo Colonia",
+            "Salto",
+            "Deportivo LSM",
+            "Artigas",
+            "Durazno",
+            "Lito",
+            "Salus",
+            "Deportivo Italiano",
+            "Mar de Fondo",
+            "Terremoto",
+            "Huracán Buceo",
+            "Sud América",
+            "Deutscher",
+            "Platense",
+            "Rampla Juniors",
+            "Los Halcones",
+            "Rocha",
+            "Parque del Plata",
+            "Los Gorriones",
+            "Basáñez",
+            "Frontera Rivera",
+            "Villa Española",
+            "Villa Teresa",
+            "Potencia",
+            "Alto Perú",
+            "Canadian",
+            "Cooper"
+          ],
+          "sources": [
+            {
+              "url": "https://www.auf.org.uy/se-sorteo-el-fixture-de-la-primera-divisional-c-2026/"
+            },
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisional_C_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/C",
+          "edition": "2026",
+          "field": "regulation",
+          "state": "V",
+          "value": "3 punti vittoria, 1 pareggio, 0 sconfitta. Torneo Inicial in 3 serie (A, B, C) a girone unico (9 giornate) con semifinali e finale (vinta da Deutscher 3-1 su Deportivo Colonia). Torneo Final a 18 squadre (17 giornate) con punti accumulati. Nessuna retrocessione reale AUF 2026 (Cooper escluso per debiti prima del via).",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisional_C_2026"
+            },
+            {
+              "url": "https://www.auf.org.uy/primera-divisional-c/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/C",
+          "edition": "2026",
+          "field": "qualification",
+          "state": "V",
+          "value": "2 promozioni in Segunda División Profesional: Bella Vista (vincitore Torneo Final e campione assoluto) e Sportivo Bella Italia (vincitore spareggio 2-0 contro Deutscher, vincitore Torneo Inicial).",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisional_C_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/C",
+          "edition": "2026",
+          "field": "july1",
+          "state": "V",
+          "value": "Fase a gironi del Torneo Inicial completata (Serie A vinta da Deutscher con 24 pts, Serie B da Lito con 18 pts, Serie C da Deportivo Colonia con 17 pts); semifinali e finale Torneo Inicial disputate a luglio prima del Torneo Final.",
+          "sources": [
+            {
+              "url": "https://globalsportsarchive.com/en/soccer/competition/primera-divisional-c-2026/78181"
+            },
+            {
+              "url": "https://www.auf.org.uy/primera-divisional-c/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/C",
+          "edition": "2026",
+          "field": "roundDates",
+          "state": "V",
+          "value": {
+            "torneoInicial": [
+              "2026-05-02",
+              "2026-07-19"
+            ],
+            "torneoFinal": [
+              "2026-07-25",
+              "2026-11-25"
+            ],
+            "playoffAscenso": [
+              "2026-12-06",
+              "2026-12-13"
+            ]
+          },
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisional_C_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/C",
+          "edition": "2026",
+          "field": "competitionDays",
+          "state": "V",
+          "value": [
+            "SAT",
+            "SUN",
+            "MON",
+            "TUE"
+          ],
+          "sources": [
+            {
+              "url": "https://www.auf.org.uy/primera-divisional-c/"
+            }
+          ]
+        }
+      ],
+      "regulation": "3 punti vittoria, 1 pareggio, 0 sconfitta. Torneo Inicial in 3 serie (A, B, C) a girone unico (9 giornate) con semifinali e finale (vinta da Deutscher 3-1 su Deportivo Colonia). Torneo Final a 18 squadre (17 giornate) con punti accumulati. Nessuna retrocessione reale AUF 2026 (Cooper escluso per debiti prima del via).",
+      "qualification": "2 promozioni in Segunda División Profesional: Bella Vista (vincitore Torneo Final e campione assoluto) e Sportivo Bella Italia (vincitore spareggio 2-0 contro Deutscher, vincitore Torneo Inicial).",
+      "july1": "Fase a gironi del Torneo Inicial completata (Serie A vinta da Deutscher con 24 pts, Serie B da Lito con 18 pts, Serie C da Deportivo Colonia con 17 pts); semifinali e finale Torneo Inicial disputate a luglio prima del Torneo Final.",
+      "roundDates": {
+        "torneoInicial": [
+          "2026-05-02",
+          "2026-07-19"
+        ],
+        "torneoFinal": [
+          "2026-07-25",
+          "2026-11-25"
+        ],
+        "playoffAscenso": [
+          "2026-12-06",
+          "2026-12-13"
+        ]
+      },
+      "competitionDays": [
+        "SAT",
+        "SUN",
+        "MON",
+        "TUE"
+      ]
+    },
+    {
+      "name": "D",
+      "country": "URU",
+      "world": "2627",
+      "season": "2026",
+      "category": "UNRESOLVED",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "legacyConversionId": "legacy:scopeAudit20261209/pyramid/D",
+      "fields": {
+        "name": "P",
+        "identity": "?",
+        "participants": "P",
+        "format": "P",
+        "regulation": "?",
+        "movement": "P",
+        "qualification": "?",
+        "july1": "?",
+        "roundDates": "?",
+        "competitionDays": "?",
+        "evolution": "?",
+        "seasonChange": "?"
+      },
+      "legacySourcePointers": {
+        "record": {
+          "path": [
+            "scopeAudit20261209",
+            "pyramid",
+            "D"
+          ],
+          "sha256": "351aefc20abd30f2fbab4ff7f73d68d95c490ec090a090b93ecd7f04088efa7f"
+        }
+      },
+      "sources": [
+        "https://www.auf.org.uy/temporada-2026-de-la-divisional-d-auf/"
+      ],
+      "legacySourceLeads": [],
+      "legacySourceAssessment": {},
+      "legacySourceLabel": "D",
+      "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+      "format": {
+        "teams": 12,
+        "regular": 66
+      },
+      "participants": {
+        "names": [
+          "Academia",
+          "Deportivo CEM",
+          "Dilio Sport",
+          "Estudiantes del Plata",
+          "Keguay",
+          "Liffa",
+          "Deportivo Melilla",
+          "Montevideo Boca Jrs",
+          "Nuevo Casabó",
+          "Paso de la Arena",
+          "Real Montevideo",
+          "Rincón FC"
+        ]
+      },
+      "movement": {
+        "promoted": 1,
+        "relegated": 0
+      },
+      "regulation": "3 punti vittoria, 1 pareggio, 0 sconfitta. Fase Regolare a 12 squadre in girone unico di sola andata (11 giornate) seguita da Play-off a eliminazione diretta tra le prime 8 (gara unica con tempi supplementari e rigori in caso di parita). Finale per il titolo tra vincitore Fase Regolare e vincitore Play-off.",
+      "gapAnswerEvidence": [
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/D",
+          "edition": "2026",
+          "field": "regulation",
+          "state": "V",
+          "value": "3 punti vittoria, 1 pareggio, 0 sconfitta. Fase Regolare a 12 squadre in girone unico di sola andata (11 giornate) seguita da Play-off a eliminazione diretta tra le prime 8 (gara unica con tempi supplementari e rigori in caso di parita). Finale per il titolo tra vincitore Fase Regolare e vincitore Play-off.",
+          "sources": [
+            {
+              "url": "https://www.auf.org.uy/temporada-2026-de-la-divisional-d-auf/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/D",
+          "edition": "2026",
+          "field": "qualification",
+          "state": "V",
+          "value": "Prime 8 della Fase Regolare ai Play-off; il campione assoluto (vincente finale tra Keguay, 1° Fase Regolare con 29 pts, e Rincón, vincitore Play-off) ottiene la promozione in Primera Divisional C.",
+          "sources": [
+            {
+              "url": "https://www.auf.org.uy/temporada-2026-de-la-divisional-d-auf/"
+            },
+            {
+              "url": "https://www.auf.org.uy/divisional-d-auf/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/D",
+          "edition": "2026",
+          "field": "july1",
+          "state": "V",
+          "value": "Competizione non ancora iniziata al 1 luglio 2026 (sorteggio effettuato il 7 agosto 2026 e inizio il 27 agosto 2026).",
+          "sources": [
+            {
+              "url": "https://www.auf.org.uy/temporada-2026-de-la-divisional-d-auf/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/D",
+          "edition": "2026",
+          "field": "roundDates",
+          "state": "V",
+          "value": {
+            "faseRegular": [
+              "2026-08-27",
+              "2026-11-08"
+            ],
+            "playoffs": [
+              "2026-11-27",
+              "2026-11-29"
+            ],
+            "final": "2026-12-20"
+          },
+          "sources": [
+            {
+              "url": "https://www.auf.org.uy/divisional-d-auf/"
+            },
+            {
+              "url": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Divisional_D_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/pyramid/D",
+          "edition": "2026",
+          "field": "competitionDays",
+          "state": "V",
+          "value": [
+            "THU",
+            "FRI",
+            "SAT",
+            "SUN",
+            "MON",
+            "TUE"
+          ],
+          "sources": [
+            {
+              "url": "https://www.auf.org.uy/divisional-d-auf/"
+            }
+          ]
+        }
+      ],
+      "qualification": "Prime 8 della Fase Regolare ai Play-off; il campione assoluto (vincente finale tra Keguay, 1° Fase Regolare con 29 pts, e Rincón, vincitore Play-off) ottiene la promozione in Primera Divisional C.",
+      "july1": "Competizione non ancora iniziata al 1 luglio 2026 (sorteggio effettuato il 7 agosto 2026 e inizio il 27 agosto 2026).",
+      "roundDates": {
+        "faseRegular": [
+          "2026-08-27",
+          "2026-11-08"
+        ],
+        "playoffs": [
+          "2026-11-27",
+          "2026-11-29"
+        ],
+        "final": "2026-12-20"
+      },
+      "competitionDays": [
+        "THU",
+        "FRI",
+        "SAT",
+        "SUN",
+        "MON",
+        "TUE"
+      ]
+    },
+    {
+      "name": "CopaAUF",
+      "country": "URU",
+      "world": "2627",
+      "season": "2026",
+      "category": "UNRESOLVED",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "legacyConversionId": "legacy:scopeAudit20261209/cups/CopaAUF",
+      "fields": {
+        "name": "P",
+        "identity": "?",
+        "participants": "P",
+        "format": "P",
+        "regulation": "?",
+        "movement": "?",
+        "qualification": "?",
+        "july1": "?",
+        "roundDates": "P",
+        "competitionDays": "?",
+        "evolution": "?",
+        "seasonChange": "?"
+      },
+      "legacySourcePointers": {
+        "record": {
+          "path": [
+            "scopeAudit20261209",
+            "cups",
+            "CopaAUF"
+          ],
+          "sha256": "914fea1ff514b6bd3aeac802c69ce7bd2bcf4cb96791f1772ff1fd634342e89e"
+        }
+      },
+      "sources": [
+        "https://auf.org.uy/copa-auf-uruguay-2026/",
+        "https://www.elpais.com.uy/ovacion/futbol/se-confirmaron-los-44-equipos-participantes-de-la-copa-auf-uruguay-2026-bolilleros-cuando-y-como-se-sortea"
+      ],
+      "legacySourceLeads": [],
+      "legacySourceAssessment": {},
+      "legacySourceLabel": "CopaAUF",
+      "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+      "format": {
+        "description": "professional qualifying, amateur qualifying C 8->4, then elimination rounds; detailed rules pending"
+      },
+      "participants": {
+        "entry": {
+          "A": 16,
+          "B": 8,
+          "C": 4,
+          "D": 2,
+          "OFI": 10
+        }
+      },
+      "roundDates": {
+        "announcedStart": "2026-08-04"
+      },
+      "regulation": "Due percorsi separati fino agli ottavi: percorso professionistico (24 club di Primera e Segunda División in 6 gironi da 4 a gara unica, passano le prime 2 e le 4 migliori terze, poi turno eliminatorio a 16 squadre per 8 posti) e percorso dilettantistico (PDA, Divisional D e OFI a eliminazione diretta fino a 8 qualificate). Dagli ottavi tabellone unico a gara unica con rigori diretti in caso di parita (senza supplementari).",
+      "gapAnswerEvidence": [
+        {
+          "target": "legacy:scopeAudit20261209/cups/CopaAUF",
+          "edition": "2026",
+          "field": "regulation",
+          "state": "V",
+          "value": "Due percorsi separati fino agli ottavi: percorso professionistico (24 club di Primera e Segunda División in 6 gironi da 4 a gara unica, passano le prime 2 e le 4 migliori terze, poi turno eliminatorio a 16 squadre per 8 posti) e percorso dilettantistico (PDA, Divisional D e OFI a eliminazione diretta fino a 8 qualificate). Dagli ottavi tabellone unico a gara unica con rigori diretti in caso di parita (senza supplementari).",
+          "sources": [
+            {
+              "url": "https://www.espn.com.ar/futbol/uruguay/nota/_/id/16983960/copa-auf-uruguay-2026-nuevo-formato-fase-grupos"
+            },
+            {
+              "url": "https://auf.org.uy/copa-auf-uruguay-2026/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/cups/CopaAUF",
+          "edition": "2026",
+          "field": "movement",
+          "state": "V",
+          "value": "Nessuna promozione o retrocessione; torneo a coppa nazionale.",
+          "sources": [
+            {
+              "url": "https://auf.org.uy/copa-auf-uruguay-2026/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/cups/CopaAUF",
+          "edition": "2026",
+          "field": "qualification",
+          "state": "V",
+          "value": "Il campione (Nacional) ottiene lo slot Uruguay 4 per il primo turno preliminare di Copa Libertadores 2027 (se gia qualificato tramite campionato, il posto passa alla migliore non qualificata della Tabla Anual di Primera División).",
+          "sources": [
+            {
+              "url": "https://auf.org.uy/copa-auf-uruguay-2026/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/cups/CopaAUF",
+          "edition": "2026",
+          "field": "july1",
+          "state": "V",
+          "value": "Competizione non ancora iniziata al 1 luglio 2026 (fase preliminare dilettanti iniziata il 4 agosto 2026, gironi professionistici il 25 agosto 2026).",
+          "sources": [
+            {
+              "url": "https://auf.org.uy/copa-auf-uruguay-2026/"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/cups/CopaAUF",
+          "edition": "2026",
+          "field": "competitionDays",
+          "state": "V",
+          "value": [
+            "TUE",
+            "WED",
+            "THU",
+            "SAT"
+          ],
+          "sources": [
+            {
+              "url": "https://auf.org.uy/copa-auf-uruguay-2026/"
+            }
+          ]
+        }
+      ],
+      "movement": "Nessuna promozione o retrocessione; torneo a coppa nazionale.",
+      "qualification": "Il campione (Nacional) ottiene lo slot Uruguay 4 per il primo turno preliminare di Copa Libertadores 2027 (se gia qualificato tramite campionato, il posto passa alla migliore non qualificata della Tabla Anual di Primera División).",
+      "july1": "Competizione non ancora iniziata al 1 luglio 2026 (fase preliminare dilettanti iniziata il 4 agosto 2026, gironi professionistici il 25 agosto 2026).",
+      "competitionDays": [
+        "TUE",
+        "WED",
+        "THU",
+        "SAT"
+      ]
+    },
+    {
+      "name": "Supercopa",
+      "country": "URU",
+      "world": "2627",
+      "season": "2026",
+      "category": "UNRESOLVED",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "legacyConversionId": "legacy:scopeAudit20261209/cups/Supercopa",
+      "fields": {
+        "name": "P",
+        "identity": "?",
+        "participants": "?",
+        "format": "P",
+        "regulation": "?",
+        "movement": "?",
+        "qualification": "?",
+        "july1": "?",
+        "roundDates": "?",
+        "competitionDays": "?",
+        "evolution": "?",
+        "seasonChange": "?"
+      },
+      "legacySourcePointers": {
+        "record": {
+          "path": [
+            "scopeAudit20261209",
+            "cups",
+            "Supercopa"
+          ],
+          "sha256": "872ed2fdcd94ff86b0ddc515073a80f07093525227f15f5c2c3ad3d058b5bd1a"
+        }
+      },
+      "sources": [
+        "https://espectador.com/noticias/futboluruguayo/penarol-vencio-por-penales-a-nacional-y-gano-la-supercopa-uruguaya-2026",
+        "https://www.estadiocentenario.com.uy/es/evento-deportivo/penarol-vs-nacional/"
+      ],
+      "legacySourceLeads": [],
+      "legacySourceAssessment": {},
+      "legacySourceLabel": "Supercopa",
+      "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+      "format": {
+        "description": "single match previous champion and Intermedio winner",
+        "teams": 2
+      },
+      "participants": [
+        "Peñarol",
+        "Nacional"
+      ],
+      "gapAnswerEvidence": [
+        {
+          "target": "legacy:scopeAudit20261209/cups/Supercopa",
+          "edition": "2026",
+          "field": "participants",
+          "state": "V",
+          "value": [
+            "Peñarol",
+            "Nacional"
+          ],
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Supercopa_Uruguaya_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/cups/Supercopa",
+          "edition": "2026",
+          "field": "regulation",
+          "state": "V",
+          "value": "Finale in gara unica in campo neutro (Estadio Centenario); in caso di parita al 90' si disputano due tempi supplementari da 15 minuti ed eventuali tiri di rigore. Peñarol campione 2026 ai rigori (4-2 dopo 0-0).",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Supercopa_Uruguaya_2026"
+            },
+            {
+              "url": "https://www.elobservador.com.uy/futbol/supercopa-uruguaya-como-es-el-formato-disputa-del-torneo-que-definiran-penarol-y-nacional-n6032901"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/cups/Supercopa",
+          "edition": "2026",
+          "field": "movement",
+          "state": "V",
+          "value": "Nessuna promozione o retrocessione; trofeo in gara unica di apertura stagione.",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Supercopa_Uruguaya_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/cups/Supercopa",
+          "edition": "2026",
+          "field": "qualification",
+          "state": "V",
+          "value": "Disputata tra il vincitore del Campeonato Uruguayo (Nacional 2025) e il vincitore del Torneo Intermedio (Peñarol 2025). Non assegna qualificazioni continentali.",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Supercopa_Uruguaya_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/cups/Supercopa",
+          "edition": "2026",
+          "field": "july1",
+          "state": "V",
+          "value": "Edizione 2026 gia disputata e conclusa il 1° febbraio 2026 con la vittoria del Peñarol sul Nacional (0-0, 4-2 d.c.r.).",
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Supercopa_Uruguaya_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/cups/Supercopa",
+          "edition": "2026",
+          "field": "roundDates",
+          "state": "V",
+          "value": {
+            "final": "2026-02-01"
+          },
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Supercopa_Uruguaya_2026"
+            }
+          ]
+        },
+        {
+          "target": "legacy:scopeAudit20261209/cups/Supercopa",
+          "edition": "2026",
+          "field": "competitionDays",
+          "state": "V",
+          "value": [
+            "SUN"
+          ],
+          "sources": [
+            {
+              "url": "https://es.wikipedia.org/wiki/Supercopa_Uruguaya_2026"
+            }
+          ]
+        }
+      ],
+      "regulation": "Finale in gara unica in campo neutro (Estadio Centenario); in caso di parita al 90' si disputano due tempi supplementari da 15 minuti ed eventuali tiri di rigore. Peñarol campione 2026 ai rigori (4-2 dopo 0-0).",
+      "movement": "Nessuna promozione o retrocessione; trofeo in gara unica di apertura stagione.",
+      "qualification": "Disputata tra il vincitore del Campeonato Uruguayo (Nacional 2025) e il vincitore del Torneo Intermedio (Peñarol 2025). Non assegna qualificazioni continentali.",
+      "july1": "Edizione 2026 gia disputata e conclusa il 1° febbraio 2026 con la vittoria del Peñarol sul Nacional (0-0, 4-2 d.c.r.).",
+      "roundDates": {
+        "final": "2026-02-01"
+      },
+      "competitionDays": [
+        "SUN"
+      ]
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
  "schema": "swos-coaches-1",
  "world": "2627",
- "nextId": 3490,
+ "nextId": 3552,
  "coaches": [
   {
    "id": "K2627-000001",
@@ -208808,13 +208808,30 @@
     "sources": []
    },
    "current": {
-    "club": null,
+    "club": "112:3",
     "since": null,
-    "status": "UNKNOWN",
-    "state": "?",
-    "sources": []
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
    },
-   "career": [],
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:3",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
    "tactics": {
     "preferred": [],
     "used": [],
@@ -213459,13 +213476,30 @@
     "sources": []
    },
    "current": {
-    "club": null,
+    "club": "112:62",
     "since": null,
-    "status": "UNKNOWN",
-    "state": "?",
-    "sources": []
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
    },
-   "career": [],
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:62",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
    "tactics": {
     "preferred": [],
     "used": [],
@@ -242243,6 +242277,4284 @@
    },
    "identity": {
     "key": "coachtbdyutea90fc",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003490",
+   "name": {
+    "full": "COACH TBD BELLA VIST",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:58",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:58",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbellavist",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003491",
+   "name": {
+    "full": "COACH TBD BELLA ITAL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:1",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:1",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbellaital",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003492",
+   "name": {
+    "full": "COACH TBD SALTO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:2",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:2",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsalto",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003493",
+   "name": {
+    "full": "COACH TBD ARTIGAS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:4",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:4",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdartigas",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003494",
+   "name": {
+    "full": "COACH TBD DURAZNO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:5",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:5",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbddurazno",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003495",
+   "name": {
+    "full": "COACH TBD LITO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:6",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:6",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdlito",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003496",
+   "name": {
+    "full": "COACH TBD SALUS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:7",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:7",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsalus",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003497",
+   "name": {
+    "full": "COACH TBD ITALIANO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:8",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:8",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbditaliano",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003498",
+   "name": {
+    "full": "COACH TBD MAR DE FON",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:9",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:9",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmardefon",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003499",
+   "name": {
+    "full": "COACH TBD TERREMOTO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:10",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:10",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdterremoto",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003500",
+   "name": {
+    "full": "COACH TBD SUD AM RIC",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:11",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:11",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsudamric",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003501",
+   "name": {
+    "full": "COACH TBD DEUTSCHER",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:12",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:12",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbddeutscher",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003502",
+   "name": {
+    "full": "COACH TBD RAMPLA JUN",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:13",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:13",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdramplajun",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003503",
+   "name": {
+    "full": "COACH TBD LOS HALCON",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:14",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:14",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdloshalcon",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003504",
+   "name": {
+    "full": "COACH TBD ROCHA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:15",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:15",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrocha",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003505",
+   "name": {
+    "full": "COACH TBD PARQUE DEL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:16",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:16",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdparquedel",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003506",
+   "name": {
+    "full": "COACH TBD LOS GORRIO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:17",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:17",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdlosgorrio",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003507",
+   "name": {
+    "full": "COACH TBD BAS EZ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:18",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:18",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbasez",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003508",
+   "name": {
+    "full": "COACH TBD VILLA TERE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:19",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:19",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdvillatere",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003509",
+   "name": {
+    "full": "COACH TBD POTENCIA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:20",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:20",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpotencia",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003510",
+   "name": {
+    "full": "COACH TBD ALTO PER",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:21",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:21",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdaltoper",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003511",
+   "name": {
+    "full": "COACH TBD CANADIAN",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:22",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:22",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcanadian",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003512",
+   "name": {
+    "full": "COACH TBD COOPER",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:23",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:23",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcooper",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003513",
+   "name": {
+    "full": "COACH TBD KEGUAY",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:24",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:24",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdkeguay",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003514",
+   "name": {
+    "full": "COACH TBD RINC N",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:25",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:25",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrincn",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003515",
+   "name": {
+    "full": "COACH TBD PASO DE LA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:26",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:26",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpasodela",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003516",
+   "name": {
+    "full": "COACH TBD REAL MONTE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:27",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:27",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrealmonte",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003517",
+   "name": {
+    "full": "COACH TBD DILIO SPOR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:28",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:28",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbddiliospor",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003518",
+   "name": {
+    "full": "COACH TBD MELILLA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:29",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:29",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmelilla",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003519",
+   "name": {
+    "full": "COACH TBD ESTUDIANTE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:30",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:30",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdestudiante",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003520",
+   "name": {
+    "full": "COACH TBD LIFFA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:31",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:31",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdliffa",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003521",
+   "name": {
+    "full": "COACH TBD ACADEMIA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:32",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:32",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdacademia",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003522",
+   "name": {
+    "full": "COACH TBD NUEVO CASA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:33",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:33",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdnuevocasa",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003523",
+   "name": {
+    "full": "COACH TBD BOCA JUNIO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:34",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:34",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbocajunio",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003524",
+   "name": {
+    "full": "COACH TBD CEM",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:35",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:35",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcem",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003525",
+   "name": {
+    "full": "COACH TBD FERRO CARR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:59",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:59",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdferrocarr",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003526",
+   "name": {
+    "full": "COACH TBD GLADIADOR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:60",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:60",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdgladiador",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003527",
+   "name": {
+    "full": "COACH TBD PORONGOS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:61",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:61",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdporongos",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003528",
+   "name": {
+    "full": "COACH TBD BARRACAS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:36",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:36",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbarracas",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003529",
+   "name": {
+    "full": "COACH TBD CA SAN CAR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:37",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:37",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcasancar",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003530",
+   "name": {
+    "full": "COACH TBD R O NEGRO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:63",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:63",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdronegro",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003531",
+   "name": {
+    "full": "COACH TBD ARSENAL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:38",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:38",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdarsenal",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003532",
+   "name": {
+    "full": "COACH TBD LAVALLEJA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:39",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:39",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdlavalleja",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003533",
+   "name": {
+    "full": "COACH TBD UNIVERSITA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:40",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:40",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbduniversita",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003534",
+   "name": {
+    "full": "COACH TBD LAURELES",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:41",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:41",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdlaureles",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003535",
+   "name": {
+    "full": "COACH TBD ESTUDIANTE3",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:42",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:42",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdestudiante3",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003536",
+   "name": {
+    "full": "COACH TBD ITUZAING",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:43",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:43",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdituzaing",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003537",
+   "name": {
+    "full": "COACH TBD CAMPANA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:44",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:44",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcampana",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003538",
+   "name": {
+    "full": "COACH TBD VIDA NUEVA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:45",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:45",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdvidanueva",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003539",
+   "name": {
+    "full": "COACH TBD POLANCOS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:46",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:46",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpolancos",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003540",
+   "name": {
+    "full": "COACH TBD SAN CARLOS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:47",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:47",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsancarlos",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003541",
+   "name": {
+    "full": "COACH TBD WANDERERS ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:64",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:64",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdwanderers",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003542",
+   "name": {
+    "full": "COACH TBD SPORTIVO B",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:48",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:48",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsportivob",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003543",
+   "name": {
+    "full": "COACH TBD COLONIA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:49",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:49",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcolonia",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003544",
+   "name": {
+    "full": "COACH TBD HURAC N BU",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:50",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:50",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdhuracnbu",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003545",
+   "name": {
+    "full": "COACH TBD PLATENSE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:51",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:51",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdplatense",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003546",
+   "name": {
+    "full": "COACH TBD FRONTERA R",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:52",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:52",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdfronterar",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003547",
+   "name": {
+    "full": "COACH TBD VILLA ESPA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:53",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:53",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdvillaespa",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003548",
+   "name": {
+    "full": "COACH TBD ATENAS TAL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:54",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:54",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdatenastal",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003549",
+   "name": {
+    "full": "COACH TBD HURAC N TR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:55",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:55",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdhuracntr",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003550",
+   "name": {
+    "full": "COACH TBD NACIONAL F",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:56",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:56",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdnacionalf",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003551",
+   "name": {
+    "full": "COACH TBD RACING DUR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "112:57",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "P",
+    "sources": [
+     {
+      "ref": "research of URU, approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "112:57",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "research of URU, approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdracingdur",
     "status": "UNVERIFIED",
     "homonyms": []
    }

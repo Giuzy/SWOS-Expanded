@@ -1,0 +1,157 @@
+SWOS_GAP_ANSWERS_V1	2627	PAR
+# SOLO LACUNE C; risposte JSON per riga nel file docs/competition_research/gap_answers/2627/PAR.txt
+# Nessuna promozione automatica degli stati; fonti e edizione obbligatorie.
+# DATA_MISSING = cercare; CONVERSION_OR_VALIDATION = dati presenti; MODULE_UNSUPPORTED = codice.
+# Honor | Copa de Primera Tigo Ueno Bank | edizione 2026 | riga 283
+# Honor | name | V | CONVERSION_OR_VALIDATION
+# Honor | identity | P | DATA_MISSING_OR_UNKNOWN
+# Honor | participants | V | CONVERSION_OR_VALIDATION
+# Honor | format | V | CONVERSION_OR_VALIDATION
+# Honor | regulation | P | CONVERSION_OR_VALIDATION
+# Honor | movement | V | CONVERSION_OR_VALIDATION
+# Honor | qualification | P | CONVERSION_OR_VALIDATION
+# Honor | july1 | P | CONVERSION_OR_VALIDATION
+# Honor | roundDates | P | CONVERSION_OR_VALIDATION
+# Honor | competitionDays | P | CONVERSION_OR_VALIDATION
+# Honor | evolution | P | DATA_MISSING_OR_UNKNOWN
+# Honor | seasonChange | ? | DATA_MISSING_OR_UNKNOWN
+# Intermedia | Intermedia | edizione 2026 | riga None
+# Intermedia | name | V | CONVERSION_OR_VALIDATION
+# Intermedia | identity | P | DATA_MISSING_OR_UNKNOWN
+# Intermedia | participants | V | CONVERSION_OR_VALIDATION
+# Intermedia | format | V | CONVERSION_OR_VALIDATION
+# Intermedia | regulation | P | CONVERSION_OR_VALIDATION
+# Intermedia | movement | P | CONVERSION_OR_VALIDATION
+# Intermedia | qualification | P | DATA_MISSING_OR_UNKNOWN
+# Intermedia | july1 | P | CONVERSION_OR_VALIDATION
+# Intermedia | roundDates | P | CONVERSION_OR_VALIDATION
+# Intermedia | competitionDays | P | CONVERSION_OR_VALIDATION
+# Intermedia | evolution | P | DATA_MISSING_OR_UNKNOWN
+# Intermedia | seasonChange | ? | DATA_MISSING_OR_UNKNOWN
+# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto
+# Metropolitana | Metropolitana | edizione 2026 | riga None
+# Metropolitana | name | V | CONVERSION_OR_VALIDATION
+# Metropolitana | identity | P | DATA_MISSING_OR_UNKNOWN
+# Metropolitana | participants | V | CONVERSION_OR_VALIDATION
+# Metropolitana | format | V | CONVERSION_OR_VALIDATION
+# Metropolitana | regulation | P | CONVERSION_OR_VALIDATION
+# Metropolitana | movement | P | CONVERSION_OR_VALIDATION
+# Metropolitana | qualification | P | DATA_MISSING_OR_UNKNOWN
+# Metropolitana | july1 | P | CONVERSION_OR_VALIDATION
+# Metropolitana | roundDates | P | CONVERSION_OR_VALIDATION
+# Metropolitana | competitionDays | P | CONVERSION_OR_VALIDATION
+# Metropolitana | evolution | P | DATA_MISSING_OR_UNKNOWN
+# Metropolitana | seasonChange | ? | DATA_MISSING_OR_UNKNOWN
+# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto
+# Nacional B | Nacional B | edizione 2026 | riga None
+# Nacional B | name | V | CONVERSION_OR_VALIDATION
+# Nacional B | identity | P | DATA_MISSING_OR_UNKNOWN
+# Nacional B | participants | V | CONVERSION_OR_VALIDATION
+# Nacional B | format | V | CONVERSION_OR_VALIDATION
+# Nacional B | regulation | P | CONVERSION_OR_VALIDATION
+# Nacional B | movement | P | CONVERSION_OR_VALIDATION
+# Nacional B | qualification | P | DATA_MISSING_OR_UNKNOWN
+# Nacional B | july1 | P | CONVERSION_OR_VALIDATION
+# Nacional B | roundDates | P | CONVERSION_OR_VALIDATION
+# Nacional B | competitionDays | P | DATA_MISSING_OR_UNKNOWN
+# Nacional B | evolution | P | DATA_MISSING_OR_UNKNOWN
+# Nacional B | seasonChange | ? | DATA_MISSING_OR_UNKNOWN
+# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto
+# Interligas | Interligas | edizione 2026/27 | riga None
+# Interligas | name | V | CONVERSION_OR_VALIDATION
+# Interligas | identity | P | DATA_MISSING_OR_UNKNOWN
+# Interligas | participants | P | CONVERSION_OR_VALIDATION
+# Interligas | format | P | CONVERSION_OR_VALIDATION
+# Interligas | regulation | P | CONVERSION_OR_VALIDATION
+# Interligas | movement | P | CONVERSION_OR_VALIDATION
+# Interligas | qualification | P | DATA_MISSING_OR_UNKNOWN
+# Interligas | roundDates | P | CONVERSION_OR_VALIDATION
+# Interligas | competitionDays | P | DATA_MISSING_OR_UNKNOWN
+# Interligas | evolution | P | DATA_MISSING_OR_UNKNOWN
+# Interligas | seasonChange | ? | DATA_MISSING_OR_UNKNOWN
+# MODULE_UNSUPPORTED | selezione regionale separata da TEAM; binding roster OG e collegamento rappresentante club richiesti
+# DATA_MISSING_OR_UNKNOWN | confermare eleggibilita delle selezioni attive/riserva, regole rosa e rappresentante, date/regole non certificate
+# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto
+# Copa Paraguay | Copa Paraguay | edizione 2026 | riga 391
+# Copa Paraguay | name | V | CONVERSION_OR_VALIDATION
+# Copa Paraguay | identity | P | DATA_MISSING_OR_UNKNOWN
+# Copa Paraguay | participants | V | CONVERSION_OR_VALIDATION
+# Copa Paraguay | format | V | CONVERSION_OR_VALIDATION
+# Copa Paraguay | regulation | P | CONVERSION_OR_VALIDATION
+# Copa Paraguay | qualification | P | CONVERSION_OR_VALIDATION
+# Copa Paraguay | july1 | P | CONVERSION_OR_VALIDATION
+# Copa Paraguay | roundDates | P | CONVERSION_OR_VALIDATION
+# Copa Paraguay | competitionDays | P | DATA_MISSING_OR_UNKNOWN
+# Copa Paraguay | evolution | P | DATA_MISSING_OR_UNKNOWN
+# Copa Paraguay | seasonChange | ? | DATA_MISSING_OR_UNKNOWN
+# Supercopa Paraguay | Supercopa Paraguay | edizione 2026 | riga None
+# Supercopa Paraguay | name | V | CONVERSION_OR_VALIDATION
+# Supercopa Paraguay | identity | P | DATA_MISSING_OR_UNKNOWN
+# Supercopa Paraguay | participants | P | DATA_MISSING_OR_UNKNOWN
+# Supercopa Paraguay | format | V | CONVERSION_OR_VALIDATION
+# Supercopa Paraguay | regulation | P | CONVERSION_OR_VALIDATION
+# Supercopa Paraguay | qualification | P | CONVERSION_OR_VALIDATION
+# Supercopa Paraguay | roundDates | P | CONVERSION_OR_VALIDATION
+# Supercopa Paraguay | competitionDays | P | DATA_MISSING_OR_UNKNOWN
+# Supercopa Paraguay | evolution | P | DATA_MISSING_OR_UNKNOWN
+# Supercopa Paraguay | seasonChange | ? | DATA_MISSING_OR_UNKNOWN
+# CONVERSION_OR_VALIDATION | apertura da fonti sportive CE, nessun partecipante futuro anticipato
+# DATA_MISSING_OR_UNKNOWN | chiudere eventuali regole di doppietta, criterio di parita, date e limiti gara non certificati
+# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto
+# legacy:scopeAudit20261209/pyramid/C | C | edizione ? | riga None
+# SCOPE_EDITION_OR_IDENTITY_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | name | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | identity | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | participants | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | format | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | regulation | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | movement | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | qualification | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | july1 | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | roundDates | P | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | competitionDays | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | evolution | ? | SCOPE_OR_BINDING_REVIEW
+# legacy:scopeAudit20261209/pyramid/C | seasonChange | ? | SCOPE_OR_BINDING_REVIEW
+# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto
+# row:472 | name | I | CONVERSION_OR_VALIDATION
+# row:472 | identity | I | CONVERSION_OR_VALIDATION
+# row:472 | participants | I | CONVERSION_OR_VALIDATION
+# row:472 | format | I | CONVERSION_OR_VALIDATION
+# row:472 | calendar | I | CONVERSION_OR_VALIDATION
+# row:472 | regulation | I | CONVERSION_OR_VALIDATION
+# row:472 | movement | I | CONVERSION_OR_VALIDATION
+# row:472 | qualification | I | CONVERSION_OR_VALIDATION
+# row:472 | july1 | ? | CONVERSION_OR_VALIDATION
+# row:472 | evolution | I | CONVERSION_OR_VALIDATION
+# row:546 | identity | P | DATA_MISSING_OR_UNKNOWN
+# row:546 | regulation | P | DATA_MISSING_OR_UNKNOWN
+# row:546 | movement | P | DATA_MISSING_OR_UNKNOWN
+# row:546 | qualification | P | DATA_MISSING_OR_UNKNOWN
+# row:546 | july1 | P | DATA_MISSING_OR_UNKNOWN
+# row:546 | evolution | P | DATA_MISSING_OR_UNKNOWN
+# row:546 | calendar | P | DATA_MISSING_OR_UNKNOWN
+# row:546 | roundDates | P | DATA_MISSING_OR_UNKNOWN
+# row:546 | competitionDays | P | DATA_MISSING_OR_UNKNOWN
+# row:546 | seasonChange | ? | DATA_MISSING_OR_UNKNOWN
+# row:547 | identity | P | DATA_MISSING_OR_UNKNOWN
+# row:547 | regulation | P | DATA_MISSING_OR_UNKNOWN
+# row:547 | movement | P | DATA_MISSING_OR_UNKNOWN
+# row:547 | qualification | P | DATA_MISSING_OR_UNKNOWN
+# row:547 | july1 | P | DATA_MISSING_OR_UNKNOWN
+# row:547 | evolution | P | DATA_MISSING_OR_UNKNOWN
+# row:547 | calendar | P | DATA_MISSING_OR_UNKNOWN
+# row:547 | roundDates | P | DATA_MISSING_OR_UNKNOWN
+# row:547 | competitionDays | P | DATA_MISSING_OR_UNKNOWN
+# row:547 | seasonChange | ? | DATA_MISSING_OR_UNKNOWN
+# row:548 | identity | P | DATA_MISSING_OR_UNKNOWN
+# row:548 | regulation | P | DATA_MISSING_OR_UNKNOWN
+# row:548 | movement | P | DATA_MISSING_OR_UNKNOWN
+# row:548 | qualification | P | DATA_MISSING_OR_UNKNOWN
+# row:548 | july1 | P | DATA_MISSING_OR_UNKNOWN
+# row:548 | evolution | P | DATA_MISSING_OR_UNKNOWN
+# row:548 | calendar | P | DATA_MISSING_OR_UNKNOWN
+# row:548 | roundDates | P | DATA_MISSING_OR_UNKNOWN
+# row:548 | competitionDays | P | DATA_MISSING_OR_UNKNOWN
+# row:548 | seasonChange | ? | DATA_MISSING_OR_UNKNOWN
+# 2627:PAR:391 | DATI DA NORMALIZZARE | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+# POOL Pool UFI | DATA_MISSING_OR_UNKNOWN | 1 posti: confermare identita eleggibili e assegnazione; usare fonti e candidati gia raccolti, nessun club fittizio

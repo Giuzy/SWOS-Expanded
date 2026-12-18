@@ -54210,6 +54210,1162 @@
      ]
     }
    ]
+  },
+  {
+   "id": 1214775554,
+   "name": "PRIMERA DIVISIÓN Clausura",
+   "country": 71,
+   "type": 0,
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "provenance": "GAME_TEMPLATE",
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "LOT"
+    ]
+   },
+   "phases": [
+    {
+     "kind": "TABLE",
+     "groups": 1,
+     "meetings": 1,
+     "window": {
+      "first": "08-08",
+      "last": "11-23",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "qualify": 1
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "SEMIFINAL",
+     "pairing": "SOURCES",
+     "higher_home": 1,
+     "skip_same_club": true,
+     "ties": [
+      {
+       "home": {
+        "half": 1
+       },
+       "away": {
+        "half": 2
+       }
+      }
+     ],
+     "match": {
+      "legs": 1,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "11-29",
+      "last": "12-02",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "SOURCES",
+     "higher_home": 1,
+     "skip_same_club": true,
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "annual": 1
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-03",
+      "last": "12-06",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     },
+     "title": true
+    }
+   ],
+   "expiry": {
+    "date": "11-23",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2026,
+    "from_sources": true
+   },
+   "viewer_button": true,
+   "next_entrants": [
+    {
+     "source": "LEAGUE_MEMBERS",
+     "competition": 1214775553,
+     "expected_count": 16,
+     "after_closed": true
+    }
+   ],
+   "annual_table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "provenance": "GAME_TEMPLATE",
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "LOT"
+    ]
+   },
+   "annual_mid": 1216645634
+  },
+  {
+   "id": 1217496578,
+   "name": "SUPERCOPA URUGUAYA",
+   "country": 71,
+   "type": 1,
+   "viewer_button": true,
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "source": "state recipe",
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "LISTED",
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     },
+     "window": {
+      "first": "01-20",
+      "last": "01-20",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     }
+    }
+   ],
+   "first_edition": {
+    "year": 2027,
+    "from_sources": true
+   },
+   "next_entrants": [
+    {
+     "source": "CUP_WINNER",
+     "competition": 1216645634,
+     "season_offset": 1
+    },
+    {
+     "source": "INTERIM_RANK",
+     "competition": 1214775554,
+     "season_offset": 1,
+     "from": 1,
+     "to": 2,
+     "fill_to": 2,
+     "lone_wins": true,
+     "only_ranks": [
+      {
+       "competition": 1214775554,
+       "from": 1,
+       "to": 1
+      },
+      {
+       "competition": 1216645634,
+       "from": 2,
+       "to": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1216645634,
+   "name": "PRIMERA DIVISIÓN Intermedio",
+   "country": 71,
+   "type": 0,
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "provenance": "GAME_TEMPLATE",
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "LOT"
+    ]
+   },
+   "phases": [
+    {
+     "kind": "TABLE",
+     "groups": 2,
+     "meetings": 1,
+     "window": {
+      "first": "05-15",
+      "last": "07-29",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "pairing": "LISTED",
+     "qualify": 1
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "SOURCES",
+     "higher_home": 1,
+     "source_table_phase": 1,
+     "ties": [
+      {
+       "home": {
+        "group": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "group": [
+         2,
+         1
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "08-05",
+      "last": "08-05",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     }
+    }
+   ],
+   "expiry": {
+    "date": "07-29",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2026,
+    "entrants": [
+     {
+      "club": "71:4",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:1",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:2",
+      "source": "VERIFIED",
+      "group": 2
+     },
+     {
+      "club": "71:6",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:16",
+      "source": "VERIFIED",
+      "group": 2
+     },
+     {
+      "club": "71:9",
+      "source": "VERIFIED",
+      "group": 2
+     },
+     {
+      "club": "71:13",
+      "source": "VERIFIED",
+      "group": 2
+     },
+     {
+      "club": "71:14",
+      "source": "VERIFIED",
+      "group": 2
+     },
+     {
+      "club": "71:15",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:5",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:11",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:3",
+      "source": "VERIFIED",
+      "group": 2
+     },
+     {
+      "club": "71:7",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:8",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:12",
+      "source": "VERIFIED",
+      "group": 2
+     },
+     {
+      "club": "71:10",
+      "source": "VERIFIED",
+      "group": 2
+     }
+    ]
+   },
+   "table_start_history": {
+    "cutoff": "2026-07-01",
+    "groups": [
+     {
+      "prefix_rounds": 4,
+      "fixtures": [
+       {
+        "round": 1,
+        "home": "71:7",
+        "away": "71:11",
+        "date": "2026-05-16",
+        "hg": 4,
+        "ag": 1
+       },
+       {
+        "round": 1,
+        "home": "71:4",
+        "away": "71:1",
+        "date": "2026-05-16",
+        "hg": 2,
+        "ag": 1
+       },
+       {
+        "round": 1,
+        "home": "71:15",
+        "away": "71:5",
+        "date": "2026-05-17",
+        "hg": 2,
+        "ag": 1
+       },
+       {
+        "round": 1,
+        "home": "71:6",
+        "away": "71:8",
+        "date": "2026-05-17",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "71:1",
+        "away": "71:6",
+        "date": "2026-05-22",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "71:8",
+        "away": "71:7",
+        "date": "2026-05-23",
+        "hg": 3,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "71:11",
+        "away": "71:15",
+        "date": "2026-05-24",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "71:5",
+        "away": "71:4",
+        "date": "2026-05-24",
+        "hg": 0,
+        "ag": 2
+       },
+       {
+        "round": 3,
+        "home": "71:8",
+        "away": "71:11",
+        "date": "2026-05-29",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 3,
+        "home": "71:6",
+        "away": "71:5",
+        "date": "2026-05-30",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 3,
+        "home": "71:7",
+        "away": "71:1",
+        "date": "2026-06-01",
+        "hg": 0,
+        "ag": 1
+       },
+       {
+        "round": 3,
+        "home": "71:4",
+        "away": "71:15",
+        "date": "2026-06-01",
+        "hg": 0,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "71:15",
+        "away": "71:6",
+        "date": "2026-06-06",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "71:11",
+        "away": "71:4",
+        "date": "2026-06-07",
+        "hg": 0,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "71:5",
+        "away": "71:7",
+        "date": "2026-06-07",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "71:1",
+        "away": "71:8",
+        "date": "2026-06-08",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 5,
+        "home": "71:4",
+        "away": "71:6"
+       },
+       {
+        "round": 5,
+        "home": "71:1",
+        "away": "71:11"
+       },
+       {
+        "round": 5,
+        "home": "71:7",
+        "away": "71:15"
+       },
+       {
+        "round": 5,
+        "home": "71:8",
+        "away": "71:5"
+       },
+       {
+        "round": 6,
+        "home": "71:4",
+        "away": "71:7"
+       },
+       {
+        "round": 6,
+        "home": "71:5",
+        "away": "71:1"
+       },
+       {
+        "round": 6,
+        "home": "71:11",
+        "away": "71:6"
+       },
+       {
+        "round": 6,
+        "home": "71:15",
+        "away": "71:8"
+       },
+       {
+        "round": 7,
+        "home": "71:8",
+        "away": "71:4"
+       },
+       {
+        "round": 7,
+        "home": "71:1",
+        "away": "71:15"
+       },
+       {
+        "round": 7,
+        "home": "71:6",
+        "away": "71:7"
+       },
+       {
+        "round": 7,
+        "home": "71:11",
+        "away": "71:5"
+       }
+      ],
+      "deductions": []
+     },
+     {
+      "prefix_rounds": 4,
+      "fixtures": [
+       {
+        "round": 1,
+        "home": "71:9",
+        "away": "71:2",
+        "date": "2026-05-15",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 1,
+        "home": "71:3",
+        "away": "71:10",
+        "date": "2026-05-16",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 1,
+        "home": "71:14",
+        "away": "71:13",
+        "date": "2026-05-17",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 1,
+        "home": "71:16",
+        "away": "71:12",
+        "date": "2026-05-18",
+        "hg": 3,
+        "ag": 1
+       },
+       {
+        "round": 2,
+        "home": "71:10",
+        "away": "71:9",
+        "date": "2026-05-23",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 2,
+        "home": "71:2",
+        "away": "71:14",
+        "date": "2026-05-23",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "71:13",
+        "away": "71:16",
+        "date": "2026-05-24",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 2,
+        "home": "71:12",
+        "away": "71:3",
+        "postponed": true,
+        "date": "2026-07-17"
+       },
+       {
+        "round": 3,
+        "home": "71:12",
+        "away": "71:10",
+        "date": "2026-05-30",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 3,
+        "home": "71:14",
+        "away": "71:9",
+        "date": "2026-05-31",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 3,
+        "home": "71:3",
+        "away": "71:13",
+        "date": "2026-05-31",
+        "hg": 2,
+        "ag": 5
+       },
+       {
+        "round": 3,
+        "home": "71:16",
+        "away": "71:2",
+        "date": "2026-05-31",
+        "hg": 3,
+        "ag": 0
+       },
+       {
+        "round": 4,
+        "home": "71:13",
+        "away": "71:12",
+        "date": "2026-06-05",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 4,
+        "home": "71:9",
+        "away": "71:16",
+        "date": "2026-06-06",
+        "hg": 2,
+        "ag": 4
+       },
+       {
+        "round": 4,
+        "home": "71:2",
+        "away": "71:3",
+        "date": "2026-06-06",
+        "hg": 2,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "71:10",
+        "away": "71:14",
+        "date": "2026-06-07",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 5,
+        "home": "71:13",
+        "away": "71:2"
+       },
+       {
+        "round": 5,
+        "home": "71:16",
+        "away": "71:10"
+       },
+       {
+        "round": 5,
+        "home": "71:9",
+        "away": "71:12"
+       },
+       {
+        "round": 5,
+        "home": "71:3",
+        "away": "71:14"
+       },
+       {
+        "round": 6,
+        "home": "71:2",
+        "away": "71:12"
+       },
+       {
+        "round": 6,
+        "home": "71:14",
+        "away": "71:16"
+       },
+       {
+        "round": 6,
+        "home": "71:3",
+        "away": "71:9"
+       },
+       {
+        "round": 6,
+        "home": "71:13",
+        "away": "71:10"
+       },
+       {
+        "round": 7,
+        "home": "71:10",
+        "away": "71:2"
+       },
+       {
+        "round": 7,
+        "home": "71:16",
+        "away": "71:3"
+       },
+       {
+        "round": 7,
+        "home": "71:13",
+        "away": "71:9"
+       },
+       {
+        "round": 7,
+        "home": "71:14",
+        "away": "71:12"
+       }
+      ],
+      "deductions": []
+     }
+    ]
+   },
+   "viewer_button": true,
+   "next_entrants": [
+    {
+     "source": "LEAGUE_MEMBERS",
+     "competition": 1214775553,
+     "expected_count": 16,
+     "after_closed": true,
+     "rank_groups": true,
+     "rank_snake": true
+    }
+   ]
+  },
+  {
+   "id": 1212272130,
+   "name": "Copa AUF Uruguay",
+   "country": 71,
+   "type": 1,
+   "viewer_button": true,
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "source": "Copa AUF Uruguay 2026 reglamento e fechas (utente 17/12/2026 dal calendario AUF): gironi 25/08-24/09, seconda fase 7-27/10 (divisione tra professionisti e dilettanti provvisoria), ottavi 28/10-5/11, quarti 9-10/11, semifinali 26-30/11, finale 5/12; preliminare dal 4/08; 2025 era un formato a 32 senza gironi, non usabile",
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "phases": [
+    {
+     "kind": "TABLE",
+     "name": "GROUPS",
+     "groups": 6,
+     "meetings": 1,
+     "qualify": 2,
+     "qualify_best": 4,
+     "pairing": "POTS",
+     "window": {
+      "first": "08-25",
+      "last": "09-24",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "table": {
+      "points": [
+       3,
+       1,
+       0
+      ],
+      "provenance": "VERIFIED",
+      "tiebreak": [
+       "POINTS",
+       "GOAL_DIFF",
+       "GOALS_FOR",
+       "H2H_POINTS",
+       "H2H_GOAL_DIFF",
+       "DISCIPLINE",
+       "NAME"
+      ]
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "AMATEUR PRELIMINARY",
+     "pairing": "DRAW",
+     "higher_home": 1,
+     "parallel": true,
+     "entry_only": true,
+     "host_draw": true,
+     "window": {
+      "first": "08-04",
+      "last": "09-10",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "PROFESSIONAL SECOND STAGE",
+     "pairing": "DRAW",
+     "higher_home": 1,
+     "source_phase": 1,
+     "host_draw": true,
+     "window": {
+      "first": "10-07",
+      "last": "10-14",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "AMATEUR SECOND STAGE",
+     "pairing": "DRAW",
+     "higher_home": 1,
+     "qualifier_phases": [
+      2
+     ],
+     "host_draw": true,
+     "window": {
+      "first": "10-15",
+      "last": "10-27",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "ROUND OF 16",
+     "pairing": "DRAW",
+     "higher_home": 1,
+     "qualifier_phases": [
+      3,
+      4
+     ],
+     "host_rule": {
+      "type": "LEAGUE_PRIORITY_HOSTS",
+      "default_priority": 3,
+      "leagues": [
+       {
+        "country": 71,
+        "comp_id": 104,
+        "division": 0,
+        "priority": 1
+       },
+       {
+        "country": 71,
+        "comp_id": 104,
+        "division": 1,
+        "priority": 1
+       },
+       {
+        "country": 71,
+        "comp_id": 104,
+        "division": 2,
+        "priority": 2
+       },
+       {
+        "country": 71,
+        "comp_id": 104,
+        "division": 3,
+        "priority": 2
+       }
+      ]
+     },
+     "window": {
+      "first": "10-28",
+      "last": "11-05",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "QUARTERFINAL",
+     "pairing": "DRAW",
+     "higher_home": 1,
+     "host_rule": {
+      "type": "LEAGUE_PRIORITY_HOSTS",
+      "default_priority": 3,
+      "leagues": [
+       {
+        "country": 71,
+        "comp_id": 104,
+        "division": 0,
+        "priority": 1
+       },
+       {
+        "country": 71,
+        "comp_id": 104,
+        "division": 1,
+        "priority": 1
+       },
+       {
+        "country": 71,
+        "comp_id": 104,
+        "division": 2,
+        "priority": 2
+       },
+       {
+        "country": 71,
+        "comp_id": 104,
+        "division": 3,
+        "priority": 2
+       }
+      ]
+     },
+     "window": {
+      "first": "11-09",
+      "last": "11-10",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "SEMIFINAL",
+     "pairing": "DRAW",
+     "higher_home": 1,
+     "neutral": true,
+     "window": {
+      "first": "11-26",
+      "last": "11-30",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "DRAW",
+     "higher_home": 1,
+     "neutral": true,
+     "window": {
+      "first": "12-05",
+      "last": "12-05",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1
+     }
+    }
+   ],
+   "first_edition": {
+    "year": 2026,
+    "from_sources": true
+   },
+   "next_entrants": [
+    {
+     "source": "LISTED",
+     "competition": 0,
+     "clubs": [
+      "71:2",
+      "71:4"
+     ],
+     "count": 2,
+     "join_phase": 0
+    },
+    {
+     "source": "ANNUAL_AFTER_MID",
+     "fill_to": 4,
+     "join_phase": 0,
+     "competition": 1214775554
+    },
+    {
+     "source": "INTERIM_RANK",
+     "join_phase": 0,
+     "from": 1,
+     "to": 2,
+     "competition": 1214775809
+    },
+    {
+     "source": "ANNUAL_AFTER_MID",
+     "fill_to": 12,
+     "join_phase": 0,
+     "competition": 1214775554
+    },
+    {
+     "source": "ANNUAL_AFTER_MID",
+     "fill_to": 18,
+     "join_phase": 0,
+     "competition": 1214775554
+    },
+    {
+     "source": "INTERIM_RANK",
+     "join_phase": 0,
+     "from": 3,
+     "to": 8,
+     "competition": 1214775809
+    },
+    {
+     "source": "INTERIM_RANK",
+     "join_phase": 1,
+     "from": 1,
+     "to": 4,
+     "competition": 1214776065
+    },
+    {
+     "source": "LEAGUE_RANK",
+     "season_offset": 1,
+     "skip_qualified": 1,
+     "join_phase": 1,
+     "clubs": [
+      "71:314",
+      "71:266",
+      "71:261",
+      "71:264"
+     ],
+     "from": 1,
+     "to": 4,
+     "competition": 1214776065
+    },
+    {
+     "source": "LEAGUE_RANK",
+     "season_offset": 1,
+     "skip_qualified": 1,
+     "join_phase": 3,
+     "clubs": [
+      "71:283",
+      "71:281"
+     ],
+     "from": 1,
+     "to": 2,
+     "competition": 1214776321
+    },
+    {
+     "source": "LISTED",
+     "competition": 0,
+     "clubs": [
+      "71:315",
+      "71:316",
+      "71:320",
+      "71:317",
+      "71:292",
+      "71:318",
+      "71:293",
+      "71:319",
+      "71:294",
+      "71:310",
+      "71:311",
+      "71:314",
+      "71:295",
+      "71:296",
+      "71:297",
+      "71:298",
+      "71:299",
+      "71:300",
+      "71:301",
+      "71:302",
+      "71:280",
+      "71:281",
+      "71:282",
+      "71:283",
+      "71:284",
+      "71:285",
+      "71:286",
+      "71:287",
+      "71:288",
+      "71:289",
+      "71:290",
+      "71:291"
+     ],
+     "count": 10,
+     "draw_sample": 1,
+     "not_members_of": [
+      1214775553,
+      1214775809,
+      1214776065,
+      1214776321
+     ],
+     "join_phase": 3
+    }
+   ]
   }
  ]
 }

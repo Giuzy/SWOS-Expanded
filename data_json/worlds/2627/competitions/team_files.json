@@ -125,6 +125,13 @@
       "file": "teams/PERU_2.json",
       "teams": 71,
       "country": 65
+    },
+    {
+      "number": 112,
+      "name": "URUGUAY",
+      "file": "teams/URUGUAY_2.json",
+      "teams": 64,
+      "country": 71
     }
   ],
   "aliases": [

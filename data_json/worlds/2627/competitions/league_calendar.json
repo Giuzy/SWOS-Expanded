@@ -15,7 +15,7 @@
     "Research-backed windows for row186 and rows207–210 are not complete rules, round-by-round profiles or a historical import.",
     "A league with no row here, or impossible data, is fail-closed: no invented dates."
   ],
-  "count": 131,
+  "count": 134,
   "leagues": [
     {
       "id": "_italianLeague",
@@ -62794,18 +62794,6 @@
       "breaks": []
     },
     {
-      "id": "_uruguayanLeague",
-      "team_number": 71,
-      "comp_id": 104,
-      "first_match": "04-01",
-      "last_match": "12-03",
-      "last_match_year_offset": 0,
-      "match_weekdays": "SUN",
-      "extra_weekdays": "WED",
-      "min_rest_days": 3,
-      "breaks": []
-    },
-    {
       "id": "_americanLeague",
       "team_number": 73,
       "comp_id": 106,
@@ -74767,6 +74755,4253 @@
       },
       "pool": {
         "direct": 8,
+        "playoff": 0,
+        "provenance": "state recipe"
+      }
+    },
+    {
+      "id": "_uruguayanLeague0",
+      "team_number": 71,
+      "comp_id": 104,
+      "first_match": "02-06",
+      "last_match": "05-11",
+      "last_match_year_offset": 0,
+      "match_weekdays": "SUN",
+      "extra_weekdays": "WED",
+      "min_rest_days": 3,
+      "breaks": [],
+      "division": 0,
+      "annual_table": true,
+      "annual_average_years": 2,
+      "deferred_first_edition": true,
+      "native_ce_definition": {
+        "id": 1214775553,
+        "name": "PRIMERA DIVISIÓN Apertura",
+        "country": 71,
+        "type": 0,
+        "match": {
+          "bench": 7,
+          "subs": 5,
+          "windows": 3,
+          "halftime_free": 1,
+          "discipline": 0,
+          "provenance": "GAME_TEMPLATE"
+        },
+        "table": {
+          "points": [
+            3,
+            1,
+            0
+          ],
+          "provenance": "GAME_TEMPLATE",
+          "tiebreak": [
+            "POINTS",
+            "GOAL_DIFF",
+            "GOALS_FOR",
+            "LOT"
+          ]
+        },
+        "phases": [
+          {
+            "kind": "TABLE",
+            "groups": 1,
+            "meetings": 1,
+            "window": {
+              "first": "02-06",
+              "last": "05-11",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            },
+            "pairing": "LISTED"
+          }
+        ],
+        "expiry": {
+          "date": "05-11",
+          "year_offset": 0
+        },
+        "first_edition": {
+          "year": 2026,
+          "entrants": [
+            {
+              "club": "71:4",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:1",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:2",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:6",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:16",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:9",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:13",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:14",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:15",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:5",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:11",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:3",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:7",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:8",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:12",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:10",
+              "source": "VERIFIED",
+              "group": 1
+            }
+          ]
+        },
+        "table_start_history": {
+          "cutoff": "2026-07-01",
+          "groups": [
+            {
+              "prefix_rounds": 15,
+              "fixtures": [
+                {
+                  "round": 1,
+                  "home": "71:14",
+                  "away": "71:1",
+                  "date": "2026-02-06",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 1,
+                  "home": "71:13",
+                  "away": "71:5",
+                  "date": "2026-02-06",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 1,
+                  "home": "71:10",
+                  "away": "71:15",
+                  "date": "2026-02-07",
+                  "hg": 0,
+                  "ag": 3
+                },
+                {
+                  "round": 1,
+                  "home": "71:4",
+                  "away": "71:9",
+                  "date": "2026-02-07",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 1,
+                  "home": "71:3",
+                  "away": "71:8",
+                  "date": "2026-02-08",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 1,
+                  "home": "71:6",
+                  "away": "71:16",
+                  "date": "2026-02-08",
+                  "hg": 2,
+                  "ag": 4
+                },
+                {
+                  "round": 1,
+                  "home": "71:7",
+                  "away": "71:2",
+                  "date": "2026-02-08",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 1,
+                  "home": "71:11",
+                  "away": "71:12",
+                  "date": "2026-02-09",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 2,
+                  "home": "71:8",
+                  "away": "71:13",
+                  "date": "2026-02-13",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 2,
+                  "home": "71:1",
+                  "away": "71:5",
+                  "date": "2026-02-13",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 2,
+                  "home": "71:16",
+                  "away": "71:10",
+                  "date": "2026-02-14",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:2",
+                  "away": "71:6",
+                  "date": "2026-02-14",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 2,
+                  "home": "71:12",
+                  "away": "71:7",
+                  "date": "2026-02-15",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:15",
+                  "away": "71:4",
+                  "date": "2026-02-15",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 2,
+                  "home": "71:14",
+                  "away": "71:11",
+                  "date": "2026-02-16",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:9",
+                  "away": "71:3",
+                  "date": "2026-02-16",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 3,
+                  "home": "71:11",
+                  "away": "71:1",
+                  "date": "2026-02-20",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 3,
+                  "home": "71:5",
+                  "away": "71:8",
+                  "date": "2026-02-20",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:6",
+                  "away": "71:12",
+                  "date": "2026-02-21",
+                  "hg": 4,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:7",
+                  "away": "71:14",
+                  "date": "2026-02-21",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:10",
+                  "away": "71:2",
+                  "date": "2026-02-21",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 3,
+                  "home": "71:13",
+                  "away": "71:9",
+                  "date": "2026-02-22",
+                  "hg": 0,
+                  "ag": 4
+                },
+                {
+                  "round": 3,
+                  "home": "71:3",
+                  "away": "71:15",
+                  "date": "2026-02-22",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 3,
+                  "home": "71:4",
+                  "away": "71:16",
+                  "date": "2026-02-22",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:9",
+                  "away": "71:5",
+                  "date": "2026-02-26",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 4,
+                  "home": "71:11",
+                  "away": "71:7",
+                  "date": "2026-02-27",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:14",
+                  "away": "71:6",
+                  "date": "2026-02-28",
+                  "hg": 1,
+                  "ag": 3
+                },
+                {
+                  "round": 4,
+                  "home": "71:12",
+                  "away": "71:10",
+                  "date": "2026-02-28",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 4,
+                  "home": "71:15",
+                  "away": "71:13",
+                  "date": "2026-02-28",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:1",
+                  "away": "71:8",
+                  "date": "2026-03-01",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 4,
+                  "home": "71:2",
+                  "away": "71:4",
+                  "date": "2026-03-01",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:16",
+                  "away": "71:3",
+                  "date": "2026-03-02",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:13",
+                  "away": "71:16",
+                  "date": "2026-03-06",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:10",
+                  "away": "71:14",
+                  "date": "2026-03-07",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 5,
+                  "home": "71:4",
+                  "away": "71:12",
+                  "date": "2026-03-07",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:6",
+                  "away": "71:11",
+                  "date": "2026-03-08",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:3",
+                  "away": "71:2",
+                  "date": "2026-03-08",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:5",
+                  "away": "71:15",
+                  "date": "2026-03-08",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:8",
+                  "away": "71:9",
+                  "date": "2026-03-09",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:7",
+                  "away": "71:1",
+                  "date": "2026-03-09",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:2",
+                  "away": "71:13",
+                  "date": "2026-03-13",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 6,
+                  "home": "71:11",
+                  "away": "71:10",
+                  "date": "2026-03-14",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:7",
+                  "away": "71:6",
+                  "date": "2026-03-14",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:14",
+                  "away": "71:4",
+                  "date": "2026-03-14",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:15",
+                  "away": "71:8",
+                  "date": "2026-03-15",
+                  "hg": 1,
+                  "ag": 3
+                },
+                {
+                  "round": 6,
+                  "home": "71:16",
+                  "away": "71:5",
+                  "date": "2026-03-15",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 6,
+                  "home": "71:12",
+                  "away": "71:3",
+                  "date": "2026-03-16",
+                  "hg": 4,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:1",
+                  "away": "71:9",
+                  "date": "2026-03-16",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 7,
+                  "home": "71:8",
+                  "away": "71:16",
+                  "date": "2026-03-20",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:5",
+                  "away": "71:2",
+                  "date": "2026-03-20",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:6",
+                  "away": "71:1",
+                  "date": "2026-03-21",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 7,
+                  "home": "71:9",
+                  "away": "71:15",
+                  "date": "2026-03-21",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:13",
+                  "away": "71:12",
+                  "date": "2026-03-21",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:4",
+                  "away": "71:11",
+                  "date": "2026-03-21",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:3",
+                  "away": "71:14",
+                  "date": "2026-03-22",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:10",
+                  "away": "71:7",
+                  "date": "2026-03-22",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 8,
+                  "home": "71:16",
+                  "away": "71:9",
+                  "date": "2026-03-24",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:1",
+                  "away": "71:15",
+                  "date": "2026-03-24",
+                  "hg": 3,
+                  "ag": 3
+                },
+                {
+                  "round": 8,
+                  "home": "71:2",
+                  "away": "71:8",
+                  "date": "2026-03-24",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:14",
+                  "away": "71:13",
+                  "date": "2026-03-25",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 8,
+                  "home": "71:11",
+                  "away": "71:3",
+                  "date": "2026-03-25",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:7",
+                  "away": "71:4",
+                  "date": "2026-03-25",
+                  "hg": 0,
+                  "ag": 2
+                },
+                {
+                  "round": 8,
+                  "home": "71:6",
+                  "away": "71:10",
+                  "date": "2026-03-26",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 8,
+                  "home": "71:12",
+                  "away": "71:5",
+                  "date": "2026-03-26",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 9,
+                  "home": "71:13",
+                  "away": "71:11",
+                  "date": "2026-03-28",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 9,
+                  "home": "71:9",
+                  "away": "71:2",
+                  "date": "2026-03-28",
+                  "hg": 2,
+                  "ag": 3
+                },
+                {
+                  "round": 9,
+                  "home": "71:4",
+                  "away": "71:6",
+                  "date": "2026-03-29",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 9,
+                  "home": "71:3",
+                  "away": "71:7",
+                  "date": "2026-03-30",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 9,
+                  "home": "71:8",
+                  "away": "71:12",
+                  "date": "2026-03-30",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 9,
+                  "home": "71:15",
+                  "away": "71:16",
+                  "date": "2026-03-30",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 9,
+                  "home": "71:10",
+                  "away": "71:1",
+                  "date": "2026-03-31",
+                  "hg": 3,
+                  "ag": 3
+                },
+                {
+                  "round": 9,
+                  "home": "71:5",
+                  "away": "71:14",
+                  "date": "2026-03-31",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 10,
+                  "home": "71:7",
+                  "away": "71:13",
+                  "date": "2026-04-04",
+                  "hg": 4,
+                  "ag": 1
+                },
+                {
+                  "round": 10,
+                  "home": "71:2",
+                  "away": "71:15",
+                  "date": "2026-04-04",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 10,
+                  "home": "71:6",
+                  "away": "71:3",
+                  "date": "2026-04-05",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 10,
+                  "home": "71:12",
+                  "away": "71:9",
+                  "date": "2026-04-05",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 10,
+                  "home": "71:10",
+                  "away": "71:4",
+                  "date": "2026-04-05",
+                  "hg": 0,
+                  "ag": 2
+                },
+                {
+                  "round": 10,
+                  "home": "71:14",
+                  "away": "71:8",
+                  "date": "2026-04-06",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 10,
+                  "home": "71:11",
+                  "away": "71:5",
+                  "date": "2026-04-06",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 10,
+                  "home": "71:1",
+                  "away": "71:16",
+                  "date": "2026-04-06",
+                  "hg": 0,
+                  "ag": 2
+                },
+                {
+                  "round": 11,
+                  "home": "71:8",
+                  "away": "71:11",
+                  "date": "2026-04-10",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 11,
+                  "home": "71:9",
+                  "away": "71:14",
+                  "date": "2026-04-11",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 11,
+                  "home": "71:5",
+                  "away": "71:7",
+                  "date": "2026-04-11",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 11,
+                  "home": "71:16",
+                  "away": "71:2",
+                  "date": "2026-04-11",
+                  "hg": 4,
+                  "ag": 2
+                },
+                {
+                  "round": 11,
+                  "home": "71:15",
+                  "away": "71:12",
+                  "date": "2026-04-12",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 11,
+                  "home": "71:3",
+                  "away": "71:10",
+                  "date": "2026-04-12",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 11,
+                  "home": "71:13",
+                  "away": "71:6",
+                  "date": "2026-04-12",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 11,
+                  "home": "71:4",
+                  "away": "71:1",
+                  "date": "2026-04-13",
+                  "hg": 0,
+                  "ag": 2
+                },
+                {
+                  "round": 12,
+                  "home": "71:14",
+                  "away": "71:15",
+                  "date": "2026-04-17",
+                  "hg": 6,
+                  "ag": 1
+                },
+                {
+                  "round": 12,
+                  "home": "71:10",
+                  "away": "71:13",
+                  "date": "2026-04-18",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 12,
+                  "home": "71:6",
+                  "away": "71:5",
+                  "date": "2026-04-18",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 12,
+                  "home": "71:11",
+                  "away": "71:9",
+                  "date": "2026-04-19",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 12,
+                  "home": "71:12",
+                  "away": "71:16",
+                  "date": "2026-04-19",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 12,
+                  "home": "71:1",
+                  "away": "71:2",
+                  "date": "2026-04-19",
+                  "hg": 1,
+                  "ag": 3
+                },
+                {
+                  "round": 12,
+                  "home": "71:7",
+                  "away": "71:8",
+                  "date": "2026-04-20",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 12,
+                  "home": "71:4",
+                  "away": "71:3",
+                  "date": "2026-04-20",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 13,
+                  "home": "71:9",
+                  "away": "71:7",
+                  "date": "2026-04-24",
+                  "hg": 4,
+                  "ag": 1
+                },
+                {
+                  "round": 13,
+                  "home": "71:3",
+                  "away": "71:1",
+                  "date": "2026-04-25",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 13,
+                  "home": "71:16",
+                  "away": "71:14",
+                  "date": "2026-04-25",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 13,
+                  "home": "71:2",
+                  "away": "71:12",
+                  "date": "2026-04-25",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 13,
+                  "home": "71:15",
+                  "away": "71:11",
+                  "date": "2026-04-26",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 13,
+                  "home": "71:8",
+                  "away": "71:6",
+                  "date": "2026-04-26",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 13,
+                  "home": "71:13",
+                  "away": "71:4",
+                  "date": "2026-04-26",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 13,
+                  "home": "71:5",
+                  "away": "71:10",
+                  "date": "2026-04-27",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 14,
+                  "home": "71:3",
+                  "away": "71:13",
+                  "date": "2026-05-02",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 14,
+                  "home": "71:11",
+                  "away": "71:16",
+                  "date": "2026-05-02",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 14,
+                  "home": "71:1",
+                  "away": "71:12",
+                  "date": "2026-05-02",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 14,
+                  "home": "71:10",
+                  "away": "71:8",
+                  "date": "2026-05-03",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 14,
+                  "home": "71:7",
+                  "away": "71:15",
+                  "date": "2026-05-03",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 14,
+                  "home": "71:6",
+                  "away": "71:9",
+                  "date": "2026-05-03",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 14,
+                  "home": "71:14",
+                  "away": "71:2",
+                  "date": "2026-05-03",
+                  "hg": 3,
+                  "ag": 2
+                },
+                {
+                  "round": 14,
+                  "home": "71:4",
+                  "away": "71:5",
+                  "date": "2026-05-04",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 15,
+                  "home": "71:13",
+                  "away": "71:1",
+                  "date": "2026-05-08",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 15,
+                  "home": "71:12",
+                  "away": "71:14",
+                  "date": "2026-05-09",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 15,
+                  "home": "71:15",
+                  "away": "71:6",
+                  "date": "2026-05-09",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 15,
+                  "home": "71:5",
+                  "away": "71:3",
+                  "date": "2026-05-10",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 15,
+                  "home": "71:9",
+                  "away": "71:10",
+                  "date": "2026-05-10",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 15,
+                  "home": "71:2",
+                  "away": "71:11",
+                  "date": "2026-05-10",
+                  "hg": 4,
+                  "ag": 0
+                },
+                {
+                  "round": 15,
+                  "home": "71:16",
+                  "away": "71:7",
+                  "date": "2026-05-11",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 15,
+                  "home": "71:8",
+                  "away": "71:4",
+                  "date": "2026-05-11",
+                  "hg": 2,
+                  "ag": 3
+                }
+              ],
+              "deductions": []
+            }
+          ]
+        },
+        "viewer_button": true,
+        "renew_by_ranks": true
+      }
+    },
+    {
+      "id": "_uruguayanLeague2",
+      "team_number": 71,
+      "comp_id": 104,
+      "first_match": "05-02",
+      "last_match": "06-28",
+      "last_match_year_offset": 0,
+      "match_weekdays": "SUN",
+      "extra_weekdays": "WED",
+      "min_rest_days": 3,
+      "breaks": [],
+      "division": 2,
+      "interim": {
+        "phase": 0,
+        "tiers": [
+          3
+        ],
+        "cross": [
+          "GROUP_POSITION",
+          "POINTS",
+          "GOAL_DIFF",
+          "GOALS_FOR"
+        ],
+        "exclude_last_unequal": 1
+      },
+      "deferred_first_edition": true,
+      "native_ce_definition": {
+        "id": 1214776065,
+        "name": "PRIMERA DIVISIÓN 3",
+        "country": 71,
+        "type": 0,
+        "match": {
+          "bench": 7,
+          "subs": 5,
+          "windows": 3,
+          "halftime_free": 1,
+          "discipline": 0,
+          "provenance": "GAME_TEMPLATE"
+        },
+        "table": {
+          "points": [
+            3,
+            1,
+            0
+          ],
+          "provenance": "GAME_TEMPLATE",
+          "tiebreak": [
+            "POINTS",
+            "GOAL_DIFF",
+            "GOALS_FOR",
+            "LOT"
+          ]
+        },
+        "phases": [
+          {
+            "kind": "TABLE",
+            "groups": 3,
+            "meetings": 1,
+            "window": {
+              "first": "05-02",
+              "last": "06-28",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            },
+            "pairing": "LISTED",
+            "qualify": 1,
+            "qualify_best": 1
+          },
+          {
+            "kind": "KNOCKOUT",
+            "name": "INICIAL SEMIFINAL",
+            "pairing": "DRAW",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 0,
+              "penalties": 1
+            },
+            "window": {
+              "first": "07-04",
+              "last": "07-08",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            }
+          },
+          {
+            "kind": "KNOCKOUT",
+            "name": "INICIAL FINAL",
+            "pairing": "DRAW",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 0,
+              "penalties": 1
+            },
+            "window": {
+              "first": "07-11",
+              "last": "07-11",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            },
+            "neutral": true
+          },
+          {
+            "kind": "TABLE",
+            "name": "TORNEO FINAL",
+            "meetings": 1,
+            "qualify": 2,
+            "compose": {
+              "table_phase": 1,
+              "groups": [
+                [
+                  {
+                    "group": 1,
+                    "rank": 1
+                  },
+                  {
+                    "group": 1,
+                    "rank": 2
+                  },
+                  {
+                    "group": 1,
+                    "rank": 3
+                  },
+                  {
+                    "group": 1,
+                    "rank": 4
+                  },
+                  {
+                    "group": 1,
+                    "rank": 5
+                  },
+                  {
+                    "group": 1,
+                    "rank": 6
+                  },
+                  {
+                    "group": 2,
+                    "rank": 1
+                  },
+                  {
+                    "group": 2,
+                    "rank": 2
+                  },
+                  {
+                    "group": 2,
+                    "rank": 3
+                  },
+                  {
+                    "group": 2,
+                    "rank": 4
+                  },
+                  {
+                    "group": 2,
+                    "rank": 5
+                  },
+                  {
+                    "group": 2,
+                    "rank": 6
+                  },
+                  {
+                    "group": 3,
+                    "rank": 1
+                  },
+                  {
+                    "group": 3,
+                    "rank": 2
+                  },
+                  {
+                    "group": 3,
+                    "rank": 3
+                  },
+                  {
+                    "group": 3,
+                    "rank": 4
+                  },
+                  {
+                    "group": 3,
+                    "rank": 5
+                  },
+                  {
+                    "group": 3,
+                    "rank": 6
+                  }
+                ]
+              ]
+            },
+            "window": {
+              "first": "07-25",
+              "last": "11-25",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            }
+          },
+          {
+            "kind": "KNOCKOUT",
+            "name": "PROMOTION PLAYOFF",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "source_table_phase": 4,
+            "skip_same_club": true,
+            "ties": [
+              {
+                "home": {
+                  "group": [
+                    1,
+                    2
+                  ]
+                },
+                "away": {
+                  "winner": [
+                    2,
+                    1
+                  ]
+                }
+              }
+            ],
+            "match": {
+              "legs": 1,
+              "extra_time": 0,
+              "penalties": 1
+            },
+            "window": {
+              "first": "12-06",
+              "last": "12-13",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            }
+          }
+        ],
+        "expiry": {
+          "date": "06-28",
+          "year_offset": 0
+        },
+        "first_edition": {
+          "year": 2026,
+          "entrants": [
+            {
+              "club": "71:314",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:257",
+              "source": "VERIFIED",
+              "group": 2
+            },
+            {
+              "club": "71:305",
+              "source": "VERIFIED",
+              "group": 2
+            },
+            {
+              "club": "71:258",
+              "source": "VERIFIED",
+              "group": 2
+            },
+            {
+              "club": "71:259",
+              "source": "VERIFIED",
+              "group": 3
+            },
+            {
+              "club": "71:260",
+              "source": "VERIFIED",
+              "group": 3
+            },
+            {
+              "club": "71:261",
+              "source": "VERIFIED",
+              "group": 3
+            },
+            {
+              "club": "71:262",
+              "source": "VERIFIED",
+              "group": 3
+            },
+            {
+              "club": "71:263",
+              "source": "VERIFIED",
+              "group": 3
+            },
+            {
+              "club": "71:264",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:265",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:266",
+              "source": "VERIFIED",
+              "group": 2
+            },
+            {
+              "club": "71:306",
+              "source": "VERIFIED",
+              "group": 2
+            },
+            {
+              "club": "71:267",
+              "source": "VERIFIED",
+              "group": 2
+            },
+            {
+              "club": "71:268",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:307",
+              "source": "VERIFIED",
+              "group": 3
+            },
+            {
+              "club": "71:269",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:270",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:271",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:272",
+              "source": "VERIFIED",
+              "group": 3
+            },
+            {
+              "club": "71:273",
+              "source": "VERIFIED",
+              "group": 2
+            },
+            {
+              "club": "71:274",
+              "source": "VERIFIED",
+              "group": 3
+            },
+            {
+              "club": "71:308",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:309",
+              "source": "VERIFIED",
+              "group": 2
+            },
+            {
+              "club": "71:275",
+              "source": "VERIFIED",
+              "group": 2
+            },
+            {
+              "club": "71:276",
+              "source": "VERIFIED",
+              "group": 3
+            },
+            {
+              "club": "71:277",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:278",
+              "source": "VERIFIED",
+              "group": 3
+            },
+            {
+              "club": "71:279",
+              "source": "VERIFIED",
+              "group": 1
+            }
+          ]
+        },
+        "table_start_history": {
+          "cutoff": "2026-07-01",
+          "groups": [
+            {
+              "prefix_rounds": 9,
+              "fixtures": [
+                {
+                  "round": 1,
+                  "home": "71:264",
+                  "away": "71:268",
+                  "date": "2026-05-02",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 1,
+                  "home": "71:271",
+                  "away": "71:308",
+                  "date": "2026-05-02",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 1,
+                  "home": "71:314",
+                  "away": "71:270",
+                  "date": "2026-05-02",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 1,
+                  "home": "71:269",
+                  "away": "71:265",
+                  "date": "2026-05-07",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 1,
+                  "home": "71:277",
+                  "away": "71:279",
+                  "date": "2026-05-07",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:270",
+                  "away": "71:271",
+                  "date": "2026-05-10",
+                  "hg": 1,
+                  "ag": 5
+                },
+                {
+                  "round": 2,
+                  "home": "71:314",
+                  "away": "71:277",
+                  "date": "2026-05-10",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:308",
+                  "away": "71:269",
+                  "date": "2026-05-10",
+                  "hg": 0,
+                  "ag": 4
+                },
+                {
+                  "round": 2,
+                  "home": "71:265",
+                  "away": "71:268",
+                  "date": "2026-05-10",
+                  "hg": 2,
+                  "ag": 3
+                },
+                {
+                  "round": 2,
+                  "home": "71:279",
+                  "away": "71:264",
+                  "date": "2026-05-11",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:265",
+                  "away": "71:308",
+                  "date": "2026-05-15",
+                  "hg": 4,
+                  "ag": 2
+                },
+                {
+                  "round": 3,
+                  "home": "71:277",
+                  "away": "71:271",
+                  "date": "2026-05-16",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 3,
+                  "home": "71:269",
+                  "away": "71:270",
+                  "date": "2026-05-16",
+                  "hg": 3,
+                  "ag": 2
+                },
+                {
+                  "round": 3,
+                  "home": "71:264",
+                  "away": "71:314",
+                  "date": "2026-05-17",
+                  "hg": 1,
+                  "ag": 4
+                },
+                {
+                  "round": 3,
+                  "home": "71:268",
+                  "away": "71:279",
+                  "date": "2026-05-19",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 4,
+                  "home": "71:269",
+                  "away": "71:277",
+                  "date": "2026-05-23",
+                  "hg": 10,
+                  "ag": 0
+                },
+                {
+                  "round": 4,
+                  "home": "71:308",
+                  "away": "71:268",
+                  "date": "2026-05-23",
+                  "hg": 0,
+                  "ag": 8
+                },
+                {
+                  "round": 4,
+                  "home": "71:271",
+                  "away": "71:264",
+                  "date": "2026-05-23",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 4,
+                  "home": "71:270",
+                  "away": "71:265",
+                  "date": "2026-05-24",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 4,
+                  "home": "71:314",
+                  "away": "71:279",
+                  "date": "2026-05-26",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:268",
+                  "away": "71:314",
+                  "date": "2026-05-30",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:265",
+                  "away": "71:277",
+                  "date": "2026-05-30",
+                  "hg": 4,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:308",
+                  "away": "71:270",
+                  "date": "2026-05-31",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:264",
+                  "away": "71:269",
+                  "date": "2026-06-01",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:279",
+                  "away": "71:271",
+                  "date": "2026-06-02",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 6,
+                  "home": "71:264",
+                  "away": "71:265",
+                  "date": "2026-06-06",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:270",
+                  "away": "71:268",
+                  "date": "2026-06-07",
+                  "hg": 1,
+                  "ag": 3
+                },
+                {
+                  "round": 6,
+                  "home": "71:277",
+                  "away": "71:308",
+                  "date": "2026-06-07",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:271",
+                  "away": "71:314",
+                  "date": "2026-06-09",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 6,
+                  "home": "71:269",
+                  "away": "71:279",
+                  "date": "2026-06-09",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 7,
+                  "home": "71:268",
+                  "away": "71:271",
+                  "date": "2026-06-13",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:270",
+                  "away": "71:277",
+                  "date": "2026-06-14",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:308",
+                  "away": "71:264",
+                  "date": "2026-06-14",
+                  "hg": 0,
+                  "ag": 3
+                },
+                {
+                  "round": 7,
+                  "home": "71:314",
+                  "away": "71:269",
+                  "date": "2026-06-14",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:279",
+                  "away": "71:265",
+                  "date": "2026-06-16",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:269",
+                  "away": "71:271",
+                  "date": "2026-06-20",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:264",
+                  "away": "71:270",
+                  "date": "2026-06-20",
+                  "hg": 4,
+                  "ag": 1
+                },
+                {
+                  "round": 8,
+                  "home": "71:265",
+                  "away": "71:314",
+                  "date": "2026-06-20",
+                  "hg": 0,
+                  "ag": 2
+                },
+                {
+                  "round": 8,
+                  "home": "71:277",
+                  "away": "71:268",
+                  "date": "2026-06-21",
+                  "hg": 1,
+                  "ag": 3
+                },
+                {
+                  "round": 8,
+                  "home": "71:279",
+                  "away": "71:308",
+                  "date": "2026-06-23",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 9,
+                  "home": "71:268",
+                  "away": "71:269",
+                  "date": "2026-06-27",
+                  "hg": 0,
+                  "ag": 2
+                },
+                {
+                  "round": 9,
+                  "home": "71:314",
+                  "away": "71:308",
+                  "date": "2026-06-27",
+                  "hg": 9,
+                  "ag": 0
+                },
+                {
+                  "round": 9,
+                  "home": "71:271",
+                  "away": "71:265",
+                  "date": "2026-06-27",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 9,
+                  "home": "71:277",
+                  "away": "71:264",
+                  "date": "2026-06-28",
+                  "hg": 0,
+                  "ag": 3
+                },
+                {
+                  "round": 9,
+                  "home": "71:270",
+                  "away": "71:279",
+                  "date": "2026-06-27",
+                  "hg": 0,
+                  "ag": 0
+                }
+              ],
+              "deductions": []
+            },
+            {
+              "prefix_rounds": 9,
+              "fixtures": [
+                {
+                  "round": 1,
+                  "home": "71:257",
+                  "away": "71:267",
+                  "date": "2026-05-02",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 1,
+                  "home": "71:305",
+                  "away": "71:258",
+                  "date": "2026-05-02",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 1,
+                  "home": "71:309",
+                  "away": "71:266",
+                  "date": "2026-05-03",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 1,
+                  "home": "71:275",
+                  "away": "71:306",
+                  "date": "2026-05-05",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 2,
+                  "home": "71:267",
+                  "away": "71:309",
+                  "date": "2026-05-09",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:258",
+                  "away": "71:275",
+                  "date": "2026-05-09",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:266",
+                  "away": "71:305",
+                  "date": "2026-05-09",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 2,
+                  "home": "71:257",
+                  "away": "71:273",
+                  "date": "2026-05-10",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 3,
+                  "home": "71:258",
+                  "away": "71:266",
+                  "date": "2026-05-16",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 3,
+                  "home": "71:306",
+                  "away": "71:257",
+                  "date": "2026-05-16",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:305",
+                  "away": "71:267",
+                  "date": "2026-05-17",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 3,
+                  "home": "71:273",
+                  "away": "71:309",
+                  "date": "2026-05-17",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 4,
+                  "home": "71:266",
+                  "away": "71:275",
+                  "date": "2026-05-23",
+                  "hg": 4,
+                  "ag": 2
+                },
+                {
+                  "round": 4,
+                  "home": "71:305",
+                  "away": "71:273",
+                  "date": "2026-05-23",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 4,
+                  "home": "71:309",
+                  "away": "71:306",
+                  "date": "2026-05-23",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:267",
+                  "away": "71:258",
+                  "date": "2026-05-24",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:306",
+                  "away": "71:305",
+                  "date": "2026-05-30",
+                  "hg": 1,
+                  "ag": 4
+                },
+                {
+                  "round": 5,
+                  "home": "71:258",
+                  "away": "71:273",
+                  "date": "2026-05-30",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:275",
+                  "away": "71:257",
+                  "date": "2026-05-31",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:266",
+                  "away": "71:267",
+                  "date": "2026-06-02",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 6,
+                  "home": "71:306",
+                  "away": "71:258",
+                  "date": "2026-06-06",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 6,
+                  "home": "71:309",
+                  "away": "71:257",
+                  "date": "2026-06-06",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:273",
+                  "away": "71:266",
+                  "date": "2026-06-07",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:267",
+                  "away": "71:275",
+                  "date": "2026-06-07",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:257",
+                  "away": "71:305",
+                  "date": "2026-06-13",
+                  "hg": 0,
+                  "ag": 3
+                },
+                {
+                  "round": 7,
+                  "home": "71:266",
+                  "away": "71:306",
+                  "date": "2026-06-13",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 7,
+                  "home": "71:267",
+                  "away": "71:273",
+                  "date": "2026-06-14",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 7,
+                  "home": "71:275",
+                  "away": "71:309",
+                  "date": "2026-06-23",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 8,
+                  "home": "71:306",
+                  "away": "71:267",
+                  "date": "2026-06-20",
+                  "hg": 0,
+                  "ag": 4
+                },
+                {
+                  "round": 8,
+                  "home": "71:258",
+                  "away": "71:257",
+                  "date": "2026-06-20",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 8,
+                  "home": "71:305",
+                  "away": "71:309",
+                  "date": "2026-06-20",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:273",
+                  "away": "71:275",
+                  "date": "2026-06-21",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 9,
+                  "home": "71:275",
+                  "away": "71:305",
+                  "date": "2026-06-27",
+                  "hg": 1,
+                  "ag": 8
+                },
+                {
+                  "round": 9,
+                  "home": "71:273",
+                  "away": "71:306",
+                  "date": "2026-06-28",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 9,
+                  "home": "71:309",
+                  "away": "71:258",
+                  "date": "2026-06-28",
+                  "hg": 0,
+                  "ag": 2
+                },
+                {
+                  "round": 9,
+                  "home": "71:257",
+                  "away": "71:266",
+                  "date": "2026-06-28",
+                  "hg": 3,
+                  "ag": 1
+                }
+              ],
+              "deductions": []
+            },
+            {
+              "prefix_rounds": 9,
+              "fixtures": [
+                {
+                  "round": 1,
+                  "home": "71:276",
+                  "away": "71:263",
+                  "date": "2026-05-02",
+                  "hg": 0,
+                  "ag": 3
+                },
+                {
+                  "round": 1,
+                  "home": "71:261",
+                  "away": "71:272",
+                  "date": "2026-05-02",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 1,
+                  "home": "71:274",
+                  "away": "71:260",
+                  "date": "2026-05-02",
+                  "hg": 1,
+                  "ag": 5
+                },
+                {
+                  "round": 1,
+                  "home": "71:278",
+                  "away": "71:259",
+                  "date": "2026-05-03",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 1,
+                  "home": "71:262",
+                  "away": "71:307",
+                  "date": "2026-05-03",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 2,
+                  "home": "71:262",
+                  "away": "71:274",
+                  "date": "2026-05-09",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:307",
+                  "away": "71:278",
+                  "date": "2026-05-09",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 2,
+                  "home": "71:260",
+                  "away": "71:276",
+                  "date": "2026-05-10",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:272",
+                  "away": "71:263",
+                  "date": "2026-05-10",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:259",
+                  "away": "71:261",
+                  "date": "2026-05-12",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:276",
+                  "away": "71:262",
+                  "date": "2026-05-16",
+                  "hg": 1,
+                  "ag": 3
+                },
+                {
+                  "round": 3,
+                  "home": "71:263",
+                  "away": "71:260",
+                  "date": "2026-05-16",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:272",
+                  "away": "71:259",
+                  "date": "2026-05-16",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:274",
+                  "away": "71:278",
+                  "date": "2026-05-16",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 3,
+                  "home": "71:261",
+                  "away": "71:307",
+                  "date": "2026-05-19",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:259",
+                  "away": "71:263",
+                  "date": "2026-05-23",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:261",
+                  "away": "71:274",
+                  "date": "2026-05-24",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 4,
+                  "home": "71:278",
+                  "away": "71:276",
+                  "date": "2026-05-24",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 4,
+                  "home": "71:307",
+                  "away": "71:272",
+                  "date": "2026-05-24",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:262",
+                  "away": "71:260",
+                  "date": "2026-05-26",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:272",
+                  "away": "71:274",
+                  "date": "2026-05-29",
+                  "hg": 0,
+                  "ag": 3
+                },
+                {
+                  "round": 5,
+                  "home": "71:263",
+                  "away": "71:262",
+                  "date": "2026-05-30",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:276",
+                  "away": "71:261",
+                  "date": "2026-05-31",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:259",
+                  "away": "71:307",
+                  "date": "2026-05-31",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:260",
+                  "away": "71:278",
+                  "date": "2026-05-31",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 6,
+                  "home": "71:307",
+                  "away": "71:263",
+                  "date": "2026-06-06",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 6,
+                  "home": "71:261",
+                  "away": "71:260",
+                  "date": "2026-06-06",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 6,
+                  "home": "71:276",
+                  "away": "71:272",
+                  "date": "2026-06-06",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:278",
+                  "away": "71:262",
+                  "date": "2026-06-06",
+                  "hg": 1,
+                  "ag": 6
+                },
+                {
+                  "round": 6,
+                  "home": "71:274",
+                  "away": "71:259",
+                  "date": "2026-06-06",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:263",
+                  "away": "71:278",
+                  "date": "2026-06-13",
+                  "hg": 4,
+                  "ag": 0
+                },
+                {
+                  "round": 7,
+                  "home": "71:259",
+                  "away": "71:276",
+                  "date": "2026-06-13",
+                  "hg": 6,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:260",
+                  "away": "71:272",
+                  "date": "2026-06-13",
+                  "hg": 1,
+                  "ag": 3
+                },
+                {
+                  "round": 7,
+                  "home": "71:262",
+                  "away": "71:261",
+                  "date": "2026-06-14",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 7,
+                  "home": "71:307",
+                  "away": "71:274",
+                  "date": "2026-06-14",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 8,
+                  "home": "71:272",
+                  "away": "71:262",
+                  "date": "2026-06-20",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 8,
+                  "home": "71:261",
+                  "away": "71:278",
+                  "date": "2026-06-20",
+                  "hg": 5,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:260",
+                  "away": "71:259",
+                  "date": "2026-06-20",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:276",
+                  "away": "71:307",
+                  "date": "2026-06-21",
+                  "hg": 0,
+                  "ag": 2
+                },
+                {
+                  "round": 8,
+                  "home": "71:274",
+                  "away": "71:263",
+                  "date": "2026-06-21",
+                  "hg": 0,
+                  "ag": 5
+                },
+                {
+                  "round": 9,
+                  "home": "71:274",
+                  "away": "71:276",
+                  "date": "2026-06-27",
+                  "hg": 4,
+                  "ag": 1
+                },
+                {
+                  "round": 9,
+                  "home": "71:263",
+                  "away": "71:261",
+                  "date": "2026-06-27",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 9,
+                  "home": "71:278",
+                  "away": "71:272",
+                  "date": "2026-06-28",
+                  "hg": 1,
+                  "ag": 4
+                },
+                {
+                  "round": 9,
+                  "home": "71:262",
+                  "away": "71:259",
+                  "date": "2026-06-28",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 9,
+                  "home": "71:307",
+                  "away": "71:260",
+                  "date": "2026-06-28",
+                  "hg": 2,
+                  "ag": 1
+                }
+              ],
+              "deductions": []
+            }
+          ]
+        },
+        "promote": [
+          {
+            "table": [
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "winner": [
+              4,
+              1
+            ]
+          }
+        ],
+        "relegate": [
+          {
+            "rank": -1
+          },
+          {
+            "rank": -2
+          }
+        ]
+      }
+    },
+    {
+      "id": "_uruguayanLeague1",
+      "team_number": 71,
+      "comp_id": 104,
+      "first_match": "05-08",
+      "last_match": "11-08",
+      "last_match_year_offset": 0,
+      "match_weekdays": "SUN",
+      "extra_weekdays": "WED",
+      "min_rest_days": 3,
+      "breaks": [],
+      "division": 1,
+      "annual_table": true,
+      "annual_average_years": 2,
+      "deferred_first_edition": true,
+      "native_ce_definition": {
+        "id": 1214775809,
+        "name": "PRIMERA DIVISIÓN 2",
+        "country": 71,
+        "type": 0,
+        "match": {
+          "bench": 7,
+          "subs": 5,
+          "windows": 3,
+          "halftime_free": 1,
+          "discipline": 0,
+          "provenance": "GAME_TEMPLATE"
+        },
+        "table": {
+          "points": [
+            3,
+            1,
+            0
+          ],
+          "provenance": "GAME_TEMPLATE",
+          "tiebreak": [
+            "POINTS",
+            "GOAL_DIFF",
+            "GOALS_FOR",
+            "LOT"
+          ]
+        },
+        "phases": [
+          {
+            "kind": "TABLE",
+            "groups": 1,
+            "meetings": 2,
+            "window": {
+              "first": "05-08",
+              "last": "11-08",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            },
+            "pairing": "LISTED",
+            "qualify": 6,
+            "native_qualify_from": 3
+          },
+          {
+            "kind": "KNOCKOUT",
+            "name": "PLAYOFF SEMIFINAL",
+            "pairing": "SOURCES",
+            "higher_home": 2,
+            "ties": [
+              {
+                "home": {
+                  "group": [
+                    1,
+                    3
+                  ]
+                },
+                "away": {
+                  "group": [
+                    1,
+                    6
+                  ]
+                }
+              },
+              {
+                "home": {
+                  "group": [
+                    1,
+                    4
+                  ]
+                },
+                "away": {
+                  "group": [
+                    1,
+                    5
+                  ]
+                }
+              }
+            ],
+            "match": {
+              "legs": 2,
+              "extra_time": 0,
+              "penalties": 1,
+              "needs_winner": 1,
+              "away_goals": 0
+            },
+            "window": {
+              "first": "11-14",
+              "last": "11-22",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            },
+            "source_table_phase": 1
+          },
+          {
+            "kind": "KNOCKOUT",
+            "name": "PLAYOFF FINAL",
+            "pairing": "SOURCES",
+            "higher_home": 2,
+            "ties": [
+              {
+                "home": {
+                  "winner": [
+                    1,
+                    1
+                  ]
+                },
+                "away": {
+                  "winner": [
+                    1,
+                    2
+                  ]
+                }
+              }
+            ],
+            "match": {
+              "legs": 2,
+              "extra_time": 0,
+              "penalties": 1,
+              "needs_winner": 1,
+              "away_goals": 0
+            },
+            "window": {
+              "first": "11-28",
+              "last": "12-06",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            },
+            "source_table_phase": 1
+          }
+        ],
+        "expiry": {
+          "date": "11-08",
+          "year_offset": 0
+        },
+        "first_edition": {
+          "year": 2026,
+          "entrants": [
+            {
+              "club": "71:26",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:21",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:18",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:17",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:20",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:30",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:23",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:24",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:22",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:29",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:28",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:27",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:25",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:19",
+              "source": "VERIFIED",
+              "group": 1
+            }
+          ]
+        },
+        "table_start_history": {
+          "cutoff": "2026-07-01",
+          "groups": [
+            {
+              "prefix_rounds": 8,
+              "fixtures": [
+                {
+                  "round": 1,
+                  "home": "71:17",
+                  "away": "71:25",
+                  "date": "2026-05-08",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 1,
+                  "home": "71:23",
+                  "away": "71:18",
+                  "date": "2026-05-09",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 1,
+                  "home": "71:29",
+                  "away": "71:30",
+                  "date": "2026-05-09",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 1,
+                  "home": "71:26",
+                  "away": "71:22",
+                  "date": "2026-05-09",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 1,
+                  "home": "71:27",
+                  "away": "71:28",
+                  "date": "2026-05-10",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 1,
+                  "home": "71:20",
+                  "away": "71:24",
+                  "date": "2026-05-10",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 1,
+                  "home": "71:19",
+                  "away": "71:21",
+                  "date": "2026-05-10",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 2,
+                  "home": "71:25",
+                  "away": "71:24",
+                  "date": "2026-05-16",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 2,
+                  "home": "71:28",
+                  "away": "71:29",
+                  "date": "2026-05-16",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:18",
+                  "away": "71:26",
+                  "date": "2026-05-16",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 2,
+                  "home": "71:21",
+                  "away": "71:27",
+                  "date": "2026-05-17",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:22",
+                  "away": "71:19",
+                  "date": "2026-05-17",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 2,
+                  "home": "71:30",
+                  "away": "71:17",
+                  "date": "2026-05-17",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 2,
+                  "home": "71:20",
+                  "away": "71:23",
+                  "date": "2026-05-17",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:26",
+                  "away": "71:20",
+                  "date": "2026-05-22",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 3,
+                  "home": "71:17",
+                  "away": "71:29",
+                  "date": "2026-05-23",
+                  "hg": 3,
+                  "ag": 2
+                },
+                {
+                  "round": 3,
+                  "home": "71:21",
+                  "away": "71:28",
+                  "date": "2026-05-23",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 3,
+                  "home": "71:19",
+                  "away": "71:18",
+                  "date": "2026-05-23",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:23",
+                  "away": "71:25",
+                  "date": "2026-05-24",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:24",
+                  "away": "71:30",
+                  "date": "2026-05-24",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 3,
+                  "home": "71:27",
+                  "away": "71:22",
+                  "date": "2026-05-25",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:25",
+                  "away": "71:26",
+                  "date": "2026-05-30",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 4,
+                  "home": "71:29",
+                  "away": "71:24",
+                  "date": "2026-05-30",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:18",
+                  "away": "71:27",
+                  "date": "2026-05-30",
+                  "hg": 1,
+                  "ag": 3
+                },
+                {
+                  "round": 4,
+                  "home": "71:30",
+                  "away": "71:23",
+                  "date": "2026-05-31",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:22",
+                  "away": "71:21",
+                  "date": "2026-05-31",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 4,
+                  "home": "71:28",
+                  "away": "71:17",
+                  "date": "2026-05-31",
+                  "hg": 0,
+                  "ag": 2
+                },
+                {
+                  "round": 4,
+                  "home": "71:20",
+                  "away": "71:19",
+                  "date": "2026-05-31",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:26",
+                  "away": "71:30",
+                  "date": "2026-06-05",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:22",
+                  "away": "71:28",
+                  "date": "2026-06-06",
+                  "hg": 3,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:23",
+                  "away": "71:29",
+                  "date": "2026-06-06",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 5,
+                  "home": "71:21",
+                  "away": "71:18",
+                  "date": "2026-06-06",
+                  "hg": 0,
+                  "ag": 2
+                },
+                {
+                  "round": 5,
+                  "home": "71:24",
+                  "away": "71:17",
+                  "date": "2026-06-07",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 5,
+                  "home": "71:19",
+                  "away": "71:25",
+                  "date": "2026-06-07",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 5,
+                  "home": "71:27",
+                  "away": "71:20",
+                  "date": "2026-06-07",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 6,
+                  "home": "71:30",
+                  "away": "71:19",
+                  "date": "2026-06-13",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:25",
+                  "away": "71:27",
+                  "date": "2026-06-13",
+                  "hg": 1,
+                  "ag": 3
+                },
+                {
+                  "round": 6,
+                  "home": "71:18",
+                  "away": "71:22",
+                  "date": "2026-06-13",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 6,
+                  "home": "71:20",
+                  "away": "71:21",
+                  "date": "2026-06-13",
+                  "hg": 3,
+                  "ag": 0
+                },
+                {
+                  "round": 6,
+                  "home": "71:28",
+                  "away": "71:24",
+                  "date": "2026-06-14",
+                  "hg": 6,
+                  "ag": 4
+                },
+                {
+                  "round": 6,
+                  "home": "71:17",
+                  "away": "71:23",
+                  "date": "2026-06-14",
+                  "hg": 4,
+                  "ag": 0
+                },
+                {
+                  "round": 6,
+                  "home": "71:29",
+                  "away": "71:26",
+                  "date": "2026-06-14",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 7,
+                  "home": "71:27",
+                  "away": "71:30",
+                  "date": "2026-06-19",
+                  "hg": 0,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:18",
+                  "away": "71:28",
+                  "date": "2026-06-20",
+                  "hg": 2,
+                  "ag": 1
+                },
+                {
+                  "round": 7,
+                  "home": "71:22",
+                  "away": "71:20",
+                  "date": "2026-06-20",
+                  "hg": 2,
+                  "ag": 2
+                },
+                {
+                  "round": 7,
+                  "home": "71:19",
+                  "away": "71:29",
+                  "date": "2026-06-20",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 7,
+                  "home": "71:26",
+                  "away": "71:17",
+                  "date": "2026-06-20",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 7,
+                  "home": "71:23",
+                  "away": "71:24",
+                  "date": "2026-06-21",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 7,
+                  "home": "71:21",
+                  "away": "71:25",
+                  "date": "2026-06-21",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:17",
+                  "away": "71:19",
+                  "date": "2026-06-27",
+                  "hg": 2,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:25",
+                  "away": "71:22",
+                  "date": "2026-06-27",
+                  "hg": 3,
+                  "ag": 2
+                },
+                {
+                  "round": 8,
+                  "home": "71:30",
+                  "away": "71:21",
+                  "date": "2026-06-27",
+                  "hg": 1,
+                  "ag": 2
+                },
+                {
+                  "round": 8,
+                  "home": "71:29",
+                  "away": "71:27",
+                  "date": "2026-06-27",
+                  "hg": 2,
+                  "ag": 3
+                },
+                {
+                  "round": 8,
+                  "home": "71:28",
+                  "away": "71:23",
+                  "date": "2026-06-28",
+                  "hg": 0,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:24",
+                  "away": "71:26",
+                  "date": "2026-06-28",
+                  "hg": 1,
+                  "ag": 0
+                },
+                {
+                  "round": 8,
+                  "home": "71:20",
+                  "away": "71:18",
+                  "date": "2026-06-28",
+                  "hg": 1,
+                  "ag": 1
+                },
+                {
+                  "round": 9,
+                  "home": "71:21",
+                  "away": "71:26"
+                },
+                {
+                  "round": 9,
+                  "home": "71:17",
+                  "away": "71:18"
+                },
+                {
+                  "round": 9,
+                  "home": "71:30",
+                  "away": "71:20"
+                },
+                {
+                  "round": 9,
+                  "home": "71:23",
+                  "away": "71:22"
+                },
+                {
+                  "round": 9,
+                  "home": "71:24",
+                  "away": "71:27"
+                },
+                {
+                  "round": 9,
+                  "home": "71:25",
+                  "away": "71:29"
+                },
+                {
+                  "round": 9,
+                  "home": "71:19",
+                  "away": "71:28"
+                },
+                {
+                  "round": 10,
+                  "home": "71:26",
+                  "away": "71:23"
+                },
+                {
+                  "round": 10,
+                  "home": "71:21",
+                  "away": "71:17"
+                },
+                {
+                  "round": 10,
+                  "home": "71:30",
+                  "away": "71:18"
+                },
+                {
+                  "round": 10,
+                  "home": "71:29",
+                  "away": "71:20"
+                },
+                {
+                  "round": 10,
+                  "home": "71:22",
+                  "away": "71:24"
+                },
+                {
+                  "round": 10,
+                  "home": "71:28",
+                  "away": "71:25"
+                },
+                {
+                  "round": 10,
+                  "home": "71:27",
+                  "away": "71:19"
+                },
+                {
+                  "round": 11,
+                  "home": "71:26",
+                  "away": "71:28"
+                },
+                {
+                  "round": 11,
+                  "home": "71:23",
+                  "away": "71:21"
+                },
+                {
+                  "round": 11,
+                  "home": "71:29",
+                  "away": "71:18"
+                },
+                {
+                  "round": 11,
+                  "home": "71:17",
+                  "away": "71:27"
+                },
+                {
+                  "round": 11,
+                  "home": "71:20",
+                  "away": "71:25"
+                },
+                {
+                  "round": 11,
+                  "home": "71:22",
+                  "away": "71:30"
+                },
+                {
+                  "round": 11,
+                  "home": "71:24",
+                  "away": "71:19"
+                },
+                {
+                  "round": 12,
+                  "home": "71:27",
+                  "away": "71:26"
+                },
+                {
+                  "round": 12,
+                  "home": "71:21",
+                  "away": "71:24"
+                },
+                {
+                  "round": 12,
+                  "home": "71:18",
+                  "away": "71:25"
+                },
+                {
+                  "round": 12,
+                  "home": "71:20",
+                  "away": "71:17"
+                },
+                {
+                  "round": 12,
+                  "home": "71:28",
+                  "away": "71:30"
+                },
+                {
+                  "round": 12,
+                  "home": "71:19",
+                  "away": "71:23"
+                },
+                {
+                  "round": 12,
+                  "home": "71:29",
+                  "away": "71:22"
+                },
+                {
+                  "round": 13,
+                  "home": "71:19",
+                  "away": "71:26"
+                },
+                {
+                  "round": 13,
+                  "home": "71:21",
+                  "away": "71:29"
+                },
+                {
+                  "round": 13,
+                  "home": "71:24",
+                  "away": "71:18"
+                },
+                {
+                  "round": 13,
+                  "home": "71:22",
+                  "away": "71:17"
+                },
+                {
+                  "round": 13,
+                  "home": "71:20",
+                  "away": "71:28"
+                },
+                {
+                  "round": 13,
+                  "home": "71:25",
+                  "away": "71:30"
+                },
+                {
+                  "round": 13,
+                  "home": "71:27",
+                  "away": "71:23"
+                },
+                {
+                  "round": 14,
+                  "home": "71:25",
+                  "away": "71:17"
+                },
+                {
+                  "round": 14,
+                  "home": "71:18",
+                  "away": "71:23"
+                },
+                {
+                  "round": 14,
+                  "home": "71:30",
+                  "away": "71:29"
+                },
+                {
+                  "round": 14,
+                  "home": "71:22",
+                  "away": "71:26"
+                },
+                {
+                  "round": 14,
+                  "home": "71:28",
+                  "away": "71:27"
+                },
+                {
+                  "round": 14,
+                  "home": "71:24",
+                  "away": "71:20"
+                },
+                {
+                  "round": 14,
+                  "home": "71:21",
+                  "away": "71:19"
+                },
+                {
+                  "round": 15,
+                  "home": "71:24",
+                  "away": "71:25"
+                },
+                {
+                  "round": 15,
+                  "home": "71:29",
+                  "away": "71:28"
+                },
+                {
+                  "round": 15,
+                  "home": "71:26",
+                  "away": "71:18"
+                },
+                {
+                  "round": 15,
+                  "home": "71:27",
+                  "away": "71:21"
+                },
+                {
+                  "round": 15,
+                  "home": "71:19",
+                  "away": "71:22"
+                },
+                {
+                  "round": 15,
+                  "home": "71:17",
+                  "away": "71:30"
+                },
+                {
+                  "round": 15,
+                  "home": "71:23",
+                  "away": "71:20"
+                },
+                {
+                  "round": 16,
+                  "home": "71:20",
+                  "away": "71:26"
+                },
+                {
+                  "round": 16,
+                  "home": "71:29",
+                  "away": "71:17"
+                },
+                {
+                  "round": 16,
+                  "home": "71:28",
+                  "away": "71:21"
+                },
+                {
+                  "round": 16,
+                  "home": "71:18",
+                  "away": "71:19"
+                },
+                {
+                  "round": 16,
+                  "home": "71:25",
+                  "away": "71:23"
+                },
+                {
+                  "round": 16,
+                  "home": "71:30",
+                  "away": "71:24"
+                },
+                {
+                  "round": 16,
+                  "home": "71:22",
+                  "away": "71:27"
+                },
+                {
+                  "round": 17,
+                  "home": "71:26",
+                  "away": "71:25"
+                },
+                {
+                  "round": 17,
+                  "home": "71:24",
+                  "away": "71:29"
+                },
+                {
+                  "round": 17,
+                  "home": "71:27",
+                  "away": "71:18"
+                },
+                {
+                  "round": 17,
+                  "home": "71:23",
+                  "away": "71:30"
+                },
+                {
+                  "round": 17,
+                  "home": "71:21",
+                  "away": "71:22"
+                },
+                {
+                  "round": 17,
+                  "home": "71:17",
+                  "away": "71:28"
+                },
+                {
+                  "round": 17,
+                  "home": "71:19",
+                  "away": "71:20"
+                },
+                {
+                  "round": 18,
+                  "home": "71:30",
+                  "away": "71:26"
+                },
+                {
+                  "round": 18,
+                  "home": "71:28",
+                  "away": "71:22"
+                },
+                {
+                  "round": 18,
+                  "home": "71:29",
+                  "away": "71:23"
+                },
+                {
+                  "round": 18,
+                  "home": "71:18",
+                  "away": "71:21"
+                },
+                {
+                  "round": 18,
+                  "home": "71:17",
+                  "away": "71:24"
+                },
+                {
+                  "round": 18,
+                  "home": "71:25",
+                  "away": "71:19"
+                },
+                {
+                  "round": 18,
+                  "home": "71:20",
+                  "away": "71:27"
+                },
+                {
+                  "round": 19,
+                  "home": "71:19",
+                  "away": "71:30"
+                },
+                {
+                  "round": 19,
+                  "home": "71:27",
+                  "away": "71:25"
+                },
+                {
+                  "round": 19,
+                  "home": "71:22",
+                  "away": "71:18"
+                },
+                {
+                  "round": 19,
+                  "home": "71:21",
+                  "away": "71:20"
+                },
+                {
+                  "round": 19,
+                  "home": "71:24",
+                  "away": "71:28"
+                },
+                {
+                  "round": 19,
+                  "home": "71:23",
+                  "away": "71:17"
+                },
+                {
+                  "round": 19,
+                  "home": "71:26",
+                  "away": "71:29"
+                },
+                {
+                  "round": 20,
+                  "home": "71:30",
+                  "away": "71:27"
+                },
+                {
+                  "round": 20,
+                  "home": "71:28",
+                  "away": "71:18"
+                },
+                {
+                  "round": 20,
+                  "home": "71:20",
+                  "away": "71:22"
+                },
+                {
+                  "round": 20,
+                  "home": "71:29",
+                  "away": "71:19"
+                },
+                {
+                  "round": 20,
+                  "home": "71:17",
+                  "away": "71:26"
+                },
+                {
+                  "round": 20,
+                  "home": "71:24",
+                  "away": "71:23"
+                },
+                {
+                  "round": 20,
+                  "home": "71:25",
+                  "away": "71:21"
+                },
+                {
+                  "round": 21,
+                  "home": "71:19",
+                  "away": "71:17"
+                },
+                {
+                  "round": 21,
+                  "home": "71:22",
+                  "away": "71:25"
+                },
+                {
+                  "round": 21,
+                  "home": "71:21",
+                  "away": "71:30"
+                },
+                {
+                  "round": 21,
+                  "home": "71:27",
+                  "away": "71:29"
+                },
+                {
+                  "round": 21,
+                  "home": "71:23",
+                  "away": "71:28"
+                },
+                {
+                  "round": 21,
+                  "home": "71:26",
+                  "away": "71:24"
+                },
+                {
+                  "round": 21,
+                  "home": "71:18",
+                  "away": "71:20"
+                },
+                {
+                  "round": 22,
+                  "home": "71:26",
+                  "away": "71:21"
+                },
+                {
+                  "round": 22,
+                  "home": "71:18",
+                  "away": "71:17"
+                },
+                {
+                  "round": 22,
+                  "home": "71:20",
+                  "away": "71:30"
+                },
+                {
+                  "round": 22,
+                  "home": "71:22",
+                  "away": "71:23"
+                },
+                {
+                  "round": 22,
+                  "home": "71:27",
+                  "away": "71:24"
+                },
+                {
+                  "round": 22,
+                  "home": "71:29",
+                  "away": "71:25"
+                },
+                {
+                  "round": 22,
+                  "home": "71:28",
+                  "away": "71:19"
+                },
+                {
+                  "round": 23,
+                  "home": "71:23",
+                  "away": "71:26"
+                },
+                {
+                  "round": 23,
+                  "home": "71:17",
+                  "away": "71:21"
+                },
+                {
+                  "round": 23,
+                  "home": "71:18",
+                  "away": "71:30"
+                },
+                {
+                  "round": 23,
+                  "home": "71:20",
+                  "away": "71:29"
+                },
+                {
+                  "round": 23,
+                  "home": "71:24",
+                  "away": "71:22"
+                },
+                {
+                  "round": 23,
+                  "home": "71:25",
+                  "away": "71:28"
+                },
+                {
+                  "round": 23,
+                  "home": "71:19",
+                  "away": "71:27"
+                },
+                {
+                  "round": 24,
+                  "home": "71:28",
+                  "away": "71:26"
+                },
+                {
+                  "round": 24,
+                  "home": "71:21",
+                  "away": "71:23"
+                },
+                {
+                  "round": 24,
+                  "home": "71:18",
+                  "away": "71:29"
+                },
+                {
+                  "round": 24,
+                  "home": "71:27",
+                  "away": "71:17"
+                },
+                {
+                  "round": 24,
+                  "home": "71:25",
+                  "away": "71:20"
+                },
+                {
+                  "round": 24,
+                  "home": "71:30",
+                  "away": "71:22"
+                },
+                {
+                  "round": 24,
+                  "home": "71:19",
+                  "away": "71:24"
+                },
+                {
+                  "round": 25,
+                  "home": "71:26",
+                  "away": "71:27"
+                },
+                {
+                  "round": 25,
+                  "home": "71:24",
+                  "away": "71:21"
+                },
+                {
+                  "round": 25,
+                  "home": "71:25",
+                  "away": "71:18"
+                },
+                {
+                  "round": 25,
+                  "home": "71:17",
+                  "away": "71:20"
+                },
+                {
+                  "round": 25,
+                  "home": "71:30",
+                  "away": "71:28"
+                },
+                {
+                  "round": 25,
+                  "home": "71:23",
+                  "away": "71:19"
+                },
+                {
+                  "round": 25,
+                  "home": "71:22",
+                  "away": "71:29"
+                },
+                {
+                  "round": 26,
+                  "home": "71:26",
+                  "away": "71:19"
+                },
+                {
+                  "round": 26,
+                  "home": "71:29",
+                  "away": "71:21"
+                },
+                {
+                  "round": 26,
+                  "home": "71:18",
+                  "away": "71:24"
+                },
+                {
+                  "round": 26,
+                  "home": "71:17",
+                  "away": "71:22"
+                },
+                {
+                  "round": 26,
+                  "home": "71:28",
+                  "away": "71:20"
+                },
+                {
+                  "round": 26,
+                  "home": "71:30",
+                  "away": "71:25"
+                },
+                {
+                  "round": 26,
+                  "home": "71:23",
+                  "away": "71:27"
+                }
+              ],
+              "deductions": []
+            }
+          ]
+        },
+        "interim": {
+          "phase": 0,
+          "after_round": 13,
+          "tiers": [
+            1
+          ],
+          "cross": [
+            "GROUP_POSITION"
+          ]
+        },
+        "promote": [
+          {
+            "table": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "table": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "winner": [
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "_uruguayanLeague3",
+      "team_number": 71,
+      "comp_id": 104,
+      "first_match": "08-30",
+      "last_match": "11-23",
+      "last_match_year_offset": 0,
+      "match_weekdays": "SUN",
+      "extra_weekdays": "WED",
+      "min_rest_days": 3,
+      "breaks": [],
+      "division": 3,
+      "deferred_first_edition": true,
+      "native_ce_definition": {
+        "id": 1214776321,
+        "name": "PRIMERA DIVISIÓN 4",
+        "country": 71,
+        "type": 0,
+        "match": {
+          "bench": 7,
+          "subs": 5,
+          "windows": 3,
+          "halftime_free": 1,
+          "discipline": 0,
+          "provenance": "GAME_TEMPLATE"
+        },
+        "table": {
+          "points": [
+            3,
+            1,
+            0
+          ],
+          "provenance": "GAME_TEMPLATE",
+          "tiebreak": [
+            "POINTS",
+            "GOAL_DIFF",
+            "GOALS_FOR",
+            "LOT"
+          ]
+        },
+        "phases": [
+          {
+            "kind": "TABLE",
+            "groups": 1,
+            "meetings": 1,
+            "window": {
+              "first": "08-30",
+              "last": "11-23",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            },
+            "qualify": 8
+          },
+          {
+            "kind": "KNOCKOUT",
+            "name": "PLAYOFF QUARTERFINAL",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "ties": [
+              {
+                "home": {
+                  "group": [
+                    1,
+                    1
+                  ]
+                },
+                "away": {
+                  "group": [
+                    1,
+                    8
+                  ]
+                }
+              },
+              {
+                "home": {
+                  "group": [
+                    1,
+                    2
+                  ]
+                },
+                "away": {
+                  "group": [
+                    1,
+                    7
+                  ]
+                }
+              },
+              {
+                "home": {
+                  "group": [
+                    1,
+                    3
+                  ]
+                },
+                "away": {
+                  "group": [
+                    1,
+                    6
+                  ]
+                }
+              },
+              {
+                "home": {
+                  "group": [
+                    1,
+                    4
+                  ]
+                },
+                "away": {
+                  "group": [
+                    1,
+                    5
+                  ]
+                }
+              }
+            ],
+            "match": {
+              "legs": 1,
+              "extra_time": 0,
+              "penalties": 1
+            },
+            "window": {
+              "first": "11-26",
+              "last": "11-28",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            },
+            "source_table_phase": 1
+          },
+          {
+            "kind": "KNOCKOUT",
+            "name": "PLAYOFF SEMIFINAL",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "ties": [
+              {
+                "home": {
+                  "winner": [
+                    1,
+                    1
+                  ]
+                },
+                "away": {
+                  "winner": [
+                    1,
+                    4
+                  ]
+                }
+              },
+              {
+                "home": {
+                  "winner": [
+                    1,
+                    2
+                  ]
+                },
+                "away": {
+                  "winner": [
+                    1,
+                    3
+                  ]
+                }
+              }
+            ],
+            "match": {
+              "legs": 1,
+              "extra_time": 0,
+              "penalties": 1
+            },
+            "window": {
+              "first": "12-01",
+              "last": "12-04",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            },
+            "source_table_phase": 1
+          },
+          {
+            "kind": "KNOCKOUT",
+            "name": "PLAYOFF FINAL",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "ties": [
+              {
+                "home": {
+                  "winner": [
+                    2,
+                    1
+                  ]
+                },
+                "away": {
+                  "winner": [
+                    2,
+                    2
+                  ]
+                }
+              }
+            ],
+            "match": {
+              "legs": 1,
+              "extra_time": 0,
+              "penalties": 1
+            },
+            "window": {
+              "first": "12-05",
+              "last": "12-07",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            },
+            "source_table_phase": 1,
+            "neutral": true
+          },
+          {
+            "kind": "KNOCKOUT",
+            "name": "CHAMPIONSHIP FINAL",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "ties": [
+              {
+                "home": {
+                  "group": [
+                    1,
+                    1
+                  ]
+                },
+                "away": {
+                  "winner": [
+                    3,
+                    1
+                  ]
+                }
+              }
+            ],
+            "match": {
+              "legs": 2,
+              "extra_time": 0,
+              "penalties": 1,
+              "needs_winner": 1
+            },
+            "window": {
+              "first": "12-08",
+              "last": "12-14",
+              "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+              "rest": 2
+            },
+            "source_table_phase": 1,
+            "skip_same_club": true,
+            "title": true
+          }
+        ],
+        "expiry": {
+          "date": "11-23",
+          "year_offset": 0
+        },
+        "first_edition": {
+          "year": 2026,
+          "entrants": [
+            {
+              "club": "71:280",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:281",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:282",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:283",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:284",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:285",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:286",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:287",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:288",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:289",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:290",
+              "source": "VERIFIED",
+              "group": 1
+            },
+            {
+              "club": "71:291",
+              "source": "VERIFIED",
+              "group": 1
+            }
+          ]
+        },
+        "promote": [
+          {
+            "table": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "winner": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      "pool": {
+        "direct": 2,
         "playoff": 0,
         "provenance": "state recipe"
       }

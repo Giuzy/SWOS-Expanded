@@ -14343,5 +14343,106 @@
       "GP": "NP",
       "CAR": "NP"
     }
+  },
+  "sharedPoolAndSingleLegFormatApproval20261218": {
+    "status": "USER_APPROVED_C_FORMAT_SHARED_POOL_20261218",
+    "country": "VEN",
+    "world": "2627",
+    "date": "2026-12-18",
+    "userEvidence": [
+      "allora segna che in serie c facciamo ... 24 squadre ... 8 gruppi ... sola andata ... eliminazione diretta in gara unica ... si qualificano a random dal pool per i prossimi anni, per 26 prendiamo reali se disponibili",
+      "no le lasciamo segna regola differente realta per scelta, le due finaliste",
+      "2. si va bene"
+    ],
+    "supersedes": [
+      "CFormatAndDirectRelegationDecision20261209.C format",
+      "comparativeRankingAndPoolDrawApproval20261209.CFormat and pool",
+      "pool36Approval20261209 separate pool cardinality",
+      "movementAndOriginalCupApproval20261209.movement.Cpool",
+      "finalResearchConsolidation20261209.revisedMembership as fixed 24+36 allocation (historical candidates retained)"
+    ],
+    "pyramid": {
+      "A": 14,
+      "B": 17,
+      "CActive": 24,
+      "CSharedPoolIncludingActive": 36,
+      "CInactiveReserve": 12,
+      "totalDistinct": 67,
+      "active": 55,
+      "AB": {
+        "promoted": 1,
+        "relegated": 1
+      },
+      "BC": {
+        "promoted": 2,
+        "relegated": 2,
+        "promotion": "two eligible C finalists",
+        "relegation": "two lowest B regular-phase comparative points per game, prior approved criteria, unresolved exceptional ties/licence/filial handling unchanged",
+        "classification": "EXPLICIT_GAME_DESIGN_DEVIATION_FROM_REAL_NO_AUTOMATIC_PROMOTION"
+      },
+      "Cpool": {
+        "fixedRelegations": 0,
+        "fixedPromotions": 0,
+        "annualMembership": "draw from shared pool, no separate state league or C-to-pool fixed relegation"
+      }
+    },
+    "format": {
+      "teams": 24,
+      "groupCount": 8,
+      "teamsPerGroup": 3,
+      "regionalGrouping": "geographic proximity",
+      "groupLegs": 1,
+      "groupFixtures": 24,
+      "gamesPerTeamGroup": 2,
+      "qualifiedPerGroup": 1,
+      "QF": {
+        "legs": 1,
+        "fixtures": 4
+      },
+      "SF": {
+        "legs": 1,
+        "fixtures": 2
+      },
+      "final": {
+        "legs": 1,
+        "fixtures": 1
+      },
+      "totalFixtures": 31,
+      "venues": "neutral-host or national bracket per user description; exact host/schedule not determined",
+      "promotion": "both eligible finalists, explicitly differs from real promotion policy",
+      "cupEligibility": "none"
+    },
+    "selection": {
+      "edition2026": "real verified interregional membership where available; no future sporting outcomes seeded, do not claim historical candidates as 2026 confirmed",
+      "edition2027Plus": "random without replacement from 36 eligible real clubs, geographic grouping after selection; persist one draw per edition in CAR, do not redraw on CONTINUE",
+      "reciprocalExchange": "promoted finalists leave shared pool for B; relegated B clubs enter shared pool, 36 preserved",
+      "proposedDrawDetailNotExplicit": "reserve 2 of 24 active slots for B relegated clubs; draw 22 from other 34; confirm if needed before activation, no inference as approved",
+      "noInventedIdentities": true
+    },
+    "dataStatus": {
+      "priorUniqueCandidateNames": 60,
+      "userAdditionalUnreconciledCandidates": [
+        "César Maita",
+        "Minasoro FC",
+        "Pellícanos FC"
+      ],
+      "candidateSlotsNeeded": 36,
+      "priorCandidateSurplus": 24,
+      "currentSeniorReportsPreCutoff": 8,
+      "currentBroadcastLeads": 2,
+      "confirmedNationalInterregionalMembership2026": "not established",
+      "nativeCpoolBindings": 0,
+      "initial24AndReserve12": "not finalized",
+      "calendars": "old 61-slot C template incompatible; dates for new 31 slots need exact mapping, no fabricated dates",
+      "AandBAndCups": "preserve existing sources, no change to A/B formats, Copa27/69 and Supercopa",
+      "canonicalMatrix": "only original A and Copa rows before explicit registration of B/C/Supercopa; decision evidence not sporting certification"
+    },
+    "validation": {
+      "arithmetic": true,
+      "runtime": "NP",
+      "Windows": "NP",
+      "CAR": "NP",
+      "activation": "NONE"
+    }
   }
 }

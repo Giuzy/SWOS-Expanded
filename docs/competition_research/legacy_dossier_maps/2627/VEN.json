@@ -1,0 +1,20 @@
+{
+  "schema": "SWOS_LEGACY_DOSSIER_MAP_1",
+  "country": "VEN",
+  "world": "2627",
+  "sourceHead": "8a1364301664197649c731c22a0cfa7e2fec1387",
+  "competitions": [],
+  "decisionRefs": [
+    {
+      "key": "ven2026SharedPoolAndSingleLegFormat",
+      "block": "sharedPoolAndSingleLegFormatApproval20261218",
+      "status": "USER_APPROVED_C_FORMAT_SHARED_POOL_20261218",
+      "fields": {
+        "pyramid": "dbd4e6319ea037186bd6eb5696ca4abfa841aa2ef271b21c3ef1433d50912a12",
+        "format": "0348fbb4561b5764045e91ad38605da9dafd30f33d55c54c2ae572d71444d238",
+        "selection": "c98c3dddc2928f5425682bf117477c66b92889315183ed867b1984f1632a7ee7",
+        "userEvidence": "68901dad149fbc6d3de19c12539a9de214e1086b63799a7583d1e56f367d05cd"
+      }
+    }
+  ]
+}

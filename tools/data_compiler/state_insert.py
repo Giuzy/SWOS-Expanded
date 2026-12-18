@@ -65,6 +65,30 @@ def row_names(root, country):
     return {'row:%s' % r['row']: r.get('name') or r.get('competition') or 'row:%s' % r['row'] for r in rows}
 
 
+def matrix_first_lines(root, country):
+    """RULE (user, 18/12/2026): the matrix is ALWAYS the first source. Before any recipe, the questions file lists every
+    2627 matrix row of the state with the state of each of its fields (V verified, P provisional, I incomplete) and
+    where its evidence lives. A recipe element with no source in the matrix or the dossier is not written: it is asked."""
+    from matrix_storage import read_country
+    import country_data
+    out = ['# --- MATRICE = PRIMA FONTE (regola utente 18/12): ogni elemento di una ricetta (partecipanti, tornei, parita,',
+           '# promozioni, retrocessioni, qualificazioni, campo, date) deve venire dalla matrice o dal dossier che la',
+           '# matrice indica. Cio che non vi compare NON si scrive: si chiede all utente. Mai assumere posizioni, campo o date.']
+    try:
+        rows = [r for r in read_country(Path(root) / country_data.MATRIX, country) if r.get('world') == '2627' and r.get('name')]
+    except Exception:
+        return out + ['#   (matrice non leggibile: chiedere all utente prima di scrivere ricette)']
+    for r in rows:
+        f = r.get('fields') or {}
+        out.append('#   riga %s %s: %s | lacune: %s' % (r['row'], r['name'], ' '.join('%s=%s' % kv for kv in f.items()),
+                                                         ', '.join(r.get('gaps') or []) or '-'))
+        ev = r.get('evidenceByField') or {}
+        sheets = sorted({v.get('sheet') for v in ev.values() if isinstance(v, dict) and v.get('sheet')})
+        if sheets:
+            out.append('#       schede: ' + '; '.join(sheets))
+    return out
+
+
 def collected_lines(root, country):
     """The results already collected for the state, so a recipe can point at them instead of copying them."""
     import recipes
@@ -508,6 +532,7 @@ def write_questions(root, country, rows, folder=None, names=None):
         facts = dossier_dates(root, country)
         if facts:
             lines += ['# Date trovate nel dossier (calendari): usale per "first" e "last" delle divisioni:'] + ['#   ' + f for f in facts]
+    lines += matrix_first_lines(root, country)
     asked = [n for n in (saved.get('cupMissing') or {})] + [d['name'] for d in
                                                               (saved.get('leagueTemplate') or {}).get('divisions') or [] if d.get('name')]
     if asked:

@@ -1,0 +1,79 @@
+{
+  "schema": "SWOS_LEGACY_DOSSIER_MAP_1",
+  "country": "VEN",
+  "world": "2627",
+  "sourceHead": "8a1364301664197649c731c22a0cfa7e2fec1387",
+  "competitions": [],
+  "decisionRefs": [
+    {
+      "key": "ven2026SharedPoolAndSingleLegFormat",
+      "block": "sharedPoolAndSingleLegFormatApproval20261218",
+      "status": "USER_APPROVED_C_FORMAT_SHARED_POOL_20261218",
+      "fields": {
+        "pyramid": "dbd4e6319ea037186bd6eb5696ca4abfa841aa2ef271b21c3ef1433d50912a12",
+        "format": "0348fbb4561b5764045e91ad38605da9dafd30f33d55c54c2ae572d71444d238",
+        "selection": "c98c3dddc2928f5425682bf117477c66b92889315183ed867b1984f1632a7ee7",
+        "userEvidence": "68901dad149fbc6d3de19c12539a9de214e1086b63799a7583d1e56f367d05cd"
+      }
+    },
+    {
+      "key": "ven2026UserAcceptedEvidenceAndCatalogue",
+      "block": "userAcceptedNationalEvidenceAndCatalogueRegistration20261218",
+      "status": "USER_APPROVED_REPORTED_DATA_AND_RESEARCH_CATALOGUE",
+      "fields": {
+        "acceptedData": "24bf9476b8b18a30620dc87933f2fb722be5f2b4dd4f35df9350052a0e8fcccb",
+        "registration": "9e880946882dcf397fc1bf48e0b335afd17cd1cd6a8eadf228faa1e890f5e64e",
+        "gameFormat": "0348fbb4561b5764045e91ad38605da9dafd30f33d55c54c2ae572d71444d238"
+      }
+    },
+    {
+      "key": "ven2026CListAndMatchRules",
+      "block": "userCParticipantsTieSubstitutionsAndAffiliate20261218",
+      "status": "USER_APPROVED_C_LIST_AND_SUPPLIED_MATCH_RULES",
+      "fields": {
+        "membership": "f9b14d9012366fd591d51c87132a9c32e1cd3b5e004b9d055a9943712fc5e7d1",
+        "rules": "ba2da928a5fabac5129da9d211d03ed434c60fdf64013b31d2aec7a1286cc446",
+        "affiliate": "527a85f1fc38e418ef85c0302dd479b1159d113a37f8e3d87edf63948c3cbaa8"
+      }
+    },
+    {
+      "key": "ven2026CorrectedCEntrants",
+      "block": "userCorrectedCEntrantList20261218",
+      "status": "USER_APPROVED_C_ENTRANT_LIST_CORRECTION",
+      "fields": {
+        "membership": "20de17e73ddf2ac15479ef0b01c395ec936e94b91eddb88329eb836baa264f40",
+        "affiliate": "d7e44c882e11f0496b5273dfcffe641d2fef22f52e383f2dd6c918acc33e2bc5"
+      }
+    },
+    {
+      "key": "ven2026FinalC24Entrants",
+      "block": "userFinalC24Membership20261218",
+      "status": "USER_APPROVED_C24_FINAL_MEMBERSHIP",
+      "fields": {
+        "membership": "203a09a04fb34d65c3fcabaf9736e1b71acf38e293a429b336f67f443900c71c",
+        "affiliate": "d7e44c882e11f0496b5273dfcffe641d2fef22f52e383f2dd6c918acc33e2bc5",
+        "optionalAlternative": "3fa13ef1318f4b8a01ea803b804ec923184f7a45eb41dfbff0c6b56c6cea4e4f"
+      }
+    },
+    {
+      "key": "ven2026FinalCSharedPool36",
+      "block": "userFinalCSharedPool36Membership20261218",
+      "status": "USER_APPROVED_C_SHARED_POOL_36_FINAL_MEMBERSHIP",
+      "fields": {
+        "membership": "3bbeb10f3570cba41f40ff9d3e3271f332feb26783d6309018281402d4c724e5",
+        "optionalAlternativesNotSelected": "96239b7603c8bf29f1f1dcea3fca0bb4a73921235183761309fb532e83e1dd24"
+      }
+    },
+    {
+      "key": "ven2026GroupCalendarFinalPackage",
+      "block": "userCGroupCalendarFinalAndAffiliatePackage20261218",
+      "status": "USER_APPROVED_C_CALENDAR_FINAL_AND_PARTIAL_REGULATION_PACKAGE",
+      "fields": {
+        "groupProposal": "aa6aa2f60425b5882b96e09ea1d6e9baa69aa9e4a81736961849c35acf54e2f9",
+        "calendar": "03079f6dc8b3113d70b3f32a5d5e3e4d35b622618c634bd3cf420184c344ce1c",
+        "matchRules": "a50cf536c5111ece43e8310b57255f5dd000bfe407748366331b25d90fb99040",
+        "movement": "1d4d0d36174934d73eec669fb21c6d56da3aa47d1a5dc878a98a6cecbf81d5aa"
+      }
+    }
+  ]
+}

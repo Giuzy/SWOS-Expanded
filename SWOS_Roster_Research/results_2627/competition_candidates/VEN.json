@@ -14343,5 +14343,3568 @@
       "GP": "NP",
       "CAR": "NP"
     }
+  },
+  "sharedPoolAndSingleLegFormatApproval20261218": {
+    "status": "USER_APPROVED_C_FORMAT_SHARED_POOL_20261218",
+    "country": "VEN",
+    "world": "2627",
+    "date": "2026-12-18",
+    "userEvidence": [
+      "allora segna che in serie c facciamo ... 24 squadre ... 8 gruppi ... sola andata ... eliminazione diretta in gara unica ... si qualificano a random dal pool per i prossimi anni, per 26 prendiamo reali se disponibili",
+      "no le lasciamo segna regola differente realta per scelta, le due finaliste",
+      "2. si va bene"
+    ],
+    "supersedes": [
+      "CFormatAndDirectRelegationDecision20261209.C format",
+      "comparativeRankingAndPoolDrawApproval20261209.CFormat and pool",
+      "pool36Approval20261209 separate pool cardinality",
+      "movementAndOriginalCupApproval20261209.movement.Cpool",
+      "finalResearchConsolidation20261209.revisedMembership as fixed 24+36 allocation (historical candidates retained)"
+    ],
+    "pyramid": {
+      "A": 14,
+      "B": 17,
+      "CActive": 24,
+      "CSharedPoolIncludingActive": 36,
+      "CInactiveReserve": 12,
+      "totalDistinct": 67,
+      "active": 55,
+      "AB": {
+        "promoted": 1,
+        "relegated": 1
+      },
+      "BC": {
+        "promoted": 2,
+        "relegated": 2,
+        "promotion": "two eligible C finalists",
+        "relegation": "two lowest B regular-phase comparative points per game, prior approved criteria, unresolved exceptional ties/licence/filial handling unchanged",
+        "classification": "EXPLICIT_GAME_DESIGN_DEVIATION_FROM_REAL_NO_AUTOMATIC_PROMOTION"
+      },
+      "Cpool": {
+        "fixedRelegations": 0,
+        "fixedPromotions": 0,
+        "annualMembership": "draw from shared pool, no separate state league or C-to-pool fixed relegation"
+      }
+    },
+    "format": {
+      "teams": 24,
+      "groupCount": 8,
+      "teamsPerGroup": 3,
+      "regionalGrouping": "geographic proximity",
+      "groupLegs": 1,
+      "groupFixtures": 24,
+      "gamesPerTeamGroup": 2,
+      "qualifiedPerGroup": 1,
+      "QF": {
+        "legs": 1,
+        "fixtures": 4
+      },
+      "SF": {
+        "legs": 1,
+        "fixtures": 2
+      },
+      "final": {
+        "legs": 1,
+        "fixtures": 1
+      },
+      "totalFixtures": 31,
+      "venues": "neutral-host or national bracket per user description; exact host/schedule not determined",
+      "promotion": "both eligible finalists, explicitly differs from real promotion policy",
+      "cupEligibility": "none"
+    },
+    "selection": {
+      "edition2026": "real verified interregional membership where available; no future sporting outcomes seeded, do not claim historical candidates as 2026 confirmed",
+      "edition2027Plus": "random without replacement from 36 eligible real clubs, geographic grouping after selection; persist one draw per edition in CAR, do not redraw on CONTINUE",
+      "reciprocalExchange": "promoted finalists leave shared pool for B; relegated B clubs enter shared pool, 36 preserved",
+      "proposedDrawDetailNotExplicit": "reserve 2 of 24 active slots for B relegated clubs; draw 22 from other 34; confirm if needed before activation, no inference as approved",
+      "noInventedIdentities": true
+    },
+    "dataStatus": {
+      "priorUniqueCandidateNames": 60,
+      "userAdditionalUnreconciledCandidates": [
+        "César Maita",
+        "Minasoro FC",
+        "Pellícanos FC"
+      ],
+      "candidateSlotsNeeded": 36,
+      "priorCandidateSurplus": 24,
+      "currentSeniorReportsPreCutoff": 8,
+      "currentBroadcastLeads": 2,
+      "confirmedNationalInterregionalMembership2026": "not established",
+      "nativeCpoolBindings": 0,
+      "initial24AndReserve12": "not finalized",
+      "calendars": "old 61-slot C template incompatible; dates for new 31 slots need exact mapping, no fabricated dates",
+      "AandBAndCups": "preserve existing sources, no change to A/B formats, Copa27/69 and Supercopa",
+      "canonicalMatrix": "only original A and Copa rows before explicit registration of B/C/Supercopa; decision evidence not sporting certification"
+    },
+    "validation": {
+      "arithmetic": true,
+      "runtime": "NP",
+      "Windows": "NP",
+      "CAR": "NP",
+      "activation": "NONE"
+    }
+  },
+  "national2026UserEvidenceAndCrosscheck20261218": {
+    "status": "USER_SUPPLIED_EVIDENCE_PARTIALLY_CORROBORATED_NOT_SPORT_CERTIFICATION",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "edition": "2026",
+    "cutoffPolicy": "All Nov/Dec sport results and achieved qualifications are after START 2026-07-01; historical reference only, never seed future results/winners or automatic initial qualification. Identity/activity distinct from initial eligibility and binding.",
+    "gameDecisionUnchanged": "sharedPoolAndSingleLegFormatApproval20261218; C24 shared pool36, 8x3 single RR + QF/SF/F single, 31 games, two finalists promoted by explicit game rule.",
+    "userSubmission": {
+      "format": "Claim of combined interregional/national R16, 16 entrants; not a new game-design instruction.",
+      "dates": {
+        "statePhaseEnd": "13–17 Nov approximate example Falcón",
+        "R16": [
+          "2026-11-28",
+          "2026-11-29"
+        ],
+        "QF_SF": [
+          "2026-12-05",
+          "2026-12-13"
+        ],
+        "final": "2026-12-16"
+      },
+      "final": {
+        "home": "EF César Maita FC",
+        "away": "Academia HG Sport",
+        "score": [
+          3,
+          1
+        ],
+        "state": "P_SECONDARY_ONLY"
+      },
+      "roundOf16Claims": [
+        [
+          "EF César Maita FC",
+          "Jesús Yendis FC"
+        ],
+        [
+          "Academia HG Sport",
+          "Academia Puerto Cabello C"
+        ],
+        [
+          "Centauros de Caracas",
+          "Academia Jiménez"
+        ],
+        [
+          "Industriales de Ureña",
+          "EF William Uzcátegui"
+        ],
+        [
+          "RCF Palavecino",
+          "UAN Falcón"
+        ],
+        [
+          "Guerreros del Mercado",
+          "Deportivo La Popular"
+        ]
+      ],
+      "clubClaims": [
+        [
+          "EF César Maita FC",
+          "Monagas",
+          "winner"
+        ],
+        [
+          "Academia HG Sport",
+          "Yaracuy",
+          "runner-up"
+        ],
+        [
+          "Centauros de Caracas",
+          "Distrito Capital",
+          "QF"
+        ],
+        [
+          "Academia Jiménez",
+          "Miranda",
+          "R16"
+        ],
+        [
+          "Academia Puerto Cabello C",
+          "Carabobo",
+          "R16"
+        ],
+        [
+          "Jesús Yendis FC",
+          "Anzoátegui",
+          "R16"
+        ],
+        [
+          "Industriales de Ureña",
+          "Táchira",
+          "R16"
+        ],
+        [
+          "EF William Uzcátegui",
+          "Mérida",
+          "R16"
+        ],
+        [
+          "RCF Palavecino",
+          "Lara",
+          "R16"
+        ],
+        [
+          "UAN Falcón",
+          "Falcón",
+          "R16"
+        ],
+        [
+          "Guerreros del Mercado",
+          null,
+          "R16"
+        ],
+        [
+          "Deportivo La Popular",
+          null,
+          "R16"
+        ]
+      ],
+      "historicalAdditionalCandidates": [
+        [
+          "Parcell FC",
+          "Carabobo"
+        ],
+        [
+          "Guárico FC",
+          "Guárico"
+        ],
+        [
+          "Minet FC",
+          "Barinas"
+        ],
+        [
+          "Catia FC",
+          "Distrito Capital"
+        ],
+        [
+          "Atlético Turén",
+          "Portuguesa"
+        ],
+        [
+          "Minasoro FC",
+          "Bolívar"
+        ],
+        [
+          "Pellícanos FC",
+          "La Guaira"
+        ],
+        [
+          "Unión Lara SC",
+          "Lara"
+        ]
+      ],
+      "sourceLinksUserUnresolved": [
+        "https://www.google.com/goto?url=CAESYAHEIkXXZo6Ui7sBcJXSiLlv2BEniXyAE9uSop5Ni6gtcdKctEUMovO1CbHyL7FFl3LCcVl8zrYCOqHdoJRKAY87xaXP50xoFfycZ6OKYN8BjVEFenbhS0ZyFnV2bQnXbA",
+        "https://www.google.com/goto?url=CAESYAHEIkXXS89Qrswa8x4BHXsWm4BeOme3A5D9A2Cg1Ag2ddaGr7T3JQNRDD5xZtyUpyj1q5fNSpz9ck67pUJv-wT6nvPjS9NhM1StWeWJN69esHV4rjyzGP1LWjGxicDbrQ"
+      ]
+    },
+    "crosscheck": {
+      "V_scoped": [
+        {
+          "clubs": [
+            "Villa Sport Aragua",
+            "Guárico FC"
+          ],
+          "claim": "scheduled national single-match tie in Calabozo, 29 Nov, Villa one of 16 survivors; no full official bracket",
+          "url": "https://elaragueno.com.ve/villa-sport-aragua-entre-los-16-mejores-equipos-del-pais-de-tercera-division/"
+        },
+        {
+          "clubs": [
+            "RCF Palavecino",
+            "Unión Lara SC"
+          ],
+          "claim": "RCF qualified nationally 8 Nov; Unión Lara active state finalist",
+          "url": "https://panorama.onl/futbol/rcf-palavecino-logra-el-ascenso-tras-definir-por-penales-20261110-1152.html"
+        },
+        {
+          "clubs": [
+            "Unión Atlético Falcón",
+            "DL Sport"
+          ],
+          "claim": "state champion and national qualification reported 23 Nov, not 13–17 Nov; DL Sport active",
+          "url": "https://nuevodia.com.ve/futbol-union-atletico-falcon-es-campeon-regional/"
+        },
+        {
+          "clubs": [
+            "Industriales de Ureña",
+            "Norte FC"
+          ],
+          "claim": "Industriales state champion and interregional qualifier, Norte senior finalist; not exact R16 opponent",
+          "url": "https://www.balonazos.com/industriales-de-urena-campeon-de-la-liga-nacional-de-futbol-capitulo-tachira/"
+        },
+        {
+          "clubs": [
+            "Escuela William Uzcátegui",
+            "Escuela Alberto Adriani"
+          ],
+          "claim": "senior Apertura final in Mérida reported 1 Sep; no national qualification confirmed",
+          "url": "https://www.venezuelafutbol.com.ve/alberto-adriani-y-william-uzcategui-campeones-en-la-liga-nacional-de-futbol-masculino-merida/"
+        },
+        {
+          "clubs": [
+            "Villa Sport Aragua",
+            "San Ignacio"
+          ],
+          "claim": "2026 state final, San Ignacio active",
+          "url": "https://elaragueno.com.ve/villa-sport-aragua-bicampeon-de-la-liga-nacional-masculina/"
+        }
+      ],
+      "P_secondary": [
+        {
+          "clubs": [
+            "RCF Palavecino",
+            "Unión Atlético Falcón"
+          ],
+          "claim": "R16 single match Coro from 26 Nov, opponent Falcón champion, local newspaper social mirror; exact date/result unknown",
+          "url": "https://www.xitter.gq/laprensalara/status/2123880638340108638"
+        },
+        {
+          "clubs": [
+            "EF César Maita FC",
+            "Academia HG Sport"
+          ],
+          "claim": "indexed Wikipedia agrees 16 Dec 3-1; older opened revision empty, primary source missing",
+          "url": "https://es.wikipedia.org/wiki/Tercera_Divisi%C3%B3n_de_Venezuela"
+        },
+        {
+          "clubs": [
+            "Centauros de Caracas",
+            "Academia Jiménez",
+            "Jesús Yendis FC",
+            "Minervén FC",
+            "EF César Maita FC",
+            "Aplanadora",
+            "Escuela William Uzcátegui"
+          ],
+          "claim": "secondary summary names state champions, not R16 pairings; conflicting 8-group/8-finalist format",
+          "url": "https://tvlibre.live/tercera-division-venezuela-donde-ver.html"
+        },
+        {
+          "clubs": [
+            "Academia HG Sport",
+            "RCF Palavecino",
+            "Unión Lara SC"
+          ],
+          "claim": "2022 historical activity not 2026 national evidence",
+          "url": "https://laprensadelara.com/futbol/el-union-lara-regresa-al-futbol-profesional-venezolano/"
+        }
+      ],
+      "identityRisks": [
+        "UAN Falcón likely Unión Atlético Falcón (UAF); do not duplicate or merge without ID confirmation.",
+        "Academia Puerto Cabello C potential affiliate of A/B teams, not automatically eligible for C or promotion.",
+        "Deportivo La Popular vs Club Deportivo Popular Zulia unresolved.",
+        "Guerreros del Mercado vs Aplanadora Trujillo membership unresolved.",
+        "Minervén vs Minasoro distinct labels; no merger."
+      ]
+    },
+    "counts": {
+      "userNationalClubClaims": 12,
+      "additionalNationalScheduledClubs": 2,
+      "combinedNationalCandidateLabels": 14,
+      "nationalEntrantsReported": 16,
+      "unnamedNationalSlotsIfAllClaimsCorrect": 2,
+      "clubsWithDirectPressNationalOrInterregionalQualificationOrScheduledNationalTie": 5,
+      "knownNamedR16PairsUserPlusSource": 7,
+      "unidentifiedR16PairIfAllClaimsCorrect": 1,
+      "gameTargetActive": 24,
+      "gameTargetReserve": 12,
+      "gameTargetDistinct": 36,
+      "priorCandidateCatalogue": 60,
+      "nativeCpoolBindingsCertified": 0
+    },
+    "remaining": [
+      "Complete national 16 entrants and all 8 R16 ties; exact dates and venues per round and primary final source.",
+      "Select exact 24 starter plus 12 reserve real eligible clubs with cutoff-compatible identity, regional assignment and native UUID; do not predetermine later match outcomes.",
+      "31 fixture dates for game format: actual 16-team knockout cannot supply 24 group fixtures; user-supplied windows not certified individual matches.",
+      "Confirm 2 guaranteed incoming B relegations +22 drawn, unresolved affiliate/vacancy handling, C exact tiebreak and current match limits, FM C CA/PA/REP.",
+      "Central V2 B/C/Supercopa row registration still pending; actual game approval and runtime not activated."
+    ],
+    "validation": {
+      "preservePriorBlock": true,
+      "sportActivation": "NONE",
+      "runtime": "NP",
+      "CAR": "NP"
+    }
+  },
+  "userAcceptedNationalEvidenceAndCatalogueRegistration20261218": {
+    "status": "USER_APPROVED_REPORTED_DATA_AND_RESEARCH_CATALOGUE",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "userEvidence": "registtra anche questo e prendi i dati che ti passato per buoni no seconda verifica",
+    "acceptedData": {
+      "format": "Claim of combined interregional/national R16, 16 entrants; not a new game-design instruction.",
+      "dates": {
+        "statePhaseEnd": "13–17 Nov approximate example Falcón",
+        "R16": [
+          "2026-11-28",
+          "2026-11-29"
+        ],
+        "QF_SF": [
+          "2026-12-05",
+          "2026-12-13"
+        ],
+        "final": "2026-12-16"
+      },
+      "final": {
+        "home": "EF César Maita FC",
+        "away": "Academia HG Sport",
+        "score": [
+          3,
+          1
+        ],
+        "state": "P_SECONDARY_ONLY"
+      },
+      "roundOf16Claims": [
+        [
+          "EF César Maita FC",
+          "Jesús Yendis FC"
+        ],
+        [
+          "Academia HG Sport",
+          "Academia Puerto Cabello C"
+        ],
+        [
+          "Centauros de Caracas",
+          "Academia Jiménez"
+        ],
+        [
+          "Industriales de Ureña",
+          "EF William Uzcátegui"
+        ],
+        [
+          "RCF Palavecino",
+          "UAN Falcón"
+        ],
+        [
+          "Guerreros del Mercado",
+          "Deportivo La Popular"
+        ]
+      ],
+      "clubClaims": [
+        [
+          "EF César Maita FC",
+          "Monagas",
+          "winner"
+        ],
+        [
+          "Academia HG Sport",
+          "Yaracuy",
+          "runner-up"
+        ],
+        [
+          "Centauros de Caracas",
+          "Distrito Capital",
+          "QF"
+        ],
+        [
+          "Academia Jiménez",
+          "Miranda",
+          "R16"
+        ],
+        [
+          "Academia Puerto Cabello C",
+          "Carabobo",
+          "R16"
+        ],
+        [
+          "Jesús Yendis FC",
+          "Anzoátegui",
+          "R16"
+        ],
+        [
+          "Industriales de Ureña",
+          "Táchira",
+          "R16"
+        ],
+        [
+          "EF William Uzcátegui",
+          "Mérida",
+          "R16"
+        ],
+        [
+          "RCF Palavecino",
+          "Lara",
+          "R16"
+        ],
+        [
+          "UAN Falcón",
+          "Falcón",
+          "R16"
+        ],
+        [
+          "Guerreros del Mercado",
+          null,
+          "R16"
+        ],
+        [
+          "Deportivo La Popular",
+          null,
+          "R16"
+        ]
+      ],
+      "historicalAdditionalCandidates": [
+        [
+          "Parcell FC",
+          "Carabobo"
+        ],
+        [
+          "Guárico FC",
+          "Guárico"
+        ],
+        [
+          "Minet FC",
+          "Barinas"
+        ],
+        [
+          "Catia FC",
+          "Distrito Capital"
+        ],
+        [
+          "Atlético Turén",
+          "Portuguesa"
+        ],
+        [
+          "Minasoro FC",
+          "Bolívar"
+        ],
+        [
+          "Pellícanos FC",
+          "La Guaira"
+        ],
+        [
+          "Unión Lara SC",
+          "Lara"
+        ]
+      ],
+      "sourceLinksUserUnresolved": [
+        "https://www.google.com/goto?url=CAESYAHEIkXXZo6Ui7sBcJXSiLlv2BEniXyAE9uSop5Ni6gtcdKctEUMovO1CbHyL7FFl3LCcVl8zrYCOqHdoJRKAY87xaXP50xoFfycZ6OKYN8BjVEFenbhS0ZyFnV2bQnXbA",
+        "https://www.google.com/goto?url=CAESYAHEIkXXS89Qrswa8x4BHXsWm4BeOme3A5D9A2Cg1Ag2ddaGr7T3JQNRDD5xZtyUpyj1q5fNSpz9ck67pUJv-wT6nvPjS9NhM1StWeWJN69esHV4rjyzGP1LWjGxicDbrQ"
+      ]
+    },
+    "acceptedDataScope": "USER_ACCEPTED_V_NO_SECOND_SOURCE_REQUIRED; not independent official source certification; historical post-START dates, rounds, scores and outcomes never seeds. Missing names and native eligibility remain missing; conflicts from old crosscheck retained only as historical annotations, not blockers to accepted supplied facts.",
+    "registration": {
+      "B": {
+        "name": "Liga FUTVE 2",
+        "level": 2,
+        "count": 17
+      },
+      "C": {
+        "name": "Liga Nacional Masculina",
+        "level": 3,
+        "count": 24,
+        "poolIncludingActive": 36,
+        "historicNationalEntrants": 16
+      },
+      "Supercopa": {
+        "name": "Supercopa de Venezuela",
+        "category": "SUPERCUP_OR_INTERCONTINENTAL",
+        "2026Award": "UCV FC",
+        "2026Matches": 0
+      }
+    },
+    "gameFormat": {
+      "teams": 24,
+      "groupCount": 8,
+      "teamsPerGroup": 3,
+      "regionalGrouping": "geographic proximity",
+      "groupLegs": 1,
+      "groupFixtures": 24,
+      "gamesPerTeamGroup": 2,
+      "qualifiedPerGroup": 1,
+      "QF": {
+        "legs": 1,
+        "fixtures": 4
+      },
+      "SF": {
+        "legs": 1,
+        "fixtures": 2
+      },
+      "final": {
+        "legs": 1,
+        "fixtures": 1
+      },
+      "totalFixtures": 31,
+      "venues": "neutral-host or national bracket per user description; exact host/schedule not determined",
+      "promotion": "both eligible finalists, explicitly differs from real promotion policy",
+      "cupEligibility": "none"
+    },
+    "limits": [
+      "No runtime IDs/native bindings allocated.",
+      "2026 submitted 12 national names accepted, 14 with other source candidates; missing complete national 16 and exact 24+12 game membership not disguised as V.",
+      "User-approved final score is historical only; game format unchanged.",
+      "No additional web verification."
+    ]
+  },
+  "pilotResearchAudits": [
+    {
+      "country": "VEN",
+      "world": "2627",
+      "season": "2026",
+      "category": "LEAGUE_DIVISION",
+      "name": "Liga FUTVE 2",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "P",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "participants": {
+        "names": [
+          "Academia Puerto Cabello B",
+          "Atlético Barinas",
+          "Barquisimeto SC",
+          "Deportivo Lara",
+          "Atlético El Vigía",
+          "Real Frontera",
+          "Ureña SC",
+          "Yaracuyanos",
+          "Zamora B",
+          "Aragua",
+          "Ávila FC",
+          "Bolívar SC",
+          "Deportivo Miranda",
+          "Dynamo Puerto",
+          "Marítimo de La Guaira",
+          "Mineros de Guayana",
+          "Monagas B"
+        ],
+        "count": 17,
+        "scope": "nominal 2026 list; native binding and Maritimo licensing remain separate"
+      },
+      "format": {
+        "teams": 17,
+        "roundRobinCycles": 4,
+        "gamesPerClubWest": 32,
+        "gamesPerClubEast": 28,
+        "regularSlots": 256,
+        "finalQualifiers": "west top4 + east top3 + west5/east4 repechage; two-leg knockout; detail pending"
+      },
+      "movement": {
+        "promoted": 2,
+        "relegated": 2,
+        "promotion": "two eligible C finalists",
+        "relegation": "two lowest B regular-phase comparative points per game, prior approved criteria, unresolved exceptional ties/licence/filial handling unchanged",
+        "classification": "EXPLICIT_GAME_DESIGN_DEVIATION_FROM_REAL_NO_AUTOMATIC_PROMOTION"
+      },
+      "sources": [
+        "https://ligafutve.org/arranca-la-temporada-2026-de-la-liga-futve-2-apuestas-royal/",
+        "https://ligafutve.org/table/liga-futve-2-2026-fase-regular-centro-occidental/",
+        "https://ligafutve.org/table/liga-futve-2-2026-fase-regular-centro-oriental/",
+        "https://ligafutve.org/"
+      ],
+      "decisionRef": "userAcceptedNationalEvidenceAndCatalogueRegistration20261218",
+      "cutoffRef": "BFullCutoffLedgerAudit20261209"
+    },
+    {
+      "country": "VEN",
+      "world": "2627",
+      "season": "2026",
+      "category": "LEAGUE_DIVISION",
+      "name": "Liga Nacional Masculina",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "V",
+        "july1": "P",
+        "roundDates": "V",
+        "competitionDays": "V",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "participants": {
+        "count": 24,
+        "sharedPool": 36,
+        "acceptedNational2026Names": [
+          "EF César Maita FC",
+          "Academia HG Sport",
+          "Centauros de Caracas",
+          "Academia Jiménez",
+          "Academia Puerto Cabello C",
+          "Jesús Yendis FC",
+          "Industriales de Ureña",
+          "EF William Uzcátegui",
+          "RCF Palavecino",
+          "UAN Falcón",
+          "Guerreros del Mercado",
+          "Deportivo La Popular"
+        ],
+        "acceptedNationalCount": 16,
+        "scope": "User approved 24 initial participants and 12 distinct reserves; native binding and exact group allocation pending",
+        "names": [
+          "EF César Maita FC",
+          "Academia HG Sport",
+          "Centauros de Caracas",
+          "Academia Jiménez",
+          "Academia Puerto Cabello C",
+          "Jesús Yendis FC",
+          "Industriales de Ureña",
+          "EF William Uzcátegui",
+          "RCF Palavecino",
+          "UAN Falcón",
+          "Guerreros del Mercado",
+          "Deportivo La Popular",
+          "Parcell FC",
+          "Guárico FC",
+          "Minet FC",
+          "Catia FC",
+          "Atlético Turén",
+          "Minasoro FC",
+          "Pellícanos FC",
+          "Unión Lara SC",
+          "Deportivo Zamora FC",
+          "Alianza Nueva Esparta",
+          "JGD FC",
+          "Academia Erick Ortega"
+        ],
+        "confirmedCount": 24,
+        "remainingCount": 0,
+        "clubDetails": [
+          {
+            "name": "EF César Maita FC",
+            "state": "Monagas",
+            "city": "Maturín",
+            "stadium": "Estadio Alexander \"Comanche\" Bottini",
+            "historicalStatus2026": "Campione Nazionale 2026"
+          },
+          {
+            "name": "Academia HG Sport",
+            "state": "Yaracuy",
+            "city": "San Felipe",
+            "stadium": "Estadio Florentino Oropeza",
+            "historicalStatus2026": "Vicecampione Nazionale 2026"
+          },
+          {
+            "name": "Centauros de Caracas",
+            "state": "Distrito Capital",
+            "city": "Caracas",
+            "stadium": "Complejo Deportivo Fray Luis",
+            "historicalStatus2026": "Quarti di finale 2026"
+          },
+          {
+            "name": "Academia Jiménez",
+            "state": "Miranda",
+            "city": "Guarenas",
+            "stadium": "Cancha Aparay",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "Academia Puerto Cabello C",
+            "state": "Carabobo",
+            "city": "Puerto Cabello",
+            "stadium": "Complejo Deportivo Vistamar",
+            "historicalStatus2026": "Ottavi Interregionali 2026 (Filial)"
+          },
+          {
+            "name": "Jesús Yendis FC",
+            "state": "Anzoátegui",
+            "city": "Barcelona",
+            "stadium": "Sede Jesús Yendis",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "Industriales de Ureña",
+            "state": "Táchira",
+            "city": "Ureña",
+            "stadium": "Estadio Alfonso \"Culebro\" Rojas",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "EF William Uzcátegui",
+            "state": "Mérida",
+            "city": "Mérida",
+            "stadium": "Estadio Guillermo Soto Rosa",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "RCF Palavecino",
+            "state": "Lara",
+            "city": "Cabudare",
+            "stadium": "Estadio Farid Richa",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "UAN Falcón",
+            "state": "Falcón",
+            "city": "Coro",
+            "stadium": "Estadio Ludgero Correia",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "Guerreros del Mercado",
+            "state": "Zulia",
+            "city": "Maracaibo",
+            "stadium": "Estadio José Encarnación \"Pachencho\" Romero",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "Deportivo La Popular",
+            "state": "Aragua",
+            "city": "Maracay",
+            "stadium": "Estadio Giuseppe Antonelli",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "Parcell FC",
+            "state": "Carabobo",
+            "city": "San Joaquín",
+            "stadium": "Centro Polideportivo Empresas Polar",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Guárico FC",
+            "state": "Guárico",
+            "city": "Calabozo",
+            "stadium": "Estadio Alfredo Simonpietri",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Minet FC",
+            "state": "Barinas",
+            "city": "Barinas",
+            "stadium": "Estadio Reinaldo Melo",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Catia FC",
+            "state": "Distrito Capital",
+            "city": "Caracas",
+            "stadium": "Complejo Deportivo Praia Sport",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Atlético Turén",
+            "state": "Portuguesa",
+            "city": "Turén",
+            "stadium": "Estadio Víctor Julio Ramos",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Minasoro FC",
+            "state": "Bolívar",
+            "city": "El Callao",
+            "stadium": "Estadio Héctor Thomas",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Pellícanos FC",
+            "state": "La Guaira",
+            "city": "Maiquetía",
+            "stadium": "Polideportivo José María Vargas",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Unión Lara SC",
+            "state": "Lara",
+            "city": "Barquisimeto",
+            "stadium": "Estadio Farid Richa",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Deportivo Zamora FC",
+            "state": "Cojedes",
+            "city": "San Carlos",
+            "stadium": "Estadio Dr. Guillermo Barreto",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Alianza Nueva Esparta",
+            "state": "Nueva Esparta",
+            "city": "Porlamar",
+            "stadium": "Cancha Alianza Sport",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "JGD FC",
+            "state": "Sucre",
+            "city": "Cumaná",
+            "stadium": "Polideportivo Félix Velásquez",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Academia Erick Ortega",
+            "state": "Trujillo",
+            "city": "Santa Apolonia",
+            "stadium": "Estadio Santa Apolonia",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          }
+        ],
+        "reserveNames": [
+          "Villa Sport",
+          "Centro Hispano FC",
+          "El Guamo FC",
+          "El Morro FC",
+          "FundaUAM",
+          "Optidelpa FC",
+          "Talentos de Primera FC",
+          "Yaritagua FC",
+          "Academia Emeritense",
+          "Arroceros de Calabozo",
+          "Minervén SC",
+          "Academia Deportiva El Nula"
+        ],
+        "reserveDetails": [
+          {
+            "name": "Villa Sport",
+            "state": "Aragua",
+            "city": "Maracay",
+            "stadium": "Estadio Giuseppe Antonelli",
+            "historicalStatus2026": "Fase Estadal Aragua 2026"
+          },
+          {
+            "name": "Centro Hispano FC",
+            "state": "Aragua",
+            "city": "Maracay",
+            "stadium": "Estadio Joao Gervasio Matías",
+            "historicalStatus2026": "Fase Estadal Aragua 2026"
+          },
+          {
+            "name": "El Guamo FC",
+            "state": "Monagas",
+            "city": "Maturín",
+            "stadium": "Polideportivo de Maturín",
+            "historicalStatus2026": "Fase Estadal Monagas 2026"
+          },
+          {
+            "name": "El Morro FC",
+            "state": "Monagas",
+            "city": "Maturín",
+            "stadium": "Polideportivo Unerg",
+            "historicalStatus2026": "Fase Estadal Monagas 2026"
+          },
+          {
+            "name": "FundaUAM",
+            "state": "Zulia",
+            "city": "Maracaibo",
+            "stadium": "Cancha de fútbol FUNDAUAM",
+            "historicalStatus2026": "Fase Estadal Zulia 2026"
+          },
+          {
+            "name": "Optidelpa FC",
+            "state": "Delta Amacuro",
+            "city": "Tucupita",
+            "stadium": "Polideportivo de Tucupita",
+            "historicalStatus2026": "Rappresentante Delta Amacuro"
+          },
+          {
+            "name": "Talentos de Primera FC",
+            "state": "Bolívar",
+            "city": "Ciudad Bolívar",
+            "stadium": "Decanato de la UDO",
+            "historicalStatus2026": "Fase Estadal Bolívar 2026"
+          },
+          {
+            "name": "Yaritagua FC",
+            "state": "Yaracuy",
+            "city": "Yaritagua",
+            "stadium": "Estadio El Goajiro",
+            "historicalStatus2026": "Fase Estadal Yaracuy 2026"
+          },
+          {
+            "name": "Academia Emeritense",
+            "state": "Mérida",
+            "city": "Mérida",
+            "stadium": "Club Emeritense",
+            "historicalStatus2026": "Fase Estadal Mérida 2026"
+          },
+          {
+            "name": "Arroceros de Calabozo",
+            "state": "Guárico",
+            "city": "Calabozo",
+            "stadium": "Estadio Alfredo Simonpietri",
+            "historicalStatus2026": "Fase Estadal Guárico 2026"
+          },
+          {
+            "name": "Minervén SC",
+            "state": "Bolívar",
+            "city": "El Callao",
+            "stadium": "Estadio Héctor Thomas",
+            "historicalStatus2026": "Fase Estadal Bolívar 2026"
+          },
+          {
+            "name": "Academia Deportiva El Nula",
+            "state": "Apure",
+            "city": "El Nula",
+            "stadium": "Estadio Pedro Polanco",
+            "historicalStatus2026": "Rappresentante Apure 2026"
+          }
+        ],
+        "sharedPoolNames": [
+          "EF César Maita FC",
+          "Academia HG Sport",
+          "Centauros de Caracas",
+          "Academia Jiménez",
+          "Academia Puerto Cabello C",
+          "Jesús Yendis FC",
+          "Industriales de Ureña",
+          "EF William Uzcátegui",
+          "RCF Palavecino",
+          "UAN Falcón",
+          "Guerreros del Mercado",
+          "Deportivo La Popular",
+          "Parcell FC",
+          "Guárico FC",
+          "Minet FC",
+          "Catia FC",
+          "Atlético Turén",
+          "Minasoro FC",
+          "Pellícanos FC",
+          "Unión Lara SC",
+          "Deportivo Zamora FC",
+          "Alianza Nueva Esparta",
+          "JGD FC",
+          "Academia Erick Ortega",
+          "Villa Sport",
+          "Centro Hispano FC",
+          "El Guamo FC",
+          "El Morro FC",
+          "FundaUAM",
+          "Optidelpa FC",
+          "Talentos de Primera FC",
+          "Yaritagua FC",
+          "Academia Emeritense",
+          "Arroceros de Calabozo",
+          "Minervén SC",
+          "Academia Deportiva El Nula"
+        ]
+      },
+      "format": {
+        "teams": 24,
+        "groupCount": 8,
+        "teamsPerGroup": 3,
+        "regionalGrouping": "geographic proximity",
+        "groupLegs": 1,
+        "groupFixtures": 24,
+        "gamesPerTeamGroup": 2,
+        "qualifiedPerGroup": 1,
+        "QF": {
+          "legs": 1,
+          "fixtures": 4
+        },
+        "SF": {
+          "legs": 1,
+          "fixtures": 2
+        },
+        "final": {
+          "legs": 1,
+          "fixtures": 1
+        },
+        "totalFixtures": 31,
+        "venues": "neutral-host or national bracket per user description; exact host/schedule not determined",
+        "promotion": "both eligible finalists, explicitly differs from real promotion policy",
+        "cupEligibility": "none",
+        "groupProposalRef": "userCGroupCalendarFinalAndAffiliatePackage20261218",
+        "groupProposal": {
+          "groups": [
+            {
+              "id": "A",
+              "macroRegion": "Oriente / Insular",
+              "clubs": [
+                "EF César Maita FC",
+                "Jesús Yendis FC",
+                "Alianza Nueva Esparta"
+              ]
+            },
+            {
+              "id": "B",
+              "macroRegion": "Sur / Guayana",
+              "clubs": [
+                "Minasoro FC",
+                "JGD FC",
+                "Optidelpa FC"
+              ]
+            },
+            {
+              "id": "C",
+              "macroRegion": "Capital",
+              "clubs": [
+                "Centauros de Caracas",
+                "Catia FC",
+                "Pellícanos FC"
+              ]
+            },
+            {
+              "id": "D",
+              "macroRegion": "Centro-Mirandino",
+              "clubs": [
+                "Academia Jiménez",
+                "Deportivo La Popular",
+                "Guárico FC"
+              ]
+            },
+            {
+              "id": "E",
+              "macroRegion": "Centro-Carabobo",
+              "clubs": [
+                "Academia Puerto Cabello C",
+                "Parcell FC",
+                "Deportivo Zamora FC"
+              ]
+            },
+            {
+              "id": "F",
+              "macroRegion": "Centro-Occidente",
+              "clubs": [
+                "Academia HG Sport",
+                "RCF Palavecino",
+                "Unión Lara SC"
+              ]
+            },
+            {
+              "id": "G",
+              "macroRegion": "Occidente / Llanos",
+              "clubs": [
+                "UAN Falcón",
+                "Guerreros del Mercado",
+                "Atlético Turén"
+              ]
+            },
+            {
+              "id": "H",
+              "macroRegion": "Los Andes",
+              "clubs": [
+                "Industriales de Ureña",
+                "EF William Uzcátegui",
+                "Academia Erick Ortega"
+              ]
+            }
+          ],
+          "state": "P_USER_PROVIDED_PENDING_CONFLICT_RESOLUTION",
+          "conflict": {
+            "missingConfirmedActive": "Minet FC",
+            "introducedConfirmedReserve": "Optidelpa FC",
+            "options": [
+              "swap active Minet FC with reserve Optidelpa FC",
+              "retain Minet FC in group B and Optidelpa in reserve"
+            ],
+            "noAutomaticSwap": true
+          }
+        },
+        "finalTieAfter90": "DIRECT_PENALTIES"
+      },
+      "movement": {
+        "promoted": 2,
+        "relegated": 2,
+        "promotion": "two eligible C finalists",
+        "relegation": "two lowest B regular-phase comparative points per game, prior approved criteria, unresolved exceptional ties/licence/filial handling unchanged",
+        "classification": "EXPLICIT_GAME_DESIGN_DEVIATION_FROM_REAL_NO_AUTOMATIC_PROMOTION",
+        "titleRetainedByIneligibleAffiliate": true,
+        "replacementPolicyPending": true
+      },
+      "qualification": {
+        "groupWinners": 8,
+        "CopaVenezuela": 0
+      },
+      "historicalActual2026": {
+        "acceptedByUser": true,
+        "format": "Claim of combined interregional/national R16, 16 entrants; not a new game-design instruction.",
+        "dates": {
+          "statePhaseEnd": "13–17 Nov approximate example Falcón",
+          "R16": [
+            "2026-11-28",
+            "2026-11-29"
+          ],
+          "QF_SF": [
+            "2026-12-05",
+            "2026-12-13"
+          ],
+          "final": "2026-12-16"
+        },
+        "final": {
+          "home": "EF César Maita FC",
+          "away": "Academia HG Sport",
+          "score": [
+            3,
+            1
+          ],
+          "state": "P_SECONDARY_ONLY"
+        },
+        "roundOf16Claims": [
+          [
+            "EF César Maita FC",
+            "Jesús Yendis FC"
+          ],
+          [
+            "Academia HG Sport",
+            "Academia Puerto Cabello C"
+          ],
+          [
+            "Centauros de Caracas",
+            "Academia Jiménez"
+          ],
+          [
+            "Industriales de Ureña",
+            "EF William Uzcátegui"
+          ],
+          [
+            "RCF Palavecino",
+            "UAN Falcón"
+          ],
+          [
+            "Guerreros del Mercado",
+            "Deportivo La Popular"
+          ]
+        ],
+        "clubClaims": [
+          [
+            "EF César Maita FC",
+            "Monagas",
+            "winner"
+          ],
+          [
+            "Academia HG Sport",
+            "Yaracuy",
+            "runner-up"
+          ],
+          [
+            "Centauros de Caracas",
+            "Distrito Capital",
+            "QF"
+          ],
+          [
+            "Academia Jiménez",
+            "Miranda",
+            "R16"
+          ],
+          [
+            "Academia Puerto Cabello C",
+            "Carabobo",
+            "R16"
+          ],
+          [
+            "Jesús Yendis FC",
+            "Anzoátegui",
+            "R16"
+          ],
+          [
+            "Industriales de Ureña",
+            "Táchira",
+            "R16"
+          ],
+          [
+            "EF William Uzcátegui",
+            "Mérida",
+            "R16"
+          ],
+          [
+            "RCF Palavecino",
+            "Lara",
+            "R16"
+          ],
+          [
+            "UAN Falcón",
+            "Falcón",
+            "R16"
+          ],
+          [
+            "Guerreros del Mercado",
+            null,
+            "R16"
+          ],
+          [
+            "Deportivo La Popular",
+            null,
+            "R16"
+          ]
+        ],
+        "historicalAdditionalCandidates": [
+          [
+            "Parcell FC",
+            "Carabobo"
+          ],
+          [
+            "Guárico FC",
+            "Guárico"
+          ],
+          [
+            "Minet FC",
+            "Barinas"
+          ],
+          [
+            "Catia FC",
+            "Distrito Capital"
+          ],
+          [
+            "Atlético Turén",
+            "Portuguesa"
+          ],
+          [
+            "Minasoro FC",
+            "Bolívar"
+          ],
+          [
+            "Pellícanos FC",
+            "La Guaira"
+          ],
+          [
+            "Unión Lara SC",
+            "Lara"
+          ]
+        ],
+        "sourceLinksUserUnresolved": [
+          "https://www.google.com/goto?url=CAESYAHEIkXXZo6Ui7sBcJXSiLlv2BEniXyAE9uSop5Ni6gtcdKctEUMovO1CbHyL7FFl3LCcVl8zrYCOqHdoJRKAY87xaXP50xoFfycZ6OKYN8BjVEFenbhS0ZyFnV2bQnXbA",
+          "https://www.google.com/goto?url=CAESYAHEIkXXS89Qrswa8x4BHXsWm4BeOme3A5D9A2Cg1Ag2ddaGr7T3JQNRDD5xZtyUpyj1q5fNSpz9ck67pUJv-wT6nvPjS9NhM1StWeWJN69esHV4rjyzGP1LWjGxicDbrQ"
+        ]
+      },
+      "sources": [
+        "https://www.google.com/goto?url=CAESYAHEIkXXZo6Ui7sBcJXSiLlv2BEniXyAE9uSop5Ni6gtcdKctEUMovO1CbHyL7FFl3LCcVl8zrYCOqHdoJRKAY87xaXP50xoFfycZ6OKYN8BjVEFenbhS0ZyFnV2bQnXbA",
+        "https://www.google.com/goto?url=CAESYAHEIkXXS89Qrswa8x4BHXsWm4BeOme3A5D9A2Cg1Ag2ddaGr7T3JQNRDD5xZtyUpyj1q5fNSpz9ck67pUJv-wT6nvPjS9NhM1StWeWJN69esHV4rjyzGP1LWjGxicDbrQ",
+        "https://elaragueno.com.ve/villa-sport-aragua-entre-los-16-mejores-equipos-del-pais-de-tercera-division/",
+        "https://www.google.com/goto?url=CAESYAHEIkXXUxJtx__LDFycreEO2rJokq5J5snWegL7vYDLzcqXAONYaL5wMUSbfnSpOJ1aO_TK8JXs0TtxthRG84bmeiLOVP5qdOf4LEwQP3UJ2f_rX9wUgh8SG4mrYZs2nA",
+        "https://www.google.com/goto?url=CAEScgHEIkXX14VONgbp1RBPajsKIsPpQWqXWTs0LqJgQ1l78H7Tv3I8GCQ_bHJA4W78INQmpwdTJc4b5VYF4bGwcgoLyTFZ7KsLCUKTyyK0a1IZd2Aifg7WySqKQtfp_DmsVJuzfxx2Hqx9TffwZvOXng5M6A",
+        "https://www.google.com/goto?url=CAESxAEBxCJF1zrCNG5fkZFZU-yfKx08hLgT84pPFagaAA-VT8_CktmjVB_NYIW6ZDQxXb0jHqWBjI1pzejYIrgE49RlBI0fO9jk1-DNLYLMCI0SMpq45qr36WOYj25OnxvhxfT54qQ9akCgUc49mIiixXgffLAWThOpX3HybQ2_gNWzhIGpuHWi-zek7h4x4Gg4jmz-55dmsqrvP6HENXu1HOJe3NUtiVaxpPy3GgOl9sS13rd1MnZHJGrxZqRcFaU3kjSjNlaf",
+        "https://www.google.com/goto?url=CAESogEBxCJF17tFUFEBMAqD8jLhGnvIcQ0qsQnGbAFFWaYav4jdCCQL3yCY3cgAbNnjl8AITe5gm4aADsAKZ_I8-KtJXTvTBkFsB8iDsIWJY3Z0T_frmiq2sOABW1v3HwsNkIlgftSGdCDVarTTkJ3AOJY5Q-CcV3kmQpmtTAgdcuXDKCQFWjnkJVv5TpqaIQip3JnRbmZwM5g0I8NZOclh5FbzQUQ",
+        "https://www.google.com/goto?url=CAESdAHEIkXXWGNL1CGYdVzXOWu44UY3w_j5wpexJQfNCpjl4o0CORvCe0-MrBvFsiQVkI57E-EwKlR-WoWHZp9CK5GAR8Rl5vEv09U4ER1MehpXZDyQwxxedML0eKHu1JlXoAmexhzc71AjcfkC2fTe5ZYFnSyi"
+      ],
+      "decisionRef": "userAcceptedNationalEvidenceAndCatalogueRegistration20261218",
+      "regulation": {
+        "researchTie": [
+          "POINTS",
+          "GD",
+          "GF",
+          "H2H_PTS",
+          "H2H_GD",
+          "H2H_GF",
+          "LAST_ROUND_TWO_TIED_OPPONENTS_PENALTIES_ELSE_FVF_DRAW"
+        ],
+        "researchSubstitutions": {
+          "state": "V_USER_SUPPLIED",
+          "max": 5,
+          "windows": 3,
+          "halfTimeFree": true,
+          "bench": null
+        },
+        "researchKnockout": {
+          "R16": "DIRECT_PENALTIES_AFTER_90",
+          "QF": "DIRECT_PENALTIES_AFTER_90",
+          "SF": "DIRECT_PENALTIES_AFTER_90",
+          "final": "DIRECT_PENALTIES_AFTER_90",
+          "awayGoals": false
+        },
+        "affiliate": {
+          "name": "Academia Puerto Cabello C",
+          "includedInGameC": true,
+          "parent": "Academia Puerto Cabello",
+          "familyB": "Academia Puerto Cabello B",
+          "participationEligible": true,
+          "mayWinTitle": true,
+          "promotionBlockedIfFamilyOccupiesDestination": true,
+          "vacancyRule": "PENDING explicit user decision: replacement promotion in event of ineligible finalist"
+        },
+        "sourceState": "V_USER_SUPPLIED_PARTIAL_PROFILE",
+        "limits": "bench/final/other match limits unresolved; aggregate regulation P",
+        "benchOptions": [
+          7,
+          9
+        ],
+        "finalVenueOptions": [
+          "NEUTRAL_DESIGNATED",
+          "DRAW_BETWEEN_FINALISTS"
+        ]
+      },
+      "matchRulesDecisionRef": "userCParticipantsTieSubstitutionsAndAffiliate20261218",
+      "membershipDecisionRef": "userFinalCSharedPool36Membership20261218",
+      "calendar": {
+        "kind": "USER_SUPPLIED_GAME_TEMPLATE_2026_NOT_REAL_OFFICIAL_DATES",
+        "status": "V_USER_APPROVED_TEMPLATE",
+        "fixtures": [
+          {
+            "phase": "GROUP",
+            "group": "A",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "A",
+              "slot": 1
+            },
+            "away": {
+              "group": "A",
+              "slot": 2
+            },
+            "bye": {
+              "group": "A",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "B",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "B",
+              "slot": 1
+            },
+            "away": {
+              "group": "B",
+              "slot": 2
+            },
+            "bye": {
+              "group": "B",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "C",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "C",
+              "slot": 1
+            },
+            "away": {
+              "group": "C",
+              "slot": 2
+            },
+            "bye": {
+              "group": "C",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "D",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "D",
+              "slot": 1
+            },
+            "away": {
+              "group": "D",
+              "slot": 2
+            },
+            "bye": {
+              "group": "D",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "E",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "E",
+              "slot": 1
+            },
+            "away": {
+              "group": "E",
+              "slot": 2
+            },
+            "bye": {
+              "group": "E",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "F",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "F",
+              "slot": 1
+            },
+            "away": {
+              "group": "F",
+              "slot": 2
+            },
+            "bye": {
+              "group": "F",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "G",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "G",
+              "slot": 1
+            },
+            "away": {
+              "group": "G",
+              "slot": 2
+            },
+            "bye": {
+              "group": "G",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "H",
+            "round": 1,
+            "date": "2026-11-08",
+            "home": {
+              "group": "H",
+              "slot": 1
+            },
+            "away": {
+              "group": "H",
+              "slot": 2
+            },
+            "bye": {
+              "group": "H",
+              "slot": 3
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "A",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "A",
+              "slot": 3
+            },
+            "away": {
+              "group": "A",
+              "slot": 1
+            },
+            "bye": {
+              "group": "A",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "B",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "B",
+              "slot": 3
+            },
+            "away": {
+              "group": "B",
+              "slot": 1
+            },
+            "bye": {
+              "group": "B",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "C",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "C",
+              "slot": 3
+            },
+            "away": {
+              "group": "C",
+              "slot": 1
+            },
+            "bye": {
+              "group": "C",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "D",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "D",
+              "slot": 3
+            },
+            "away": {
+              "group": "D",
+              "slot": 1
+            },
+            "bye": {
+              "group": "D",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "E",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "E",
+              "slot": 3
+            },
+            "away": {
+              "group": "E",
+              "slot": 1
+            },
+            "bye": {
+              "group": "E",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "F",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "F",
+              "slot": 3
+            },
+            "away": {
+              "group": "F",
+              "slot": 1
+            },
+            "bye": {
+              "group": "F",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "G",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "G",
+              "slot": 3
+            },
+            "away": {
+              "group": "G",
+              "slot": 1
+            },
+            "bye": {
+              "group": "G",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "H",
+            "round": 2,
+            "date": "2026-11-15",
+            "home": {
+              "group": "H",
+              "slot": 3
+            },
+            "away": {
+              "group": "H",
+              "slot": 1
+            },
+            "bye": {
+              "group": "H",
+              "slot": 2
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "A",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "A",
+              "slot": 2
+            },
+            "away": {
+              "group": "A",
+              "slot": 3
+            },
+            "bye": {
+              "group": "A",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "B",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "B",
+              "slot": 2
+            },
+            "away": {
+              "group": "B",
+              "slot": 3
+            },
+            "bye": {
+              "group": "B",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "C",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "C",
+              "slot": 2
+            },
+            "away": {
+              "group": "C",
+              "slot": 3
+            },
+            "bye": {
+              "group": "C",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "D",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "D",
+              "slot": 2
+            },
+            "away": {
+              "group": "D",
+              "slot": 3
+            },
+            "bye": {
+              "group": "D",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "E",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "E",
+              "slot": 2
+            },
+            "away": {
+              "group": "E",
+              "slot": 3
+            },
+            "bye": {
+              "group": "E",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "F",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "F",
+              "slot": 2
+            },
+            "away": {
+              "group": "F",
+              "slot": 3
+            },
+            "bye": {
+              "group": "F",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "G",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "G",
+              "slot": 2
+            },
+            "away": {
+              "group": "G",
+              "slot": 3
+            },
+            "bye": {
+              "group": "G",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "GROUP",
+            "group": "H",
+            "round": 3,
+            "date": "2026-11-22",
+            "home": {
+              "group": "H",
+              "slot": 2
+            },
+            "away": {
+              "group": "H",
+              "slot": 3
+            },
+            "bye": {
+              "group": "H",
+              "slot": 1
+            }
+          },
+          {
+            "phase": "QF",
+            "match": "QF1",
+            "date": "2026-11-29",
+            "home": {
+              "groupWinner": "A"
+            },
+            "away": {
+              "groupWinner": "B"
+            }
+          },
+          {
+            "phase": "QF",
+            "match": "QF2",
+            "date": "2026-11-29",
+            "home": {
+              "groupWinner": "C"
+            },
+            "away": {
+              "groupWinner": "D"
+            }
+          },
+          {
+            "phase": "QF",
+            "match": "QF3",
+            "date": "2026-11-29",
+            "home": {
+              "groupWinner": "E"
+            },
+            "away": {
+              "groupWinner": "F"
+            }
+          },
+          {
+            "phase": "QF",
+            "match": "QF4",
+            "date": "2026-11-29",
+            "home": {
+              "groupWinner": "G"
+            },
+            "away": {
+              "groupWinner": "H"
+            }
+          },
+          {
+            "phase": "SF",
+            "match": "SF1",
+            "date": "2026-12-06",
+            "home": {
+              "winner": "QF1"
+            },
+            "away": {
+              "winner": "QF2"
+            }
+          },
+          {
+            "phase": "SF",
+            "match": "SF2",
+            "date": "2026-12-06",
+            "home": {
+              "winner": "QF3"
+            },
+            "away": {
+              "winner": "QF4"
+            }
+          },
+          {
+            "phase": "FINAL",
+            "match": "FINAL",
+            "date": "2026-12-16",
+            "home": {
+              "winner": "SF1"
+            },
+            "away": {
+              "winner": "SF2"
+            }
+          }
+        ],
+        "total": 31,
+        "groupMatches": 24,
+        "knockoutMatches": 7,
+        "roundDates": [
+          "2026-11-08",
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-29",
+          "2026-12-06",
+          "2026-12-16"
+        ],
+        "weekdays": [
+          "SUN",
+          "WED"
+        ],
+        "future": "Annual template only; not future official fixtures. Actual group identity resolution and runtime collision/gate remain pending."
+      },
+      "roundDates": {
+        "dates": [
+          "2026-11-08",
+          "2026-11-15",
+          "2026-11-22",
+          "2026-11-29",
+          "2026-12-06",
+          "2026-12-16"
+        ],
+        "kind": "USER_SUPPLIED_GAME_TEMPLATE_2026_NOT_REAL_OFFICIAL_DATES",
+        "fixtureCount": 31
+      },
+      "competitionDays": {
+        "days": [
+          "SUN",
+          "WED"
+        ],
+        "kind": "USER_SUPPLIED_2026_TEMPLATE"
+      },
+      "calendarDecisionRef": "userCGroupCalendarFinalAndAffiliatePackage20261218"
+    },
+    {
+      "country": "VEN",
+      "world": "2627",
+      "season": "2026",
+      "category": "SUPERCUP_OR_INTERCONTINENTAL",
+      "name": "Supercopa de Venezuela",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "V",
+        "regulation": "P",
+        "movement": "NA",
+        "qualification": "V",
+        "july1": "V",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "participants": {
+        "names": [
+          "UCV FC"
+        ],
+        "count": 1,
+        "scope": "2026 double winner; no fixture"
+      },
+      "format": {
+        "teams": 2,
+        "legs": 1,
+        "2026Matches": 0,
+        "doubleWinner": "award without match"
+      },
+      "qualification": {
+        "entries": "previous league champion and cup winner",
+        "doubleWinner": "award without fixture"
+      },
+      "july1": {
+        "winner": "UCV FC",
+        "dateOfAward": "2026-05-30",
+        "matches": 0,
+        "reason": "2025 double winner, trophy assigned without match",
+        "source": "https://ligafutve.org/la-supercopa-de-venezuela-llega-a-las-vitrinas-de-ucv/"
+      },
+      "sources": [
+        "https://ligafutve.org/un-nuevo-objetivo-para-los-clubes-de-la-liga-futve-supercopa-de-venezuela/",
+        "https://ligafutve.org/la-supercopa-de-venezuela-llega-a-las-vitrinas-de-ucv/"
+      ],
+      "decisionRef": "userAcceptedNationalEvidenceAndCatalogueRegistration20261218"
+    }
+  ],
+  "userCParticipantsTieSubstitutionsAndAffiliate20261218": {
+    "status": "USER_APPROVED_C_LIST_AND_SUPPLIED_MATCH_RULES",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "userEvidence": "son quelli reali dei gironi che ti ho passato; new supplied FVF tie criteria and substitution rules; previous instruction accept supplied data without second verification",
+    "membership": {
+      "scope": "INTERPRETATION: earlier explicit 24-name list from user, accepted game entrants not independently verified actual national entrants; later 12 national-stage names remain separate historical data; no group allocation inferred",
+      "names": [
+        "Academia Emeritense",
+        "Academia Erick Ortega",
+        "Academia Jiménez",
+        "Alianza Nueva Esparta",
+        "Catia FC",
+        "Centro Hispano FC",
+        "César Maita",
+        "Deportivo Zamora FC",
+        "El Guamo FC",
+        "El Morro FC",
+        "FundaUAM",
+        "Guárico FC",
+        "HG Sport",
+        "Industriales de Ureña",
+        "Jesús Yendis FC",
+        "JGD FC",
+        "Minasoro FC",
+        "Minet FC",
+        "Optidelpa FC",
+        "Parcell FC",
+        "Pellícanos FC",
+        "Talentos de Primera FC",
+        "Unión Lara SC",
+        "Yaritagua FC"
+      ],
+      "clubDetails": [
+        {
+          "name": "Academia Emeritense",
+          "state": "Mérida",
+          "city": "Mérida",
+          "stadium": "Club Emeritense"
+        },
+        {
+          "name": "Academia Erick Ortega",
+          "state": "Trujillo",
+          "city": "Santa Apolonia",
+          "stadium": "Estadio Santa Apolonia"
+        },
+        {
+          "name": "Academia Jiménez",
+          "state": "Miranda",
+          "city": "Guarenas",
+          "stadium": "Cancha Aparay"
+        },
+        {
+          "name": "Alianza Nueva Esparta",
+          "state": "Nueva Esparta",
+          "city": "Porlamar",
+          "stadium": "Cancha Alianza Sport"
+        },
+        {
+          "name": "Catia FC",
+          "state": "Distrito Capital",
+          "city": "Caracas",
+          "stadium": "Complejo Deportivo Praia Sport"
+        },
+        {
+          "name": "Centro Hispano FC",
+          "state": "Aragua",
+          "city": "Maracay",
+          "stadium": "Estadio Joao Gervasio Matías"
+        },
+        {
+          "name": "César Maita",
+          "state": "Monagas",
+          "city": "Maturín",
+          "stadium": "Estadio Alexander Comanche Bottini"
+        },
+        {
+          "name": "Deportivo Zamora FC",
+          "state": "Cojedes",
+          "city": "San Carlos",
+          "stadium": "Estadio Dr. Guillermo Barreto"
+        },
+        {
+          "name": "El Guamo FC",
+          "state": "Monagas",
+          "city": "Maturín",
+          "stadium": "Polideportivo de Maturín"
+        },
+        {
+          "name": "El Morro FC",
+          "state": "Monagas",
+          "city": "Maturín",
+          "stadium": "Polideportivo Unerg"
+        },
+        {
+          "name": "FundaUAM",
+          "state": "Zulia",
+          "city": "Maracaibo",
+          "stadium": "Cancha de fútbol FUNDAUAM"
+        },
+        {
+          "name": "Guárico FC",
+          "state": "Guárico",
+          "city": "Calabozo",
+          "stadium": "Estadio Alfredo Simonpietri"
+        },
+        {
+          "name": "HG Sport",
+          "state": "Yaracuy",
+          "city": "San Felipe",
+          "stadium": "Estadio Florentino Oropeza"
+        },
+        {
+          "name": "Industriales de Ureña",
+          "state": "Táchira",
+          "city": "Ureña",
+          "stadium": "Estadio Alfonso Culebro Rojas"
+        },
+        {
+          "name": "Jesús Yendis FC",
+          "state": "Anzoátegui",
+          "city": "Barcelona",
+          "stadium": "Sede Jesús Yendis"
+        },
+        {
+          "name": "JGD FC",
+          "state": "Sucre",
+          "city": "Cumaná",
+          "stadium": "Polideportivo Félix Velásquez"
+        },
+        {
+          "name": "Minasoro FC",
+          "state": "Bolívar",
+          "city": "El Callao",
+          "stadium": "Estadio Héctor Thomas"
+        },
+        {
+          "name": "Minet FC",
+          "state": "Barinas",
+          "city": "Barinas",
+          "stadium": "Estadio Reinaldo Melo"
+        },
+        {
+          "name": "Optidelpa FC",
+          "state": "Delta Amacuro",
+          "city": "Tucupita",
+          "stadium": "Polideportivo de Tucupita"
+        },
+        {
+          "name": "Parcell FC",
+          "state": "Carabobo",
+          "city": "San Joaquín",
+          "stadium": "Centro Polideportivo Empresas Polar"
+        },
+        {
+          "name": "Pellícanos FC",
+          "state": "La Guaira",
+          "city": "Maiquetía",
+          "stadium": "Polideportivo José María Vargas"
+        },
+        {
+          "name": "Talentos de Primera FC",
+          "state": "Bolívar",
+          "city": "Ciudad Bolívar",
+          "stadium": "Decanato de la UDO"
+        },
+        {
+          "name": "Unión Lara SC",
+          "state": "Lara",
+          "city": "Barquisimeto",
+          "stadium": "Estadio Farid Richa"
+        },
+        {
+          "name": "Yaritagua FC",
+          "state": "Yaracuy",
+          "city": "Yaritagua",
+          "stadium": "Estadio El Goajiro"
+        }
+      ],
+      "reserve12": null,
+      "groups": null
+    },
+    "rules": {
+      "groupTieOrder": [
+        "POINTS",
+        "GD",
+        "GF",
+        "H2H_PTS",
+        "H2H_GD",
+        "H2H_GF",
+        "LAST_ROUND_TWO_TIED_OPPONENTS_PENALTIES_ELSE_FVF_DRAW"
+      ],
+      "lastRoundPSO": "Only two tied clubs meet in their last group match and remain tied after all prior criteria; otherwise FVF draw; exact runtime support pending",
+      "knockout": {
+        "R16": "DIRECT_PENALTIES_AFTER_90",
+        "QF": "DIRECT_PENALTIES_AFTER_90",
+        "SF": "DIRECT_PENALTIES_AFTER_90",
+        "final": null,
+        "awayGoals": false
+      },
+      "substitutions": {
+        "state": "V_USER_SUPPLIED",
+        "max": 5,
+        "windows": 3,
+        "halfTimeFree": true,
+        "bench": null
+      },
+      "historicalSource": "user supplied FVF standard; no additional research or verification",
+      "userSourceLinks": [
+        "https://www.google.com/goto?url=CAESYAHEIkXXUxJtx__LDFycreEO2rJokq5J5snWegL7vYDLzcqXAONYaL5wMUSbfnSpOJ1aO_TK8JXs0TtxthRG84bmeiLOVP5qdOf4LEwQP3UJ2f_rX9wUgh8SG4mrYZs2nA",
+        "https://www.google.com/goto?url=CAEScgHEIkXX14VONgbp1RBPajsKIsPpQWqXWTs0LqJgQ1l78H7Tv3I8GCQ_bHJA4W78INQmpwdTJc4b5VYF4bGwcgoLyTFZ7KsLCUKTyyK0a1IZd2Aifg7WySqKQtfp_DmsVJuzfxx2Hqx9TffwZvOXng5M6A",
+        "https://www.google.com/goto?url=CAESxAEBxCJF1zrCNG5fkZFZU-yfKx08hLgT84pPFagaAA-VT8_CktmjVB_NYIW6ZDQxXb0jHqWBjI1pzejYIrgE49RlBI0fO9jk1-DNLYLMCI0SMpq45qr36WOYj25OnxvhxfT54qQ9akCgUc49mIiixXgffLAWThOpX3HybQ2_gNWzhIGpuHWi-zek7h4x4Gg4jmz-55dmsqrvP6HENXu1HOJe3NUtiVaxpPy3GgOl9sS13rd1MnZHJGrxZqRcFaU3kjSjNlaf"
+      ]
+    },
+    "affiliate": {
+      "name": "Academia Puerto Cabello C",
+      "parent": "Academia Puerto Cabello",
+      "familyB": "Academia Puerto Cabello B",
+      "participationEligible": true,
+      "mayWinTitle": true,
+      "promotionBlockedIfParentOrOtherTeamOfFamilyOccupiesDestination": true,
+      "2026Decision": "PENDING inclusion or replacement; not in the earlier exact 24 list; no silent swap",
+      "promotionVacancy": "PENDING if a finalist cannot be promoted; no invented fallback"
+    },
+    "remaining": [
+      "12 reserve selection",
+      "exact group geographical assignment",
+      "final extra-time vs direct penalties",
+      "bench size and other remaining rules",
+      "Academia Puerto Cabello C inclusion and promotion-vacancy policy",
+      "FM C CA PA REP",
+      "31 dates",
+      "native bindings and runtime"
+    ],
+    "limits": "No change to C24/pool36/31, no new research; user-provided data distinguished from official independent verification."
+  },
+  "userCorrectedCEntrantList20261218": {
+    "status": "USER_APPROVED_C_ENTRANT_LIST_CORRECTION",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "userEvidence": "È normale questi sono i 24 Club reali verificati (2025–2026): 12 names in the national-stage list plus the eight named additional state representatives. User corrects previous selection.",
+    "supersedes": [
+      "userCParticipantsTieSubstitutionsAndAffiliate20261218.membership (earlier list24 not current selection)",
+      "userCParticipantsTieSubstitutionsAndAffiliate20261218.affiliate.2026Decision (inclusion now explicitly confirmed)"
+    ],
+    "membership": {
+      "expected": 24,
+      "confirmedByUser": 20,
+      "remaining": 4,
+      "names": [
+        "EF César Maita FC",
+        "Academia HG Sport",
+        "Centauros de Caracas",
+        "Academia Jiménez",
+        "Academia Puerto Cabello C",
+        "Jesús Yendis FC",
+        "Industriales de Ureña",
+        "EF William Uzcátegui",
+        "RCF Palavecino",
+        "UAN Falcón",
+        "Guerreros del Mercado",
+        "Deportivo La Popular",
+        "Parcell FC",
+        "Guárico FC",
+        "Minet FC",
+        "Catia FC",
+        "Atlético Turén",
+        "Minasoro FC",
+        "Pellícanos FC",
+        "Unión Lara SC"
+      ],
+      "national12": [
+        [
+          "EF César Maita FC",
+          "Monagas",
+          "winner"
+        ],
+        [
+          "Academia HG Sport",
+          "Yaracuy",
+          "runner-up"
+        ],
+        [
+          "Centauros de Caracas",
+          "Distrito Capital",
+          "QF"
+        ],
+        [
+          "Academia Jiménez",
+          "Miranda",
+          "R16"
+        ],
+        [
+          "Academia Puerto Cabello C",
+          "Carabobo",
+          "R16"
+        ],
+        [
+          "Jesús Yendis FC",
+          "Anzoátegui",
+          "R16"
+        ],
+        [
+          "Industriales de Ureña",
+          "Táchira",
+          "R16"
+        ],
+        [
+          "EF William Uzcátegui",
+          "Mérida",
+          "R16"
+        ],
+        [
+          "RCF Palavecino",
+          "Lara",
+          "R16"
+        ],
+        [
+          "UAN Falcón",
+          "Falcón",
+          "R16"
+        ],
+        [
+          "Guerreros del Mercado",
+          null,
+          "R16"
+        ],
+        [
+          "Deportivo La Popular",
+          null,
+          "R16"
+        ]
+      ],
+      "additional8": [
+        [
+          "Parcell FC",
+          "Carabobo"
+        ],
+        [
+          "Guárico FC",
+          "Guárico"
+        ],
+        [
+          "Minet FC",
+          "Barinas"
+        ],
+        [
+          "Catia FC",
+          "Distrito Capital"
+        ],
+        [
+          "Atlético Turén",
+          "Portuguesa"
+        ],
+        [
+          "Minasoro FC",
+          "Bolívar"
+        ],
+        [
+          "Pellícanos FC",
+          "La Guaira"
+        ],
+        [
+          "Unión Lara SC",
+          "Lara"
+        ]
+      ],
+      "reserve12": null,
+      "groupAllocation": null,
+      "sourceState": "Approved user-supplied names, no second verification; not complete national or interregional actual membership nor complete game roster."
+    },
+    "affiliate": {
+      "name": "Academia Puerto Cabello C",
+      "includedInGameC": true,
+      "parent": "Academia Puerto Cabello",
+      "familyB": "Academia Puerto Cabello B",
+      "participationEligible": true,
+      "mayWinTitle": true,
+      "promotionBlockedIfFamilyOccupiesDestination": true,
+      "vacancyRule": "PENDING explicit user decision: replacement promotion in event of ineligible finalist"
+    },
+    "otherRules": "Prior userCParticipantsTieSubstitutionsAndAffiliate20261218.rules remain valid. No change to format C24/pool36/31.",
+    "limits": "Four active places and 12 reserve identities still missing user selection; no automatic addition or invented club, no native bindings, no sporting activation."
+  },
+  "userFinalC24Membership20261218": {
+    "status": "USER_APPROVED_C24_FINAL_MEMBERSHIP",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "userEvidence": "User supplied complete numbered 24-club table, name, state, city, stadium and status. Prior instruction accept provided data without second verification.",
+    "supersedes": [
+      "userCorrectedCEntrantList20261218.membership",
+      "userCParticipantsTieSubstitutionsAndAffiliate20261218.membership"
+    ],
+    "membership": {
+      "expected": 24,
+      "confirmedByUser": 24,
+      "remaining": 0,
+      "names": [
+        "EF César Maita FC",
+        "Academia HG Sport",
+        "Centauros de Caracas",
+        "Academia Jiménez",
+        "Academia Puerto Cabello C",
+        "Jesús Yendis FC",
+        "Industriales de Ureña",
+        "EF William Uzcátegui",
+        "RCF Palavecino",
+        "UAN Falcón",
+        "Guerreros del Mercado",
+        "Deportivo La Popular",
+        "Parcell FC",
+        "Guárico FC",
+        "Minet FC",
+        "Catia FC",
+        "Atlético Turén",
+        "Minasoro FC",
+        "Pellícanos FC",
+        "Unión Lara SC",
+        "Deportivo Zamora FC",
+        "Alianza Nueva Esparta",
+        "JGD FC",
+        "Academia Erick Ortega"
+      ],
+      "clubDetails": [
+        {
+          "name": "EF César Maita FC",
+          "state": "Monagas",
+          "city": "Maturín",
+          "stadium": "Estadio Alexander \"Comanche\" Bottini",
+          "historicalStatus2026": "Campione Nazionale 2026"
+        },
+        {
+          "name": "Academia HG Sport",
+          "state": "Yaracuy",
+          "city": "San Felipe",
+          "stadium": "Estadio Florentino Oropeza",
+          "historicalStatus2026": "Vicecampione Nazionale 2026"
+        },
+        {
+          "name": "Centauros de Caracas",
+          "state": "Distrito Capital",
+          "city": "Caracas",
+          "stadium": "Complejo Deportivo Fray Luis",
+          "historicalStatus2026": "Quarti di finale 2026"
+        },
+        {
+          "name": "Academia Jiménez",
+          "state": "Miranda",
+          "city": "Guarenas",
+          "stadium": "Cancha Aparay",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "Academia Puerto Cabello C",
+          "state": "Carabobo",
+          "city": "Puerto Cabello",
+          "stadium": "Complejo Deportivo Vistamar",
+          "historicalStatus2026": "Ottavi Interregionali 2026 (Filial)"
+        },
+        {
+          "name": "Jesús Yendis FC",
+          "state": "Anzoátegui",
+          "city": "Barcelona",
+          "stadium": "Sede Jesús Yendis",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "Industriales de Ureña",
+          "state": "Táchira",
+          "city": "Ureña",
+          "stadium": "Estadio Alfonso \"Culebro\" Rojas",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "EF William Uzcátegui",
+          "state": "Mérida",
+          "city": "Mérida",
+          "stadium": "Estadio Guillermo Soto Rosa",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "RCF Palavecino",
+          "state": "Lara",
+          "city": "Cabudare",
+          "stadium": "Estadio Farid Richa",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "UAN Falcón",
+          "state": "Falcón",
+          "city": "Coro",
+          "stadium": "Estadio Ludgero Correia",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "Guerreros del Mercado",
+          "state": "Zulia",
+          "city": "Maracaibo",
+          "stadium": "Estadio José Encarnación \"Pachencho\" Romero",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "Deportivo La Popular",
+          "state": "Aragua",
+          "city": "Maracay",
+          "stadium": "Estadio Giuseppe Antonelli",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "Parcell FC",
+          "state": "Carabobo",
+          "city": "San Joaquín",
+          "stadium": "Centro Polideportivo Empresas Polar",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Guárico FC",
+          "state": "Guárico",
+          "city": "Calabozo",
+          "stadium": "Estadio Alfredo Simonpietri",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Minet FC",
+          "state": "Barinas",
+          "city": "Barinas",
+          "stadium": "Estadio Reinaldo Melo",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Catia FC",
+          "state": "Distrito Capital",
+          "city": "Caracas",
+          "stadium": "Complejo Deportivo Praia Sport",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Atlético Turén",
+          "state": "Portuguesa",
+          "city": "Turén",
+          "stadium": "Estadio Víctor Julio Ramos",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Minasoro FC",
+          "state": "Bolívar",
+          "city": "El Callao",
+          "stadium": "Estadio Héctor Thomas",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Pellícanos FC",
+          "state": "La Guaira",
+          "city": "Maiquetía",
+          "stadium": "Polideportivo José María Vargas",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Unión Lara SC",
+          "state": "Lara",
+          "city": "Barquisimeto",
+          "stadium": "Estadio Farid Richa",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Deportivo Zamora FC",
+          "state": "Cojedes",
+          "city": "San Carlos",
+          "stadium": "Estadio Dr. Guillermo Barreto",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Alianza Nueva Esparta",
+          "state": "Nueva Esparta",
+          "city": "Porlamar",
+          "stadium": "Cancha Alianza Sport",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "JGD FC",
+          "state": "Sucre",
+          "city": "Cumaná",
+          "stadium": "Polideportivo Félix Velásquez",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Academia Erick Ortega",
+          "state": "Trujillo",
+          "city": "Santa Apolonia",
+          "stadium": "Estadio Santa Apolonia",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        }
+      ],
+      "reserve12": null,
+      "groupAllocation": null,
+      "sourceState": "USER_APPROVED game initial membership; historical 2026 statuses retained as evidence only, never seed later outcomes; no independent verification or native binding."
+    },
+    "affiliate": {
+      "name": "Academia Puerto Cabello C",
+      "includedInGameC": true,
+      "parent": "Academia Puerto Cabello",
+      "familyB": "Academia Puerto Cabello B",
+      "participationEligible": true,
+      "mayWinTitle": true,
+      "promotionBlockedIfFamilyOccupiesDestination": true,
+      "vacancyRule": "PENDING explicit user decision: replacement promotion in event of ineligible finalist"
+    },
+    "optionalAlternative": {
+      "name": "Optidelpa FC",
+      "state": "Delta Amacuro",
+      "city": "Tucupita",
+      "stadium": "Polideportivo de Tucupita",
+      "scope": "User optional replacement if filial excluded; not selected, prior explicit filial inclusion retained. Potential reserve candidate only."
+    },
+    "identityNotes": [
+      "Guerreros del Mercado location now Zulia/Maracaibo per latest user, previous Trujillo reference preserved as old evidence; native identity must not be merged automatically.",
+      "Deportivo La Popular Aragua/Maracay per latest user; do not merge with Deportivo Popular Zulia.",
+      "UAN Falcón as supplied, prior UAF alias pending native ID."
+    ],
+    "otherRules": "Prior C24/shared pool36/31 and match-rule decisions unchanged.",
+    "remaining": [
+      "12 reserve clubs",
+      "group allocation",
+      "exact schedule 31 matches",
+      "remaining match rules / FM / promotion vacancy",
+      "native identities and CE integration"
+    ]
+  },
+  "userFinalCSharedPool36Membership20261218": {
+    "status": "USER_APPROVED_C_SHARED_POOL_36_FINAL_MEMBERSHIP",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "userEvidence": "User supplied complete numbered 12 additional real club table with state, city, stadium and status; accepted without secondary source verification.",
+    "membership": {
+      "expected": 36,
+      "confirmedByUser": 36,
+      "active24": [
+        "EF César Maita FC",
+        "Academia HG Sport",
+        "Centauros de Caracas",
+        "Academia Jiménez",
+        "Academia Puerto Cabello C",
+        "Jesús Yendis FC",
+        "Industriales de Ureña",
+        "EF William Uzcátegui",
+        "RCF Palavecino",
+        "UAN Falcón",
+        "Guerreros del Mercado",
+        "Deportivo La Popular",
+        "Parcell FC",
+        "Guárico FC",
+        "Minet FC",
+        "Catia FC",
+        "Atlético Turén",
+        "Minasoro FC",
+        "Pellícanos FC",
+        "Unión Lara SC",
+        "Deportivo Zamora FC",
+        "Alianza Nueva Esparta",
+        "JGD FC",
+        "Academia Erick Ortega"
+      ],
+      "reserve12": [
+        "Villa Sport",
+        "Centro Hispano FC",
+        "El Guamo FC",
+        "El Morro FC",
+        "FundaUAM",
+        "Optidelpa FC",
+        "Talentos de Primera FC",
+        "Yaritagua FC",
+        "Academia Emeritense",
+        "Arroceros de Calabozo",
+        "Minervén SC",
+        "Academia Deportiva El Nula"
+      ],
+      "reserveDetails": [
+        {
+          "name": "Villa Sport",
+          "state": "Aragua",
+          "city": "Maracay",
+          "stadium": "Estadio Giuseppe Antonelli",
+          "historicalStatus2026": "Fase Estadal Aragua 2026"
+        },
+        {
+          "name": "Centro Hispano FC",
+          "state": "Aragua",
+          "city": "Maracay",
+          "stadium": "Estadio Joao Gervasio Matías",
+          "historicalStatus2026": "Fase Estadal Aragua 2026"
+        },
+        {
+          "name": "El Guamo FC",
+          "state": "Monagas",
+          "city": "Maturín",
+          "stadium": "Polideportivo de Maturín",
+          "historicalStatus2026": "Fase Estadal Monagas 2026"
+        },
+        {
+          "name": "El Morro FC",
+          "state": "Monagas",
+          "city": "Maturín",
+          "stadium": "Polideportivo Unerg",
+          "historicalStatus2026": "Fase Estadal Monagas 2026"
+        },
+        {
+          "name": "FundaUAM",
+          "state": "Zulia",
+          "city": "Maracaibo",
+          "stadium": "Cancha de fútbol FUNDAUAM",
+          "historicalStatus2026": "Fase Estadal Zulia 2026"
+        },
+        {
+          "name": "Optidelpa FC",
+          "state": "Delta Amacuro",
+          "city": "Tucupita",
+          "stadium": "Polideportivo de Tucupita",
+          "historicalStatus2026": "Rappresentante Delta Amacuro"
+        },
+        {
+          "name": "Talentos de Primera FC",
+          "state": "Bolívar",
+          "city": "Ciudad Bolívar",
+          "stadium": "Decanato de la UDO",
+          "historicalStatus2026": "Fase Estadal Bolívar 2026"
+        },
+        {
+          "name": "Yaritagua FC",
+          "state": "Yaracuy",
+          "city": "Yaritagua",
+          "stadium": "Estadio El Goajiro",
+          "historicalStatus2026": "Fase Estadal Yaracuy 2026"
+        },
+        {
+          "name": "Academia Emeritense",
+          "state": "Mérida",
+          "city": "Mérida",
+          "stadium": "Club Emeritense",
+          "historicalStatus2026": "Fase Estadal Mérida 2026"
+        },
+        {
+          "name": "Arroceros de Calabozo",
+          "state": "Guárico",
+          "city": "Calabozo",
+          "stadium": "Estadio Alfredo Simonpietri",
+          "historicalStatus2026": "Fase Estadal Guárico 2026"
+        },
+        {
+          "name": "Minervén SC",
+          "state": "Bolívar",
+          "city": "El Callao",
+          "stadium": "Estadio Héctor Thomas",
+          "historicalStatus2026": "Fase Estadal Bolívar 2026"
+        },
+        {
+          "name": "Academia Deportiva El Nula",
+          "state": "Apure",
+          "city": "El Nula",
+          "stadium": "Estadio Pedro Polanco",
+          "historicalStatus2026": "Rappresentante Apure 2026"
+        }
+      ],
+      "allNames": [
+        "EF César Maita FC",
+        "Academia HG Sport",
+        "Centauros de Caracas",
+        "Academia Jiménez",
+        "Academia Puerto Cabello C",
+        "Jesús Yendis FC",
+        "Industriales de Ureña",
+        "EF William Uzcátegui",
+        "RCF Palavecino",
+        "UAN Falcón",
+        "Guerreros del Mercado",
+        "Deportivo La Popular",
+        "Parcell FC",
+        "Guárico FC",
+        "Minet FC",
+        "Catia FC",
+        "Atlético Turén",
+        "Minasoro FC",
+        "Pellícanos FC",
+        "Unión Lara SC",
+        "Deportivo Zamora FC",
+        "Alianza Nueva Esparta",
+        "JGD FC",
+        "Academia Erick Ortega",
+        "Villa Sport",
+        "Centro Hispano FC",
+        "El Guamo FC",
+        "El Morro FC",
+        "FundaUAM",
+        "Optidelpa FC",
+        "Talentos de Primera FC",
+        "Yaritagua FC",
+        "Academia Emeritense",
+        "Arroceros de Calabozo",
+        "Minervén SC",
+        "Academia Deportiva El Nula"
+      ],
+      "reserveCount": 12,
+      "activeCount": 24,
+      "sourceState": "USER_APPROVED_GAME_CATALOGUE; source and historical state-level activity claims retained as supplied, no independent re-verification or native identity binding.",
+      "reserveMissing": 0
+    },
+    "optionalAlternativesNotSelected": [
+      [
+        "Atlético Mérida FC",
+        "Mérida",
+        "Estadio Guillermo Soto Rosa"
+      ],
+      [
+        "Deportivo Colonia",
+        "Táchira",
+        "Estadio Polideportivo de Pueblo Nuevo"
+      ],
+      [
+        "Margarita FC",
+        "Nueva Esparta",
+        "Ciudad Deportiva"
+      ],
+      [
+        "Ciudad Vinotinto",
+        "Anzoátegui",
+        "Complejo Ciudad Vinotinto"
+      ]
+    ],
+    "sourcesUserSupplied": [
+      "https://www.google.com/goto?url=CAESogEBxCJF17tFUFEBMAqD8jLhGnvIcQ0qsQnGbAFFWaYav4jdCCQL3yCY3cgAbNnjl8AITe5gm4aADsAKZ_I8-KtJXTvTBkFsB8iDsIWJY3Z0T_frmiq2sOABW1v3HwsNkIlgftSGdCDVarTTkJ3AOJY5Q-CcV3kmQpmtTAgdcuXDKCQFWjnkJVv5TpqaIQip3JnRbmZwM5g0I8NZOclh5FbzQUQ",
+      "https://www.google.com/goto?url=CAESdAHEIkXXWGNL1CGYdVzXOWu44UY3w_j5wpexJQfNCpjl4o0CORvCe0-MrBvFsiQVkI57E-EwKlR-WoWHZp9CK5GAR8Rl5vEv09U4ER1MehpXZDyQwxxedML0eKHu1JlXoAmexhzc71AjcfkC2fTe5ZYFnSyi"
+    ],
+    "identityNotes": [
+      "Villa Sport vs Villa Sport Aragua, FundaUAM vs Fundación Unión Atlético Maracaibo, Optidelpa vs Optidelta are prior candidate aliases, not separate extra slots.",
+      "Minervén SC distinct from Minasoro FC and Mineros de Guayana by the supplied names; shared venue and potential native identity ambiguity must be reconciled, no automatic merge.",
+      "Arroceros de Calabozo and Guárico FC separate supplied names; shared venue not identity.",
+      "Academia Puerto Cabello C remains active, Optidelpa now selected reserve not replacement."
+    ],
+    "gameRules": "Use approved C24/shared pool36/31, 2 B/C reciprocal exchange, persisted annual selection. No extra competition for reserve clubs.",
+    "remaining": [
+      "group allocation",
+      "exact 31 dates",
+      "final/bench and FM",
+      "promotion vacancy if affiliate finalist, 2027 selection details",
+      "native identities and CE integration"
+    ]
+  },
+  "userCGroupCalendarFinalAndAffiliatePackage20261218": {
+    "status": "USER_APPROVED_C_CALENDAR_FINAL_AND_PARTIAL_REGULATION_PACKAGE",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "userEvidence": "salva tutto in matrice e aggiungi; supplied group allocation, example Nov/Dec fixture dates, match list alternatives, final rule and affiliate scenarios",
+    "groupProposal": {
+      "groups": [
+        {
+          "id": "A",
+          "macroRegion": "Oriente / Insular",
+          "clubs": [
+            "EF César Maita FC",
+            "Jesús Yendis FC",
+            "Alianza Nueva Esparta"
+          ]
+        },
+        {
+          "id": "B",
+          "macroRegion": "Sur / Guayana",
+          "clubs": [
+            "Minasoro FC",
+            "JGD FC",
+            "Optidelpa FC"
+          ]
+        },
+        {
+          "id": "C",
+          "macroRegion": "Capital",
+          "clubs": [
+            "Centauros de Caracas",
+            "Catia FC",
+            "Pellícanos FC"
+          ]
+        },
+        {
+          "id": "D",
+          "macroRegion": "Centro-Mirandino",
+          "clubs": [
+            "Academia Jiménez",
+            "Deportivo La Popular",
+            "Guárico FC"
+          ]
+        },
+        {
+          "id": "E",
+          "macroRegion": "Centro-Carabobo",
+          "clubs": [
+            "Academia Puerto Cabello C",
+            "Parcell FC",
+            "Deportivo Zamora FC"
+          ]
+        },
+        {
+          "id": "F",
+          "macroRegion": "Centro-Occidente",
+          "clubs": [
+            "Academia HG Sport",
+            "RCF Palavecino",
+            "Unión Lara SC"
+          ]
+        },
+        {
+          "id": "G",
+          "macroRegion": "Occidente / Llanos",
+          "clubs": [
+            "UAN Falcón",
+            "Guerreros del Mercado",
+            "Atlético Turén"
+          ]
+        },
+        {
+          "id": "H",
+          "macroRegion": "Los Andes",
+          "clubs": [
+            "Industriales de Ureña",
+            "EF William Uzcátegui",
+            "Academia Erick Ortega"
+          ]
+        }
+      ],
+      "state": "P_USER_PROVIDED_PENDING_CONFLICT_RESOLUTION",
+      "conflict": {
+        "missingConfirmedActive": "Minet FC",
+        "introducedConfirmedReserve": "Optidelpa FC",
+        "options": [
+          "swap active Minet FC with reserve Optidelpa FC",
+          "retain Minet FC in group B and Optidelpa in reserve"
+        ],
+        "noAutomaticSwap": true
+      }
+    },
+    "calendar": {
+      "kind": "USER_SUPPLIED_GAME_TEMPLATE_2026_NOT_REAL_OFFICIAL_DATES",
+      "status": "V_USER_APPROVED_TEMPLATE",
+      "fixtures": [
+        {
+          "phase": "GROUP",
+          "group": "A",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "A",
+            "slot": 1
+          },
+          "away": {
+            "group": "A",
+            "slot": 2
+          },
+          "bye": {
+            "group": "A",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "B",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "B",
+            "slot": 1
+          },
+          "away": {
+            "group": "B",
+            "slot": 2
+          },
+          "bye": {
+            "group": "B",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "C",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "C",
+            "slot": 1
+          },
+          "away": {
+            "group": "C",
+            "slot": 2
+          },
+          "bye": {
+            "group": "C",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "D",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "D",
+            "slot": 1
+          },
+          "away": {
+            "group": "D",
+            "slot": 2
+          },
+          "bye": {
+            "group": "D",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "E",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "E",
+            "slot": 1
+          },
+          "away": {
+            "group": "E",
+            "slot": 2
+          },
+          "bye": {
+            "group": "E",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "F",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "F",
+            "slot": 1
+          },
+          "away": {
+            "group": "F",
+            "slot": 2
+          },
+          "bye": {
+            "group": "F",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "G",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "G",
+            "slot": 1
+          },
+          "away": {
+            "group": "G",
+            "slot": 2
+          },
+          "bye": {
+            "group": "G",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "H",
+          "round": 1,
+          "date": "2026-11-08",
+          "home": {
+            "group": "H",
+            "slot": 1
+          },
+          "away": {
+            "group": "H",
+            "slot": 2
+          },
+          "bye": {
+            "group": "H",
+            "slot": 3
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "A",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "A",
+            "slot": 3
+          },
+          "away": {
+            "group": "A",
+            "slot": 1
+          },
+          "bye": {
+            "group": "A",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "B",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "B",
+            "slot": 3
+          },
+          "away": {
+            "group": "B",
+            "slot": 1
+          },
+          "bye": {
+            "group": "B",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "C",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "C",
+            "slot": 3
+          },
+          "away": {
+            "group": "C",
+            "slot": 1
+          },
+          "bye": {
+            "group": "C",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "D",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "D",
+            "slot": 3
+          },
+          "away": {
+            "group": "D",
+            "slot": 1
+          },
+          "bye": {
+            "group": "D",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "E",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "E",
+            "slot": 3
+          },
+          "away": {
+            "group": "E",
+            "slot": 1
+          },
+          "bye": {
+            "group": "E",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "F",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "F",
+            "slot": 3
+          },
+          "away": {
+            "group": "F",
+            "slot": 1
+          },
+          "bye": {
+            "group": "F",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "G",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "G",
+            "slot": 3
+          },
+          "away": {
+            "group": "G",
+            "slot": 1
+          },
+          "bye": {
+            "group": "G",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "H",
+          "round": 2,
+          "date": "2026-11-15",
+          "home": {
+            "group": "H",
+            "slot": 3
+          },
+          "away": {
+            "group": "H",
+            "slot": 1
+          },
+          "bye": {
+            "group": "H",
+            "slot": 2
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "A",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "A",
+            "slot": 2
+          },
+          "away": {
+            "group": "A",
+            "slot": 3
+          },
+          "bye": {
+            "group": "A",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "B",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "B",
+            "slot": 2
+          },
+          "away": {
+            "group": "B",
+            "slot": 3
+          },
+          "bye": {
+            "group": "B",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "C",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "C",
+            "slot": 2
+          },
+          "away": {
+            "group": "C",
+            "slot": 3
+          },
+          "bye": {
+            "group": "C",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "D",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "D",
+            "slot": 2
+          },
+          "away": {
+            "group": "D",
+            "slot": 3
+          },
+          "bye": {
+            "group": "D",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "E",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "E",
+            "slot": 2
+          },
+          "away": {
+            "group": "E",
+            "slot": 3
+          },
+          "bye": {
+            "group": "E",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "F",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "F",
+            "slot": 2
+          },
+          "away": {
+            "group": "F",
+            "slot": 3
+          },
+          "bye": {
+            "group": "F",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "G",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "G",
+            "slot": 2
+          },
+          "away": {
+            "group": "G",
+            "slot": 3
+          },
+          "bye": {
+            "group": "G",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "GROUP",
+          "group": "H",
+          "round": 3,
+          "date": "2026-11-22",
+          "home": {
+            "group": "H",
+            "slot": 2
+          },
+          "away": {
+            "group": "H",
+            "slot": 3
+          },
+          "bye": {
+            "group": "H",
+            "slot": 1
+          }
+        },
+        {
+          "phase": "QF",
+          "match": "QF1",
+          "date": "2026-11-29",
+          "home": {
+            "groupWinner": "A"
+          },
+          "away": {
+            "groupWinner": "B"
+          }
+        },
+        {
+          "phase": "QF",
+          "match": "QF2",
+          "date": "2026-11-29",
+          "home": {
+            "groupWinner": "C"
+          },
+          "away": {
+            "groupWinner": "D"
+          }
+        },
+        {
+          "phase": "QF",
+          "match": "QF3",
+          "date": "2026-11-29",
+          "home": {
+            "groupWinner": "E"
+          },
+          "away": {
+            "groupWinner": "F"
+          }
+        },
+        {
+          "phase": "QF",
+          "match": "QF4",
+          "date": "2026-11-29",
+          "home": {
+            "groupWinner": "G"
+          },
+          "away": {
+            "groupWinner": "H"
+          }
+        },
+        {
+          "phase": "SF",
+          "match": "SF1",
+          "date": "2026-12-06",
+          "home": {
+            "winner": "QF1"
+          },
+          "away": {
+            "winner": "QF2"
+          }
+        },
+        {
+          "phase": "SF",
+          "match": "SF2",
+          "date": "2026-12-06",
+          "home": {
+            "winner": "QF3"
+          },
+          "away": {
+            "winner": "QF4"
+          }
+        },
+        {
+          "phase": "FINAL",
+          "match": "FINAL",
+          "date": "2026-12-16",
+          "home": {
+            "winner": "SF1"
+          },
+          "away": {
+            "winner": "SF2"
+          }
+        }
+      ],
+      "total": 31,
+      "groupMatches": 24,
+      "knockoutMatches": 7,
+      "roundDates": [
+        "2026-11-08",
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-12-06",
+        "2026-12-16"
+      ],
+      "weekdays": [
+        "SUN",
+        "WED"
+      ],
+      "future": "Annual template only; not future official fixtures. Actual group identity resolution and runtime collision/gate remain pending."
+    },
+    "matchRules": {
+      "benchOptions": [
+        7,
+        9
+      ],
+      "matchListOptions": [
+        18,
+        20
+      ],
+      "benchStatus": "P_CHOICE_REQUIRED",
+      "substitutions": 5,
+      "windows": 3,
+      "halfTimeFree": true,
+      "final": {
+        "legs": 1,
+        "tieAfter90": "DIRECT_PENALTIES",
+        "extraTime": false,
+        "venueOptions": [
+          "NEUTRAL_DESIGNATED",
+          "DRAW_BETWEEN_FINALISTS"
+        ],
+        "venueStatus": "P_CHOICE_REQUIRED"
+      },
+      "previousGroupTieRule": "userCParticipantsTieSubstitutionsAndAffiliate20261218.rules.groupTieOrder unchanged"
+    },
+    "movement": {
+      "existingApprovedBC": {
+        "up": 2,
+        "down": 2
+      },
+      "title": "Affiliate may win trophy even if promotion-ineligible; do not reassign title",
+      "eligibility": "Block promotion if same family occupies destination; previous B affiliate rules remain",
+      "suppliedScenarioAssumesOnePromotion": true,
+      "approvedOnePromotion": false,
+      "oneIneligibleFinalist": "Eligible finalist receives one berth; second berth destination pending explicit user decision",
+      "bothIneligible": "User mentions best eligible semifinalist via playoff or separate table; not enough to determine two berths or tie/order, pending",
+      "noAutomaticQuotaChange": true
+    },
+    "remaining": [
+      "resolve group membership swap",
+      "choose bench7 or9",
+      "choose final venue",
+      "define replacement promotion for two-slot B-C movement and 2027 draw",
+      "FM CA/PA/REP",
+      "native binding and CE integration"
+    ],
+    "limits": "No further external source checks; dates are game template from examples, not official history. No future seed identities/results. No code change."
+  },
+  "ven2026CFinalUserConfirmation20261218": {
+    "status": "USER_APPROVED",
+    "date": "2026-12-18",
+    "scope": "GAME_RULES_NOT_EXTERNAL_CERTIFICATION",
+    "supersedes": "userCGroupCalendarFinalAndAffiliatePackage20261218",
+    "groupB": {
+      "macroRegion": "Sur / Guayana",
+      "clubs": [
+        "Minasoro FC",
+        "JGD FC",
+        "Optidelpa FC"
+      ],
+      "activeIn": "Optidelpa FC",
+      "reserveIn": "Minet FC"
+    },
+    "membership": {
+      "active": 24,
+      "reserve": 12,
+      "total": 36
+    },
+    "movement": {
+      "up": 2,
+      "down": 2,
+      "oneIneligibleFinalist": {
+        "eligibleFinalistPromoted": true,
+        "vacancy": "PLAYOFF_BETWEEN_ELIGIBLE_LOSING_SEMIFINALISTS",
+        "playoff": {
+          "legs": 1,
+          "tieAfter90": "EXTRA_TIME_THEN_PENALTIES",
+          "matchRules": "SAME_AS_TOURNAMENT",
+          "date": "2026-12-19",
+          "daysAfterFinal": 3
+        }
+      },
+      "titleUnchanged": true
+    },
+    "final": {
+      "legs": 1,
+      "neutral": true,
+      "venue": "CNAR Evelio Hernández",
+      "city": "San Felipe",
+      "state": "Yaracuy",
+      "tieAfter90": "DIRECT_PENALTIES"
+    },
+    "remaining": [
+      "FM metrics",
+      "native binding and CE integration"
+    ],
+    "matchRules": {
+      "starters": 11,
+      "bench": 9,
+      "matchList": 20,
+      "substitutions": 5,
+      "windows": 3,
+      "halfTimeFree": true
+    },
+    "authority": "OPERATIONAL_MATRIX",
+    "sourcePath": "docs/competition_research/closure/countries/2627/VEN.json"
   }
 }

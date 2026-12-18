@@ -33,6 +33,9 @@
  * before (3 a win, 1 a draw, goals do not count); else the better one passes without a match (Uruguay: spareggio by points,
  * third match on neutral ground only if the two legs are level). */
 #define EXP_CE_DEAD_ONLY_IF_LEGS_LEVEL 254u
+/* "cut_tie": the one-tie phase is played only if two clubs are level on the promedios across the cut line named by its sides
+ * ({"average_cut":k,"side":1|2}); with no tie the phase is not played (Uruguay Primera relegation play-off). */
+#define EXP_CE_DEAD_ONLY_IF_CUT_TIE 253u
 #define EXP_CE_EDRAW_RESERVED 0xFFFFFFFEu
 #define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
 #define EXP_CE_MAX_ENTRANTS 192u   /* Coppa Italia Serie D: 162 clubs; entry seeds stay uint8 */

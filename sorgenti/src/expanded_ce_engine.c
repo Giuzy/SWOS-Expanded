@@ -363,6 +363,8 @@ static void avgseed_reset(void);
 struct CeAvgSeed {uint32_t def;ExpCeAnnualSeedRow *rows;uint32_t n;};
 typedef struct CeAvgSeed CeAvgSeed;
 static const CeAvgSeed *avgseed_find(uint32_t def);
+static int cut_tie_pair(const ExpandedUniversalRegistry *r,const ExpCeHost *host,const ExpCeDef *d,const ExpCeEdition *e,
+                        uint32_t k,ExpandedClubKey *worse,ExpandedClubKey *better);
 static void semester_reset(void)
 {
     uint32_t i;
@@ -655,6 +657,9 @@ static int parse_moves(const char *c,int cl,ExpCeDef *d)
             } else if(mjson_get_number(a+vo,vl,"$.pair_winner[0]",&x)>0 && mjson_get_number(a+vo,vl,"$.pair_winner[1]",&y)>0) {
                 if(x<0 || x>15 || y<1 || y>48)return 0;
                 kind=6u;phase=(uint8_t)x;group=(uint8_t)y;     /* winner of a tie of the paired tournament */
+            } else if(mjson_get_number(a+vo,vl,"$.average_cut[0]",&x)>0 && mjson_get_number(a+vo,vl,"$.average_cut[1]",&y)>0) {
+                if(x<1 || x>64 || y<0 || y>15)return 0;
+                kind=7u;rank=(int8_t)x;phase=(uint8_t)y;       /* the k-th worst of the promedios, or the loser of the play-off phase when level */
             } else return 0;
             if(side){d->dn_rule[n].kind=kind;d->dn_rule[n].phase=phase;d->dn_rule[n].group=group;d->dn_rule[n].rank=rank;}
             else {d->up_rule[n].kind=kind;d->up_rule[n].phase=phase;d->up_rule[n].group=group;d->up_rule[n].rank=rank;}
@@ -2611,6 +2616,19 @@ static int ko_dead_gap(const ExpandedUniversalRegistry *r,const ExpCeDef *d,cons
     /* "only_if_level" compares the points of the table the two clubs come from; "dead_gap" those of the first phase */
     const uint32_t base=(ph->dead_gap==EXP_CE_DEAD_ONLY_IF_LEVEL && ph->src_tphase)?ph->src_tphase-1u:0u;
     const int legs_mode=ph->dead_gap==EXP_CE_DEAD_ONLY_IF_LEGS_LEVEL;   /* only the two legs of the phase before count */
+    if(ph->dead_gap==EXP_CE_DEAD_ONLY_IF_CUT_TIE) {     /* not played when no two clubs are level across the cut line */
+        ExpandedClubKey ca,cb;
+        if(ph->kind!=EXP_CE_PHASE_KNOCKOUT || !r || ph->tsrc[0][0][0]!=15u ||
+           cut_tie_pair(r,host,d,e,ph->tsrc[0][0][1],&ca,&cb)!=0)return 0;
+        if(w)memset(w,0,sizeof *w);
+        if(l)memset(l,0,sizeof *l);
+        return 1;
+    }
+    if(legs_mode && phase && (uint32_t)e->phase+1u>=phase && r && !phase_generated(r,e->key,phase-1u)) {
+        if(w)memset(w,0,sizeof *w);     /* the phase before was not played: nothing to decide */
+        if(l)memset(l,0,sizeof *l);
+        return 1;
+    }
     if(!ph->dead_gap || ph->kind!=EXP_CE_PHASE_KNOCKOUT || ph->pairing!=EXP_CE_PAIR_SOURCES || ph->nties!=1u ||
        (d->phases[0].kind!=EXP_CE_PHASE_TABLE && !legs_mode) || !phase || !r || !r->fixtures || r->fixture_count!=r->ledger.count)return 0;
     if(!src_phase_entrants(r,d,e,host,phase,ent,&n) || n!=2u)return 0;
@@ -5066,6 +5084,11 @@ static int src_phase_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef 
                 uint32_t m=0u;
                 if(!title_clubs(r,d,e,host,ph->title_rank,set,&m) || !m || !x[1] || !x[2])return 0;
                 c=set[(x[1]<=m?x[1]:(x[2]<=m?x[2]:m))-1u];seed=x[1];
+            } else if(x[0]==15u) {
+                /* the two clubs level on the promedios across the cut line of the k worst: 1 = the worse by art. 62, 2 = the better */
+                ExpandedClubKey cw,cbt;
+                if(cut_tie_pair(r,host,d,e,x[1],&cw,&cbt)!=1)return 0;
+                c=x[2]==1u?cw:cbt;seed=x[2];
             } else if(x[0]==13u || x[0]==14u) {
                 /* a paired league (annual_table): the winner of a half, or a place of the annual table, once the
                  * regular table is complete; a tie with the same club on both sides is skipped by skip_same_club */
@@ -7432,7 +7455,7 @@ static int annual_average_rows(ExpandedEditionKey key,const ExpCeAnnualSeedRow *
  * seasons as the points). The current season and every retained one come from the annual table of the registry; seasons before the
  * first of the game from the explicit seed rows, which must carry goals. 1 ready, 0 a season is missing (the rollover waits). */
 typedef struct CeCutGoals {uint32_t club,played,gf,ga;} CeCutGoals;
-static int __attribute__((unused)) avg_goal_rows(const ExpandedUniversalRegistry *r,const ExpCeHost *host,ExpandedEditionKey key,
+static int avg_goal_rows(const ExpandedUniversalRegistry *r,const ExpCeHost *host,ExpandedEditionKey key,
     const ExpCeAnnualSeedRow *seed,uint32_t nseed,CeCutGoals *out,uint32_t *nout)
 {
     const ExpCeEdition *e=ed_find(key);
@@ -7469,7 +7492,7 @@ static int __attribute__((unused)) avg_goal_rows(const ExpandedUniversalRegistry
 }
 /* art. 62 order of two clubs level on the promedios: better goal difference average, then more goals scored on average
  * (exact fractions). >0 a is better, <0 b is better, 0 still level (head-to-head, then the lot, are the next criteria). */
-static int __attribute__((unused)) cut_goals_cmp(const CeCutGoals *a,const CeCutGoals *b)
+static int cut_goals_cmp(const CeCutGoals *a,const CeCutGoals *b)
 {
     const int64_t ga=(int64_t)a->gf-(int64_t)a->ga,gb=(int64_t)b->gf-(int64_t)b->ga;
     const int64_t l=ga*(int64_t)b->played,rr=gb*(int64_t)a->played;
@@ -7477,6 +7500,47 @@ static int __attribute__((unused)) cut_goals_cmp(const CeCutGoals *a,const CeCut
     {const int64_t fl=(int64_t)a->gf*(int64_t)b->played,fr=(int64_t)b->gf*(int64_t)a->played;
      if(fl!=fr)return fl>fr?1:-1;}
     return 0;
+}
+/* The clubs level on the promedios across the cut line of the k worst (positions k and k+1 from the bottom share a class), ordered
+ * by the goal criteria of art. 62. 1: exactly two clubs, *worse and *better (the better hosts the return leg of the play-off);
+ * 0: no tie on the cut line; -1: not computable yet (a missing season or goals: the edition waits or is blocked with the cause);
+ * -2: more than two clubs, or still level after the goals (head-to-head and the lot are not built yet): never invented. */
+static int cut_tie_pair(const ExpandedUniversalRegistry *r,const ExpCeHost *host,const ExpCeDef *d,const ExpCeEdition *e,
+                        uint32_t k,ExpandedClubKey *worse,ExpandedClubKey *better)
+{
+    ExpCeAnnualTotal tot[EXP_CE_MAX_ENTRANTS];
+    CeCutGoals goals[EXP_CE_MAX_ENTRANTS];
+    uint32_t cls[EXP_CE_MAX_ENTRANTS],used=0u,ng=0u,lo,hi,i,ia=UINT32_MAX,ib=UINT32_MAX;
+    const CeAvgSeed *sd;
+    int c;
+    if(!r || !d || !e || !worse || !better || k<1u)return -1;
+    sd=avgseed_find(d->id);
+    if(ExpCe_AnnualAverageOrder(e->key,sd?sd->rows:NULL,sd?sd->n:0u,tot,cls,EXP_CE_MAX_ENTRANTS,&used)!=EXP_CE_POOL_READY || k>=used)return -1;
+    if(cls[k-1u]!=cls[k])return 0;
+    lo=k-1u;while(lo>0u && cls[lo-1u]==cls[k-1u])--lo;
+    hi=k;while(hi+1u<used && cls[hi+1u]==cls[k])++hi;
+    if(hi-lo+1u!=2u){
+        fprintf(stderr,"[ce-engine] PROMEDIOS_TIE_MORE_THAN_TWO def=%lu year=%u clubs=%lu: art. 62 order for three or more clubs not built\n",
+                (unsigned long)d->id,(unsigned)e->year,(unsigned long)(hi-lo+1u));
+        return -2;
+    }
+    if(!avg_goal_rows(r,host,e->key,sd?sd->rows:NULL,sd?sd->n:0u,goals,&ng)){
+        fprintf(stderr,"[ce-engine] PROMEDIOS_TIE_GOALS_UNAVAILABLE def=%lu year=%u: goals of the seasons of the spell missing (seed or fixtures)\n",
+                (unsigned long)d->id,(unsigned)e->year);
+        return -1;
+    }
+    for(i=0u;i<ng;++i){if(goals[i].club==tot[lo].club)ia=i;if(goals[i].club==tot[hi].club)ib=i;}
+    if(ia==UINT32_MAX || ib==UINT32_MAX)return -1;
+    c=cut_goals_cmp(&goals[ia],&goals[ib]);
+    if(!c){
+        fprintf(stderr,"[ce-engine] PROMEDIOS_TIE_STILL_LEVEL def=%lu year=%u: goal difference and goals level, head-to-head not built\n",
+                (unsigned long)d->id,(unsigned)e->year);
+        return -2;
+    }
+    {const uint32_t cw=c>0?tot[hi].club:tot[lo].club,cb=c>0?tot[lo].club:tot[hi].club;
+     *worse=(ExpandedClubKey){e->key.competition.world,cw,EXP_PARTICIPANT_CLUB};
+     *better=(ExpandedClubKey){e->key.competition.world,cb,EXP_PARTICIPANT_CLUB};}
+    return 1;
 }
 /* Exact multi-year ordering, equal fractions remain one class. The
  * caller must resolve any decisive class with the certified rule/ledger;
@@ -8699,6 +8763,20 @@ static uint32_t ruled_set(const ExpandedUniversalRegistry *r,const ExpCeDef *dd,
                 if(phase>=pd->nphases || ExpCeTie_Resolve(r,pe->key,EXP_CE_STAGE(phase,EXP_CE_KO_GROUP),group,
                        &pd->phases[phase].match,&w,&l)!=EXP_CE_TIE_DECIDED)return UINT32_MAX;
                 club=w.stable_club;
+            } else if(kind==7u) {
+                ExpandedClubKey cw,cbt,lo;
+                ExpCeAnnualTotal tot[EXP_CE_MAX_ENTRANTS];
+                uint32_t cls[EXP_CE_MAX_ENTRANTS],used=0u;
+                const CeAvgSeed *sd=avgseed_find(pd->id);
+                const int t=cut_tie_pair(r,NULL,pd,pe,(uint32_t)rank,&cw,&cbt);
+                if(t==1) {      /* two clubs level across the cut line: the one that loses the play-off goes down */
+                    if(!ko_side(r,pd,pe,phase,1u,0,&lo))return UINT32_MAX;
+                    club=lo.stable_club;
+                } else if(t==0) {
+                    if(ExpCe_AnnualAverageOrder(pe->key,sd?sd->rows:NULL,sd?sd->n:0u,tot,cls,EXP_CE_MAX_ENTRANTS,&used)!=
+                           EXP_CE_POOL_READY || rank<1 || (uint32_t)rank>used)return UINT32_MAX;
+                    club=tot[rank-1].club;
+                } else return UINT32_MAX;
             } else if(kind==4u) {
                 ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
                 uint32_t used=0u;
@@ -12528,6 +12606,7 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
     {double dg=0;if(mjson_get_number(j,l,"$.dead_gap",&dg)>0 && dg>=1 && dg<200)ph->dead_gap=(uint8_t)dg;}
     {int lv=0;if(mjson_get_bool(j,l,"$.only_if_level",&lv)>0 && lv)ph->dead_gap=EXP_CE_DEAD_ONLY_IF_LEVEL;}
     {int lv=0;if(mjson_get_bool(j,l,"$.legs_level",&lv)>0 && lv)ph->dead_gap=EXP_CE_DEAD_ONLY_IF_LEGS_LEVEL;}
+    {int lv=0;if(mjson_get_bool(j,l,"$.cut_tie",&lv)>0 && lv)ph->dead_gap=EXP_CE_DEAD_ONLY_IF_CUT_TIE;}
     {int ug=0;if(mjson_get_bool(j,l,"$.uneven_groups",&ug)>0)ph->uneven_groups=(uint8_t)(ug!=0);}
     {int nv=0;if(mjson_get_bool(j,l,"$.neutral",&nv)>0)ph->neutral=(uint8_t)(nv!=0);}
     {   const char *ad=NULL;int al=0;
@@ -12873,6 +12952,10 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
                     {double sv=-1;   /* "seat": n = relegation places excluded: the winner of the first tournament takes this place when it
                                       * finished below it in the annual table and outside the n worst of the multi-year average */
                     if(mjson_get_number(sp,sl,"$.seat",&sv)>0){if(sv<0 || sv>8){snprintf(ph->missing,sizeof ph->missing,"ties source");return 0;}x[2]=(uint8_t)(sv+1);}}}   /* k-th of the annual table of the paired halves */
+                else if(mjson_get_number(sp,sl,"$.average_cut",&a)>0 && a>=1 && a<=48 && a==(uint32_t)a){
+                    double sd=0;   /* clubs level on the promedios across the cut line of the `a` worst: side 1 = the worse by art. 62, 2 = the better */
+                    if(mjson_get_number(sp,sl,"$.side",&sd)<=0 || (sd!=1 && sd!=2)){snprintf(ph->missing,sizeof ph->missing,"ties source");return 0;}
+                    x[0]=15u;x[1]=(uint8_t)a;x[2]=(uint8_t)sd;}
                 else if(mjson_get_number(sp,sl,"$.campaign",&a)>0 && a>=1 && a<=48 && a==(uint32_t)a){x[0]=12u;x[1]=(uint8_t)a;}
                 else if((mjson_get_number(sp,sl,"$.best[0]",&a)>0 && mjson_get_number(sp,sl,"$.best[1]",&b)>0) &&
                         a>=1 && a<=EXP_CE_MAX_PHASES-1u && b>=1 && b<=48){x[0]=7u;x[1]=(uint8_t)a;x[2]=(uint8_t)b;}

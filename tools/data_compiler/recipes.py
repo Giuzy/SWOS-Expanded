@@ -589,14 +589,14 @@ def league(recipe, country, year, dossier=None, finals=None):
         if not inter.get('results'):
             raise ValueError('%s: Intermedio gia iniziato al 1 luglio: servono i risultati veri (results)' % recipe['name'])
         fd = inter.get('final') or [dates[1], dates[1]]
-        final = {'kind': 'KNOCKOUT', 'name': 'FINAL', 'pairing': 'SOURCES', 'higher_home': 1,
+        final = {'kind': 'KNOCKOUT', 'name': 'FINAL', 'pairing': 'SOURCES', 'higher_home': 1, 'source_table_phase': 1,
                  'ties': [{'home': {'group': [1, 1]}, 'away': {'group': [2, 1]}}],
                  'match': {'legs': 1, 'extra_time': 0, 'penalties': 1, 'away_goals': 0}, 'window': window(fd[0], fd[1], 0)}
         third = half(cup_id(country, recipe['name'] + ' Intermedio'), recipe['name'] + ' Intermedio', dates, inter.get('meetings', 1),
                      dict(top, then=[final]), inter['results'], halves.get('names'))
         third['viewer_button'] = True
         third['next_entrants'] = [{'source': 'LEAGUE_MEMBERS', 'competition': first, 'expected_count': top['teams'],
-                                   'after_closed': True, 'rank_groups': True}]
+                                   'after_closed': True, 'rank_groups': True, 'rank_snake': True}]
         second['annual_mid'] = third['id']
         out['ce_competitions.json'] = [second, third]
     return out
@@ -1566,6 +1566,10 @@ def fasi(recipe, country, year, dossier=None):
             phase['window'] = window(dates[0], dates[1], phase.pop('rest', 2))
         if 'window' not in phase:
             raise ValueError('%s: fase %d "%s" senza dates' % (recipe['name'], i + 1, phase.get('name')))
+        if phase['kind'] == 'TABLE' and 'table' not in phase:    # points and tie-break rules of a group phase
+            phase['table'] = recipe.get('table') or {'points': [3, 1, 0], 'provenance': 'VERIFIED',
+                                                     'tiebreak': ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'H2H_POINTS',
+                                                                  'H2H_GOAL_DIFF', 'DISCIPLINE', 'NAME']}
         if phase['kind'] == 'KNOCKOUT' and 'match' not in phase:
             phase['match'] = {'legs': 1, 'extra_time': 0, 'penalties': 1}
         phases.append(phase)
@@ -1702,6 +1706,9 @@ def expand(structure, year=2026, existing=None, dossier=None):
                 gone['leagues.json'] = gone.get('leagues.json', []) + [built['leagues.json'][0]['id']]
                 gone['league_calendar.json'] = gone.get('league_calendar.json', []) + [
                     str((country, comp, level)) for level in [None] + list(range(len(recipe['divisions'])))]
+                if built.get('ce_competitions.json'):       # the half-season tournaments of the league (Intermedio ...)
+                    gone['ce_competitions.json'] = gone.get('ce_competitions.json', []) + [
+                        str(r['id']) for r in built['ce_competitions.json']]
                 structure = dict(structure, replaces=gone)
                 # the definition file may still carry the records being replaced: the recipe's ones win
                 for name, records in built.items():

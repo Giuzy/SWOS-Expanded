@@ -557,12 +557,13 @@ static int annual_points_equal(const ExpCeTableRules *a,const ExpCeTableRules *b
 }
 /* Group of a club in a phase whose listed groups alternate by the final order of the earlier paired edition:
  * rank 1 -> group 1, rank 2 -> group 2, ... rank ngroups+1 -> group 1. 0 when the club is not in that order. */
-static uint32_t rank_group_of(const ExpCeEdition *earlier,uint32_t stable_club,uint32_t groups)
+static uint32_t rank_group_of(const ExpCeEdition *earlier,uint32_t stable_club,uint32_t groups,uint32_t snake)
 {
     uint32_t i;
     if(!earlier || !groups || earlier->nfinal!=earlier->nentrants)return 0u;
     for(i=0u;i<earlier->nfinal;++i)
-        if(earlier->final_order[i]==stable_club)return 1u+(i%groups);
+        if(earlier->final_order[i]==stable_club)
+            return snake && ((i/groups)&1u)?groups-(i%groups):1u+(i%groups);
     return 0u;
 }
 static int annual_definition_valid(const ExpCeDef *d)
@@ -715,7 +716,7 @@ static uint64_t def_hash(const ExpCeDef *d)
             h^=0xE9u;h*=UINT64_C(1099511628211);
             h^=((uint32_t)sp->after_closed<<16)|((uint32_t)sp->preserve_groups<<8)|p;h*=UINT64_C(1099511628211);
         }
-        if(sp->rank_groups){h^=0xEAu;h*=UINT64_C(1099511628211);h^=p;h*=UINT64_C(1099511628211);}
+        if(sp->rank_groups){h^=0xEAu;h*=UINT64_C(1099511628211);h^=p;h*=UINT64_C(1099511628211);if(sp->rank_snake){h^=0xEBu;h*=UINT64_C(1099511628211);}}
         if(sp->expected_count) {
             uint32_t i,j;
             const uint32_t values[]={p,sp->competition,sp->expected_count,sp->join_phase,sp->skip_qualified,sp->nmembers_of};
@@ -6803,9 +6804,16 @@ static int final_order(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
     for(p=0;!skipped && p<(int32_t)d->nphases;++p)if(d->phases[p].title) {
         ExpandedClubKey w,l;
         if(d->phases[p].dead_gap && !phase_generated(r,e->key,(uint32_t)p))break;   /* no decider: the table stands */
-        if(d->phases[p].kind!=EXP_CE_PHASE_KNOCKOUT ||
-           ExpCeTie_Resolve(r,e->key,EXP_CE_STAGE(p,EXP_CE_KO_GROUP),1u,&d->phases[p].match,&w,&l)!=EXP_CE_TIE_DECIDED)
-            return 0;
+        if(d->phases[p].kind!=EXP_CE_PHASE_KNOCKOUT)return 0;
+        if(ExpCeTie_Resolve(r,e->key,EXP_CE_STAGE(p,EXP_CE_KO_GROUP),1u,&d->phases[p].match,&w,&l)!=EXP_CE_TIE_DECIDED) {
+            /* a title tie with the same club on both sides (skip_same_club) is a walkover: that club is champion */
+            if(!ko_walkover(r,d,e,host,(uint32_t)p,&w)){
+                fprintf(stderr,"[ce-engine] FINAL_ORDER_TITLE_UNRESOLVED def=%lu year=%u phase=%d\n",(unsigned long)d->id,(unsigned)e->year,(int)p);
+                return 0;
+            }
+            fo_push(e,&k,w.stable_club);
+            break;
+        }
         fo_push(e,&k,w.stable_club);fo_push(e,&k,l.stable_club);
         break;
     }
@@ -7839,7 +7847,7 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                 if(k>=EXP_CE_MAX_ENTRANTS)return -1;
                 e->entrants[k]=(ExpCeEntrant){c,EXP_CE_SRC_LEAGUE_MEMBERS,0u,
                                               sp->preserve_groups?m->entrants[q].group:
-                                              sp->rank_groups?rank_group_of(m,c.stable_club,d->phases[0].groups):0u,
+                                              sp->rank_groups?rank_group_of(m,c.stable_club,d->phases[0].groups,sp->rank_snake):0u,
                                               (uint8_t)(k+1u),sp->join_phase,
                                               sp->competition,m->key.start_day};
                 ++k;
@@ -10529,9 +10537,13 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                              m->entrants[j].join_phase || e->entrants[q].group!=m->entrants[j].group)) ||
                            (sp->rank_groups && m->state==EXP_CE_ED_ARCHIVED &&
                             (!e->entrants[q].group ||
-                             e->entrants[q].group!=rank_group_of(m,e->entrants[q].club.stable_club,d->phases[0].groups))))valid=0;
+                             e->entrants[q].group!=rank_group_of(m,e->entrants[q].club.stable_club,d->phases[0].groups,sp->rank_snake))))valid=0;
                     }
                     if(!valid || (m->state==EXP_CE_ED_ARCHIVED && m->nfinal!=m->nentrants)) {
+                        fprintf(stderr,"[ce-engine] PAIRED_MISMATCH def=%lu year=%u valid=%d start=%ld/%ld n=%lu/%lu expected=%lu state=%u nfinal=%lu groups=%u/%u\n",
+                                (unsigned long)d->id,(unsigned)e->year,valid,(long)m->key.start_day,(long)e->key.start_day,
+                                (unsigned long)m->nentrants,(unsigned long)e->nentrants,(unsigned long)sp->expected_count,
+                                (unsigned)m->state,(unsigned long)m->nfinal,(unsigned)d->phases[0].groups,(unsigned)sd->phases[0].groups);
                         tick_rows_clear();
                         ed_block(r,host,e,EXP_CE_BLOCK_ENTRANTS,"paired league membership mismatch");++moved;break;
                     }
@@ -14207,6 +14219,7 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                         }
                         sp->rank_groups=(uint8_t)(flag!=0);
                     }
+                    {int sn=0;if(mjson_get_bool(sj,svl,"$.rank_snake",&sn)>0 && sn && sp->rank_groups)sp->rank_snake=1u;}
                 }
                 if(sp->source==EXP_CE_SRC_LISTED ? (!sp->count || !sp->nclubs) : !sp->competition)continue;
                 ++d->nsources;

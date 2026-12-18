@@ -424,6 +424,7 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
      * paired edition, alternating (rank 1 -> group 1, rank 2 -> group 2, ...): the Uruguayan Torneo Intermedio
      * (odd places Serie A, even places Serie B). The earlier edition must be ARCHIVED with its final order. */
     uint8_t rank_groups;
+    uint8_t rank_snake;      /* with rank_groups: serpentine (A B B A A B B A ...) instead of alternating (A B A B ...) */
     /* LEAGUE_MEMBERS "order":"LAST_SEASON": clubs relegated into the league first (they finished higher),
      * then the clubs that stayed, in last season's order, then the promoted ones */
     uint8_t order_last_season;

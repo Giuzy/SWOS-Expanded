@@ -709,7 +709,7 @@
       ]
     },
     "Fasi finali Divisional D": {
-      "source": "Divisional D 2026: 12 club sola andata, primi 8 ai play-off a gara unica, finale a due partite tra la prima della fase regolare e il vincitore dei play-off (se coincidono nessuna finale) - AUF temporada 2026 Divisional D, dossier initialRulesAudit20261209.D; promozioni di gioco 2 su: i due finalisti (decisione utente 9/12)",
+      "source": "Divisional D 2026: 12 club sola andata, primi 8 ai play-off a gara unica, finale a due partite tra la prima della fase regolare e il vincitore dei play-off (se coincidono nessuna finale) - AUF temporada 2026 Divisional D, dossier initialRulesAudit20261209.D; promozioni di gioco 2 su: i due finalisti (decisione utente 9/12); date di gioco GAME_TEMPLATE_2026 (la stagione D 2026 ufficiale non e pubblicata al cutoff)",
       "first_phase": {
         "meetings": 1
       },
@@ -798,8 +798,8 @@
             "penalties": 1
           },
           "window": {
-            "first": "12-06",
-            "last": "12-08",
+            "first": "11-14",
+            "last": "11-16",
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 2
           },
@@ -846,8 +846,8 @@
             "penalties": 1
           },
           "window": {
-            "first": "12-09",
-            "last": "12-11",
+            "first": "11-21",
+            "last": "11-23",
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 2
           },
@@ -880,8 +880,8 @@
             "penalties": 1
           },
           "window": {
-            "first": "12-12",
-            "last": "12-14",
+            "first": "11-28",
+            "last": "11-30",
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 2
           },
@@ -916,7 +916,7 @@
             "needs_winner": 1
           },
           "window": {
-            "first": "12-16",
+            "first": "12-05",
             "last": "12-20",
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 2
@@ -1008,7 +1008,7 @@
         {
           "results": "CCutoffLedger20261209.games",
           "first": "05-02",
-          "last": "12-13",
+          "last": "06-28",
           "days": "SUN",
           "up": 2,
           "down": 2,
@@ -1064,7 +1064,7 @@
         },
         {
           "first": "08-27",
-          "last": "12-20",
+          "last": "11-08",
           "days": "SUN",
           "clubs": [
             "@KEGUAY",
@@ -1116,9 +1116,13 @@
         "intermedio": {
           "dates": [
             "05-15",
-            "08-05"
+            "07-29"
           ],
-          "results": "ACutoffLedger20261209.intermedio"
+          "results": "ACutoffLedger20261209.intermedio",
+          "final": [
+            "08-05",
+            "08-05"
+          ]
         },
         "then": "Definicion del Campeonato",
         "annual": true,

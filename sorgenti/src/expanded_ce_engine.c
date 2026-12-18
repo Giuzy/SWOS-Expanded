@@ -120,6 +120,7 @@ typedef struct ExpCeGroupSpec {
      * slot 1 for the pot-1 team, and one date per group match (first edition) */
     uint8_t nmand, nbest, nfixed, slot1_pot, has_match_days;
     uint8_t pot1_auto;                 /* v00.13.360 the edition's automatic qualifiers (hosts) in pot 1 */
+    uint8_t later_only;                /* v00.13.462 the draw serves the LATER editions of a tournament whose first edition lists its real groups */
     int32_t early_day;                 /* v00.13.358 early draw day (first edition), 0 none */
     uint8_t placeholder_pot;           /* 1-based pot of the play-off placeholders */
     uint32_t mand[4], best[4], fixed_team[8];
@@ -127,6 +128,8 @@ typedef struct ExpCeGroupSpec {
     int32_t match_day[EXP_CE_MAX_GROUPS][8][4];
 } ExpCeGroupSpec;
 static ExpCeGroupSpec s_gspec[EXP_CE_GSPEC_MAX];
+static int gspec_later_only(const ExpCePhaseDef *p);
+
 static uint32_t s_ngspec;
 #define EXP_CE_PH_ID(gs,i,side) (0xF000u|((uint32_t)(gs)<<8)|((uint32_t)(i)<<1)|(uint32_t)(side))
 static int ph_decode(uint32_t stable,uint32_t *gs,uint32_t *i,uint32_t *side)
@@ -548,7 +551,7 @@ static int annual_regular_supported(const ExpCeDef *d)
     return d->nphases && d->type==0u && p->kind==EXP_CE_PHASE_TABLE &&
         p->groups && p->groups<=EXP_CE_MAX_GROUPS && p->meetings>=1u && p->meetings<=4u &&
         (p->groups==1u || p->pairing==EXP_CE_PAIR_LISTED) &&
-        p->pairing!=EXP_CE_PAIR_HISTORICAL && !p->gspec && !p->ntpl_rounds &&
+        p->pairing!=EXP_CE_PAIR_HISTORICAL && (!p->gspec || (p->pairing==EXP_CE_PAIR_LISTED && gspec_later_only(p))) && !p->ntpl_rounds &&
         !p->extras.rounds && !p->extras.nrivalries && !p->split_n &&
         (!p->table.carry_stage || (joint_find(p->joint_rounds) &&
             p->table.carry_stage==EXP_CE_STAGE(0u,EXP_CE_CROSS_GROUP))) &&
@@ -4156,7 +4159,17 @@ static int constrained_draw(const ExpCeDef *d,const ExpCeEdition *e,uint32_t pha
             order[k0+i-1u]=order[k0+jj];order[k0+jj]=t;
         }
     }
-    rr=ExpDraw_Run(&gs->draw,it,ni,order,gof,why,(unsigned)whylen);
+    {   ExpDrawSpec dr=gs->draw;
+        for(p=0;p<dr.nmax;++p) {
+            if(dr.max_v[p]==255u) {
+                uint32_t cnt=0u,q;
+                for(i=0u;i<n;++i)for(q=0u;q<dr.max_n[p];++q)if(ent[i].club.stable_club==dr.maxset[p][q])++cnt;
+                dr.max_v[p]=(uint8_t)(dr.ngroups?(cnt+dr.ngroups-1u)/dr.ngroups:cnt);
+                if(!dr.max_v[p])dr.max_v[p]=1u;
+            }
+        }
+        rr=ExpDraw_Run(&dr,it,ni,order,gof,why,(unsigned)whylen);
+    }
     if(rr!=1)return 0;
     memset(size,0,EXP_CE_MAX_GROUPS*sizeof *size);
     for(p=0;p<gs->draw.npots;++p)          /* slot order = pot order */
@@ -4476,6 +4489,10 @@ static int zone_groups(const ExpCeDef *d,uint32_t phase,const ExpCeEntrant *ent,
     }
     for(i=0;i<n;++i)groups[of[i]][size[of[i]]++]=ent[i].club;
     return 1;
+}
+static int gspec_later_only(const ExpCePhaseDef *p)
+{
+    return p->gspec && p->gspec<=s_ngspec && s_gspec[p->gspec-1u].later_only;
 }
 static int form_groups(const ExpCeDef *d,const ExpCeEdition *e,uint32_t phase,
                        ExpCeEntrant *ent,uint32_t n,
@@ -5622,6 +5639,28 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
         }
         if(!g.n){snprintf(why,whylen,"phase %u: no historical fixtures",(unsigned)phase);goto done;}
     } else
+    if(ph->kind==EXP_CE_PHASE_TABLE && ph->gspec && ph->gspec<=s_ngspec && ph->pairing==EXP_CE_PAIR_LISTED && ph->groups>1u &&
+       gspec_later_only(ph)) {
+        /* groups of a later edition of a tournament whose first edition came with its real groups: drawn with the
+         * written constraints, stored in the edition (SAVE/CONTINUE keep them), never drawn twice */
+        uint32_t withg=0u,k;
+        for(k=0u;k<e->nentrants;++k)if(e->entrants[k].group)++withg;
+        if(!withg) {
+            static ExpandedClubKey gg[EXP_CE_MAX_GROUPS][EXP_CE_MAX_ENTRANTS];
+            ExpCeEntrant tmp[EXP_CE_MAX_ENTRANTS];
+            uint32_t gsz[EXP_CE_MAX_GROUPS],gi2,q;
+            memcpy(tmp,ent,(size_t)n*sizeof *tmp);
+            if(!constrained_draw(d,e,phase,tmp,n,gg,gsz,why,whylen)) {
+                *block=EXP_CE_BLOCK_DATA_MISSING;return 0;
+            }
+            for(gi2=0u;gi2<ph->groups;++gi2)for(q=0u;q<gsz[gi2];++q) {
+                for(k=0u;k<e->nentrants;++k)
+                    if(ExpandedClubKey_Equal(e->entrants[k].club,gg[gi2][q]))e->entrants[k].group=(uint8_t)(gi2+1u);
+                for(k=0u;k<n;++k)
+                    if(ExpandedClubKey_Equal(ent[k].club,gg[gi2][q]))ent[k].group=(uint8_t)(gi2+1u);
+            }
+        }
+    }
     if(ph->kind==EXP_CE_PHASE_TABLE) {
         static ExpandedClubKey groups[EXP_CE_MAX_GROUPS][EXP_CE_MAX_ENTRANTS];
         uint32_t size[EXP_CE_MAX_GROUPS],rounds=0u,gi;
@@ -11538,13 +11577,20 @@ static int parse_calendar_rules(const char *o,int ol,ExpCePhaseDef *ph,char *why
     return ExpCal_Parse(o,ol,ph->has_window?ph->window.weekdays:0u,&ph->cal,why,wl);
 }
 /* v00.13.357 "constrained_draw" of a TABLE phase (CONSTRAINED_POTS) */
+static int s_gs_clubs;   /* the spec being parsed declares later_editions_only: its lists name clubs */
 static int gs_nation(const char *s,int len,uint32_t *out)
 {
     char b[16];unsigned f=0,o=0;
     if(len<5 || len>=(int)sizeof b)return 0;
     memcpy(b,s+1,(size_t)len-2u);b[len-2]=0;
-    if(sscanf(b,"%u:%u",&f,&o)!=2 || f<80u || f>85u || o>255u)return 0;
-    *out=ExpandedNationalKey(0u,(uint16_t)((f<<8)|o)).stable_club;
+    if(sscanf(b,"%u:%u",&f,&o)!=2)return 0;
+    if(f>=80u && f<=85u && o<=255u) {
+        *out=ExpandedNationalKey(0u,(uint16_t)((f<<8)|o)).stable_club;
+        return 1;
+    }
+    /* a club "country:slot" (v00.13.462: group draws of league tournaments, e.g. Uruguay Segunda Competencia) */
+    if(!s_gs_clubs || f>255u || !o || o>65535u)return 0;
+    *out=((uint32_t)f<<16)|o;
     return 1;
 }
 /* array of "file:ord" -> ids; returns count or -1 */
@@ -11586,7 +11632,16 @@ static int gs_template(const char *a,int al,ExpCeGroupSpec *g,unsigned tt)
     }
     return g->tpl_nr[tt]>0;
 }
+static int parse_gspec_inner(const char *o,int ol,ExpCePhaseDef *ph);
 static int parse_gspec(const char *o,int ol,ExpCePhaseDef *ph)
+{
+    int b=0,r;
+    s_gs_clubs=(mjson_get_bool(o,ol,"$.later_editions_only",&b)>0 && b);
+    r=parse_gspec_inner(o,ol,ph);
+    s_gs_clubs=0;
+    return r;
+}
+static int parse_gspec_inner(const char *o,int ol,ExpCePhaseDef *ph)
 {
     ExpCeGroupSpec *g;
     const char *a=NULL;int al=0,off,k,kl,v,vl,t;
@@ -11614,7 +11669,8 @@ static int parse_gspec(const char *o,int ol,ExpCePhaseDef *ph)
             g->draw.pot_groups[i++]=t==MJSON_TOK_ARRAY?gs_groups_mask(a+v,vl):0u;
     }
     if(mjson_get_number(o,ol,"$.pot_max_per_group",&x)>0 && x>=1 && x<=8)g->draw.pot_max=(uint8_t)x;
-    {   int b=0;if(mjson_get_bool(o,ol,"$.pot1_automatic",&b)>0)g->pot1_auto=(uint8_t)(b!=0);}
+    {   int b=0;if(mjson_get_bool(o,ol,"$.pot1_automatic",&b)>0)g->pot1_auto=(uint8_t)(b!=0);
+        b=0;if(mjson_get_bool(o,ol,"$.later_editions_only",&b)>0)g->later_only=(uint8_t)(b!=0);}
     {   int b=0;if(mjson_get_bool(o,ol,"$.one_per_pot",&b)>0)g->draw.one_per_pot=(uint8_t)(b!=0);
         b=0;if(mjson_get_bool(o,ol,"$.committed_last",&b)>0)g->committed_last=(uint8_t)(b!=0);}
     if(mjson_find(o,ol,"$.separate",&a,&al)==MJSON_TOK_ARRAY) {
@@ -11633,9 +11689,12 @@ static int parse_gspec(const char *o,int ol,ExpCePhaseDef *ph)
     if(mjson_find(o,ol,"$.max_per_group",&a,&al)==MJSON_TOK_ARRAY) {
         off=0;while((off=mjson_next(a,al,off,&k,&kl,&v,&vl,&t))>0) {
             const char *ta=NULL;int tl=0,c;
+            int ev=0;
             if(g->draw.nmax>=EXP_DRAW_MAX_SETS || mjson_find(a+v,vl,"$.teams",&ta,&tl)!=MJSON_TOK_ARRAY ||
-               (c=gs_list(ta,tl,g->draw.maxset[g->draw.nmax],EXP_DRAW_MAX_SETSZ))<1 ||
-               mjson_get_number(a+v,vl,"$.max",&x)<=0 || x<1 || x>16)GSF("max_per_group");
+               (c=gs_list(ta,tl,g->draw.maxset[g->draw.nmax],EXP_DRAW_MAX_SETSZ))<1)GSF("max_per_group");
+            /* "even": true = the members present are split as evenly as possible between the groups (limit set per edition) */
+            if(mjson_get_bool(a+v,vl,"$.even",&ev)>0 && ev)x=255;
+            else if(mjson_get_number(a+v,vl,"$.max",&x)<=0 || x<1 || x>16)GSF("max_per_group");
             g->draw.max_n[g->draw.nmax]=(uint8_t)c;g->draw.max_v[g->draw.nmax++]=(uint8_t)x;
         }
     }
@@ -11965,7 +12024,7 @@ static int parse_ord_start(const char *json,int len,ExpCeDef *d)
        (ph->entry_only && (!phase || !ph->parallel || ph->pairing!=EXP_CE_PAIR_LISTED)) ||
        (ph->groups>1u && ph->pairing!=EXP_CE_PAIR_LISTED && ph->pairing!=EXP_CE_PAIR_POTS &&
         !(phase && ph->ncompose)) ||
-       (ph->meetings!=1u && ph->meetings!=2u) || ph->joint_rounds || ph->gspec ||
+       (ph->meetings!=1u && ph->meetings!=2u) || ph->joint_rounds || (ph->gspec && !(ph->pairing==EXP_CE_PAIR_LISTED && gspec_later_only(ph))) ||
        (ph->ntpl_rounds && !ph->ngslot) ||   /* fixed groups: the template builds the later editions */
        ph->extras.rounds || ph->ndays || ph->table.carry_stage ||
        ph->table.draw_penalties || d->first_from_sources || !d->nfirst ||

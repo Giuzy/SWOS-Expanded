@@ -77572,7 +77572,36 @@
               "rest": 2
             },
             "pairing": "LISTED",
-            "qualify": 1
+            "qualify": 1,
+            "constrained_draw": {
+              "group_sizes": [
+                7,
+                7
+              ],
+              "pots": [
+                14
+              ],
+              "max_per_group": [
+                {
+                  "teams": [
+                    "71:8",
+                    "71:16",
+                    "71:17",
+                    "71:29",
+                    "71:26",
+                    "71:19",
+                    "71:260",
+                    "71:305",
+                    "71:261",
+                    "71:308",
+                    "71:271",
+                    "71:258"
+                  ],
+                  "even": true
+                }
+              ],
+              "later_editions_only": true
+            }
           },
           {
             "kind": "KNOCKOUT",

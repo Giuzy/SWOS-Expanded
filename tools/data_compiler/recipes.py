@@ -566,6 +566,11 @@ def league(recipe, country, year, dossier=None, finals=None):
         first_rec = half(fid, name + ' Competencia', f['dates'], f.get('meetings', 1), dict(d, then=[final]),
                          f['results'], pr.get('names'))
         first_rec['viewer_button'] = True
+        if f.get('constrained_draw'):       # later editions: groups drawn under the written constraints
+            bad = unknown_keys([{'constrained_draw': f['constrained_draw']}], Path(__file__).resolve().parents[2])
+            if bad:
+                raise ValueError('%s: constrained_draw: regole non presenti nel CE: %s' % (name, ', '.join(bad)))
+            first_rec['phases'][0]['constrained_draw'] = f['constrained_draw']
         first_rec['historical'] = [{'club_start': True, 'pre_start': True, 'year': year, 'phase': 2, 'tie': 1,
                                     'date': fd['date'], 'home': _ref(club_of(fd['home'])), 'away': _ref(club_of(fd['away'])),
                                     'hg': fd['hg'], 'ag': fd['ag']}]

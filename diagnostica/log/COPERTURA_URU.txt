@@ -1,6 +1,6 @@
 Primera División: 12 frasi; formato 5; promozioni/retrocessioni 1 (NON nella definizione); qualificazioni 2 (NON nella definizione); spareggi/classifica 1; partecipanti 1 (NON nella definizione); pool 1
 
-Segunda División: 12 frasi; formato 5 (NON nella definizione); promozioni/retrocessioni 3 (NON nella definizione); qualificazioni 2 (NON nella definizione); spareggi/classifica 1; calendario 1 (NON nella definizione); partecipanti 1 (NON nella definizione); pool 2
+Segunda División: 11 frasi; formato 4 (NON nella definizione); promozioni/retrocessioni 3 (NON nella definizione); qualificazioni 2 (NON nella definizione); spareggi/classifica 1; partecipanti 1 (NON nella definizione); pool 2
 
 Primera Divisional C: 5 frasi; formato 4 (NON nella definizione); promozioni/retrocessioni 1 (NON nella definizione); qualificazioni 1 (NON nella definizione); partecipanti 1 (NON nella definizione); pool 1
 

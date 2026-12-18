@@ -1215,6 +1215,35 @@
                 "away": "Oriental",
                 "hg": 1,
                 "ag": 0
+              },
+              "constrained_draw": {
+                "group_sizes": [
+                  7,
+                  7
+                ],
+                "pots": [
+                  14
+                ],
+                "max_per_group": [
+                  {
+                    "teams": [
+                      "@CERRO LARGO",
+                      "@DEPORTIVO MALDONADO",
+                      "@ATENAS",
+                      "@PAYSANDÚ",
+                      "@PLAZA COLONIA",
+                      "@TACUAREMBÓ",
+                      "@ARTIGAS",
+                      "@DEPORTIVO COLONIA",
+                      "@DURAZNO",
+                      "@FRONTERA RIVERA",
+                      "@ROCHA",
+                      "@SALTO"
+                    ],
+                    "even": true
+                  }
+                ],
+                "later_editions_only": true
               }
             },
             "mid": {

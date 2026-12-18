@@ -1346,11 +1346,12 @@ static CompetitionLeague kWorld2627_ukrainianLeague = {
     { kWorld2627_name171, kWorld2627_name104 }
 };
 
+static char kWorld2627_uruguayanLeague_n0[]="CAMPEONATO URUGUAYO",kWorld2627_uruguayanLeague_n1[]="PRIMERA DIVISION",kWorld2627_uruguayanLeague_n2[]="SEGUNDA DIVISION",kWorld2627_uruguayanLeague_n3[]="SEGUNDA DIVISION";
 static CompetitionLeague kWorld2627_uruguayanLeague = {
-    { { 104, 0, 71, 24, 88, 33, 0, 0, 0 }, 2, 2, 3, 53 },
-    { { 16, 0, 0, 3, 0, 0 }, { 14, 3, 0, 0, 0, 0 } },
+    { { 104, 0, 71, 24, 88, 33, 0, 0, 0 }, 4, 2, 3, 53 },
+    { { 16, 0, 0, 3, 0, 0 }, { 14, 3, 0, 2, 0, 0 }, { 29, 2, 0, 2, 0, 0 }, { 12, 2, 0, 0, 0, 0 } },
     0,
-    { kWorld2627_name172, kWorld2627_name53, kWorld2627_name72, kWorld2627_name72 }
+    { kWorld2627_uruguayanLeague_n0, kWorld2627_uruguayanLeague_n1, kWorld2627_uruguayanLeague_n2, kWorld2627_uruguayanLeague_n3 }
 };
 
 static CompetitionLeague kWorld2627_americanLeague = {
@@ -4218,7 +4219,6 @@ static const LeaguePlayoffs kWorld2627Playoffs[] = {
     { 51, 5, kWorld2627_elsalvadorPromoted, kWorld2627_elsalvadorRelegated, 0, 0, 0, 0, kWorld2627_elsalvadorSpec, 0, kWorld2627_elsalvadorSeconds, 255, 0, kWorld2627_elsalvadorNames, 3, kWorld2627_elsalvadorThen, kWorld2627_elsalvadorRounds, kWorld2627_elsalvadorRecords, kWorld2627_elsalvadorCombined, kWorld2627_elsalvadorWinners, 7 },   /* ElSalvador */
     { 32, 1, kWorld2627_sanmarinoPromoted, kWorld2627_sanmarinoRelegated, 0, 0, 0, 0, kWorld2627_sanmarinoSpec, 0, kWorld2627_sanmarinoSeconds, 255, 0, kWorld2627_sanmarinoNames, 1, kWorld2627_sanmarinoThen, kWorld2627_sanmarinoRounds, kWorld2627_sanmarinoRecords, 0, kWorld2627_sanmarinoWinners, 2 },   /* SanMarino */
     { 38, 2, kWorld2627_turkeyPromoted, kWorld2627_turkeyRelegated, 0, 0, 0, 0, kWorld2627_turkeySpec, 0, kWorld2627_turkeySeconds, 255, 0, kWorld2627_turkeyNames, 1, kWorld2627_turkeyThen, kWorld2627_turkeyRounds, kWorld2627_turkeyRecords, 0, kWorld2627_turkeyWinners, 2 },   /* Turkey */
-    { 71, 2, kWorld2627_uruguayPromoted, kWorld2627_uruguayRelegated, 0, 0, 0, 0, kWorld2627_uruguaySpec, 0, kWorld2627_uruguaySeconds, 255, 0, kWorld2627_uruguayNames, 4, kWorld2627_uruguayThen, kWorld2627_uruguayRounds, kWorld2627_uruguayRecords, kWorld2627_uruguayCombined, kWorld2627_uruguayWinners, 5 },   /* Uruguay */
     { 73, 1, kWorld2627_usaPromoted, kWorld2627_usaRelegated, 0, 0, 0, 0, kWorld2627_usaSpec, 0, kWorld2627_usaSeconds, 255, 0, kWorld2627_usaNames, 1, kWorld2627_usaThen, kWorld2627_usaRounds, kWorld2627_usaRecords, 0, kWorld2627_usaWinners, 4 },   /* Usa */
     { 40, 1, kWorld2627_walesPromoted, kWorld2627_walesRelegated, 0, 0, 0, 0, kWorld2627_walesSpec, 0, kWorld2627_walesSeconds, 255, 0, kWorld2627_walesNames, 1, kWorld2627_walesThen, kWorld2627_walesRounds, kWorld2627_walesRecords, 0, kWorld2627_walesWinners, 2 },   /* Wales */
 };
@@ -7371,7 +7371,6 @@ static const WorldCup kWorld2627Cups[] = {
     { 98, 1, &kWorld2627_worldUaeCup, 14, 6, 0, 4, kWorld2627_worldUaeCupFlips, 1, kWorld2627_worldUaeCupQuota, kWorld2627_worldUaeCupOrder1, 0, 1 },   /* _worldUaeCup */
     { 98, 2, &kWorld2627_worldUaeLeagueCup, 14, 6, 0, 4, kWorld2627_worldUaeLeagueCupFlips, 1, kWorld2627_worldUaeLeagueCupQuota, kWorld2627_worldUaeLeagueCupOrder1, 0, 1 },   /* _worldUaeLeagueCup */
     { 39, 1, &kWorld2627_ukrainianCup, 11, 3, 0, 4, kWorld2627_ukrainianCupFlips, 1, kWorld2627_ukrainianCupQuota, kWorld2627_ukrainianCupOrder1, 0, 1 },   /* _ukrainianCup */
-    { 71, 1, &kWorld2627_worldUruCup, 18, 2, 0, 5, kWorld2627_worldUruCupFlips, 2, kWorld2627_worldUruCupQuota, kWorld2627_worldUruCupOrder1, 1, 1 },   /* _worldUruCup */
     { 73, 1, &kWorld2627_worldUsaCup, 8, 4, 0, 3, kWorld2627_worldUsaCupFlips, 1, kWorld2627_worldUsaCupQuota, kWorld2627_worldUsaCupOrder1, 0, 1 },   /* _worldUsaCup */
     { 77, 1, &kWorld2627_worldVenCup, 14, 6, 0, 4, kWorld2627_worldVenCupFlips, 1, kWorld2627_worldVenCupQuota, kWorld2627_worldVenCupOrder1, 0, 1 },   /* _worldVenCup */
     { 40, 1, &kWorld2627_welshCup, 16, 8, 0, 4, kWorld2627_welshCupFlips, 1, kWorld2627_welshCupQuota, kWorld2627_welshCupOrder1, 1, 1 },   /* _welshCup */

@@ -551,7 +551,7 @@ def league(recipe, country, year, dossier=None, finals=None):
         for level, d in enumerate(divisions):
             record = half(league_id(country, comp, level),
                           recipe['name'] + (' %d' % (level + 1) if level else ''), [d['first'], d['last']],
-                          recipe.get('meetings', 2), d, d.get('results'), d.get('names'))
+                          d.get('meetings', recipe.get('meetings', 2)), d, d.get('results'), d.get('names'))
             if not level:
                 record['viewer_button'] = True
                 record['renew_same_clubs' if len(divisions) == 1 else 'renew_by_ranks'] = True
@@ -566,7 +566,7 @@ def league(recipe, country, year, dossier=None, finals=None):
                        last_match_year_offset=0, deferred_first_edition=True, native_ce_definition=apertura)
     for level, d in enumerate(divisions[1:], 1):      # the engine wants the whole family described the same way
         low = half(league_id(country, comp, level), '%s %d' % (recipe['name'], level + 1), [d['first'], d['last']],
-                   recipe.get('meetings', 2), d, d.get('results'), d.get('names'))
+                   d.get('meetings', recipe.get('meetings', 2)), d, d.get('results'), d.get('names'))
         calendar[level].update(deferred_first_edition=True, native_ce_definition=low)
     second = half(halves.get('id') or (first & ~0xFF) + 2, recipe['name'] + ' Clausura', halves['clausura'],
                   halves.get('meetings', 1), dict(top, then=halves.get('then')) if halves.get('then') else top)

@@ -12126,7 +12126,7 @@ static int parse_compose(const char *j,int len,ExpCePhaseDef *ph)
     {int rg=0;if(mjson_get_bool(j,len,"$.ranked_groups",&rg)>0)ph->compose_ranked=(uint8_t)(rg!=0);}
     /* groups of a table phase, or the ties of a knockout phase with a bracket fixed by the group places */
     if(ph->kind==EXP_CE_PHASE_KNOCKOUT){if(!out_groups)return 0;}
-    else if(out_groups<2u || ph->kind!=EXP_CE_PHASE_TABLE)return 0;
+    else if(out_groups<1u || ph->kind!=EXP_CE_PHASE_TABLE)return 0;   /* one group = a league table built from the places of the earlier groups */
     else ph->groups=(uint8_t)out_groups;
     ph->pairing=EXP_CE_PAIR_LISTED;
     return 1;

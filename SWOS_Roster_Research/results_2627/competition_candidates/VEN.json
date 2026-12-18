@@ -15020,7 +15020,7 @@
       "fields": {
         "name": "V",
         "identity": "V",
-        "participants": "P",
+        "participants": "V",
         "format": "V",
         "regulation": "P",
         "movement": "P",
@@ -15049,7 +15049,7 @@
           "Deportivo La Popular"
         ],
         "acceptedNationalCount": 16,
-        "scope": "Corrected user accepted 20 of 24; prior explicit 24 list is superseded, historical candidate evidence preserved.",
+        "scope": "User approved exact 24 initial participants; reserve12, native identifiers and exact group allocation pending",
         "names": [
           "EF César Maita FC",
           "Academia HG Sport",
@@ -15070,10 +15070,184 @@
           "Atlético Turén",
           "Minasoro FC",
           "Pellícanos FC",
-          "Unión Lara SC"
+          "Unión Lara SC",
+          "Deportivo Zamora FC",
+          "Alianza Nueva Esparta",
+          "JGD FC",
+          "Academia Erick Ortega"
         ],
-        "confirmedCount": 20,
-        "remainingCount": 4
+        "confirmedCount": 24,
+        "remainingCount": 0,
+        "clubDetails": [
+          {
+            "name": "EF César Maita FC",
+            "state": "Monagas",
+            "city": "Maturín",
+            "stadium": "Estadio Alexander \"Comanche\" Bottini",
+            "historicalStatus2026": "Campione Nazionale 2026"
+          },
+          {
+            "name": "Academia HG Sport",
+            "state": "Yaracuy",
+            "city": "San Felipe",
+            "stadium": "Estadio Florentino Oropeza",
+            "historicalStatus2026": "Vicecampione Nazionale 2026"
+          },
+          {
+            "name": "Centauros de Caracas",
+            "state": "Distrito Capital",
+            "city": "Caracas",
+            "stadium": "Complejo Deportivo Fray Luis",
+            "historicalStatus2026": "Quarti di finale 2026"
+          },
+          {
+            "name": "Academia Jiménez",
+            "state": "Miranda",
+            "city": "Guarenas",
+            "stadium": "Cancha Aparay",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "Academia Puerto Cabello C",
+            "state": "Carabobo",
+            "city": "Puerto Cabello",
+            "stadium": "Complejo Deportivo Vistamar",
+            "historicalStatus2026": "Ottavi Interregionali 2026 (Filial)"
+          },
+          {
+            "name": "Jesús Yendis FC",
+            "state": "Anzoátegui",
+            "city": "Barcelona",
+            "stadium": "Sede Jesús Yendis",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "Industriales de Ureña",
+            "state": "Táchira",
+            "city": "Ureña",
+            "stadium": "Estadio Alfonso \"Culebro\" Rojas",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "EF William Uzcátegui",
+            "state": "Mérida",
+            "city": "Mérida",
+            "stadium": "Estadio Guillermo Soto Rosa",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "RCF Palavecino",
+            "state": "Lara",
+            "city": "Cabudare",
+            "stadium": "Estadio Farid Richa",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "UAN Falcón",
+            "state": "Falcón",
+            "city": "Coro",
+            "stadium": "Estadio Ludgero Correia",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "Guerreros del Mercado",
+            "state": "Zulia",
+            "city": "Maracaibo",
+            "stadium": "Estadio José Encarnación \"Pachencho\" Romero",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "Deportivo La Popular",
+            "state": "Aragua",
+            "city": "Maracay",
+            "stadium": "Estadio Giuseppe Antonelli",
+            "historicalStatus2026": "Ottavi Interregionali 2026"
+          },
+          {
+            "name": "Parcell FC",
+            "state": "Carabobo",
+            "city": "San Joaquín",
+            "stadium": "Centro Polideportivo Empresas Polar",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Guárico FC",
+            "state": "Guárico",
+            "city": "Calabozo",
+            "stadium": "Estadio Alfredo Simonpietri",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Minet FC",
+            "state": "Barinas",
+            "city": "Barinas",
+            "stadium": "Estadio Reinaldo Melo",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Catia FC",
+            "state": "Distrito Capital",
+            "city": "Caracas",
+            "stadium": "Complejo Deportivo Praia Sport",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Atlético Turén",
+            "state": "Portuguesa",
+            "city": "Turén",
+            "stadium": "Estadio Víctor Julio Ramos",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Minasoro FC",
+            "state": "Bolívar",
+            "city": "El Callao",
+            "stadium": "Estadio Héctor Thomas",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Pellícanos FC",
+            "state": "La Guaira",
+            "city": "Maiquetía",
+            "stadium": "Polideportivo José María Vargas",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Unión Lara SC",
+            "state": "Lara",
+            "city": "Barquisimeto",
+            "stadium": "Estadio Farid Richa",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Deportivo Zamora FC",
+            "state": "Cojedes",
+            "city": "San Carlos",
+            "stadium": "Estadio Dr. Guillermo Barreto",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Alianza Nueva Esparta",
+            "state": "Nueva Esparta",
+            "city": "Porlamar",
+            "stadium": "Cancha Alianza Sport",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "JGD FC",
+            "state": "Sucre",
+            "city": "Cumaná",
+            "stadium": "Polideportivo Félix Velásquez",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          },
+          {
+            "name": "Academia Erick Ortega",
+            "state": "Trujillo",
+            "city": "Santa Apolonia",
+            "stadium": "Estadio Santa Apolonia",
+            "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+          }
+        ]
       },
       "format": {
         "teams": 24,
@@ -15310,7 +15484,7 @@
         "limits": "bench/final/other match limits unresolved; aggregate regulation P"
       },
       "matchRulesDecisionRef": "userCParticipantsTieSubstitutionsAndAffiliate20261218",
-      "membershipDecisionRef": "userCorrectedCEntrantList20261218"
+      "membershipDecisionRef": "userFinalC24Membership20261218"
     },
     {
       "country": "VEN",
@@ -15749,5 +15923,250 @@
     },
     "otherRules": "Prior userCParticipantsTieSubstitutionsAndAffiliate20261218.rules remain valid. No change to format C24/pool36/31.",
     "limits": "Four active places and 12 reserve identities still missing user selection; no automatic addition or invented club, no native bindings, no sporting activation."
+  },
+  "userFinalC24Membership20261218": {
+    "status": "USER_APPROVED_C24_FINAL_MEMBERSHIP",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "userEvidence": "User supplied complete numbered 24-club table, name, state, city, stadium and status. Prior instruction accept provided data without second verification.",
+    "supersedes": [
+      "userCorrectedCEntrantList20261218.membership",
+      "userCParticipantsTieSubstitutionsAndAffiliate20261218.membership"
+    ],
+    "membership": {
+      "expected": 24,
+      "confirmedByUser": 24,
+      "remaining": 0,
+      "names": [
+        "EF César Maita FC",
+        "Academia HG Sport",
+        "Centauros de Caracas",
+        "Academia Jiménez",
+        "Academia Puerto Cabello C",
+        "Jesús Yendis FC",
+        "Industriales de Ureña",
+        "EF William Uzcátegui",
+        "RCF Palavecino",
+        "UAN Falcón",
+        "Guerreros del Mercado",
+        "Deportivo La Popular",
+        "Parcell FC",
+        "Guárico FC",
+        "Minet FC",
+        "Catia FC",
+        "Atlético Turén",
+        "Minasoro FC",
+        "Pellícanos FC",
+        "Unión Lara SC",
+        "Deportivo Zamora FC",
+        "Alianza Nueva Esparta",
+        "JGD FC",
+        "Academia Erick Ortega"
+      ],
+      "clubDetails": [
+        {
+          "name": "EF César Maita FC",
+          "state": "Monagas",
+          "city": "Maturín",
+          "stadium": "Estadio Alexander \"Comanche\" Bottini",
+          "historicalStatus2026": "Campione Nazionale 2026"
+        },
+        {
+          "name": "Academia HG Sport",
+          "state": "Yaracuy",
+          "city": "San Felipe",
+          "stadium": "Estadio Florentino Oropeza",
+          "historicalStatus2026": "Vicecampione Nazionale 2026"
+        },
+        {
+          "name": "Centauros de Caracas",
+          "state": "Distrito Capital",
+          "city": "Caracas",
+          "stadium": "Complejo Deportivo Fray Luis",
+          "historicalStatus2026": "Quarti di finale 2026"
+        },
+        {
+          "name": "Academia Jiménez",
+          "state": "Miranda",
+          "city": "Guarenas",
+          "stadium": "Cancha Aparay",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "Academia Puerto Cabello C",
+          "state": "Carabobo",
+          "city": "Puerto Cabello",
+          "stadium": "Complejo Deportivo Vistamar",
+          "historicalStatus2026": "Ottavi Interregionali 2026 (Filial)"
+        },
+        {
+          "name": "Jesús Yendis FC",
+          "state": "Anzoátegui",
+          "city": "Barcelona",
+          "stadium": "Sede Jesús Yendis",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "Industriales de Ureña",
+          "state": "Táchira",
+          "city": "Ureña",
+          "stadium": "Estadio Alfonso \"Culebro\" Rojas",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "EF William Uzcátegui",
+          "state": "Mérida",
+          "city": "Mérida",
+          "stadium": "Estadio Guillermo Soto Rosa",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "RCF Palavecino",
+          "state": "Lara",
+          "city": "Cabudare",
+          "stadium": "Estadio Farid Richa",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "UAN Falcón",
+          "state": "Falcón",
+          "city": "Coro",
+          "stadium": "Estadio Ludgero Correia",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "Guerreros del Mercado",
+          "state": "Zulia",
+          "city": "Maracaibo",
+          "stadium": "Estadio José Encarnación \"Pachencho\" Romero",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "Deportivo La Popular",
+          "state": "Aragua",
+          "city": "Maracay",
+          "stadium": "Estadio Giuseppe Antonelli",
+          "historicalStatus2026": "Ottavi Interregionali 2026"
+        },
+        {
+          "name": "Parcell FC",
+          "state": "Carabobo",
+          "city": "San Joaquín",
+          "stadium": "Centro Polideportivo Empresas Polar",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Guárico FC",
+          "state": "Guárico",
+          "city": "Calabozo",
+          "stadium": "Estadio Alfredo Simonpietri",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Minet FC",
+          "state": "Barinas",
+          "city": "Barinas",
+          "stadium": "Estadio Reinaldo Melo",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Catia FC",
+          "state": "Distrito Capital",
+          "city": "Caracas",
+          "stadium": "Complejo Deportivo Praia Sport",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Atlético Turén",
+          "state": "Portuguesa",
+          "city": "Turén",
+          "stadium": "Estadio Víctor Julio Ramos",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Minasoro FC",
+          "state": "Bolívar",
+          "city": "El Callao",
+          "stadium": "Estadio Héctor Thomas",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Pellícanos FC",
+          "state": "La Guaira",
+          "city": "Maiquetía",
+          "stadium": "Polideportivo José María Vargas",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Unión Lara SC",
+          "state": "Lara",
+          "city": "Barquisimeto",
+          "stadium": "Estadio Farid Richa",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Deportivo Zamora FC",
+          "state": "Cojedes",
+          "city": "San Carlos",
+          "stadium": "Estadio Dr. Guillermo Barreto",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Alianza Nueva Esparta",
+          "state": "Nueva Esparta",
+          "city": "Porlamar",
+          "stadium": "Cancha Alianza Sport",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "JGD FC",
+          "state": "Sucre",
+          "city": "Cumaná",
+          "stadium": "Polideportivo Félix Velásquez",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        },
+        {
+          "name": "Academia Erick Ortega",
+          "state": "Trujillo",
+          "city": "Santa Apolonia",
+          "stadium": "Estadio Santa Apolonia",
+          "historicalStatus2026": "Rappresentante Fase Estadal 2026"
+        }
+      ],
+      "reserve12": null,
+      "groupAllocation": null,
+      "sourceState": "USER_APPROVED game initial membership; historical 2026 statuses retained as evidence only, never seed later outcomes; no independent verification or native binding."
+    },
+    "affiliate": {
+      "name": "Academia Puerto Cabello C",
+      "includedInGameC": true,
+      "parent": "Academia Puerto Cabello",
+      "familyB": "Academia Puerto Cabello B",
+      "participationEligible": true,
+      "mayWinTitle": true,
+      "promotionBlockedIfFamilyOccupiesDestination": true,
+      "vacancyRule": "PENDING explicit user decision: replacement promotion in event of ineligible finalist"
+    },
+    "optionalAlternative": {
+      "name": "Optidelpa FC",
+      "state": "Delta Amacuro",
+      "city": "Tucupita",
+      "stadium": "Polideportivo de Tucupita",
+      "scope": "User optional replacement if filial excluded; not selected, prior explicit filial inclusion retained. Potential reserve candidate only."
+    },
+    "identityNotes": [
+      "Guerreros del Mercado location now Zulia/Maracaibo per latest user, previous Trujillo reference preserved as old evidence; native identity must not be merged automatically.",
+      "Deportivo La Popular Aragua/Maracay per latest user; do not merge with Deportivo Popular Zulia.",
+      "UAN Falcón as supplied, prior UAF alias pending native ID."
+    ],
+    "otherRules": "Prior C24/shared pool36/31 and match-rule decisions unchanged.",
+    "remaining": [
+      "12 reserve clubs",
+      "group allocation",
+      "exact schedule 31 matches",
+      "remaining match rules / FM / promotion vacancy",
+      "native identities and CE integration"
+    ]
   }
 }

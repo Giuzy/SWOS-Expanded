@@ -44,6 +44,16 @@
         "membership": "20de17e73ddf2ac15479ef0b01c395ec936e94b91eddb88329eb836baa264f40",
         "affiliate": "d7e44c882e11f0496b5273dfcffe641d2fef22f52e383f2dd6c918acc33e2bc5"
       }
+    },
+    {
+      "key": "ven2026FinalC24Entrants",
+      "block": "userFinalC24Membership20261218",
+      "status": "USER_APPROVED_C24_FINAL_MEMBERSHIP",
+      "fields": {
+        "membership": "203a09a04fb34d65c3fcabaf9736e1b71acf38e293a429b336f67f443900c71c",
+        "affiliate": "d7e44c882e11f0496b5273dfcffe641d2fef22f52e383f2dd6c918acc33e2bc5",
+        "optionalAlternative": "3fa13ef1318f4b8a01ea803b804ec923184f7a45eb41dfbff0c6b56c6cea4e4f"
+      }
     }
   ]
 }

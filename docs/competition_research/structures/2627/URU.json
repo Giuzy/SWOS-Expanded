@@ -445,63 +445,195 @@
   },
   "finals": {
     "Fasi finali Primera Divisional C": {
-      "qualify": 2,
-      "source": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisional_C_2026",
+      "source": "Primera Divisional C 2026: dossier initialRulesAudit20261209 e formato AUF (utente 17/12/2026): Inicial a 3 gironi sola andata, semifinali+finale a gara unica tra i 3 vincitori e la migliore seconda, Final a 18 (primi 6 per girone) sola andata, promozioni: campione del Final e vincitore tra 2a del Final e campione Inicial (se coincidono sale la 2a del Final)",
+      "first_phase": {
+        "meetings": 1,
+        "qualify": 1,
+        "qualify_best": 1
+      },
+      "promote": [
+        {
+          "table": [
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "winner": [
+            4,
+            1
+          ]
+        }
+      ],
+      "relegate": [
+        {
+          "rank": -1
+        },
+        {
+          "rank": -2
+        }
+      ],
       "phases": [
         {
           "kind": "KNOCKOUT",
-          "name": "SEMIFINALS",
+          "name": "INICIAL SEMIFINAL",
+          "pairing": "DRAW",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
           "window": {
             "first": "07-04",
-            "last": "07-12"
-          },
-          "match": {
-            "legs": 1,
-            "extra_time": false,
-            "penalties": true,
-            "away_goals": 0
+            "last": "07-08",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 2
           }
         },
         {
           "kind": "KNOCKOUT",
-          "name": "FINAL",
-          "window": {
-            "first": "07-18",
-            "last": "07-19"
-          },
+          "name": "INICIAL FINAL",
+          "pairing": "DRAW",
+          "higher_home": 1,
           "match": {
             "legs": 1,
-            "extra_time": false,
-            "penalties": true,
-            "away_goals": 0
-          }
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "07-11",
+            "last": "07-11",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 2
+          },
+          "neutral": true
         },
         {
-          "kind": "GROUP_TABLE",
+          "kind": "TABLE",
           "name": "TORNEO FINAL",
+          "meetings": 1,
+          "qualify": 2,
+          "compose": {
+            "table_phase": 1,
+            "groups": [
+              [
+                {
+                  "group": 1,
+                  "rank": 1
+                },
+                {
+                  "group": 1,
+                  "rank": 2
+                },
+                {
+                  "group": 1,
+                  "rank": 3
+                },
+                {
+                  "group": 1,
+                  "rank": 4
+                },
+                {
+                  "group": 1,
+                  "rank": 5
+                },
+                {
+                  "group": 1,
+                  "rank": 6
+                },
+                {
+                  "group": 2,
+                  "rank": 1
+                },
+                {
+                  "group": 2,
+                  "rank": 2
+                },
+                {
+                  "group": 2,
+                  "rank": 3
+                },
+                {
+                  "group": 2,
+                  "rank": 4
+                },
+                {
+                  "group": 2,
+                  "rank": 5
+                },
+                {
+                  "group": 2,
+                  "rank": 6
+                },
+                {
+                  "group": 3,
+                  "rank": 1
+                },
+                {
+                  "group": 3,
+                  "rank": 2
+                },
+                {
+                  "group": 3,
+                  "rank": 3
+                },
+                {
+                  "group": 3,
+                  "rank": 4
+                },
+                {
+                  "group": 3,
+                  "rank": 5
+                },
+                {
+                  "group": 3,
+                  "rank": 6
+                }
+              ]
+            ]
+          },
           "window": {
             "first": "07-25",
-            "last": "11-25"
-          },
-          "match": {
-            "legs": 1,
-            "extra_time": false,
-            "penalties": false,
-            "away_goals": 0
+            "last": "11-25",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 2
           }
         },
         {
           "kind": "KNOCKOUT",
-          "name": "PLAYOFF ASCENSO",
+          "name": "PROMOTION PLAYOFF",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "source_table_phase": 4,
+          "skip_same_club": true,
+          "ties": [
+            {
+              "home": {
+                "group": [
+                  1,
+                  2
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  1
+                ]
+              }
+            }
+          ],
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
           "window": {
             "first": "12-06",
-            "last": "12-13"
-          },
-          "match": {
-            "legs": 2,
-            "extra_time": false,
-            "penalties": true,
-            "away_goals": 0
+            "last": "12-13",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 2
           }
         }
       ]

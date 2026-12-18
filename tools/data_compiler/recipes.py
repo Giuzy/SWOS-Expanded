@@ -510,7 +510,8 @@ def league(recipe, country, year, dossier=None, finals=None):
                 raise ValueError('%s: regole non presenti nel CE: %s (vedi l elenco dei moduli)' % (name,
                                                                                                   ', '.join(bad)))
             d = dict(d, then=finals[more]['phases'], qualify=finals[more].get('qualify'),
-                     promote=finals[more].get('promote'), relegate=finals[more].get('relegate'))
+                     promote=finals[more].get('promote'), relegate=finals[more].get('relegate'),
+                     first_phase=finals[more].get('first_phase'))
         record = {'id': ident_, 'name': name, 'country': country, 'type': 0, 'match': match_rules(recipe),
                   'table': table, 'phases': [{'kind': 'TABLE', 'groups': 1, 'meetings': meetings,
                                               'window': window(*dates)}],
@@ -540,6 +541,11 @@ def league(recipe, country, year, dossier=None, finals=None):
                   for side in ('home', 'away') if 'group' in (t.get(side) or {})]
         if d.get('qualify') or places or d.get('then'):   # how many of each group go through (2 when the next
             record['phases'][0]['qualify'] = d.get('qualify') or (max(places) if places else 2)   # phase does not ask)
+        if d.get('first_phase'):        # rules of the group phase itself (meetings, qualify_best ...), as the CE reads them
+            bad = unknown_keys([d['first_phase']], Path(__file__).resolve().parents[2])
+            if bad:
+                raise ValueError('%s: first_phase: regole non presenti nel CE: %s' % (name, ', '.join(bad)))
+            record['phases'][0].update(d['first_phase'])
         return record
     if not halves:          # one season a year already under way: every division as it stands, then the rest is played
         for level, d in enumerate(divisions):

@@ -2624,7 +2624,8 @@ static int ko_dead_gap(const ExpandedUniversalRegistry *r,const ExpCeDef *d,cons
         if(l)memset(l,0,sizeof *l);
         return 1;
     }
-    if(legs_mode && phase && (uint32_t)e->phase+1u>=phase && r && !phase_generated(r,e->key,phase-1u)) {
+    const uint32_t legs_ph=legs_mode?(ph->legs_phase?(uint32_t)ph->legs_phase:phase-1u):0u;     /* the two-leg phase whose points decide */
+    if(legs_mode && phase && (uint32_t)e->phase>=legs_ph && r && !phase_generated(r,e->key,legs_ph)) {
         if(w)memset(w,0,sizeof *w);     /* the phase before was not played: nothing to decide */
         if(l)memset(l,0,sizeof *l);
         return 1;
@@ -2640,7 +2641,7 @@ static int ko_dead_gap(const ExpandedUniversalRegistry *r,const ExpCeDef *d,cons
         const ExpandedFixtureLedgerEntry *x=&r->ledger.entries[pos];
         const uint32_t fp=EXP_CE_STAGE_PHASE(f->key.stage);
         if(!ExpandedEditionKey_Equal(f->key.edition,e->key) ||
-           (legs_mode?fp+1u!=phase:(fp!=base && !(ph->match.rank_tiebreak==5u && fp+1u==phase))) ||  /* 5: second leg, the first one counts too */
+           (legs_mode?fp!=legs_ph:(fp!=base && !(ph->match.rank_tiebreak==5u && fp+1u==phase))) ||  /* 5: second leg, the first one counts too */
            x->state!=EXP_FIXTURE_PLAYED)continue;
         for(j=0;j<2u;++j) {
             const int home=ExpandedClubKey_Equal(f->home,ent[j].club);
@@ -7505,6 +7506,16 @@ static int cut_goals_cmp(const CeCutGoals *a,const CeCutGoals *b)
  * by the goal criteria of art. 62. 1: exactly two clubs, *worse and *better (the better hosts the return leg of the play-off);
  * 0: no tie on the cut line; -1: not computable yet (a missing season or goals: the edition waits or is blocked with the cause);
  * -2: more than two clubs, or still level after the goals (head-to-head and the lot are not built yet): never invented. */
+/* 1 when this cause was already logged for the definition and year (a rule is read at every tick: one line each) */
+static int cut_told(uint32_t def,uint32_t year,uint32_t cause)
+{
+    static uint64_t told[48];static unsigned ntold;
+    const uint64_t k=((uint64_t)def<<24)|((uint64_t)year<<8)|cause;
+    unsigned i;
+    for(i=0u;i<ntold;++i)if(told[i]==k)return 1;
+    if(ntold<48u)told[ntold++]=k;
+    return 0;
+}
 static int cut_tie_pair(const ExpandedUniversalRegistry *r,const ExpCeHost *host,const ExpCeDef *d,const ExpCeEdition *e,
                         uint32_t k,ExpandedClubKey *worse,ExpandedClubKey *better)
 {
@@ -7520,20 +7531,21 @@ static int cut_tie_pair(const ExpandedUniversalRegistry *r,const ExpCeHost *host
     lo=k-1u;while(lo>0u && cls[lo-1u]==cls[k-1u])--lo;
     hi=k;while(hi+1u<used && cls[hi+1u]==cls[k])++hi;
     if(hi-lo+1u!=2u){
-        fprintf(stderr,"[ce-engine] PROMEDIOS_TIE_MORE_THAN_TWO def=%lu year=%u clubs=%lu: art. 62 order for three or more clubs not built\n",
+        if(!cut_told(d->id,e->year,1u))fprintf(stderr,"[ce-engine] PROMEDIOS_TIE_MORE_THAN_TWO def=%lu year=%u clubs=%lu: art. 62 order for three or more clubs not built\n",
                 (unsigned long)d->id,(unsigned)e->year,(unsigned long)(hi-lo+1u));
         return -2;
     }
     if(!avg_goal_rows(r,host,e->key,sd?sd->rows:NULL,sd?sd->n:0u,goals,&ng)){
-        fprintf(stderr,"[ce-engine] PROMEDIOS_TIE_GOALS_UNAVAILABLE def=%lu year=%u: goals of the seasons of the spell missing (seed or fixtures)\n",
-                (unsigned long)d->id,(unsigned)e->year);
+        if(!cut_told(d->id,e->year,2u))
+            fprintf(stderr,"[ce-engine] PROMEDIOS_TIE_GOALS_UNAVAILABLE def=%lu year=%u: goals of the seasons of the spell missing (seed or fixtures)\n",
+                    (unsigned long)d->id,(unsigned)e->year);
         return -1;
     }
     for(i=0u;i<ng;++i){if(goals[i].club==tot[lo].club)ia=i;if(goals[i].club==tot[hi].club)ib=i;}
     if(ia==UINT32_MAX || ib==UINT32_MAX)return -1;
     c=cut_goals_cmp(&goals[ia],&goals[ib]);
     if(!c){
-        fprintf(stderr,"[ce-engine] PROMEDIOS_TIE_STILL_LEVEL def=%lu year=%u: goal difference and goals level, head-to-head not built\n",
+        if(!cut_told(d->id,e->year,3u))fprintf(stderr,"[ce-engine] PROMEDIOS_TIE_STILL_LEVEL def=%lu year=%u: goal difference and goals level, head-to-head not built\n",
                 (unsigned long)d->id,(unsigned)e->year);
         return -2;
     }
@@ -7828,7 +7840,8 @@ static int average_holds_fixtures(const ExpCeEdition *p)
             const ExpCeEdition *n=&s_ce.eds[j];
             if(n->def_id==d->id && n->year==(uint16_t)(p->year+1u))break;
         }
-        if(j==s_ce.neds || s_ce.eds[j].state<EXP_CE_ED_ARCHIVED)return 1;
+        /* the rollover that reads the cut line runs after the next season is archived and ends when ITS successor exists */
+        if(j==s_ce.neds || s_ce.eds[j].state<EXP_CE_ED_ARCHIVED || !s_ce.eds[j].successor)return 1;
     }
     return 0;
 }
@@ -12605,7 +12618,8 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
     {double tr_=0;if(mjson_get_number(j,l,"$.title_rank",&tr_)>0 && tr_>=1 && tr_<=64)ph->title_rank=(uint8_t)tr_;}
     {double dg=0;if(mjson_get_number(j,l,"$.dead_gap",&dg)>0 && dg>=1 && dg<200)ph->dead_gap=(uint8_t)dg;}
     {int lv=0;if(mjson_get_bool(j,l,"$.only_if_level",&lv)>0 && lv)ph->dead_gap=EXP_CE_DEAD_ONLY_IF_LEVEL;}
-    {int lv=0;if(mjson_get_bool(j,l,"$.legs_level",&lv)>0 && lv)ph->dead_gap=EXP_CE_DEAD_ONLY_IF_LEGS_LEVEL;}
+    {double lv=0;if(mjson_get_number(j,l,"$.legs_level",&lv)>0 && lv>=1 && lv<=15){ph->dead_gap=EXP_CE_DEAD_ONLY_IF_LEGS_LEVEL;ph->legs_phase=(uint8_t)lv;}
+     else {int lb=0;if(mjson_get_bool(j,l,"$.legs_level",&lb)>0 && lb)ph->dead_gap=EXP_CE_DEAD_ONLY_IF_LEGS_LEVEL;}}
     {int lv=0;if(mjson_get_bool(j,l,"$.cut_tie",&lv)>0 && lv)ph->dead_gap=EXP_CE_DEAD_ONLY_IF_CUT_TIE;}
     {int ug=0;if(mjson_get_bool(j,l,"$.uneven_groups",&ug)>0)ph->uneven_groups=(uint8_t)(ug!=0);}
     {int nv=0;if(mjson_get_bool(j,l,"$.neutral",&nv)>0)ph->neutral=(uint8_t)(nv!=0);}

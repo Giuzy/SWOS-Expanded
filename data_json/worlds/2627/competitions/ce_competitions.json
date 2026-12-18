@@ -54852,156 +54852,6 @@
    ]
   },
   {
-   "id": 1214775554,
-   "name": "PRIMERA DIVISIÓN Clausura",
-   "country": 71,
-   "type": 0,
-   "match": {
-    "bench": 7,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "discipline": 0,
-    "provenance": "GAME_TEMPLATE"
-   },
-   "table": {
-    "points": [
-     3,
-     1,
-     0
-    ],
-    "provenance": "GAME_TEMPLATE",
-    "tiebreak": [
-     "POINTS",
-     "GOAL_DIFF",
-     "GOALS_FOR",
-     "LOT"
-    ]
-   },
-   "phases": [
-    {
-     "kind": "TABLE",
-     "groups": 1,
-     "meetings": 1,
-     "window": {
-      "first": "08-08",
-      "last": "11-23",
-      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-      "rest": 2
-     },
-     "qualify": 1
-    },
-    {
-     "kind": "KNOCKOUT",
-     "name": "SEMIFINAL",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "skip_same_club": true,
-     "ties": [
-      {
-       "home": {
-        "half": 1
-       },
-       "away": {
-        "half": 2
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "needs_winner": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "11-29",
-      "last": "12-02",
-      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-      "rest": 0
-     }
-    },
-    {
-     "kind": "KNOCKOUT",
-     "name": "FINAL",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "skip_same_club": true,
-     "ties": [
-      {
-       "home": {
-        "winner": [
-         1,
-         1
-        ]
-       },
-       "away": {
-        "annual": 1
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "needs_winner": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "12-03",
-      "last": "12-06",
-      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-      "rest": 0
-     },
-     "title": true
-    }
-   ],
-   "expiry": {
-    "date": "11-23",
-    "year_offset": 0
-   },
-   "first_edition": {
-    "year": 2026,
-    "from_sources": true
-   },
-   "relegate": [
-    {
-     "average": 1
-    },
-    {
-     "average": 2
-    },
-    {
-     "average": 3
-    }
-   ],
-   "viewer_button": true,
-   "next_entrants": [
-    {
-     "source": "LEAGUE_MEMBERS",
-     "competition": 1214775553,
-     "expected_count": 16,
-     "after_closed": true
-    }
-   ],
-   "annual_table": {
-    "points": [
-     3,
-     1,
-     0
-    ],
-    "provenance": "GAME_TEMPLATE",
-    "tiebreak": [
-     "POINTS",
-     "GOAL_DIFF",
-     "GOALS_FOR",
-     "LOT"
-    ]
-   },
-   "annual_average_years": 2,
-   "annual_mid": 1216645634
-  },
-  {
    "id": 1214775810,
    "name": "PRIMERA DIVISIÓN 2 Segunda Rueda",
    "country": 71,
@@ -56290,6 +56140,227 @@
      "join_phase": 3
     }
    ]
+  },
+  {
+   "id": 1214775554,
+   "name": "PRIMERA DIVISIÓN Clausura",
+   "country": 71,
+   "type": 0,
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "provenance": "GAME_TEMPLATE",
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "LOT"
+    ]
+   },
+   "phases": [
+    {
+     "kind": "TABLE",
+     "groups": 1,
+     "meetings": 1,
+     "window": {
+      "first": "08-08",
+      "last": "11-23",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "qualify": 1
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "SEMIFINAL",
+     "pairing": "SOURCES",
+     "higher_home": 1,
+     "skip_same_club": true,
+     "ties": [
+      {
+       "home": {
+        "half": 1
+       },
+       "away": {
+        "half": 2
+       }
+      }
+     ],
+     "match": {
+      "legs": 1,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "11-29",
+      "last": "12-02",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "RELEGATION PLAYOFF",
+     "pairing": "SOURCES",
+     "higher_home": 1,
+     "cut_tie": true,
+     "ties": [
+      {
+       "home": {
+        "average_cut": 3,
+        "side": 1
+       },
+       "away": {
+        "average_cut": 3,
+        "side": 2
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 0,
+      "away_goals": 0,
+      "rank_tiebreak": 3
+     },
+     "window": {
+      "first": "11-27",
+      "last": "11-30",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     },
+     "parallel": true
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "SOURCES",
+     "higher_home": 1,
+     "skip_same_club": true,
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "annual": 1
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-03",
+      "last": "12-06",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     },
+     "title": true
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "RELEGATION PLAYOFF DECIDER",
+     "pairing": "SOURCES",
+     "higher_home": 1,
+     "legs_level": 2,
+     "neutral": 1,
+     "ties": [
+      {
+       "home": {
+        "average_cut": 3,
+        "side": 1
+       },
+       "away": {
+        "average_cut": 3,
+        "side": 2
+       }
+      }
+     ],
+     "match": {
+      "legs": 1,
+      "needs_winner": 1,
+      "extra_time": 1,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-03",
+      "last": "12-03",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     },
+     "parallel": true
+    }
+   ],
+   "expiry": {
+    "date": "11-23",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2026,
+    "from_sources": true
+   },
+   "relegate": [
+    {
+     "average": 1
+    },
+    {
+     "average": 2
+    },
+    {
+     "average_cut": [
+      3,
+      4
+     ]
+    }
+   ],
+   "viewer_button": true,
+   "next_entrants": [
+    {
+     "source": "LEAGUE_MEMBERS",
+     "competition": 1214775553,
+     "expected_count": 16,
+     "after_closed": true
+    }
+   ],
+   "annual_table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "provenance": "GAME_TEMPLATE",
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "LOT"
+    ]
+   },
+   "annual_average_years": 2,
+   "annual_mid": 1216645634
   }
  ]
 }

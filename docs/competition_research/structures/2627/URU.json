@@ -640,7 +640,7 @@
     },
     "Definicion del Campeonato": {
       "qualify": 1,
-      "source": "Regolamento Campeonato Uruguayo (utente 17/12/2026): semifinale tra vincitori di Apertura e Clausura, finale con la prima della Tabla Anual; date PROVVISORIE (finale 3 e 6 dicembre da dossier, semifinale da confermare)",
+      "source": "Regolamento Campeonato Uruguayo (utente 17/12/2026): semifinale tra vincitori di Apertura e Clausura, finale con la prima della Tabla Anual; date PROVVISORIE (finale 3 e 6 dicembre da dossier, semifinale da confermare); spareggio dei promedios sulla linea (utente 18/12/2026: due partite a punti, ritorno al club con la migliore differenza reti media, terza partita neutra se pari, date +4/+7/+10 giorni dall'ultima giornata del Clausura, GAME_TEMPLATE)",
       "phases": [
         {
           "kind": "KNOCKOUT",
@@ -671,6 +671,40 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 0
           }
+        },
+        {
+          "kind": "KNOCKOUT",
+          "name": "RELEGATION PLAYOFF",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "cut_tie": true,
+          "ties": [
+            {
+              "home": {
+                "average_cut": 3,
+                "side": 1
+              },
+              "away": {
+                "average_cut": 3,
+                "side": 2
+              }
+            }
+          ],
+          "match": {
+            "legs": 2,
+            "needs_winner": 1,
+            "extra_time": 0,
+            "penalties": 0,
+            "away_goals": 0,
+            "rank_tiebreak": 3
+          },
+          "window": {
+            "first": "11-27",
+            "last": "11-30",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 0
+          },
+          "parallel": true
         },
         {
           "kind": "KNOCKOUT",
@@ -705,6 +739,40 @@
             "rest": 0
           },
           "title": true
+        },
+        {
+          "kind": "KNOCKOUT",
+          "name": "RELEGATION PLAYOFF DECIDER",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "legs_level": 2,
+          "neutral": 1,
+          "ties": [
+            {
+              "home": {
+                "average_cut": 3,
+                "side": 1
+              },
+              "away": {
+                "average_cut": 3,
+                "side": 2
+              }
+            }
+          ],
+          "match": {
+            "legs": 1,
+            "needs_winner": 1,
+            "extra_time": 1,
+            "penalties": 1,
+            "away_goals": 0
+          },
+          "window": {
+            "first": "12-03",
+            "last": "12-03",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 0
+          },
+          "parallel": true
         }
       ],
       "relegate": [
@@ -715,7 +783,10 @@
           "average": 2
         },
         {
-          "average": 3
+          "average_cut": [
+            3,
+            4
+          ]
         }
       ]
     },
@@ -1124,7 +1195,9 @@
                 "club": "@COLÓN",
                 "year": 2025,
                 "points": 54,
-                "played": 32
+                "played": 32,
+                "goals_for": 43,
+                "goals_against": 23
               },
               {
                 "club": "@RIVER PLATE",
@@ -1136,13 +1209,17 @@
                 "club": "@ORIENTAL",
                 "year": 2025,
                 "points": 50,
-                "played": 32
+                "played": 32,
+                "goals_for": 38,
+                "goals_against": 32
               },
               {
                 "club": "@RENTISTAS",
                 "year": 2025,
                 "points": 44,
-                "played": 32
+                "played": 32,
+                "goals_for": 36,
+                "goals_against": 35
               },
               {
                 "club": "@PLAZA COLONIA",
@@ -1154,13 +1231,17 @@
                 "club": "@URUGUAY MONTEVIDEO",
                 "year": 2025,
                 "points": 26,
-                "played": 32
+                "played": 32,
+                "goals_for": 23,
+                "goals_against": 49
               },
               {
                 "club": "@FÉNIX",
                 "year": 2025,
                 "points": 43,
-                "played": 32
+                "played": 32,
+                "goals_for": 35,
+                "goals_against": 36
               },
               {
                 "club": "@HURACÁN",
@@ -1172,19 +1253,25 @@
                 "club": "@ATENAS",
                 "year": 2025,
                 "points": 57,
-                "played": 32
+                "played": 32,
+                "goals_for": 42,
+                "goals_against": 26
               },
               {
                 "club": "@TACUAREMBÓ",
                 "year": 2025,
                 "points": 51,
-                "played": 32
+                "played": 32,
+                "goals_for": 35,
+                "goals_against": 28
               },
               {
                 "club": "@CERRITO",
                 "year": 2025,
                 "points": 26,
-                "played": 32
+                "played": 32,
+                "goals_for": 27,
+                "goals_against": 50
               },
               {
                 "club": "@MIRAMAR MISIONES",
@@ -1196,7 +1283,9 @@
                 "club": "@LA LUZ",
                 "year": 2025,
                 "points": 31,
-                "played": 32
+                "played": 32,
+                "goals_for": 33,
+                "goals_against": 46
               }
             ],
             "first": {
@@ -1399,79 +1488,105 @@
             "club": "@NACIONAL",
             "year": 2025,
             "points": 79,
-            "played": 37
+            "played": 37,
+            "goals_for": 76,
+            "goals_against": 33
           },
           {
             "club": "@PEÑAROL",
             "year": 2025,
             "points": 78,
-            "played": 37
+            "played": 37,
+            "goals_for": 66,
+            "goals_against": 34
           },
           {
             "club": "@LIVERPOOL",
             "year": 2025,
             "points": 65,
-            "played": 37
+            "played": 37,
+            "goals_for": 51,
+            "goals_against": 37
           },
           {
             "club": "@JUVENTUD",
             "year": 2025,
             "points": 61,
-            "played": 37
+            "played": 37,
+            "goals_for": 45,
+            "goals_against": 39
           },
           {
             "club": "@DEFENSOR SPORTING",
             "year": 2025,
             "points": 61,
-            "played": 37
+            "played": 37,
+            "goals_for": 42,
+            "goals_against": 38
           },
           {
             "club": "@BOSTON RIVER",
             "year": 2025,
             "points": 55,
-            "played": 37
+            "played": 37,
+            "goals_for": 50,
+            "goals_against": 39
           },
           {
             "club": "@RACING",
             "year": 2025,
             "points": 53,
-            "played": 37
+            "played": 37,
+            "goals_for": 39,
+            "goals_against": 38
           },
           {
             "club": "@MONTEVIDEO CITY TORQUE",
             "year": 2025,
             "points": 49,
-            "played": 37
+            "played": 37,
+            "goals_for": 54,
+            "goals_against": 51
           },
           {
             "club": "@CERRO LARGO",
             "year": 2025,
             "points": 49,
-            "played": 37
+            "played": 37,
+            "goals_for": 41,
+            "goals_against": 41
           },
           {
             "club": "@CERRO",
             "year": 2025,
             "points": 46,
-            "played": 37
+            "played": 37,
+            "goals_for": 33,
+            "goals_against": 42
           },
           {
             "club": "@DANUBIO",
             "year": 2025,
             "points": 43,
-            "played": 37
+            "played": 37,
+            "goals_for": 39,
+            "goals_against": 41
           },
           {
             "club": "@PROGRESO",
             "year": 2025,
             "points": 39,
-            "played": 37
+            "played": 37,
+            "goals_for": 38,
+            "goals_against": 60
           },
           {
             "club": "@MONTEVIDEO WANDERERS",
             "year": 2025,
             "points": 31,
-            "played": 37
+            "played": 37,
+            "goals_for": 25,
+            "goals_against": 47
           },
           {
             "club": "@ALBION",

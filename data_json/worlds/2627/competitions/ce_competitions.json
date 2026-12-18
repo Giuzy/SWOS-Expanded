@@ -54212,144 +54212,6 @@
    ]
   },
   {
-   "id": 1214775554,
-   "name": "PRIMERA DIVISIÓN Clausura",
-   "country": 71,
-   "type": 0,
-   "match": {
-    "bench": 7,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "discipline": 0,
-    "provenance": "GAME_TEMPLATE"
-   },
-   "table": {
-    "points": [
-     3,
-     1,
-     0
-    ],
-    "provenance": "GAME_TEMPLATE",
-    "tiebreak": [
-     "POINTS",
-     "GOAL_DIFF",
-     "GOALS_FOR",
-     "LOT"
-    ]
-   },
-   "phases": [
-    {
-     "kind": "TABLE",
-     "groups": 1,
-     "meetings": 1,
-     "window": {
-      "first": "08-08",
-      "last": "11-23",
-      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-      "rest": 2
-     },
-     "qualify": 1
-    },
-    {
-     "kind": "KNOCKOUT",
-     "name": "SEMIFINAL",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "skip_same_club": true,
-     "ties": [
-      {
-       "home": {
-        "half": 1
-       },
-       "away": {
-        "half": 2
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "needs_winner": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "11-29",
-      "last": "12-02",
-      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-      "rest": 0
-     }
-    },
-    {
-     "kind": "KNOCKOUT",
-     "name": "FINAL",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "skip_same_club": true,
-     "ties": [
-      {
-       "home": {
-        "winner": [
-         1,
-         1
-        ]
-       },
-       "away": {
-        "annual": 1
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "needs_winner": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "12-03",
-      "last": "12-06",
-      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-      "rest": 0
-     },
-     "title": true
-    }
-   ],
-   "expiry": {
-    "date": "11-23",
-    "year_offset": 0
-   },
-   "first_edition": {
-    "year": 2026,
-    "from_sources": true
-   },
-   "viewer_button": true,
-   "next_entrants": [
-    {
-     "source": "LEAGUE_MEMBERS",
-     "competition": 1214775553,
-     "expected_count": 16,
-     "after_closed": true
-    }
-   ],
-   "annual_table": {
-    "points": [
-     3,
-     1,
-     0
-    ],
-    "provenance": "GAME_TEMPLATE",
-    "tiebreak": [
-     "POINTS",
-     "GOAL_DIFF",
-     "GOALS_FOR",
-     "LOT"
-    ]
-   },
-   "annual_mid": 1216645634
-  },
-  {
    "id": 1217496578,
    "name": "SUPERCOPA URUGUAYA",
    "country": 71,
@@ -54990,6 +54852,1068 @@
    ]
   },
   {
+   "id": 1214775554,
+   "name": "PRIMERA DIVISIÓN Clausura",
+   "country": 71,
+   "type": 0,
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "provenance": "GAME_TEMPLATE",
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "LOT"
+    ]
+   },
+   "phases": [
+    {
+     "kind": "TABLE",
+     "groups": 1,
+     "meetings": 1,
+     "window": {
+      "first": "08-08",
+      "last": "11-23",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "qualify": 1
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "SEMIFINAL",
+     "pairing": "SOURCES",
+     "higher_home": 1,
+     "skip_same_club": true,
+     "ties": [
+      {
+       "home": {
+        "half": 1
+       },
+       "away": {
+        "half": 2
+       }
+      }
+     ],
+     "match": {
+      "legs": 1,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "11-29",
+      "last": "12-02",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "SOURCES",
+     "higher_home": 1,
+     "skip_same_club": true,
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "annual": 1
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-03",
+      "last": "12-06",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     },
+     "title": true
+    }
+   ],
+   "expiry": {
+    "date": "11-23",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2026,
+    "from_sources": true
+   },
+   "relegate": [
+    {
+     "average": 1
+    },
+    {
+     "average": 2
+    },
+    {
+     "average": 3
+    }
+   ],
+   "viewer_button": true,
+   "next_entrants": [
+    {
+     "source": "LEAGUE_MEMBERS",
+     "competition": 1214775553,
+     "expected_count": 16,
+     "after_closed": true
+    }
+   ],
+   "annual_table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "provenance": "GAME_TEMPLATE",
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "LOT"
+    ]
+   },
+   "annual_average_years": 2,
+   "annual_mid": 1216645634
+  },
+  {
+   "id": 1214775810,
+   "name": "PRIMERA DIVISIÓN 2 Segunda Rueda",
+   "country": 71,
+   "type": 0,
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "provenance": "GAME_TEMPLATE",
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "LOT"
+    ]
+   },
+   "phases": [
+    {
+     "kind": "TABLE",
+     "groups": 1,
+     "meetings": 1,
+     "window": {
+      "first": "08-09",
+      "last": "11-08",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "qualify": 2
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "PLAYOFF SEMIFINAL",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "ties": [
+      {
+       "home": {
+        "annual": 3
+       },
+       "away": {
+        "annual": 6,
+        "seat": 2
+       }
+      },
+      {
+       "home": {
+        "annual": 4
+       },
+       "away": {
+        "annual": 5
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "needs_winner": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "11-14",
+      "last": "11-22",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "PLAYOFF FINAL",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "winner": [
+         1,
+         2
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "needs_winner": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "11-28",
+      "last": "12-06",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     }
+    }
+   ],
+   "expiry": {
+    "date": "11-08",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2026,
+    "from_sources": true
+   },
+   "viewer_button": true,
+   "next_entrants": [
+    {
+     "source": "LEAGUE_MEMBERS",
+     "competition": 1214775809,
+     "expected_count": 14,
+     "after_closed": true
+    }
+   ],
+   "annual_table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "provenance": "GAME_TEMPLATE",
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "LOT"
+    ]
+   },
+   "annual_mid": 1217291522,
+   "annual_average_years": 2
+  },
+  {
+   "id": 1217291522,
+   "name": "PRIMERA DIVISIÓN 2 Primera Rueda",
+   "country": 71,
+   "type": 0,
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "provenance": "GAME_TEMPLATE",
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "LOT"
+    ]
+   },
+   "phases": [
+    {
+     "kind": "TABLE",
+     "groups": 1,
+     "meetings": 1,
+     "window": {
+      "first": "05-08",
+      "last": "08-08",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "pairing": "LISTED"
+    }
+   ],
+   "expiry": {
+    "date": "08-08",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2026,
+    "entrants": [
+     {
+      "club": "71:26",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:21",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:18",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:17",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:20",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:30",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:23",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:24",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:22",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:29",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:28",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:27",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:25",
+      "source": "VERIFIED",
+      "group": 1
+     },
+     {
+      "club": "71:19",
+      "source": "VERIFIED",
+      "group": 1
+     }
+    ]
+   },
+   "table_start_history": {
+    "cutoff": "2026-07-01",
+    "groups": [
+     {
+      "prefix_rounds": 8,
+      "fixtures": [
+       {
+        "round": 1,
+        "home": "71:17",
+        "away": "71:25",
+        "date": "2026-05-08",
+        "hg": 2,
+        "ag": 1
+       },
+       {
+        "round": 1,
+        "home": "71:23",
+        "away": "71:18",
+        "date": "2026-05-09",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 1,
+        "home": "71:29",
+        "away": "71:30",
+        "date": "2026-05-09",
+        "hg": 2,
+        "ag": 2
+       },
+       {
+        "round": 1,
+        "home": "71:26",
+        "away": "71:22",
+        "date": "2026-05-09",
+        "hg": 0,
+        "ag": 1
+       },
+       {
+        "round": 1,
+        "home": "71:27",
+        "away": "71:28",
+        "date": "2026-05-10",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 1,
+        "home": "71:20",
+        "away": "71:24",
+        "date": "2026-05-10",
+        "hg": 2,
+        "ag": 2
+       },
+       {
+        "round": 1,
+        "home": "71:19",
+        "away": "71:21",
+        "date": "2026-05-10",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 2,
+        "home": "71:25",
+        "away": "71:24",
+        "date": "2026-05-16",
+        "hg": 2,
+        "ag": 2
+       },
+       {
+        "round": 2,
+        "home": "71:28",
+        "away": "71:29",
+        "date": "2026-05-16",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "71:18",
+        "away": "71:26",
+        "date": "2026-05-16",
+        "hg": 0,
+        "ag": 1
+       },
+       {
+        "round": 2,
+        "home": "71:21",
+        "away": "71:27",
+        "date": "2026-05-17",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "71:22",
+        "away": "71:19",
+        "date": "2026-05-17",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 2,
+        "home": "71:30",
+        "away": "71:17",
+        "date": "2026-05-17",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "71:20",
+        "away": "71:23",
+        "date": "2026-05-17",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 3,
+        "home": "71:26",
+        "away": "71:20",
+        "date": "2026-05-22",
+        "hg": 3,
+        "ag": 1
+       },
+       {
+        "round": 3,
+        "home": "71:17",
+        "away": "71:29",
+        "date": "2026-05-23",
+        "hg": 3,
+        "ag": 2
+       },
+       {
+        "round": 3,
+        "home": "71:21",
+        "away": "71:28",
+        "date": "2026-05-23",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 3,
+        "home": "71:19",
+        "away": "71:18",
+        "date": "2026-05-23",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 3,
+        "home": "71:23",
+        "away": "71:25",
+        "date": "2026-05-24",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 3,
+        "home": "71:24",
+        "away": "71:30",
+        "date": "2026-05-24",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 3,
+        "home": "71:27",
+        "away": "71:22",
+        "date": "2026-05-25",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "71:25",
+        "away": "71:26",
+        "date": "2026-05-30",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 4,
+        "home": "71:29",
+        "away": "71:24",
+        "date": "2026-05-30",
+        "hg": 0,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "71:18",
+        "away": "71:27",
+        "date": "2026-05-30",
+        "hg": 1,
+        "ag": 3
+       },
+       {
+        "round": 4,
+        "home": "71:30",
+        "away": "71:23",
+        "date": "2026-05-31",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "71:22",
+        "away": "71:21",
+        "date": "2026-05-31",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "71:28",
+        "away": "71:17",
+        "date": "2026-05-31",
+        "hg": 0,
+        "ag": 2
+       },
+       {
+        "round": 4,
+        "home": "71:20",
+        "away": "71:19",
+        "date": "2026-05-31",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 5,
+        "home": "71:26",
+        "away": "71:30",
+        "date": "2026-06-05",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 5,
+        "home": "71:22",
+        "away": "71:28",
+        "date": "2026-06-06",
+        "hg": 3,
+        "ag": 1
+       },
+       {
+        "round": 5,
+        "home": "71:23",
+        "away": "71:29",
+        "date": "2026-06-06",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 5,
+        "home": "71:21",
+        "away": "71:18",
+        "date": "2026-06-06",
+        "hg": 0,
+        "ag": 2
+       },
+       {
+        "round": 5,
+        "home": "71:24",
+        "away": "71:17",
+        "date": "2026-06-07",
+        "hg": 2,
+        "ag": 1
+       },
+       {
+        "round": 5,
+        "home": "71:19",
+        "away": "71:25",
+        "date": "2026-06-07",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 5,
+        "home": "71:27",
+        "away": "71:20",
+        "date": "2026-06-07",
+        "hg": 2,
+        "ag": 2
+       },
+       {
+        "round": 6,
+        "home": "71:30",
+        "away": "71:19",
+        "date": "2026-06-13",
+        "hg": 2,
+        "ag": 1
+       },
+       {
+        "round": 6,
+        "home": "71:25",
+        "away": "71:27",
+        "date": "2026-06-13",
+        "hg": 1,
+        "ag": 3
+       },
+       {
+        "round": 6,
+        "home": "71:18",
+        "away": "71:22",
+        "date": "2026-06-13",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 6,
+        "home": "71:20",
+        "away": "71:21",
+        "date": "2026-06-13",
+        "hg": 3,
+        "ag": 0
+       },
+       {
+        "round": 6,
+        "home": "71:28",
+        "away": "71:24",
+        "date": "2026-06-14",
+        "hg": 6,
+        "ag": 4
+       },
+       {
+        "round": 6,
+        "home": "71:17",
+        "away": "71:23",
+        "date": "2026-06-14",
+        "hg": 4,
+        "ag": 0
+       },
+       {
+        "round": 6,
+        "home": "71:29",
+        "away": "71:26",
+        "date": "2026-06-14",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 7,
+        "home": "71:27",
+        "away": "71:30",
+        "date": "2026-06-19",
+        "hg": 0,
+        "ag": 1
+       },
+       {
+        "round": 7,
+        "home": "71:18",
+        "away": "71:28",
+        "date": "2026-06-20",
+        "hg": 2,
+        "ag": 1
+       },
+       {
+        "round": 7,
+        "home": "71:22",
+        "away": "71:20",
+        "date": "2026-06-20",
+        "hg": 2,
+        "ag": 2
+       },
+       {
+        "round": 7,
+        "home": "71:19",
+        "away": "71:29",
+        "date": "2026-06-20",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 7,
+        "home": "71:26",
+        "away": "71:17",
+        "date": "2026-06-20",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 7,
+        "home": "71:23",
+        "away": "71:24",
+        "date": "2026-06-21",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 7,
+        "home": "71:21",
+        "away": "71:25",
+        "date": "2026-06-21",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 8,
+        "home": "71:17",
+        "away": "71:19",
+        "date": "2026-06-27",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 8,
+        "home": "71:25",
+        "away": "71:22",
+        "date": "2026-06-27",
+        "hg": 3,
+        "ag": 2
+       },
+       {
+        "round": 8,
+        "home": "71:30",
+        "away": "71:21",
+        "date": "2026-06-27",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 8,
+        "home": "71:29",
+        "away": "71:27",
+        "date": "2026-06-27",
+        "hg": 2,
+        "ag": 3
+       },
+       {
+        "round": 8,
+        "home": "71:28",
+        "away": "71:23",
+        "date": "2026-06-28",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 8,
+        "home": "71:24",
+        "away": "71:26",
+        "date": "2026-06-28",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 8,
+        "home": "71:20",
+        "away": "71:18",
+        "date": "2026-06-28",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 9,
+        "home": "71:21",
+        "away": "71:26"
+       },
+       {
+        "round": 9,
+        "home": "71:17",
+        "away": "71:18"
+       },
+       {
+        "round": 9,
+        "home": "71:30",
+        "away": "71:20"
+       },
+       {
+        "round": 9,
+        "home": "71:23",
+        "away": "71:22"
+       },
+       {
+        "round": 9,
+        "home": "71:24",
+        "away": "71:27"
+       },
+       {
+        "round": 9,
+        "home": "71:25",
+        "away": "71:29"
+       },
+       {
+        "round": 9,
+        "home": "71:19",
+        "away": "71:28"
+       },
+       {
+        "round": 10,
+        "home": "71:26",
+        "away": "71:23"
+       },
+       {
+        "round": 10,
+        "home": "71:21",
+        "away": "71:17"
+       },
+       {
+        "round": 10,
+        "home": "71:30",
+        "away": "71:18"
+       },
+       {
+        "round": 10,
+        "home": "71:29",
+        "away": "71:20"
+       },
+       {
+        "round": 10,
+        "home": "71:22",
+        "away": "71:24"
+       },
+       {
+        "round": 10,
+        "home": "71:28",
+        "away": "71:25"
+       },
+       {
+        "round": 10,
+        "home": "71:27",
+        "away": "71:19"
+       },
+       {
+        "round": 11,
+        "home": "71:26",
+        "away": "71:28"
+       },
+       {
+        "round": 11,
+        "home": "71:23",
+        "away": "71:21"
+       },
+       {
+        "round": 11,
+        "home": "71:29",
+        "away": "71:18"
+       },
+       {
+        "round": 11,
+        "home": "71:17",
+        "away": "71:27"
+       },
+       {
+        "round": 11,
+        "home": "71:20",
+        "away": "71:25"
+       },
+       {
+        "round": 11,
+        "home": "71:22",
+        "away": "71:30"
+       },
+       {
+        "round": 11,
+        "home": "71:24",
+        "away": "71:19"
+       },
+       {
+        "round": 12,
+        "home": "71:27",
+        "away": "71:26"
+       },
+       {
+        "round": 12,
+        "home": "71:21",
+        "away": "71:24"
+       },
+       {
+        "round": 12,
+        "home": "71:18",
+        "away": "71:25"
+       },
+       {
+        "round": 12,
+        "home": "71:20",
+        "away": "71:17"
+       },
+       {
+        "round": 12,
+        "home": "71:28",
+        "away": "71:30"
+       },
+       {
+        "round": 12,
+        "home": "71:19",
+        "away": "71:23"
+       },
+       {
+        "round": 12,
+        "home": "71:29",
+        "away": "71:22"
+       },
+       {
+        "round": 13,
+        "home": "71:19",
+        "away": "71:26"
+       },
+       {
+        "round": 13,
+        "home": "71:21",
+        "away": "71:29"
+       },
+       {
+        "round": 13,
+        "home": "71:24",
+        "away": "71:18"
+       },
+       {
+        "round": 13,
+        "home": "71:22",
+        "away": "71:17"
+       },
+       {
+        "round": 13,
+        "home": "71:20",
+        "away": "71:28"
+       },
+       {
+        "round": 13,
+        "home": "71:25",
+        "away": "71:30"
+       },
+       {
+        "round": 13,
+        "home": "71:27",
+        "away": "71:23"
+       }
+      ],
+      "deductions": []
+     }
+    ]
+   },
+   "viewer_button": true,
+   "next_entrants": [
+    {
+     "source": "LEAGUE_MEMBERS",
+     "competition": 1214775809,
+     "expected_count": 14,
+     "after_closed": true
+    }
+   ]
+  },
+  {
    "id": 1212272130,
    "name": "Copa AUF Uruguay",
    "country": 71,
@@ -55258,11 +56182,11 @@
      "competition": 1214775554
     },
     {
-     "source": "INTERIM_RANK",
+     "source": "ANNUAL_AFTER_MID",
      "join_phase": 0,
      "from": 1,
      "to": 2,
-     "competition": 1214775809
+     "competition": 1214775810
     },
     {
      "source": "ANNUAL_AFTER_MID",
@@ -55277,11 +56201,11 @@
      "competition": 1214775554
     },
     {
-     "source": "INTERIM_RANK",
+     "source": "ANNUAL_AFTER_MID",
      "join_phase": 0,
      "from": 3,
      "to": 8,
-     "competition": 1214775809
+     "competition": 1214775810
     },
     {
      "source": "INTERIM_RANK",

@@ -547,6 +547,58 @@ def league(recipe, country, year, dossier=None, finals=None):
                 raise ValueError('%s: first_phase: regole non presenti nel CE: %s' % (name, ', '.join(bad)))
             record['phases'][0].update(d['first_phase'])
         return record
+    def paired_lower(level, d):
+        """A lower division played as three paired tournaments that count together (Uruguay Segunda: Competencia in
+        2 groups with its final, then the regular double round as two single rounds), sharing one annual table."""
+        pr = d['paired']
+        name = recipe['name'] + (' %d' % (level + 1))
+        fid = league_id(country, comp, level)
+        sid = (fid & ~0xFF) + 2
+        f = pr['first']
+        fd = f['final']
+        by_name = {plain(c): c for c in d['clubs']}
+        def club_of(x):
+            return by_name.get(plain(x)) or (pr.get('names') or {}).get(x) or x
+        final = {'kind': 'KNOCKOUT', 'name': 'FINAL', 'pairing': 'SOURCES', 'higher_home': 1, 'source_table_phase': 1,
+                 'ties': [{'home': {'group': [1, 1]}, 'away': {'group': [2, 1]}}],
+                 'match': {'legs': 1, 'extra_time': 0, 'penalties': 1, 'away_goals': 0},
+                 'window': window(fd['window'][0], fd['window'][1], 0)}
+        first_rec = half(fid, name + ' Competencia', f['dates'], f.get('meetings', 1), dict(d, then=[final]),
+                         f['results'], pr.get('names'))
+        first_rec['viewer_button'] = True
+        first_rec['historical'] = [{'club_start': True, 'pre_start': True, 'year': year, 'phase': 2, 'tie': 1,
+                                    'date': fd['date'], 'home': _ref(club_of(fd['home'])), 'away': _ref(club_of(fd['away'])),
+                                    'hg': fd['hg'], 'ag': fd['ag']}]
+        fin = (finals or {}).get(pr.get('then'))
+        if not fin:
+            raise ValueError('%s: fasi finali "%s" non scritte nella struttura' % (name, pr.get('then')))
+        for key in ('promote', 'relegate'):
+            if fin.get(key):
+                first_rec[key] = fin[key]
+        first_rec['renew_by_ranks'] = True
+        mid = pr['mid']
+        mid_rec = half(cup_id(country, name + ' Primera Rueda'), name + ' Primera Rueda', mid['dates'], 1, d,
+                       mid['results'], pr.get('names'))
+        mid_rec['viewer_button'] = True
+        mid_rec['next_entrants'] = [{'source': 'LEAGUE_MEMBERS', 'competition': fid, 'expected_count': d['teams'],
+                                     'after_closed': True}]
+        sec = pr['second']
+        agg = half(sid, name + ' Segunda Rueda', sec['dates'], 1, dict(d, then=pr['then']), None, None)
+        agg['viewer_button'] = True
+        agg.pop('promote', None)
+        agg.pop('relegate', None)
+        agg['next_entrants'] = [{'source': 'LEAGUE_MEMBERS', 'competition': fid, 'expected_count': d['teams'],
+                                 'after_closed': True}]
+        agg['first_edition'] = {'year': year, 'from_sources': True}
+        agg['annual_table'] = dict(table, tiebreak=pr.get('annual_tiebreak') or ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'LOT'])
+        agg['annual_mid'] = mid_rec['id']
+        if pr.get('annual_average_years'):
+            agg['annual_average_years'] = int(pr['annual_average_years'])
+            if pr.get('average_seed'):
+                calendar[level]['average_seed'] = {'competition': agg['id'], 'seed': pr['average_seed']}
+        calendar[level].update(deferred_first_edition=True, native_ce_definition=first_rec)
+        return [agg, mid_rec]
+
     if not halves:          # one season a year already under way: every division as it stands, then the rest is played
         for level, d in enumerate(divisions):
             record = half(league_id(country, comp, level),
@@ -560,11 +612,19 @@ def league(recipe, country, year, dossier=None, finals=None):
     apertura = half(first, recipe['name'] + ' Apertura', halves['apertura'], halves.get('meetings', 1), top,
                     halves.get('results'), halves.get('names'))
     apertura['viewer_button'] = True
+    fin_a = (finals or {}).get(halves.get('then')) if isinstance(halves.get('then'), str) else None
+    for key in ('promote', 'relegate'):     # who moves is read from the FIRST definition of the family
+        if fin_a and fin_a.get(key):
+            apertura[key] = fin_a[key]
     # how the family renews: same clubs for a single division, by final ranks with more divisions
     apertura['renew_same_clubs' if len(divisions) == 1 else 'renew_by_ranks'] = True
     calendar[0].update(first_match=halves['apertura'][0], last_match=halves['apertura'][1],
                        last_match_year_offset=0, deferred_first_edition=True, native_ce_definition=apertura)
+    extra_records = []
     for level, d in enumerate(divisions[1:], 1):      # the engine wants the whole family described the same way
+        if d.get('paired'):
+            extra_records += paired_lower(level, d)
+            continue
         low = half(league_id(country, comp, level), '%s %d' % (recipe['name'], level + 1), [d['first'], d['last']],
                    d.get('meetings', recipe.get('meetings', 2)), d, d.get('results'), d.get('names'))
         calendar[level].update(deferred_first_edition=True, native_ce_definition=low)
@@ -577,7 +637,11 @@ def league(recipe, country, year, dossier=None, finals=None):
         second['first_edition'] = {'year': year, 'from_sources': True}
         second['annual_table'] = dict(table, tiebreak=halves.get('annual_tiebreak') or
                                       ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'LOT'])
-    out['ce_competitions.json'] = [second]
+    out['ce_competitions.json'] = [second] + extra_records
+    if halves.get('annual_average_years'):    # multi-year average (promedios) over the annual tables
+        second['annual_average_years'] = int(halves['annual_average_years'])
+        if halves.get('average_seed'):
+            calendar[0]['average_seed'] = {'competition': second['id'], 'seed': halves['average_seed']}
     inter = halves.get('intermedio')
     if inter:       # a third paired tournament between the halves (Uruguay): groups by the Apertura order, final, and its
         # points count in the annual table (annual_mid of the Clausura); the final carries no points
@@ -598,7 +662,7 @@ def league(recipe, country, year, dossier=None, finals=None):
         third['next_entrants'] = [{'source': 'LEAGUE_MEMBERS', 'competition': first, 'expected_count': top['teams'],
                                    'after_closed': True, 'rank_groups': True, 'rank_snake': True}]
         second['annual_mid'] = third['id']
-        out['ce_competitions.json'] = [second, third]
+        out['ce_competitions.json'] = [second, third] + extra_records
     return out
 
 
@@ -1751,7 +1815,8 @@ def expand(structure, year=2026, existing=None, dossier=None):
                         comp, divisions, halves = leagues_done[x.pop('league')]
                         level = x.pop('division', 0)
                         ident = league_id(structure['number'], comp, level)
-                        if halves and not level and x.get('source') == 'ANNUAL_AFTER_MID':
+                        if x.get('source') == 'ANNUAL_AFTER_MID' and ((halves and not level) or
+                                                                       (level and divisions[level].get('paired'))):
                             ident = (ident & ~0xFF) + 2            # the league with annual_mid is the second half
                         x['competition'] = ident
                     if x.get('not_members_of_leagues'):

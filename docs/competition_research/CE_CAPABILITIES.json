@@ -1,7 +1,7 @@
 {
  "schema": "ce-capabilities-1",
  "generatedFrom": "sorgenti/src (expanded_ce_engine.c, expanded_ce_rules.c, expanded_ce_draw.c, expanded_ce_table.c, expanded_ce_definitions.c, expanded_ce_admin.c, expanded_universal_json_leagues.c, expanded_ce_discipline.c, expanded_ce_player_discipline.c, expanded_international_windows.c, expanded_fifa_ranking.c, expanded_edition_archive.c)",
- "sourceSha256": "65f68980cbf459a53bffa85a2aa7e4923067958c07bea14c58ecea42fb102797",
+ "sourceSha256": "2eb1da4ed9d136708190d7737ffc004b9879013a8f214154b51278c46d7e25fb",
  "note": "Derived from the CE readers. A path not listed here is NOT CONNECTED: the compiler must not write it.",
  "dataFiles": {
   "ce_competitions.json": {
@@ -312,6 +312,10 @@
     "$.tie"
    ],
    "parse_moves": [
+    "$.annual",
+    "$.average",
+    "$.pair_winner[0]",
+    "$.pair_winner[1]",
     "$.promote",
     "$.rank",
     "$.relegate",
@@ -447,6 +451,7 @@
     "$.rating_blocks",
     "$.round_template",
     "$.rounds",
+    "$.seat",
     "$.seed_from",
     "$.seed_to",
     "$.seeding",
@@ -749,6 +754,7 @@
     "$.rating_blocks",
     "$.round_template",
     "$.rounds",
+    "$.seat",
     "$.seed_from",
     "$.seed_to",
     "$.seeding",
@@ -933,6 +939,10 @@
   "parse_moves": {
    "file": "expanded_ce_engine.c",
    "paths": [
+    "$.annual",
+    "$.average",
+    "$.pair_winner[0]",
+    "$.pair_winner[1]",
     "$.promote",
     "$.rank",
     "$.relegate",
@@ -1248,6 +1258,7 @@
     "$.rating_blocks",
     "$.round_template",
     "$.rounds",
+    "$.seat",
     "$.seed_from",
     "$.seed_to",
     "$.seeding",
@@ -1733,6 +1744,18 @@
     "$.year"
    ]
   },
+  "avgseed_load": {
+   "file": "expanded_ce_engine.c",
+   "paths": [
+    "$.average_seed",
+    "$.club",
+    "$.competition",
+    "$.played",
+    "$.points",
+    "$.seed",
+    "$.year"
+   ]
+  },
   "ExpCe_LoadNativeGraphs": {
    "file": "expanded_ce_engine.c",
    "paths": [
@@ -1942,6 +1965,8 @@
   "$.auto_split.to",
   "$.auto_split.to2",
   "$.automatic",
+  "$.average",
+  "$.average_seed",
   "$.awards",
   "$.away",
   "$.away_goals",
@@ -2200,6 +2225,8 @@
   "$.overall",
   "$.overall[0]",
   "$.overall[1]",
+  "$.pair_winner[0]",
+  "$.pair_winner[1]",
   "$.paired_pots",
   "$.pairing",
   "$.pairs",
@@ -2326,6 +2353,8 @@
   "$.schema",
   "$.season",
   "$.season_offset",
+  "$.seat",
+  "$.seed",
   "$.seed_from",
   "$.seed_phase",
   "$.seed_to",

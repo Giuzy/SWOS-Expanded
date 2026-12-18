@@ -926,6 +926,122 @@
           "title": true
         }
       ]
+    },
+    "Fasi finali Segunda Division": {
+      "source": "Segunda Division Profesional 2026 (dossier initialRulesAudit20261209.B): 2 promozioni dirette dalla classifica, 3a promozione dai play-off tra 3a-6a (semifinali e finale a due partite, verificati dal calendario AUF 2026); sede e ritorno: la meglio classificata gioca il ritorno in casa (higher_home 2) - DA CONFERMARE; date GAME_TEMPLATE_2026",
+      "promote": [
+        {
+          "table": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "winner": [
+            2,
+            1
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "name": "PLAYOFF SEMIFINAL",
+          "pairing": "SOURCES",
+          "higher_home": 2,
+          "ties": [
+            {
+              "home": {
+                "group": [
+                  1,
+                  3
+                ]
+              },
+              "away": {
+                "group": [
+                  1,
+                  6
+                ]
+              }
+            },
+            {
+              "home": {
+                "group": [
+                  1,
+                  4
+                ]
+              },
+              "away": {
+                "group": [
+                  1,
+                  5
+                ]
+              }
+            }
+          ],
+          "match": {
+            "legs": 2,
+            "extra_time": 0,
+            "penalties": 1,
+            "needs_winner": 1,
+            "away_goals": 0
+          },
+          "window": {
+            "first": "11-14",
+            "last": "11-22",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 2
+          },
+          "source_table_phase": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "name": "PLAYOFF FINAL",
+          "pairing": "SOURCES",
+          "higher_home": 2,
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  1,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "match": {
+            "legs": 2,
+            "extra_time": 0,
+            "penalties": 1,
+            "needs_winner": 1,
+            "away_goals": 0
+          },
+          "window": {
+            "first": "11-28",
+            "last": "12-06",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 2
+          },
+          "source_table_phase": 1
+        }
+      ],
+      "first_phase": {
+        "native_qualify_from": 3
+      }
     }
   },
   "recipes": [
@@ -978,7 +1094,7 @@
         {
           "results": "BCutoffLedgerAndCerroResolution20261209.B.regular",
           "first": "05-08",
-          "last": "12-05",
+          "last": "11-08",
           "days": "SUN",
           "up": 3,
           "down": 2,
@@ -1003,6 +1119,7 @@
             "annual_average_years": 2
           },
           "rank_after_round": 13,
+          "then": "Fasi finali Segunda Division",
           "teams": 14
         },
         {
@@ -1322,9 +1439,9 @@
         },
         {
           "source": "INTERIM_RANK",
-          "rank_from": 1,
-          "rank_to": 2,
           "join_phase": 0,
+          "from": 1,
+          "to": 2,
           "competition": 1214775809
         },
         {
@@ -1341,23 +1458,21 @@
         },
         {
           "source": "INTERIM_RANK",
-          "rank_from": 3,
-          "rank_to": 8,
           "join_phase": 0,
+          "from": 3,
+          "to": 8,
           "competition": 1214775809
         },
         {
           "source": "INTERIM_RANK",
-          "rank_from": 1,
-          "rank_to": 4,
           "join_phase": 1,
+          "from": 1,
+          "to": 4,
           "competition": 1214776065
         },
         {
           "source": "LEAGUE_RANK",
           "season_offset": 1,
-          "rank_from": 1,
-          "rank_to": 4,
           "skip_qualified": 1,
           "join_phase": 1,
           "clubs": [
@@ -1366,19 +1481,21 @@
             "@DURAZNO",
             "@DEPORTIVO ITALIANO"
           ],
+          "from": 1,
+          "to": 4,
           "competition": 1214776065
         },
         {
           "source": "LEAGUE_RANK",
           "season_offset": 1,
-          "rank_from": 1,
-          "rank_to": 2,
           "skip_qualified": 1,
           "join_phase": 3,
           "clubs": [
             "@REAL MONTEVIDEO",
             "@RINCÓN"
           ],
+          "from": 1,
+          "to": 2,
           "competition": 1214776321
         }
       ],
@@ -1387,7 +1504,8 @@
         "count": 10,
         "join_phase": 3
       },
-      "source": "Copa AUF Uruguay 2026 reglamento e fechas (utente 17/12/2026 dal calendario AUF): gironi 25/08-24/09, seconda fase 7-27/10 (divisione tra professionisti e dilettanti provvisoria), ottavi 28/10-5/11, quarti 9-10/11, semifinali 26-30/11, finale 5/12; preliminare dal 4/08; 2025 era un formato a 32 senza gironi, non usabile"
+      "source": "Copa AUF Uruguay 2026 reglamento e fechas (utente 17/12/2026 dal calendario AUF): gironi 25/08-24/09, seconda fase 7-27/10 (divisione tra professionisti e dilettanti provvisoria), ottavi 28/10-5/11, quarti 9-10/11, semifinali 26-30/11, finale 5/12; preliminare dal 4/08; 2025 era un formato a 32 senza gironi, non usabile",
+      "replace": true
     },
     {
       "template": "supercup",

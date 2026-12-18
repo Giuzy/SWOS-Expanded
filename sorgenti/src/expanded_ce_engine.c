@@ -6873,7 +6873,12 @@ static int final_order(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
                  * every winner first, in tie order, then the beaten clubs */
                 ExpandedClubKey w,l;
                 uint32_t side;
-                if(!ties || (ties!=1u && d->origin==EXP_CE_ORIGIN_LEAGUE))return 0;
+                if(!ties) {      /* a final with the same club on both sides (skip_same_club) is a walkover: that club passes */
+                    ExpandedClubKey wc;
+                    if(ph->skip_same_club && ko_walkover(r,d,e,host,(uint32_t)p,&wc)){fo_push(e,&k,wc.stable_club);continue;}
+                    return 0;
+                }
+                if(ties!=1u && d->origin==EXP_CE_ORIGIN_LEAGUE)return 0;
                 for(side=0u;side<2u;++side)
                     for(t=1u;t<=ties;++t) {
                         if(ExpCeTie_Resolve(r,e->key,EXP_CE_STAGE(p,EXP_CE_KO_GROUP),t,
@@ -12257,6 +12262,7 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
     NUM("$.qualify",qualify,0,64);
     NUM("$.qualify_groups",qualify_groups,0,EXP_CE_MAX_GROUPS);
     NUM("$.qualify_best",qualify_best,0,EXP_CE_MAX_GROUPS);
+    NUM("$.native_qualify_from",qualify_from,1,63);   /* first qualifying rank of a native league: the ranks above it are placed after the finals (own key: "qualify_from" already exists unread in Argentine data) */
     NUM("$.qualify_overall",qualify_overall,0,64);
     {int sc=0;if(mjson_get_bool(j,l,"$.skip_same_club",&sc)>0)ph->skip_same_club=(uint8_t)(sc!=0);}
     {double tr_=0;if(mjson_get_number(j,l,"$.title_rank",&tr_)>0 && tr_>=1 && tr_<=64)ph->title_rank=(uint8_t)tr_;}

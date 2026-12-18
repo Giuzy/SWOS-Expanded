@@ -1780,6 +1780,10 @@ def expand(structure, year=2026, existing=None, dossier=None):
                 # only on top of written entrant sources: added to the default field it would count its clubs twice
                 row['next_entrants'] = list(row.get('next_entrants') or []) + [
                     pool_draw_entry(recipe['pool_draw'], structure['number'], leagues_done, recipe['name'])]
+            if recipe.get('replace'):       # a cup written again by the recipe takes the place of the one the game has
+                gone = {k: list(v) for k, v in (structure.get('replaces') or {}).items()}
+                gone['ce_competitions.json'] = gone.get('ce_competitions.json', []) + [str(row['id'])]
+                structure = dict(structure, replaces=gone)
             rows.append(row)
     if rows:
         parts['ce_competitions.json'] = rows

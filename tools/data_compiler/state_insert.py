@@ -1773,6 +1773,13 @@ def insert_state(country, years=3, game=True):
         return True, ('%d righe della matrice segnate come inserite nel gioco (%d file)' % (marked, files)
                       if marked else 'nessuna riga da segnare (competizioni non ancora nel gioco o gia segnate)')
     step(log, 'Matrice: competizioni inserite', matrix_marks)
+    try:
+        step(log, 'File delle lacune (regole, club, giocatori)', lambda: (True, '; '.join(
+            ['aggiornati'] + [x for x in [str(len(club_gap_lines(ROOT, country))) + ' club con lacune',
+                                          str(len(player_gap_lines(ROOT, country))) + ' con giocatori senza dati']])))
+        write_gap_files(ROOT, country, say=lambda *x: None)
+    except (OSError, ValueError, KeyError, ImportError) as exc:
+        log.append(('File delle lacune (regole, club, giocatori)', False, 0, 'NON AGGIORNATI: %s' % exc))
     total = round(time.time() - started)
     report = ['INSERIMENTO %s: %d min %02d s' % (country, total // 60, total % 60)]
     report += ['%s  %-32s %4d s  %s' % ('OK' if ok else 'NO', title, seconds, note)
@@ -1782,6 +1789,91 @@ def insert_state(country, years=3, game=True):
     target.write_text('\n'.join(report) + '\n\n' + '\n'.join(output), encoding='utf-8')
     print('\n' + '\n'.join(report) + '\nDettagli: %s' % target)
     return 0 if all(ok for _, ok, _, _ in log) else 2
+
+
+def state_team_records(root, country):
+    """-> [(file name, team record)] of the clubs the game holds for a state (TEAM files named after the country)."""
+    import glob
+    import game_check
+    root = Path(root)
+    name = game_check.country_name(country)
+    if not name:
+        return []
+    out = []
+    for f in sorted(glob.glob(str(root / 'data_json/worlds/2627/teams' / (name.upper().replace(' ', '_') + '*.json')))):
+        doc = json.loads(Path(f).read_text(encoding='utf-8-sig'))
+        out += [(Path(f).name, t) for t in doc.get('teams') or []]
+    return out
+
+
+PLACEHOLDER_KITS = (0, 1, 1, 1, 1, 0, 5)       # the provisional kit pair written for a club with no collected kits
+
+
+def club_gap_lines(root, country):
+    """Fields a club needs in the game that are still provisional or missing (the name is not asked): kits, coach, tactics.
+    Only the clubs with at least one gap are listed, each with the fields (user 18/12/2026)."""
+    lines = []
+    for source, rec in state_team_records(root, country):
+        t = rec['team']
+        gaps = []
+        kit = tuple(t.get(k) for k in ('primary_shirt_type', 'primary_stripes_color', 'primary_basic_color',
+                                       'primary_shorts_color', 'primary_socks_color', 'secondary_shirt_type',
+                                       'secondary_basic_color'))
+        if kit == PLACEHOLDER_KITS:
+            gaps.append('kit casa e trasferta (provvisori)')
+        if str(t.get('coach_name') or '').startswith('COACH TBD') or not t.get('coach_name'):
+            gaps.append('allenatore (provvisorio)')
+        if not t.get('tactics') and t.get('tactics') != 0:
+            gaps.append('tattica')
+        if gaps:
+            lines.append('%s (%s): %s' % (t.get('team_name'), source, '; '.join(gaps)))
+    return lines
+
+
+def player_gap_lines(root, country):
+    """Clubs whose squad has players with missing data (skills and price all zero = TEST player) and which players."""
+    lines = []
+    for source, rec in state_team_records(root, country):
+        t = rec['team']
+        bad = [p for p in rec.get('players') or []
+               if not any(p.get(k) for k in ('passing', 'velocity', 'heading', 'tackling', 'control', 'speed', 'finishing', 'price'))]
+        if bad:
+            names = ', '.join(str(p.get('player_name')) for p in bad)
+            lines.append('%s (%s): %d giocatori su %d senza dati (%s)' % (t.get('team_name'), source, len(bad),
+                                                                         len(rec.get('players') or []), names))
+    return lines
+
+
+def write_gap_files(root, country, say=print):
+    """The three gap files of a state, written without inserting anything and refreshed by every later run:
+    rules (what the matrix and the dossier still lack, then the questions file), club fields, players."""
+    import adopt
+    import gap_exchange
+    root = Path(root)
+    folder = root / 'diagnostica/LOG/LACUNE' / country
+    folder.mkdir(parents=True, exist_ok=True)
+    frozen = {}
+    converted, _changed = gap_exchange.prepare(root, country, apply=False, row_overrides={}, frozen_out=frozen)
+    rules = gap_exchange.gap_log(root, country, converted)
+    gaps = folder / 'LACUNE_COMPETIZIONI.txt'
+    rows = question_rows(gaps.read_text(encoding='utf-8')) if gaps.is_file() else []
+    answered = answered_keys(root, country)
+    rows = [r for r in rows if (r[0], r[2]) not in answered]
+    questions = write_questions(root, country, rows, names=row_names(root, country))
+    say('LACUNE REGOLE: %s (%d domande in %s)' % (rules, len(rows), questions))
+    clubs = club_gap_lines(root, country)
+    (folder / 'LACUNE_CLUB.txt').write_text(
+        '# Campi dei club che il gioco richiede e che mancano o sono provvisori (il nome non si chiede).\n'
+        '# Un club senza lacune non compare. Aggiornato a ogni giro dell importatore.\n' + '\n'.join(clubs) + '\n',
+        encoding='utf-8')
+    say('LACUNE CLUB: %d club con campi mancanti o provvisori: %s' % (len(clubs), folder / 'LACUNE_CLUB.txt'))
+    players = player_gap_lines(root, country)
+    (folder / 'LACUNE_GIOCATORI.txt').write_text(
+        '# Club con giocatori senza dati (abilita e prezzo a zero = giocatore TEST) e quali giocatori.\n'
+        '# Un club con la rosa completa non compare. Aggiornato a ogni giro dell importatore.\n' + '\n'.join(players) + '\n',
+        encoding='utf-8')
+    say('LACUNE GIOCATORI: %d club con giocatori senza dati: %s' % (len(players), folder / 'LACUNE_GIOCATORI.txt'))
+    return 0
 
 
 def selftest():
@@ -1831,5 +1923,9 @@ if __name__ == '__main__':
     if args[:1] == ['--selftest']:
         selftest()
         sys.exit(0)
+    gaps_only = '--gaps-only' in args
+    args = [x for x in args if x != '--gaps-only']
     code = (args[0] if args else ask('Sigla dello Stato (es. PER): ')).strip().upper()
+    if gaps_only:           # first start: only the gap files, after the sources have been read; nothing is inserted
+        sys.exit(write_gap_files(ROOT, code))
     sys.exit(insert_state(code))

@@ -12,9 +12,11 @@ echo   1  Inserisci uno Stato (tutto in un passaggio, con prova nel gioco)
 echo   2  Menu completo dell'importatore (competizioni, rose, club, statistiche)
 echo   3  Prova nel gioco uno Stato
 echo   4  Prepara stemmi e asset locali
+echo   5  Solo i file delle lacune di uno Stato (regole, club, giocatori)
 echo   0  Esci
-choice /C 12340 /N /M "Scelta: "
-if errorlevel 5 exit /b 0
+choice /C 123450 /N /M "Scelta: "
+if errorlevel 6 exit /b 0
+if errorlevel 5 goto lacune
 if errorlevel 4 goto asset
 if errorlevel 3 goto prova
 if errorlevel 2 goto completo
@@ -29,6 +31,11 @@ goto fine
 call :stato
 if not defined CC goto menu
 %PY% "tools\data_compiler\game_check.py" %CC%
+goto fine
+:lacune
+call :stato
+if not defined CC goto menu
+%PY% "tools\data_compiler\state_insert.py" %CC% --gaps-only
 goto fine
 :asset
 %PY% "tools\data_compiler\local_asset_pack.py" --interactive

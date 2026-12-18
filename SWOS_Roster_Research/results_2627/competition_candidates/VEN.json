@@ -14444,5 +14444,291 @@
       "CAR": "NP",
       "activation": "NONE"
     }
+  },
+  "national2026UserEvidenceAndCrosscheck20261218": {
+    "status": "USER_SUPPLIED_EVIDENCE_PARTIALLY_CORROBORATED_NOT_SPORT_CERTIFICATION",
+    "date": "2026-12-18",
+    "country": "VEN",
+    "world": "2627",
+    "edition": "2026",
+    "cutoffPolicy": "All Nov/Dec sport results and achieved qualifications are after START 2026-07-01; historical reference only, never seed future results/winners or automatic initial qualification. Identity/activity distinct from initial eligibility and binding.",
+    "gameDecisionUnchanged": "sharedPoolAndSingleLegFormatApproval20261218; C24 shared pool36, 8x3 single RR + QF/SF/F single, 31 games, two finalists promoted by explicit game rule.",
+    "userSubmission": {
+      "format": "Claim of combined interregional/national R16, 16 entrants; not a new game-design instruction.",
+      "dates": {
+        "statePhaseEnd": "13–17 Nov approximate example Falcón",
+        "R16": [
+          "2026-11-28",
+          "2026-11-29"
+        ],
+        "QF_SF": [
+          "2026-12-05",
+          "2026-12-13"
+        ],
+        "final": "2026-12-16"
+      },
+      "final": {
+        "home": "EF César Maita FC",
+        "away": "Academia HG Sport",
+        "score": [
+          3,
+          1
+        ],
+        "state": "P_SECONDARY_ONLY"
+      },
+      "roundOf16Claims": [
+        [
+          "EF César Maita FC",
+          "Jesús Yendis FC"
+        ],
+        [
+          "Academia HG Sport",
+          "Academia Puerto Cabello C"
+        ],
+        [
+          "Centauros de Caracas",
+          "Academia Jiménez"
+        ],
+        [
+          "Industriales de Ureña",
+          "EF William Uzcátegui"
+        ],
+        [
+          "RCF Palavecino",
+          "UAN Falcón"
+        ],
+        [
+          "Guerreros del Mercado",
+          "Deportivo La Popular"
+        ]
+      ],
+      "clubClaims": [
+        [
+          "EF César Maita FC",
+          "Monagas",
+          "winner"
+        ],
+        [
+          "Academia HG Sport",
+          "Yaracuy",
+          "runner-up"
+        ],
+        [
+          "Centauros de Caracas",
+          "Distrito Capital",
+          "QF"
+        ],
+        [
+          "Academia Jiménez",
+          "Miranda",
+          "R16"
+        ],
+        [
+          "Academia Puerto Cabello C",
+          "Carabobo",
+          "R16"
+        ],
+        [
+          "Jesús Yendis FC",
+          "Anzoátegui",
+          "R16"
+        ],
+        [
+          "Industriales de Ureña",
+          "Táchira",
+          "R16"
+        ],
+        [
+          "EF William Uzcátegui",
+          "Mérida",
+          "R16"
+        ],
+        [
+          "RCF Palavecino",
+          "Lara",
+          "R16"
+        ],
+        [
+          "UAN Falcón",
+          "Falcón",
+          "R16"
+        ],
+        [
+          "Guerreros del Mercado",
+          null,
+          "R16"
+        ],
+        [
+          "Deportivo La Popular",
+          null,
+          "R16"
+        ]
+      ],
+      "historicalAdditionalCandidates": [
+        [
+          "Parcell FC",
+          "Carabobo"
+        ],
+        [
+          "Guárico FC",
+          "Guárico"
+        ],
+        [
+          "Minet FC",
+          "Barinas"
+        ],
+        [
+          "Catia FC",
+          "Distrito Capital"
+        ],
+        [
+          "Atlético Turén",
+          "Portuguesa"
+        ],
+        [
+          "Minasoro FC",
+          "Bolívar"
+        ],
+        [
+          "Pellícanos FC",
+          "La Guaira"
+        ],
+        [
+          "Unión Lara SC",
+          "Lara"
+        ]
+      ],
+      "sourceLinksUserUnresolved": [
+        "https://www.google.com/goto?url=CAESYAHEIkXXZo6Ui7sBcJXSiLlv2BEniXyAE9uSop5Ni6gtcdKctEUMovO1CbHyL7FFl3LCcVl8zrYCOqHdoJRKAY87xaXP50xoFfycZ6OKYN8BjVEFenbhS0ZyFnV2bQnXbA",
+        "https://www.google.com/goto?url=CAESYAHEIkXXS89Qrswa8x4BHXsWm4BeOme3A5D9A2Cg1Ag2ddaGr7T3JQNRDD5xZtyUpyj1q5fNSpz9ck67pUJv-wT6nvPjS9NhM1StWeWJN69esHV4rjyzGP1LWjGxicDbrQ"
+      ]
+    },
+    "crosscheck": {
+      "V_scoped": [
+        {
+          "clubs": [
+            "Villa Sport Aragua",
+            "Guárico FC"
+          ],
+          "claim": "scheduled national single-match tie in Calabozo, 29 Nov, Villa one of 16 survivors; no full official bracket",
+          "url": "https://elaragueno.com.ve/villa-sport-aragua-entre-los-16-mejores-equipos-del-pais-de-tercera-division/"
+        },
+        {
+          "clubs": [
+            "RCF Palavecino",
+            "Unión Lara SC"
+          ],
+          "claim": "RCF qualified nationally 8 Nov; Unión Lara active state finalist",
+          "url": "https://panorama.onl/futbol/rcf-palavecino-logra-el-ascenso-tras-definir-por-penales-20261110-1152.html"
+        },
+        {
+          "clubs": [
+            "Unión Atlético Falcón",
+            "DL Sport"
+          ],
+          "claim": "state champion and national qualification reported 23 Nov, not 13–17 Nov; DL Sport active",
+          "url": "https://nuevodia.com.ve/futbol-union-atletico-falcon-es-campeon-regional/"
+        },
+        {
+          "clubs": [
+            "Industriales de Ureña",
+            "Norte FC"
+          ],
+          "claim": "Industriales state champion and interregional qualifier, Norte senior finalist; not exact R16 opponent",
+          "url": "https://www.balonazos.com/industriales-de-urena-campeon-de-la-liga-nacional-de-futbol-capitulo-tachira/"
+        },
+        {
+          "clubs": [
+            "Escuela William Uzcátegui",
+            "Escuela Alberto Adriani"
+          ],
+          "claim": "senior Apertura final in Mérida reported 1 Sep; no national qualification confirmed",
+          "url": "https://www.venezuelafutbol.com.ve/alberto-adriani-y-william-uzcategui-campeones-en-la-liga-nacional-de-futbol-masculino-merida/"
+        },
+        {
+          "clubs": [
+            "Villa Sport Aragua",
+            "San Ignacio"
+          ],
+          "claim": "2026 state final, San Ignacio active",
+          "url": "https://elaragueno.com.ve/villa-sport-aragua-bicampeon-de-la-liga-nacional-masculina/"
+        }
+      ],
+      "P_secondary": [
+        {
+          "clubs": [
+            "RCF Palavecino",
+            "Unión Atlético Falcón"
+          ],
+          "claim": "R16 single match Coro from 26 Nov, opponent Falcón champion, local newspaper social mirror; exact date/result unknown",
+          "url": "https://www.xitter.gq/laprensalara/status/2123880638340108638"
+        },
+        {
+          "clubs": [
+            "EF César Maita FC",
+            "Academia HG Sport"
+          ],
+          "claim": "indexed Wikipedia agrees 16 Dec 3-1; older opened revision empty, primary source missing",
+          "url": "https://es.wikipedia.org/wiki/Tercera_Divisi%C3%B3n_de_Venezuela"
+        },
+        {
+          "clubs": [
+            "Centauros de Caracas",
+            "Academia Jiménez",
+            "Jesús Yendis FC",
+            "Minervén FC",
+            "EF César Maita FC",
+            "Aplanadora",
+            "Escuela William Uzcátegui"
+          ],
+          "claim": "secondary summary names state champions, not R16 pairings; conflicting 8-group/8-finalist format",
+          "url": "https://tvlibre.live/tercera-division-venezuela-donde-ver.html"
+        },
+        {
+          "clubs": [
+            "Academia HG Sport",
+            "RCF Palavecino",
+            "Unión Lara SC"
+          ],
+          "claim": "2022 historical activity not 2026 national evidence",
+          "url": "https://laprensadelara.com/futbol/el-union-lara-regresa-al-futbol-profesional-venezolano/"
+        }
+      ],
+      "identityRisks": [
+        "UAN Falcón likely Unión Atlético Falcón (UAF); do not duplicate or merge without ID confirmation.",
+        "Academia Puerto Cabello C potential affiliate of A/B teams, not automatically eligible for C or promotion.",
+        "Deportivo La Popular vs Club Deportivo Popular Zulia unresolved.",
+        "Guerreros del Mercado vs Aplanadora Trujillo membership unresolved.",
+        "Minervén vs Minasoro distinct labels; no merger."
+      ]
+    },
+    "counts": {
+      "userNationalClubClaims": 12,
+      "additionalNationalScheduledClubs": 2,
+      "combinedNationalCandidateLabels": 14,
+      "nationalEntrantsReported": 16,
+      "unnamedNationalSlotsIfAllClaimsCorrect": 2,
+      "clubsWithDirectPressNationalOrInterregionalQualificationOrScheduledNationalTie": 5,
+      "knownNamedR16PairsUserPlusSource": 7,
+      "unidentifiedR16PairIfAllClaimsCorrect": 1,
+      "gameTargetActive": 24,
+      "gameTargetReserve": 12,
+      "gameTargetDistinct": 36,
+      "priorCandidateCatalogue": 60,
+      "nativeCpoolBindingsCertified": 0
+    },
+    "remaining": [
+      "Complete national 16 entrants and all 8 R16 ties; exact dates and venues per round and primary final source.",
+      "Select exact 24 starter plus 12 reserve real eligible clubs with cutoff-compatible identity, regional assignment and native UUID; do not predetermine later match outcomes.",
+      "31 fixture dates for game format: actual 16-team knockout cannot supply 24 group fixtures; user-supplied windows not certified individual matches.",
+      "Confirm 2 guaranteed incoming B relegations +22 drawn, unresolved affiliate/vacancy handling, C exact tiebreak and current match limits, FM C CA/PA/REP.",
+      "Central V2 B/C/Supercopa row registration still pending; actual game approval and runtime not activated."
+    ],
+    "validation": {
+      "preservePriorBlock": true,
+      "sportActivation": "NONE",
+      "runtime": "NP",
+      "CAR": "NP"
+    }
   }
 }

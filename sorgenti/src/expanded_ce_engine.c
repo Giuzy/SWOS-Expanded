@@ -356,11 +356,13 @@ typedef struct CeSemester {
 #define EXP_CE_MAX_SEMESTER 8u
 static CeSemester s_semester[EXP_CE_MAX_SEMESTER];
 static uint32_t s_nsemester;
+static void avgseed_reset(void);
 static void semester_reset(void)
 {
     uint32_t i;
     for(i=0u;i<s_nsemester;++i){free(s_semester[i].seed[0]);free(s_semester[i].seed[1]);}
     memset(s_semester,0,sizeof s_semester);s_nsemester=0u;
+    avgseed_reset();
 }
 static const CeSemester *semester_find(uint32_t family)
 {
@@ -640,6 +642,13 @@ static int parse_moves(const char *c,int cl,ExpCeDef *d)
                 kind=2u;phase=(uint8_t)x;group=(uint8_t)y;rank=(int8_t)z;
             } else if(mjson_get_number(a+vo,vl,"$.rank",&z)>0 && z && z>=-64 && z<=64) {
                 kind=3u;rank=(int8_t)z;
+            } else if(mjson_get_number(a+vo,vl,"$.annual",&z)>0 && z && z>=-64 && z<=64) {
+                kind=4u;rank=(int8_t)z;           /* place in the annual table of the paired tournament (negative: from the bottom) */
+            } else if(mjson_get_number(a+vo,vl,"$.average",&z)>0 && z>=1 && z<=64) {
+                kind=5u;rank=(int8_t)z;           /* k-th WORST club of the multi-year average (promedios) */
+            } else if(mjson_get_number(a+vo,vl,"$.pair_winner[0]",&x)>0 && mjson_get_number(a+vo,vl,"$.pair_winner[1]",&y)>0) {
+                if(x<0 || x>15 || y<1 || y>48)return 0;
+                kind=6u;phase=(uint8_t)x;group=(uint8_t)y;     /* winner of a tie of the paired tournament */
             } else return 0;
             if(side){d->dn_rule[n].kind=kind;d->dn_rule[n].phase=phase;d->dn_rule[n].group=group;d->dn_rule[n].rank=rank;}
             else {d->up_rule[n].kind=kind;d->up_rule[n].phase=phase;d->up_rule[n].group=group;d->up_rule[n].rank=rank;}
@@ -8468,6 +8477,38 @@ pool_fail:
  * Normal: the first `promoted` regular ranks. promotion_playoff: the first
  * promoted-1 regular ranks plus the WINNER of the finals (a club outside them
  * by construction). UINT32_MAX = the finals result is missing/inconsistent. */
+/* Paired annual tournament of a league (Clausura of an Apertura family): rules of kind 4/5/6 read it. */
+typedef struct CeAvgSeed {uint32_t def;ExpCeAnnualSeedRow *rows;uint32_t n;} CeAvgSeed;
+static CeAvgSeed *s_avgseed;static uint32_t s_navgseed,s_cavgseed;
+static void avgseed_reset(void)
+{
+    uint32_t i;
+    for(i=0u;i<s_navgseed;++i)free(s_avgseed[i].rows);
+    free(s_avgseed);s_avgseed=NULL;s_navgseed=s_cavgseed=0u;
+}
+static const CeAvgSeed *avgseed_find(uint32_t def)
+{uint32_t i;for(i=0u;i<s_navgseed;++i)if(s_avgseed[i].def==def)return &s_avgseed[i];return NULL;}
+static const ExpCeDef *pair_def_of(const ExpCeDef *dd)
+{
+    uint32_t i;
+    for(i=0u;i<s_ce.ndefs;++i)
+        if(s_ce.defs[i].annual_aggregate && s_ce.defs[i].world==dd->world && s_ce.defs[i].sources[0].competition==dd->id)
+            return &s_ce.defs[i];
+    return NULL;
+}
+static const ExpCeEdition *pair_edition(const ExpCeDef *pd,uint32_t year)
+{
+    uint32_t i;
+    for(i=0u;i<s_ce.neds;++i)if(s_ce.eds[i].def_id==pd->id && s_ce.eds[i].year==year)return &s_ce.eds[i];
+    return NULL;
+}
+static int uses_pair_rules(const ExpCeDef *dd)
+{
+    uint32_t i;
+    for(i=0u;i<dd->nup_rule;++i)if(dd->up_rule[i].kind>=4u)return 1;
+    for(i=0u;i<dd->ndn_rule;++i)if(dd->dn_rule[i].kind>=4u)return 1;
+    return 0;
+}
 /* The clubs named by written movement rules; UINT32_MAX while one is not decided or two rules give one club. */
 static uint32_t ruled_set(const ExpandedUniversalRegistry *r,const ExpCeDef *dd,const ExpCeEdition *o,
                           int up,uint32_t *out)
@@ -8492,6 +8533,35 @@ static uint32_t ruled_set(const ExpandedUniversalRegistry *r,const ExpCeDef *dd,
                    NULL,NULL,rows,EXP_CE_MAX_ENTRANTS,&used) || !rank || (uint32_t)(rank>0?rank:-rank)>used)
                 return UINT32_MAX;
             club=rows[rank>0?(uint32_t)rank-1u:used-(uint32_t)(-rank)].club.stable_club;
+        } else if(kind>=4u) {
+            const ExpCeDef *pd=pair_def_of(dd);
+            const ExpCeEdition *pe=pd?pair_edition(pd,o->year):NULL;
+            if(!pd || !pe || pe->block || pe->state<EXP_CE_ED_COMPLETED)return UINT32_MAX;
+            if(kind==6u) {
+                ExpandedClubKey w,l;
+                if(phase>=pd->nphases || ExpCeTie_Resolve(r,pe->key,EXP_CE_STAGE(phase,EXP_CE_KO_GROUP),group,
+                       &pd->phases[phase].match,&w,&l)!=EXP_CE_TIE_DECIDED)return UINT32_MAX;
+                club=w.stable_club;
+            } else if(kind==4u) {
+                ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
+                uint32_t used=0u;
+                if(!ExpCe_AnnualTable(r,NULL,pe->key,rows,EXP_CE_MAX_ENTRANTS,&used) || !rank ||
+                   (uint32_t)(rank>0?rank:-rank)>used)return UINT32_MAX;
+                club=rows[rank>0?(uint32_t)rank-1u:used-(uint32_t)(-rank)].club.stable_club;
+            } else {
+                ExpCeAnnualTotal tot[EXP_CE_MAX_ENTRANTS];
+                uint32_t cls[EXP_CE_MAX_ENTRANTS],used=0u;
+                const CeAvgSeed *sd=avgseed_find(pd->id);
+                if(ExpCe_AnnualAverageOrder(pe->key,sd?sd->rows:NULL,sd?sd->n:0u,tot,cls,EXP_CE_MAX_ENTRANTS,&used)!=
+                       EXP_CE_POOL_READY || rank<1 || (uint32_t)rank>used)return UINT32_MAX;
+                /* a tie of the multi-year average on the cut line needs the real decider: never a lot */
+                if((uint32_t)rank<used && count>0u && (uint32_t)rank==count && cls[rank-1]==cls[rank]){
+                    fprintf(stderr,"[ce-engine] PROMEDIOS_TIE_ON_CUT_LINE def=%lu year=%u place=%d: decider not implemented\n",
+                            (unsigned long)dd->id,(unsigned)o->year,(int)rank);
+                    return UINT32_MAX;
+                }
+                club=tot[rank-1].club;
+            }
         } else {
             const uint32_t cnt=league_rank_count(o);
             if(!rank || (uint32_t)(rank>0?rank:-rank)>cnt)return UINT32_MAX;
@@ -10067,6 +10137,11 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
         old[i]=best;cur[i]=&s_ce.eds[best];
         if(cur[i]->successor || cur[i]->block)return cur[i]->block?-1:0;
         if(cur[i]->state<EXP_CE_ED_COMPLETED)return 0;
+        if(uses_pair_rules(div[i])) {     /* promotions/relegations read the paired tournament: wait until it is complete */
+            const ExpCeDef *pd=pair_def_of(div[i]);
+            const ExpCeEdition *pe=pd?pair_edition(pd,cur[i]->year):NULL;
+            if(!pe || pe->state<EXP_CE_ED_COMPLETED)return pe && pe->block?-1:0;
+        }
         if(cur[i]->year==UINT16_MAX || (i && cur[i]->year!=cur[0]->year))return -1;
         if(cur[i]->partial)chain=-1;
     }
@@ -14833,6 +14908,34 @@ static int semester_load(const char *arr,int al,uint16_t world)
     }
     return off<0?-1:0;
 }
+/* row.average_seed: {"competition":<annual definition id>,"seed":[{"club":"71:1","year":2025,"points":N,"played":N}...]}
+ * previous-season totals (before the first season of the game) for the multi-year average. */
+static int avgseed_load(const char *arr,int al,uint16_t world)
+{
+    int off=0,k,kl,v,vl,t;
+    while((off=mjson_next(arr,al,off,&k,&kl,&v,&vl,&t))>0) {
+        const char *row=arr+v,*o=NULL,*a=NULL;
+        int ol=0,l=0,ro=0,rk,rkl,rv,rvl,rt;
+        uint32_t def=0u,cap=0u;
+        CeAvgSeed *s;
+        if(mjson_find(row,vl,"$.average_seed",&o,&ol)==MJSON_TOK_INVALID)continue;
+        if(t!=MJSON_TOK_OBJECT || !ranked_number(o,ol,"$.competition",1u,UINT32_MAX,&def) ||
+           mjson_find(o,ol,"$.seed",&a,&l)!=MJSON_TOK_ARRAY || avgseed_find(def) ||
+           !ce_grow((void **)&s_avgseed,&s_cavgseed,s_navgseed+1u,sizeof *s_avgseed))return -1;
+        s=&s_avgseed[s_navgseed++];memset(s,0,sizeof *s);s->def=def;
+        while((ro=mjson_next(a,l,ro,&rk,&rkl,&rv,&rvl,&rt))>0) {
+            char key[24];ExpandedClubKey c={0};uint32_t year,pts,played;
+            if(rt!=MJSON_TOK_OBJECT || mjson_get_string(a+rv,rvl,"$.club",key,sizeof key)<=0 || !parse_club(key,world,&c) ||
+               !ranked_number(a+rv,rvl,"$.year",1u,65535u,&year) ||
+               !ranked_number(a+rv,rvl,"$.points",0u,UINT32_MAX,&pts) ||
+               !ranked_number(a+rv,rvl,"$.played",0u,UINT32_MAX,&played) ||
+               !ce_grow((void **)&s->rows,&cap,s->n+1u,sizeof *s->rows))return -1;
+            s->rows[s->n++]=(ExpCeAnnualSeedRow){(uint16_t)year,{c.stable_club,pts,played}};
+        }
+        if(ro<0)return -1;
+    }
+    return off<0?-1:0;
+}
 /* Native league definitions embedded in the same row that declares
  * deferred_first_edition. Catalog does not generate a competing calendar.
  * The builder aborts START/CONTINUE on any invalid row or partial family. */
@@ -14881,7 +14984,8 @@ int ExpCe_LoadNativeGraphs(const char *json,int len,uint16_t world)
             }
         }
     }
-    if(pyramid_load(arr,al,world)<0 || area_load(arr,al,world)<0 || semester_load(arr,al,world)<0)return -1;
+    if(pyramid_load(arr,al,world)<0 || area_load(arr,al,world)<0 || semester_load(arr,al,world)<0 ||
+       avgseed_load(arr,al,world)<0)return -1;
     return added;
 }
 

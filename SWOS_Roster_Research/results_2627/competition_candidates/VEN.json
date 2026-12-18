@@ -17847,5 +17847,64 @@
       "native binding and CE integration"
     ],
     "limits": "No further external source checks; dates are game template from examples, not official history. No future seed identities/results. No code change."
+  },
+  "ven2026CFinalUserConfirmation20261218": {
+    "status": "USER_APPROVED",
+    "date": "2026-12-18",
+    "scope": "GAME_RULES_NOT_EXTERNAL_CERTIFICATION",
+    "supersedes": "userCGroupCalendarFinalAndAffiliatePackage20261218",
+    "groupB": {
+      "macroRegion": "Sur / Guayana",
+      "clubs": [
+        "Minasoro FC",
+        "JGD FC",
+        "Optidelpa FC"
+      ],
+      "activeIn": "Optidelpa FC",
+      "reserveIn": "Minet FC"
+    },
+    "membership": {
+      "active": 24,
+      "reserve": 12,
+      "total": 36
+    },
+    "movement": {
+      "up": 2,
+      "down": 2,
+      "oneIneligibleFinalist": {
+        "eligibleFinalistPromoted": true,
+        "vacancy": "PLAYOFF_BETWEEN_ELIGIBLE_LOSING_SEMIFINALISTS",
+        "playoff": {
+          "legs": 1,
+          "tieAfter90": "EXTRA_TIME_THEN_PENALTIES",
+          "matchRules": "SAME_AS_TOURNAMENT",
+          "date": "2026-12-19",
+          "daysAfterFinal": 3
+        }
+      },
+      "titleUnchanged": true
+    },
+    "final": {
+      "legs": 1,
+      "neutral": true,
+      "venue": "CNAR Evelio Hernández",
+      "city": "San Felipe",
+      "state": "Yaracuy",
+      "tieAfter90": "DIRECT_PENALTIES"
+    },
+    "remaining": [
+      "FM metrics",
+      "native binding and CE integration"
+    ],
+    "matchRules": {
+      "starters": 11,
+      "bench": 9,
+      "matchList": 20,
+      "substitutions": 5,
+      "windows": 3,
+      "halfTimeFree": true
+    },
+    "authority": "OPERATIONAL_MATRIX",
+    "sourcePath": "docs/competition_research/closure/countries/2627/VEN.json"
   }
 }

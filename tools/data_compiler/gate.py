@@ -196,6 +196,9 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, st
             if not isinstance(c, dict) or type(c.get('id')) is not int or c['id'] in seen or edition_evidence(c) is None:
                 return {'ok': False, 'error': 'missing/inconsistent per-edition gate evidence'}
             seen.add(c['id'])
+        # a rollover that waits for a rule the engine does not have (e.g. a tie on a relegation line with no decider) does
+        # not make a competition fail: the engine only logs it, so the report carries those lines (user 18/12/2026)
+        rep['waits'] = sorted({x.strip() for x in (proc.stderr or '').splitlines() if 'rollover waits' in x})[:40]
         rep['ok'] = report_cycle_ok(rep, years) and rep.get('startYear') == start_year
         rep['error'] = None if rep['ok'] else 'incomplete horizon, anti-replay or SAVE/CONTINUE mismatch'
         if rep['ok']:

@@ -1204,6 +1204,12 @@ def state_check(code, years):
         return 2
     definitions = adopt._load(ROOT / 'data_json/worlds/2627/competitions/ce_competitions.json')['competitions']
     lines, problems = state_report(number, definitions, report['competitions'])
+    import re as _re
+    for w in report.get('waits') or []:        # a family whose rollover waits (no decider for a tie): a real stop in the game
+        m = _re.search(r'def=(\d+)', w)
+        if m and int(m.group(1)) >> 24 == number + 1:
+            problems += 1
+            lines.append('NO  rinnovo fermo: ' + w[:260])
     print('\n'.join(lines))
     print('PROVA %s su %d anni: %d competizioni, %d problemi' % (code, years, len(lines), problems))
     return 2 if problems else 0

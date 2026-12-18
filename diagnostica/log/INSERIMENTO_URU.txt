@@ -1,17 +1,17 @@
-INSERIMENTO URU: 9 min 13 s
-OK  File scaricati                     10 s  0 file dei preferiti presi dai Download, 2 gia nella cartella (Uruguay Players Efem.json.gz, Uruguay Players FM.json.gz); 0 risposte, 3 ricette; 
+INSERIMENTO URU: 9 min 20 s
+OK  File scaricati                     13 s  0 file dei preferiti presi dai Download, 2 gia nella cartella (Uruguay Players Efem.json.gz, Uruguay Players FM.json.gz); 0 risposte, 3 ricette; 
 OK  Registro dei file club              0 s  club file tutti registrati
 OK  Competizioni del CE                 0 s  gia impostato: le voci originali del paese escono dai menu
 OK  Controllo definizioni               1 s  CONTROLLO DEFINIZIONI: 1 Stati, 0 problemi
-OK  Inserimento dati verificati        33 s  PAESI BLOCCATI DAL GATE: URU |   BLOCCATI=0 | PAESI BLOCCATI DAL GATE: URU |   BLOCCATI=0
-OK  Competizioni dalle definizioni      6 s  ESITO URU struttura: INSERITA (1 file)
-OK  Giocatori nelle rose                6 s  GIOCATORI URU: 0 giocatori reali inseriti in 80 club (0 senza piu TEST)
+OK  Inserimento dati verificati        47 s  PAESI BLOCCATI DAL GATE: URU |   BLOCCATI=0 | PAESI BLOCCATI DAL GATE: URU |   BLOCCATI=0
+OK  Competizioni dalle definizioni      8 s  ESITO URU struttura: INSERITA (1 file)
+OK  Giocatori nelle rose                8 s  GIOCATORI URU: 0 giocatori reali inseriti in 80 club (0 senza piu TEST)
 OK  Competizioni richieste              0 s  tutte le competizioni richieste sono nel gioco
-OK  Domande per l'agente                3 s  0 domande in C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\docs\swos rose\scambio\SWOS_DOMANDE_URU.txt (35 gia risposte, non richieste)
-OK  Elenco per i preferiti              5 s  43 rose complete, 51 da scaricare: C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\docs\swos rose\scambio\SWOS_GIA_FATTI_URU.json
-NO  Prova del motore                   32 s  PROVA NON RIUSCITA: ce-engine] NATIVE_GRAPH_ROW country=64 comp=99 division=2 id=1097007873 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=64 comp=99 division=3 id=1097008129 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=64 comp=99 division=0 id=1097007361 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=65 comp=100 division=0 id=1113850113 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=65 comp=100 division=1 id=1113850369 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=65 comp=100 division=2 id=1113850625 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=71 comp=104 division=2 id=1214776065 
-NO  Prova nel gioco                   486 s  NO  mappa del paese | NO  carriera iniziata e salvata | NO  salvataggio successivo | NO  carriera continuata dopo il riavvio | NO  rosa aperta dopo il continua | NO  menu aperti dopo il continua | NO  partita giocata e registrata | NO  offerta di lavoro ricevuta da allenatore | NO  esonero dopo la partita | NO  offerta ricevuta da disoccupato | NO  offerta accettata: nuovo club | NO  schede compet
-OK  Dati del dossier non usati          4 s  19 temi con frasi nel dossier e nulla nella definizione (elenco: C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\LOG\COPERTURA_URU.txt)
+OK  Domande per l'agente                4 s  0 domande in C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\docs\swos rose\scambio\SWOS_DOMANDE_URU.txt (35 gia risposte, non richieste)
+OK  Elenco per i preferiti              7 s  43 rose complete, 51 da scaricare: C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\docs\swos rose\scambio\SWOS_GIA_FATTI_URU.json
+NO  Prova del motore                   52 s  PROVA NON RIUSCITA: PENDENCY why=source competition 1110091266 blocked | [universal-car] EDITION_HELD competition=1216645634 events=0 | [ce-engine] EDITION_BLOCKED world=1 competition=1216645634 edition=2026-05-15 year=2026 state=PARTICIPANTS_CONFIRMED phase=0 block=DEPENDENCY why=paired league source unavailable | [universal-car] EDITION_HELD competition=1217291522 events=0 | [ce-engine] EDITION_BLOCKED world=1 competition=1217291522 edition=2026-05-08 year=2026 state=PARTICIPANTS_CONFIRMED phase=0 block=DEPENDENCY why=paired league source unavailable | [start-perf] phase=ce_first_tick t_ms=2
+NO  Prova nel gioco                   467 s  NO  partita giocata e registrata | NO  offerta di lavoro ricevuta da allenatore | NO  esonero dopo la partita | NO  offerta ricevuta da disoccupato | NO  offerta accettata: nuovo club | NO  campionati gia iniziati: partite vere presenti | NO  marcatori di tutte le partite giocate
+OK  Dati del dossier non usati          3 s  19 temi con frasi nel dossier e nulla nella definizione (elenco: C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\LOG\COPERTURA_URU.txt)
 OK  Matrice: competizioni inserite      1 s  nessuna riga da segnare (competizioni non ancora nel gioco o gia segnate)
 
 CONTROLLO DEFINIZIONI: 1 Stati, 0 problemi
@@ -249,7 +249,7 @@ CLUB NUOVI (DOMINIO K): PACCHETTI=0
   SOLA VERIFICA
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO URU K: 2.062 s; lacune/blocchi=0
+TEMPO URU K: 2.609 s; lacune/blocchi=0
 
 ================================================================
 ELABORAZIONE - PAESE URU
@@ -859,7 +859,7 @@ RESULT ROSE
   FILE TEAM/EXTRA SCRITTI=0
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO URU R: 0.235 s; lacune/blocchi=1
+TEMPO URU R: 0.375 s; lacune/blocchi=1
   rose: 55 gruppi nominali, nessuna prova completa V
 
 ================================================================
@@ -1101,11 +1101,11 @@ RESULT COMPETIZIONI
   POOL: PIANIFICABILI=0 SENZA DATI=0
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO URU C: 5.734 s; lacune/blocchi=1
+TEMPO URU C: 8.344 s; lacune/blocchi=1
   country gate: URU
 URU: ANTEPRIMA_CON_LACUNE
-IMPORT_COUNTRY_METRICS={"country":"URU","mode":"PREVIEW","elapsedSeconds":8.031,"reportedBlockers":2,"stages":[{"domain":"K","rc":0,"reportedBlockers":0,"elapsedSeconds":2.062},{"domain":"R","rc":0,"reportedBlockers":1,"elapsedSeconds":0.235},{"domain":"C","rc":0,"reportedBlockers":1,"elapsedSeconds":5.734}],"status":"ANTEPRIMA_CON_LACUNE"}
-IMPORT_BATCH_METRICS={"mode":"PREVIEW","countries":1,"elapsedSeconds":8.031,"reportedBlockers":2,"errors":0,"scope":"IMPORTER_ONLY_NOT_OPERATOR_OR_GAMEPLAY"}
+IMPORT_COUNTRY_METRICS={"country":"URU","mode":"PREVIEW","elapsedSeconds":11.328,"reportedBlockers":2,"stages":[{"domain":"K","rc":0,"reportedBlockers":0,"elapsedSeconds":2.609},{"domain":"R","rc":0,"reportedBlockers":1,"elapsedSeconds":0.375},{"domain":"C","rc":0,"reportedBlockers":1,"elapsedSeconds":8.344}],"status":"ANTEPRIMA_CON_LACUNE"}
+IMPORT_BATCH_METRICS={"mode":"PREVIEW","countries":1,"elapsedSeconds":11.328,"reportedBlockers":2,"errors":0,"scope":"IMPORTER_ONLY_NOT_OPERATOR_OR_GAMEPLAY"}
 Anteprima: nessuna certificazione di pubblicazione; controllare blocchi nel log.
 PUBBLICAZIONE ESPLICITAMENTE AUTORIZZATA DA --apply-verified.
 APPLICA VERIFICATO: URU
@@ -1332,7 +1332,7 @@ CLUB NUOVI (DOMINIO K): PACCHETTI=0
   MODO SCRITTURA
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO URU K: 2.234 s; lacune/blocchi=0
+TEMPO URU K: 3.359 s; lacune/blocchi=0
 
 ================================================================
 ELABORAZIONE - PAESE URU
@@ -1942,7 +1942,7 @@ RESULT ROSE
   FILE TEAM/EXTRA SCRITTI=0
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO URU R: 1.453 s; lacune/blocchi=1
+TEMPO URU R: 2.234 s; lacune/blocchi=1
   rose: 55 gruppi nominali, nessuna prova completa V
 
 ================================================================
@@ -2185,11 +2185,11 @@ RESULT COMPETIZIONI
   POOL: PIANIFICABILI=0 SENZA DATI=0
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO URU C: 8.657 s; lacune/blocchi=1
+TEMPO URU C: 12.266 s; lacune/blocchi=1
   country gate: URU
 URU: PARZIALE_CONTROLLARE_LOG
-IMPORT_COUNTRY_METRICS={"country":"URU","mode":"APPLY","elapsedSeconds":12.344,"reportedBlockers":2,"stages":[{"domain":"K","rc":0,"reportedBlockers":0,"elapsedSeconds":2.234},{"domain":"R","rc":0,"reportedBlockers":1,"elapsedSeconds":1.453},{"domain":"C","rc":0,"reportedBlockers":1,"elapsedSeconds":8.657}],"status":"PARZIALE_CONTROLLARE_LOG"}
-IMPORT_BATCH_METRICS={"mode":"APPLY","countries":1,"elapsedSeconds":12.344,"reportedBlockers":2,"errors":0,"scope":"IMPORTER_ONLY_NOT_OPERATOR_OR_GAMEPLAY"}
+IMPORT_COUNTRY_METRICS={"country":"URU","mode":"APPLY","elapsedSeconds":17.859,"reportedBlockers":2,"stages":[{"domain":"K","rc":0,"reportedBlockers":0,"elapsedSeconds":3.359},{"domain":"R","rc":0,"reportedBlockers":1,"elapsedSeconds":2.234},{"domain":"C","rc":0,"reportedBlockers":1,"elapsedSeconds":12.266}],"status":"PARZIALE_CONTROLLARE_LOG"}
+IMPORT_BATCH_METRICS={"mode":"APPLY","countries":1,"elapsedSeconds":17.859,"reportedBlockers":2,"errors":0,"scope":"IMPORTER_ONLY_NOT_OPERATOR_OR_GAMEPLAY"}
 GIOCATORI URU: 3 nomi di club abbinati da soli
 GIOCATORI URU: Luis Mejía (Nacional) escluso: ruolo o nazionalita non riconosciuti
 GIOCATORI URU: Alexis Martín Arias (Nacional) escluso: ruolo o nazionalita non riconosciuti
@@ -4814,7 +4814,7 @@ GIOCATORI URU: club della fonte "Wanderers Development team" forse e un club del
 GIOCATORI URU: club della fonte "Racing de Montevideo Development team" forse e un club del gioco: aggiungere clubAliases
 GIOCATORI URU: 0 giocatori reali inseriti in 80 club (0 senza piu TEST)
 
-PROVA NON RIUSCITA: ce-engine] NATIVE_GRAPH_ROW country=64 comp=99 division=2 id=1097007873 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=64 comp=99 division=3 id=1097008129 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=64 comp=99 division=0 id=1097007361 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=65 comp=100 division=0 id=1113850113 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=65 comp=100 division=1 id=1113850369 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=65 comp=100 division=2 id=1113850625 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=71 comp=104 division=2 id=1214776065 parsed=1 | [ce-engine] NATIVE_GRAPH_ROW country=71 comp=104 division=0 id=1214775553 parsed=1 | [ce-engine] NATIVE_DEFINITION_ENTRY_REJECTED id=1214775809 missing=[table_start_history: check 0 (groups or competition shape)] country=71/71 type=0 nfirst=14/14 year=2026 fromsrc=0 sources=0 | [ce-engine] NATIVE_GRAPH_ROW country=71 comp=104 division=1 id=1214775809 parsed=-1 | [ce-engine] NATIVE_GRAPHS definitions=-1 | [ce-engine] LEAGUE_PLAYOUTS definitions=-1 | [ce-engine] LEAGUE_FINALS definitions=-1 | Assertion failed: ExpCe_BuildWorldDefinitions(WORLD_2627)>0, file tests/test_expanded_ce_world_cycle.c, line 1025
+PROVA NON RIUSCITA: PENDENCY why=source competition 1110091266 blocked | [universal-car] EDITION_HELD competition=1216645634 events=0 | [ce-engine] EDITION_BLOCKED world=1 competition=1216645634 edition=2026-05-15 year=2026 state=PARTICIPANTS_CONFIRMED phase=0 block=DEPENDENCY why=paired league source unavailable | [universal-car] EDITION_HELD competition=1217291522 events=0 | [ce-engine] EDITION_BLOCKED world=1 competition=1217291522 edition=2026-05-08 year=2026 state=PARTICIPANTS_CONFIRMED phase=0 block=DEPENDENCY why=paired league source unavailable | [start-perf] phase=ce_first_tick t_ms=25221.0 | [first-season] LIMITED_FORMAT country=43 comp=87 div=0: separate template witness required | [first-season] LIMITED_FORMAT country=43 comp=87 div=1: separate template witness required | [first-season] real catalog planner: leagues inspected=137 violations=0; grouped/split or under-way own-format checks=56; limited template checks=2; no initial fixtures=17; Serie C 380 games/group, 38/club, ends 2027-04-25 | Assertion failed: d && e && ExpCeTable_Compute(R(),e->key,EXP_CE_STAGE(0u,1u), &d->phases[0].table,NULL,NULL,rows,EXP_CE_MAX_ENTRANTS,&n) && n==12u, file tests/test_expanded_ce_world_cycle.c, line 379
 
 Preparo una copia del gioco...
 Nuova carriera in URUGUAY...
@@ -4825,20 +4825,30 @@ Riapro il gioco e continuo la carriera...
 Apro la rosa e i menu...
     la prima offerta arriva dopo None settimane da disoccupato
 OK  gioco avviato
-NO  mappa del paese
-NO  carriera iniziata e salvata
-NO  salvataggio successivo
-NO  carriera continuata dopo il riavvio
-NO  rosa aperta dopo il continua
-NO  menu aperti dopo il continua
+OK  mappa del paese
+OK  carriera iniziata e salvata
+OK  salvataggio successivo
+OK  carriera continuata dopo il riavvio
+OK  rosa aperta dopo il continua
+OK  menu aperti dopo il continua
 NO  partita giocata e registrata
 NO  offerta di lavoro ricevuta da allenatore
 NO  esonero dopo la partita
 NO  offerta ricevuta da disoccupato
 NO  offerta accettata: nuovo club
-NO  schede competizioni presenti
-OK  campionati gia iniziati: partite vere presenti
+OK  schede competizioni presenti
+NO  campionati gia iniziati: partite vere presenti
 NO  marcatori di tutte le partite giocate
 OK  nessun arresto anomalo
-NO  offerte da disoccupato: il paese ha club che possono chiamare
-CONTROLLO GIOCO URU: 14 problemi. Schermate in C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\RISULTATI_DIAGNOSTICI\game_check_URU
+OK  offerte da disoccupato: il paese ha club che possono chiamare
+    PRIMERA DIVISIÓN Apertura    giocate    0  nuove    0  con marcatori    0  play-off no  pool 0
+    PRIMERA DIVISIÓN 2 Competenc giocate    0  nuove    0  con marcatori    0  play-off no  pool 0
+    PRIMERA DIVISIÓN 3           giocate    0  nuove    0  con marcatori    0  play-off no  pool 0
+    PRIMERA DIVISIÓN 4           giocate    0  nuove    0  con marcatori    0  play-off no  pool 0
+    SUPERCOPA URUGUAYA           giocate    0  nuove    0  con marcatori    0  play-off no  pool 0
+    PRIMERA DIVISIÓN Intermedio  giocate    0  nuove    0  con marcatori    0  play-off no  pool 0
+    PRIMERA DIVISIÓN Clausura    giocate    0  nuove    0  con marcatori    0  play-off no  pool 0
+    PRIMERA DIVISIÓN 2 Segunda R giocate    0  nuove    0  con marcatori    0  play-off no  pool 0
+    PRIMERA DIVISIÓN 2 Primera R giocate    0  nuove    0  con marcatori    0  play-off no  pool 0
+    Copa AUF Uruguay             giocate    0  nuove    0  con marcatori    0  play-off no  pool 34
+CONTROLLO GIOCO URU: 7 problemi. Schermate in C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\RISULTATI_DIAGNOSTICI\game_check_URU

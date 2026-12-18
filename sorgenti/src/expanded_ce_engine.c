@@ -7428,6 +7428,56 @@ static int annual_average_rows(ExpandedEditionKey key,const ExpCeAnnualSeedRow *
     *nrows=n;
     return EXP_CE_POOL_READY;
 }
+/* Goals of the multi-year spell, for the promedios tie-break (art. 62: goal difference and goals scored, averaged over the same
+ * seasons as the points). The current season and every retained one come from the annual table of the registry; seasons before the
+ * first of the game from the explicit seed rows, which must carry goals. 1 ready, 0 a season is missing (the rollover waits). */
+typedef struct CeCutGoals {uint32_t club,played,gf,ga;} CeCutGoals;
+static int __attribute__((unused)) avg_goal_rows(const ExpandedUniversalRegistry *r,const ExpCeHost *host,ExpandedEditionKey key,
+    const ExpCeAnnualSeedRow *seed,uint32_t nseed,CeCutGoals *out,uint32_t *nout)
+{
+    const ExpCeEdition *e=ed_find(key);
+    const ExpCeDef *d=e?def_find(e->def_id):NULL;
+    ExpCeTableRow now[EXP_CE_MAX_ENTRANTS],prev[EXP_CE_MAX_ENTRANTS];
+    uint8_t ended[EXP_CE_MAX_ENTRANTS]={0};
+    uint32_t n=0u,np,i,k,j,year,first;
+    if(!d || !out || !nout || !d->annual_average_years || e->year<d->annual_average_years || e->year<d->first_year)return 0;
+    first=(uint32_t)e->year-d->annual_average_years+1u;
+    if(!ExpCe_AnnualTable(r,host,key,now,EXP_CE_MAX_ENTRANTS,&n))return 0;
+    for(i=0u;i<n;++i)out[i]=(CeCutGoals){now[i].club.stable_club,now[i].played,now[i].goals_for,now[i].goals_against};
+    for(year=(uint32_t)e->year-1u;year>=first;--year){
+        if(year>=d->first_year){
+            const ExpCeEdition *old=NULL;
+            for(j=0u;j<s_ce.neds;++j)if(s_ce.eds[j].def_id==d->id && s_ce.eds[j].year==year)old=&s_ce.eds[j];
+            np=0u;
+            if(!old || !ExpCe_AnnualTable(r,host,old->key,prev,EXP_CE_MAX_ENTRANTS,&np))return 0;
+            for(i=0u;i<n;++i){
+                if(ended[i])continue;
+                for(k=0u;k<np;++k)if(prev[k].club.stable_club==out[i].club)break;
+                if(k==np){ended[i]=1u;continue;}
+                out[i].played+=prev[k].played;out[i].gf+=prev[k].goals_for;out[i].ga+=prev[k].goals_against;
+            }
+        } else for(i=0u;i<n;++i){
+            if(ended[i])continue;
+            for(k=0u;k<nseed;++k)if(seed[k].year==year && seed[k].total.club==out[i].club)break;
+            if(k==nseed)return 0;
+            if(!seed[k].total.played){ended[i]=1u;continue;}
+            if(!seed[k].has_goals)return 0;
+            out[i].played+=seed[k].total.played;out[i].gf+=seed[k].goals_for;out[i].ga+=seed[k].goals_against;
+        }
+    }
+    *nout=n;return 1;
+}
+/* art. 62 order of two clubs level on the promedios: better goal difference average, then more goals scored on average
+ * (exact fractions). >0 a is better, <0 b is better, 0 still level (head-to-head, then the lot, are the next criteria). */
+static int __attribute__((unused)) cut_goals_cmp(const CeCutGoals *a,const CeCutGoals *b)
+{
+    const int64_t ga=(int64_t)a->gf-(int64_t)a->ga,gb=(int64_t)b->gf-(int64_t)b->ga;
+    const int64_t l=ga*(int64_t)b->played,rr=gb*(int64_t)a->played;
+    if(l!=rr)return l>rr?1:-1;
+    {const int64_t fl=(int64_t)a->gf*(int64_t)b->played,fr=(int64_t)b->gf*(int64_t)a->played;
+     if(fl!=fr)return fl>fr?1:-1;}
+    return 0;
+}
 /* Exact multi-year ordering, equal fractions remain one class. The
  * caller must resolve any decisive class with the certified rule/ledger;
  * no name order or extra match is inferred. */
@@ -7695,6 +7745,26 @@ static int annual_holds_fixtures(const ExpCeEdition *p)
                e->ninterim && e->ninterim==e->nentrants && !e->partial)break;
         }
         if(j==s_ce.neds)return 1;
+    }
+    return 0;
+}
+
+/* A league whose promedios cover several seasons needs the goals (and the head-to-head) of the previous season at the next
+ * rollover (art. 62 tie-break on the cut line). Its fixtures, and those of the tournaments summed into its annual table, stay
+ * until that rollover is done (user 18/12/2026: no new field in the CAR, the registry already holds them). */
+static int average_holds_fixtures(const ExpCeEdition *p)
+{
+    uint32_t i,j;
+    for(i=0u;i<s_ce.ndefs;++i) {
+        const ExpCeDef *d=&s_ce.defs[i];
+        if(d->annual_average_years<2u || d->world!=p->key.competition.world)continue;
+        if(!(d->id==p->def_id || (d->annual_aggregate && (d->sources[0].competition==p->def_id || d->annual_mid==p->def_id))))continue;
+        if(p->year<d->first_year || (d->last_year && p->year>=d->last_year))continue;
+        for(j=0u;j<s_ce.neds;++j) {
+            const ExpCeEdition *n=&s_ce.eds[j];
+            if(n->def_id==d->id && n->year==(uint16_t)(p->year+1u))break;
+        }
+        if(j==s_ce.neds || s_ce.eds[j].state<EXP_CE_ED_ARCHIVED)return 1;
     }
     return 0;
 }
@@ -11012,7 +11082,7 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
         for(i=0;i<s_ce.neds;++i) {
             ExpCeEdition *e=&s_ce.eds[i];
             uint32_t j;
-            if(e->state!=EXP_CE_ED_ARCHIVED || !e->successor || e->phase_ready==2u || access_holds_fixtures(e) || regional_rank_holds_fixtures(e) || annual_holds_fixtures(e))
+            if(e->state!=EXP_CE_ED_ARCHIVED || !e->successor || e->phase_ready==2u || access_holds_fixtures(e) || regional_rank_holds_fixtures(e) || annual_holds_fixtures(e) || average_holds_fixtures(e))
                 continue;
             for(j=0;j<s_ce.neds;++j) {
                 const ExpCeEdition *n=&s_ce.eds[j];
@@ -14936,7 +15006,7 @@ static int pyramid_load(const char *arr,int al,uint16_t world)
                    !ranked_number(a+rv,rvl,"$.played",0u,UINT32_MAX,&played) || (!played && pts))goto fail;
                 for(i=0u;i<cfg->nseed;++i)if(cfg->seed[i].year==year && cfg->seed[i].total.club==c.stable_club)goto fail;
                 if(!ce_grow((void **)&cfg->seed,&scap,cfg->nseed+1u,sizeof *cfg->seed))goto fail;
-                cfg->seed[cfg->nseed++]=(ExpCeAnnualSeedRow){(uint16_t)year,{c.stable_club,pts,played}};
+                cfg->seed[cfg->nseed++]=(ExpCeAnnualSeedRow){.year=(uint16_t)year,.total={c.stable_club,pts,played}};
             }
             if(ro<0)goto fail;
         }
@@ -15015,7 +15085,7 @@ static int semester_load(const char *arr,int al,uint16_t world)
                    !ranked_number(a+rv,rvl,"$.points",0u,UINT32_MAX,&pts) ||
                    !ranked_number(a+rv,rvl,"$.played",0u,UINT32_MAX,&played) || (!played && pts) ||
                    !ce_grow((void **)&s->seed[i],&cap,s->nseed[i]+1u,sizeof *s->seed[i]))return -1;
-                s->seed[i][s->nseed[i]++]=(ExpCeAnnualSeedRow){(uint16_t)year,{c.stable_club,pts,played}};
+                s->seed[i][s->nseed[i]++]=(ExpCeAnnualSeedRow){.year=(uint16_t)year,.total={c.stable_club,pts,played}};
                 hash=regional_hash_value(hash,year);hash=regional_hash_value(hash,c.stable_club);
                 hash=regional_hash_value(hash,pts);hash=regional_hash_value(hash,played);
             }
@@ -15048,7 +15118,12 @@ static int avgseed_load(const char *arr,int al,uint16_t world)
                !ranked_number(a+rv,rvl,"$.points",0u,UINT32_MAX,&pts) ||
                !ranked_number(a+rv,rvl,"$.played",0u,UINT32_MAX,&played) ||
                !ce_grow((void **)&s->rows,&cap,s->n+1u,sizeof *s->rows))return -1;
-            s->rows[s->n++]=(ExpCeAnnualSeedRow){(uint16_t)year,{c.stable_club,pts,played}};
+            s->rows[s->n]=(ExpCeAnnualSeedRow){.year=(uint16_t)year,.total={c.stable_club,pts,played}};
+            {double gf=0,ga=0;   /* optional "goals_for"/"goals_against": both or none */
+             const int hf=mjson_get_number(a+rv,rvl,"$.goals_for",&gf)>0,hg=mjson_get_number(a+rv,rvl,"$.goals_against",&ga)>0;
+             if(hf!=hg || (hf && (gf<0 || ga<0 || gf>4294967295.0 || ga>4294967295.0)))return -1;
+             if(hf){s->rows[s->n].goals_for=(uint32_t)gf;s->rows[s->n].goals_against=(uint32_t)ga;s->rows[s->n].has_goals=1u;}}
+            ++s->n;
         }
         if(ro<0)return -1;
     }

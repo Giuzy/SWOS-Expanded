@@ -1124,8 +1124,8 @@ static void test_paired_league_membership(void)
         assert(ExpCe_AnnualTotals(key,totals,4u,&nt) && nt==4u);
         for(q=0u;q<4u;++q){
             assert(totals[q].club==saved[q] && totals[q].points==ar[q].points && totals[q].played==ar[q].played);
-            seed[q]=(ExpCeAnnualSeedRow){2024u,{saved[q],q*100u,100u}};
-            seed[q+4u]=(ExpCeAnnualSeedRow){2025u,{saved[q],0u,0u}};
+            seed[q]=(ExpCeAnnualSeedRow){.year=2024u,.total={saved[q],q*100u,100u}};
+            seed[q+4u]=(ExpCeAnnualSeedRow){.year=2025u,.total={saved[q],0u,0u}};
         }
         assert(ExpCe_AnnualAverageDrops(key,seed,7u,0u,0u,drops)==EXP_CE_POOL_WAIT && drops[0]==999u);
         seed[7].total.club=seed[6].total.club;
@@ -1174,7 +1174,7 @@ static void test_single_table_average(void)
     assert(ExpCe_AnnualTotals(key,totals,4u,&n) && n==4u);
     for(i=0u;i<n;++i){
         assert(totals[i].played==3u);
-        seed[i]=(ExpCeAnnualSeedRow){2025u,{totals[i].club,0u,0u}};
+        seed[i]=(ExpCeAnnualSeedRow){.year=2025u,.total={totals[i].club,0u,0u}};
     }
     assert(ExpCe_AnnualAverageOrder(key,seed,3u,ordered,classes,4u,&used)==EXP_CE_POOL_WAIT && used==99u);
     assert(ExpCe_AnnualAverageOrder(key,seed,4u,ordered,classes,4u,&used)==EXP_CE_POOL_READY && used==4u);

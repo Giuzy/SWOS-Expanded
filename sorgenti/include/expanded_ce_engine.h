@@ -882,6 +882,9 @@ typedef struct ExpCeAnnualTotal { uint32_t club,points,played; } ExpCeAnnualTota
 typedef struct ExpCeAnnualSeedRow {
     uint16_t year;
     ExpCeAnnualTotal total; /* explicit 0 games/0 points = did not participate */
+    /* optional goals of that season (data only, never saved): the promedios tie-break of art. 62 needs them */
+    uint32_t goals_for,goals_against;
+    uint8_t has_goals;
 } ExpCeAnnualSeedRow;
 int ExpCe_AnnualTotals(ExpandedEditionKey edition,ExpCeAnnualTotal *out,
     uint32_t cap,uint32_t *n);

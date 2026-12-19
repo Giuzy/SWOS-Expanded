@@ -220,28 +220,27 @@ def sack_script(steps, weeks, nav=True):
 
 
 def weeks_until_offer(log, steps, probe_weeks=12):
-    """How many weekly Return keys (including the first one, which may open the unemployment menu) the sack script
-    needs so its cursor moves start just after the weekly key that actually made the offer appear. The key log line
-    can be written just before or just after the offer line: read the frame that triggered it, not the line order.
+    """How many weekly Return keys the sack script must press so its navigation starts right after the week that
+    produced the offer. The first weekly key is consumed by the dismissal/rehire menu; each following weekly key
+    performs one FORWARD, logged as FORWARD_TOTAL target=...; the offer is selected during the last FORWARD before
+    the "eligible offer" line. Counting those FORWARDs after REHIRE_RESUME is robust to log line interleaving.
     None if no offer came."""
     import re
-    first = 21000 + 4000 * steps + 1000 + WEEKLY_AT
-    weekly = [first + 4000 * j for j in range(probe_weeks)]
-    lines = log.splitlines()
-    last_ret = None
-    for idx, line in enumerate(lines):
-        m = re.match(r'\[keys\] frame (\d+): Return', line)
-        if m:
-            last_ret = int(m.group(1))
-        if 'eligible offer' in line:
-            for frame in ([last_ret] if last_ret is not None else []) + \
-                    [int(x.group(1)) for x in
-                     (re.match(r'\[keys\] frame (\d+): Return', s) for s in lines[idx + 1:idx + 8]) if x]:
-                if frame in weekly:
-                    return weekly.index(frame) + 1
-            return None
+    seen_rehire = False
+    targets = []
+    for line in log.splitlines():
+        if 'REHIRE_RESUME' in line:
+            seen_rehire = True
+            targets = []
+        elif seen_rehire and 'FORWARD_TOTAL target=' in line:
+            m = re.search(r'FORWARD_TOTAL target=(\S+)', line)
+            if m:
+                targets.append(m.group(1))
+        elif 'eligible offer' in line:
+            if not targets:
+                return None
+            return len(targets) + 1
     return None
-
 
 MAX_KEYS = 126                 # the game reads at most 128 keys per run (kKeyScriptMax); a build with a larger list can take more
 
@@ -356,19 +355,23 @@ def check(code):
                 (label, with_shots(keys), 30, 8000, 3000, str(4 + i)) for i, (label, keys) in enumerate(MENUS)]
             texts = {}
 
-            def one(job):
+            def one(job, d):
                 label, keys, seconds, start, every, prefix = job
-                d = tree('seq_' + prefix)
-                shutil.copytree(folder / 'save', d / 'save')
-                texts[label] = run(d, country, keys, seconds, start, every)[1]
-                grab(d, prefix)
+                try:
+                    shutil.copytree(folder / 'save', d / 'save')
+                    texts[label] = run(d, country, keys, seconds, start, every)[1]
+                    grab(d, prefix)
+                except Exception as exc:        # keep the other parallel screens and report the fault
+                    print('    errore schermata %s: %r' % (label, exc), flush=True)
+                    texts.setdefault(label, '')
             print('Apro la rosa e i menu...', flush=True)
-            threads = [threading.Thread(target=one, args=(j,)) for j in jobs]
+            prepared = [(job, tree('seq_' + job[-1])) for job in jobs]   # copies one at a time (no Windows FS races)
+            threads = [threading.Thread(target=one, args=(j, d)) for j, d in prepared]
             [t.start() for t in threads]
             [t.join() for t in threads]
-            (out / 'rosa.log').write_text(texts['rosa'], encoding='utf-8', errors='replace')
-            res.update(first=first, second=second, third=texts['rosa'],
-                       others=[(label, texts[label]) for label, _ in MENUS])
+            (out / 'rosa.log').write_text(texts.get('rosa', ''), encoding='utf-8', errors='replace')
+            res.update(first=first, second=second, third=texts.get('rosa', ''),
+                       others=[(label, texts.get(label, '')) for label, _ in MENUS])
 
         def offers():
             # F12+O arms an offer for a week from now; it is served at the first career menu on or after that day. The

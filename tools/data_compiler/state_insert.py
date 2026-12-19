@@ -2126,7 +2126,12 @@ def insert_state(country, years=3, game=True):
                                            capture_output=True, text=True, encoding='utf-8', errors='replace')
                         output.append(r.stdout or '')
                         bad = [x for x in (r.stdout or '').splitlines() if x.startswith('NO  ')]
-                        return r.returncode == 0, ' | '.join(bad)[:400]
+                        detail = ' | '.join(bad)[:400]
+                        if r.returncode != 0 and (r.stderr or '').strip():
+                            output.append(r.stderr or '')
+                            if not detail:
+                                detail = (r.stderr or '').strip().splitlines()[-1][:400]
+                        return r.returncode == 0, detail
                     jobs.append(pool.submit(step, log, 'Prova nel gioco', game_run))
                 for job in jobs:
                     job.result()

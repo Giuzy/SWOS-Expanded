@@ -1386,7 +1386,9 @@ void Expanded_ViewerAudit(const char *when)
         const ExpCeDef *d=ExpCe_DefinitionAt(i);
         if(!d || d->country!=country)continue;
         const ExpCeEdition *e=cv_pick_edition(d->id);
-        uint32_t played=0u,fresh=0u,scorers=0u,pool=0u;
+        uint32_t played=0u,fresh=0u,scorers=0u,pool=0u,ko=0u,p;
+        const int playout=ExpCe_PlayoutActive(d),qual=ExpCeViewer_HasQualifiers(d->id);
+        for(p=0u;p<d->nphases;++p)if(d->phases[p].kind==EXP_CE_PHASE_KNOCKOUT)++ko;
         if(e) {
             for(uint32_t f=0u;f<r->fixture_count && f<r->ledger.count;++f) {
                 if(!ExpandedEditionKey_Equal(r->fixtures[f].key.edition,e->key) ||
@@ -1398,9 +1400,10 @@ void Expanded_ViewerAudit(const char *when)
             pool=ExpCeViewer_ReserveCount(d->id,&e->key);
         }
         fprintf(stderr,"[viewer-audit] when=%s def=%u division=%u state=%d begun=%d played=%u new=%u scorers=%u "
-                       "playoff=%d pool=%u name=%s\n",when,(unsigned)d->id,(unsigned)d->division,
-                e?(int)e->state:-1,e && e->key.start_day<start,(unsigned)played,(unsigned)fresh,(unsigned)scorers,
-                ExpCeViewer_HasQualifiers(d->id),(unsigned)pool,d->name);
+                       "playoff=%d qualifiers=%d pool=%u phases=%u ko=%u playout=%d name=%s\n",when,(unsigned)d->id,
+                (unsigned)d->division,e?(int)e->state:-1,e && e->key.start_day<start,(unsigned)played,(unsigned)fresh,
+                (unsigned)scorers,(qual||ko>0u||playout)?1:0,qual,(unsigned)pool,(unsigned)d->nphases,(unsigned)ko,
+                playout,d->name);
     }
 }
 /* The competitions of one group, in the OG list screen; a pick opens it. */

@@ -120,6 +120,7 @@ uint16_t World_SlotTeam(uint8_t c,uint16_t slot)
     return (uint16_t)(((uint16_t)c<<8)|slot);
 }
 static uint16_t s_start_year=2026u;
+static unsigned g_quick_months;
 uint16_t World_FirstYear(void){return s_start_year;}
 /* 02/12 data-compiler gate: SWOS_CE_DATA_ROOT points the real CE loaders at a
  * candidate data tree (default: the repository root, as before). */
@@ -246,6 +247,11 @@ static int og_mock(void *user,const ExpandedUniversalFixture *f,ExpandedUniversa
     if(f->key.edition.competition.stable_competition==3026434u && ((f->key.edition.start_day/365)&1)==0) {   /* Amazonense: the club with the highest id always wins -> same champion of both turns */
         const int hw=f->home.stable_club>f->away.stable_club;
         home=hw?2u:0u;away=hw?0u:2u;ph=pa=0u;flags=0u;
+    }
+    /* Uruguay Primera promedios play-off (competition 1214775554, phase 2): both legs end level, so the two clubs are level on
+     * points and the neutral decider (phase 4) MUST be played; test data, not a sporting rule (18/12/2026). */
+    if(f->key.edition.competition.stable_competition==1214775554u && EXP_CE_STAGE_PHASE(f->key.stage)==2u) {
+        home=1u;away=1u;ph=pa=0u;flags=0u;
     }
     w->score=(ExpandedFixtureScore){home,away,ph,pa,flags};
     w->valid=1u;
@@ -1170,6 +1176,9 @@ static void check_argentina_cups(void)
 int main(void)
 {
     uint32_t i,y,m,max_fix=0u,end_y,blocked=0u,first_blocks=0u;
+    {   const char *qm=getenv("SWOS_CE_QUICK_MONTHS");
+        g_quick_months=(getenv("SWOS_CE_QUICK") && qm)?(unsigned)atoi(qm):0u;
+    }
     {   const char *sy=getenv("SWOS_CE_START_YEAR");
         if(sy && *sy) {
             char *end=NULL;
@@ -1184,8 +1193,9 @@ int main(void)
     if(s_start_year!=2026u)puts("CE_2026_CATALOGUE_SPECIFIC_WITNESSES=NOT_APPLICABLE_TO_NEW_CUTOFF");
     printf("[world] leagues=%u skipped=%u fixtures=%lu definitions=%lu\n",(unsigned)s_leagues,(unsigned)s_skipped,
            (unsigned long)R()->fixture_count,(unsigned long)ExpCe_DefinitionCount());
-    for(y=s_start_year;y<=end_y;++y)
+    for(y=s_start_year;y<=end_y && !(g_quick_months && s_checks>=g_quick_months);++y)
       for(m=(y==s_start_year?8u:1u);m<=12u && !(y==end_y && m>7u);++m) {
+        if(g_quick_months && s_checks>=g_quick_months)break;
         const double tr0=wall_ms();
         run_until(D((int)y,(int)m,1));
         g_run+=wall_ms()-tr0;
@@ -1258,7 +1268,7 @@ int main(void)
             if(!every){const char *e=getenv("SWOS_CE_RESTORE_EVERY");every=e?(unsigned)atoi(e):1u;if(!every)every=1u;}
             if(s_checks%every==0u){save_restore();++s_restores;}
         }
-        {   const unsigned total=(end_y-s_start_year)*12u,done=s_checks;
+        {   const unsigned total=g_quick_months?g_quick_months:(end_y-s_start_year)*12u,done=s_checks;
             printf("[gate] progress %u/%u months (%u-%02u) | run %.1fs  save-emit %.1fs  validate %.1fs  restore %.1fs  digest %.1fs\n",
                    done,total,(unsigned)y,(unsigned)m,g_run/1000.0,g_emit/1000.0,g_validate/1000.0,g_restore/1000.0,g_sig/1000.0);
             fflush(stdout);
@@ -1271,7 +1281,7 @@ int main(void)
      * SDL callbacks, layout and gameplay are not exercised here. */
     uint32_t v_defs=0u,v_built=0u,v_region_conf=0u,v_routes=0u,v_route_failed=0u;
     char v_failed[4096]="";
-    {
+    if(!getenv("SWOS_CE_QUICK")) {
         char title[96];
         for(i=0;i<ExpCe_DefinitionCount();++i) {
             const ExpCeDef *d=ExpCe_DefinitionAt(i);
@@ -1396,9 +1406,11 @@ int main(void)
             }
         }
     }
-    if(s_start_year==2026u)check_argentina_cups();
-    if(s_start_year==2026u && ExpCe_Definition(HISTORICAL_WC_2026_ID))
-        assert(s_wc_archived==1u && s_wc_due==25u);
+    if(!g_quick_months) {
+        if(s_start_year==2026u)check_argentina_cups();
+        if(s_start_year==2026u && ExpCe_Definition(HISTORICAL_WC_2026_ID))
+            assert(s_wc_archived==1u && s_wc_due==25u);
+    }
     if(s_start_year==2026u && end_y>=2028u && ExpCe_Definition(ecu_ids[3])) {
         printf("CE_ECU_2027_WITNESSES mask=%u expected=31\n",(unsigned)ecu_seen);
         /* Standalone QA fails on a missing witness. The machine-readable
@@ -1408,7 +1420,7 @@ int main(void)
         if(!rp || !rp[0]){assert(ecu_seen==31u);if(ecu_v431())assert(ecu_b_start && ecu_b_carry && ecu_c_rank==3u);}
     }
     printf("CE_AMAZONENSE_SAME_CLUB_WALKOVER walkover_editions=%u normal_editions=%u\n",(unsigned)s_am_walk,(unsigned)s_am_normal);
-    if(s_start_year==2026u)assert(s_am_walk>=1u && s_am_normal>=1u);
+    if(s_start_year==2026u && end_y-s_start_year>=2u)assert(s_am_walk>=1u && s_am_normal>=1u);
     puts("CE_WORLD_CYCLE_REAL_CATALOGUE_SAVE_CONTINUE_DIGEST_ANTI_REPLAY=PASS (blocked editions reported, not asserted)");
     puts("OG_QUICK_50HZ_WINDOWS_GAMEPLAY=NOT_TESTED");
     return 0;

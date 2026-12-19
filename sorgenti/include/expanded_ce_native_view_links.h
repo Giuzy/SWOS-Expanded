@@ -768,6 +768,13 @@ static uint32_t ce_x_reserves(const ExpCeDef *d,const ExpCeEdition *ed,uint32_t 
             if(!in)out[n++]=sp->clubs[c];
         }
     }
+    /* pool_draw reserve clubs (e.g. shared pool below C): shown in the POOL screen too */
+    for(unsigned c=0u;d && c<d->pool_n && n<cap;++c) {
+        uint32_t k;int in=0;
+        for(k=0u;ed && k<ed->nentrants && !in;++k)in=ed->entrants[k].club.stable_club==d->pool_clubs[c];
+        for(k=0u;k<n && !in;++k)in=out[k]==d->pool_clubs[c];
+        if(!in)out[n++]=d->pool_clubs[c];
+    }
     return n;
 }
 uint32_t ExpCeViewer_ReserveCount(uint32_t def_id,const ExpandedEditionKey *key)

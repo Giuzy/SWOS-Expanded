@@ -132,6 +132,13 @@
       "file": "teams/URUGUAY_2.json",
       "teams": 64,
       "country": 71
+    },
+    {
+      "number": 113,
+      "name": "VENEZUELA",
+      "file": "teams/VENEZUELA_2.json",
+      "teams": 53,
+      "country": 77
     }
   ],
   "aliases": [

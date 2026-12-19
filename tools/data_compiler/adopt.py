@@ -1369,16 +1369,44 @@ def native_leagues(work, country, approval, notes, root=ROOT):
             if 'replaceFinalRankingFrom' in spec:
                 current = row['native_ce_definition']
                 wanted = spec['definition']['final_ranking']
-                if current.get('final_ranking') == wanted:
-                    continue
-                if current.get('final_ranking') != spec['replaceFinalRankingFrom']:
-                    raise ValueError('native ranking migration: unexpected existing ranking')
-                new_row = dict(row, native_ce_definition=dict(current, final_ranking=wanted))
-                _replace_row(path, new_row)
-                row.update(new_row)
-                added += 1
-                notes.append('CAMPIONATO %s: ranking CE aggiornato %s divisione %s' %
-                             (country, spec['row'], spec.get('division', 0)))
+                if current.get('final_ranking') != wanted:
+                    if current.get('final_ranking') != spec['replaceFinalRankingFrom']:
+                        raise ValueError('native ranking migration: unexpected existing ranking')
+                    new_row = dict(row, native_ce_definition=dict(current, final_ranking=wanted))
+                    _replace_row(path, new_row)
+                    row.update(new_row)
+                    added += 1
+                    notes.append('CAMPIONATO %s: ranking CE aggiornato %s divisione %s' %
+                                 (country, spec['row'], spec.get('division', 0)))
+            # Explicit, owner-approved migration of named existing definition fields and calendar.
+            if 'replaceDefinitionFrom' in spec:
+                cur = row['native_ce_definition']
+                wanted = spec['definition']
+                upd = {}
+                for f, old in spec['replaceDefinitionFrom'].items():
+                    if f in wanted:
+                        upd[f] = wanted[f]
+                if any(cur.get(f) != v for f, v in upd.items()):
+                    for f, old in spec['replaceDefinitionFrom'].items():
+                        if cur.get(f) != old and f in upd and cur.get(f) != upd[f]:
+                            raise ValueError('native definition migration: unexpected existing ' + f)
+                    new_row = dict(row, native_ce_definition=dict(cur, **upd))
+                    _replace_row(path, new_row)
+                    row.update(new_row)
+                    added += 1
+                    notes.append('CAMPIONATO %s: definizione CE aggiornata %s divisione %s' %
+                                 (country, spec['row'], spec.get('division', 0)))
+            if 'replaceCalendarFrom' in spec:
+                cal = spec.get('calendar') or {}
+                if any(row.get(k) != v for k, v in cal.items()):
+                    if any(row.get(k) != v for k, v in spec['replaceCalendarFrom'].items()):
+                        raise ValueError('native calendar migration: unexpected existing calendar')
+                    new_row = dict(row, **cal)
+                    _replace_row(path, new_row)
+                    row.update(new_row)
+                    added += 1
+                    notes.append('CAMPIONATO %s: calendario CE aggiornato %s divisione %s' %
+                                 (country, spec['row'], spec.get('division', 0)))
             continue
         number, division = row['team_number'], spec.get('division', 0)
         witnesses = []

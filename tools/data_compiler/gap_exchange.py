@@ -163,6 +163,8 @@ def legacy_audits(country, dossier, mapping, rows):
         raise ValueError('Legacy mapping scope mismatch')
     if dossier.get('country') != country or dossier.get('world') != '2627':
         raise ValueError('Legacy dossier scope mismatch')
+    if not mapping.get('competitions') or 'assessment' not in mapping:
+        return {}                 # decisions-only mapping (new reviewed dossiers): no legacy audit bindings
     recognized = country_data.reviewed_dossier_decisions(dossier, mapping, country, '2627')
     assessment = pointer(dossier, mapping['assessment'])
     output = {}
@@ -867,7 +869,8 @@ def gap_log(root,country,converted,results=(),classify_result=None):
     mapped={i for i,_ in converted.values() if i is not None}
     resolved={p['identity'].get('row') for p,r,action,post in results if r['status']=='READY' and
               (post or action in ('ADDED','UPDATED','ADOPTED','ALREADY_CURRENT'))}
-    for target,(rid,audit) in converted.items():
+    placed=(root/'docs/competition_research/approvals/2627'/(country+'.json')).is_file()   # inserted by the importer
+    for target,(rid,audit) in (() if placed else converted.items()):
         if rid is not None and rid in resolved:
             continue
         lines.append('# '+target+' | '+audit['name']+' | edizione '+audit['season']+' | riga '+str(rid))
@@ -896,7 +899,7 @@ def gap_log(root,country,converted,results=(),classify_result=None):
             lines.append('# DATA_MISSING_OR_UNKNOWN | chiudere eventuali regole di doppietta, criterio di parita, date e limiti gara non certificati')
         if rid is None:
             lines.append('# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto')
-    for row in read_country(root/country_data.MATRIX,country):
+    for row in (() if placed else read_country(root/country_data.MATRIX,country)):
         if row['world']!='2627' or row['row'] in mapped or row['row'] in resolved:
             continue
         for field,st in states(row).items():
@@ -919,8 +922,11 @@ def gap_log(root,country,converted,results=(),classify_result=None):
                 lines.append('# POOL %s | DATA_MISSING_OR_UNKNOWN | %d posti: confermare identita eleggibili e assegnazione; usare fonti e candidati gia raccolti, nessun club fittizio' %
                              (pool['label'],missing))
     path=root/LOG/country/'LACUNE_COMPETIZIONI.txt'
-    replace(path,('\n'.join(lines)+'\n').encode('utf-8'))
-    return path
+    try:                    # no more separate rules gaps file: everything goes in the questions file
+        path.unlink()
+    except FileNotFoundError:
+        pass
+    return lines       # text lines (questions + informative notes) for the questions file
 
 
 def bulk(root,country):

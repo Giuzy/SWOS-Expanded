@@ -1,0 +1,12 @@
+GIOCATORI ECU: 4 nomi di club abbinati da soli
+GIOCATORI ECU: 75 club della fonte non sono nel gioco, nessun alias da cercare
+GIOCATORI ECU: club della fonte "Club Deportivo Ciudad de Pedernales" forse e un club del gioco: aggiungere clubAliases
+GIOCATORI ECU: club della fonte "Club Atlético Quinindé" forse e un club del gioco: aggiungere clubAliases
+GIOCATORI ECU: club della fonte "Club Deportivo y Social Santa Rita" forse e un club del gioco: aggiungere clubAliases
+GIOCATORI ECU: club della fonte "Club Cultural y Deportivo Águilas de Santo Domingo" forse e un club del gioco: aggiungere clubAliases
+GIOCATORI ECU: club della fonte "Atl. Quinindé" forse e un club del gioco: aggiungere clubAliases
+GIOCATORI ECU: club della fonte "Santa Rita" forse e un club del gioco: aggiungere clubAliases
+GIOCATORI ECU: club della fonte "Ciudad de Pedernales" forse e un club del gioco: aggiungere clubAliases
+GIOCATORI ECU: club della fonte "Águilas (Santo Domingo)" forse e un club del gioco: aggiungere clubAliases
+GIOCATORI ECU: club della fonte "Atl. Santo Domingo" forse e un club del gioco: aggiungere clubAliases
+GIOCATORI ECU: 490 giocatori reali da inserire in 67 club (10 senza piu TEST)

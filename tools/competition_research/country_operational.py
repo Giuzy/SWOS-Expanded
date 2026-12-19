@@ -212,7 +212,12 @@ def stored(root, country, world, legacy):
         allowed.update((legacy['lfSha256'], legacy['crlfSha256']))
     if doc['legacyApprovalSha256'] not in allowed:
         raise ValueError('Legacy approval changed after migration; reconcile explicit decisions: ' + country)
-    generate_approval(doc)
+    try:
+        generate_approval(doc)
+    except ValueError:
+        if legacy.get('state') != 'PRESENT' and not isinstance((doc.get('decisions') or {}).get('competitions'), dict):
+            return None          # no approval yet: the stored reviewed-decision notes are not an approval
+        raise
     return doc
 
 

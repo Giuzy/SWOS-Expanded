@@ -4,6 +4,7 @@ SWOS_DOMANDE_<CC>.txt (in docs/swos rose/scambio): only the missing sporting dat
 agent. The filled file, saved back in the same folder, is picked up by the next run.
 SWOS_GIA_FATTI_<CC>.json (in docs/swos rose/scambio): what the favourites can skip (complete squads, clubs already collected)."""
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -34,6 +35,22 @@ ASK = {'participants': 'elenco delle squadre partecipanti', 'format': 'formula: 
 EXCHANGE = 'docs/swos rose/scambio'
 
 
+def answer_files(country, folder=None, root=None):
+    """SWOS_DOMANDE_<CC>*.txt files from the exchange folder and from the state's LACUNE folder (plus its
+    regenerated LACUNE_REGOLE.txt), oldest first."""
+    if folder is not None:
+        dirs = [Path(folder)]
+    else:
+        dirs = [Path(root or ROOT) / 'diagnostica/LOG/LACUNE' / country]   # text files live with LACUNE_CLUB/GIOCATORI
+    out = []
+    for d in dirs:
+        if d.is_dir():
+            out += list(d.glob('SWOS_DOMANDE_%s*.txt' % country))
+            if (d / 'LACUNE_REGOLE.txt').is_file():
+                out.append(d / 'LACUNE_REGOLE.txt')
+    return sorted(set(out), key=lambda x: x.stat().st_mtime)
+
+
 def downloads_folder():
     """Where the question and answer files live: a folder of the project (user 17/12/2026: everything stays in the
     repository so it can be pushed), no longer the Downloads folder."""
@@ -48,7 +65,7 @@ def question_rows(gap_text):
     names, out = {}, []
     for line in gap_text.splitlines():
         parts = [p.strip() for p in line.lstrip('# ').split('|')]
-        if len(parts) >= 2 and parts[-1].startswith('edizione'):
+        if len(parts) >= 2 and any(x.startswith('edizione') for x in parts):
             names[parts[0]] = parts[1]
         elif len(parts) >= 3 and parts[0].startswith('row:'):
             names.setdefault(parts[0], parts[0])
@@ -459,24 +476,261 @@ def dossier_dates(root, country, limit=30):
     return found[:limit]
 
 
-def write_questions(root, country, rows, folder=None, names=None):
-    folder = Path(folder or downloads_folder())
-    path = folder / ('SWOS_DOMANDE_%s.txt' % country)
+def read_domanda_answers(text):
+    """Filled DOMANDA lines of a questions file -> {id: record}."""
+    out = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith('DOMANDA '):
+            continue
+        try:
+            rec = json.loads(line[len('DOMANDA '):])
+        except ValueError:
+            continue
+        if not isinstance(rec, dict) or not rec.get('id'):
+            continue
+        if rec.get('value') in (None, '', []) or not any(isinstance(s, dict) and (s.get('url') or s.get('ref'))
+                                                        for s in rec.get('sources') or []):
+            continue
+        out[rec['id']] = rec
+    return out
+
+
+def all_domanda_answers(root, country):
+    """DOMANDA lines answered by the user/agent, read straight from the questions files."""
+    out = {}
+    for source in answer_files(country, None, root):
+        out.update(read_domanda_answers(source.read_text(encoding='utf-8-sig')))
+    return out
+
+
+def open_question_lines(root, country):
+    """RULE (user, 18/12/2026): open questions (provisional or missing real data) go in the questions file.
+    Each line is one DOMANDA with value/state/sources to fill in place. Derived from the approval definitions
+    (template provenance, windows, deductions, exclusions) and the dossier open issues. Answers already applied
+    by the importer are kept in the approval JSON (openAnswers), so only what is still missing is asked again."""
+    import re
+    import evidence_publish
+    import country_data
+    root = Path(root)
+    approval = evidence_publish.load_approval(country, root=root) or {}
+    if not approval:
+        return []
+    existing = approval.get('openAnswers') or {}
+    dossier = {}
+    try:
+        dp = root / country_data.section_path(country, '2627', 'dossier')
+        if dp.is_file():
+            dossier = json.loads(dp.read_text(encoding='utf-8-sig'))
+    except Exception:
+        dossier = {}
+    out = []
+
+    def add(comp, topic, question):
+        slug = re.sub(r'[^a-z0-9]+', '-', ('%s %s %s' % (country, comp, topic)).lower()).strip('-')[:80]
+        slug += '-' + hashlib.sha1(question.encode('utf-8')).hexdigest()[:6]
+        rec = {'id': slug, 'competition': comp, 'topic': topic, 'question': question, 'value': None,
+               'state': '?', 'sources': [{'url': ''}]}
+        prev = existing.get(slug)
+        if not prev and topic not in ('open issue', 'scorers'):
+            prev = next((r for r in existing.values()
+                         if r.get('competition') == comp and r.get('topic') == topic), None)
+        if prev:
+            return          # answered: only what is still missing is asked again
+        out.append('DOMANDA ' + json.dumps(rec, ensure_ascii=False))
+
+    template = ('GAME_TEMPLATE', 'P', 'PROVISIONAL', 'TEMPLATE')
+    for nl in approval.get('nativeLeagues') or []:
+        d = nl.get('definition') or {}
+        name = d.get('name') or nl.get('row')
+        m = d.get('match') or {}
+        if m and str(m.get('provenance', '')).upper() in template:
+            add(name, 'match rules', 'Regole partita reali 2026 di %s: panchina, sostituzioni, finestre (ora %s/%s/%s, provvisorie).'
+                % (name, m.get('bench'), m.get('subs'), m.get('windows')))
+        t = d.get('table') or {}
+        if t and str(t.get('provenance', '')).upper() in template:
+            add(name, 'tiebreak', 'Criteri di parita reali 2026 di %s (ora ordine %s, provvisorio).' % (name, t.get('tiebreak')))
+        wins = ['%s %s..%s' % (p.get('name'), (p.get('window') or {}).get('first'), (p.get('window') or {}).get('last'))
+                for p in d.get('phases') or [] if p.get('window')]
+        if wins:
+            add(name, 'dates', 'Date reali 2026 di %s per fasi/gironi (ora %s).' % (name, '; '.join(wins)))
+        ded = (nl.get('start') or {}).get('deductions') or []
+        if ded:
+            add(name, 'penalties', 'Confermare in via definitiva le penalita 2026 di %s: %s.'
+                % (name, ', '.join('%s -%s' % (x.get('club'), x.get('points')) for x in ded)))
+        excl = d.get('promotion_excludeNames') or []
+        if excl:
+            add(name, 'affiliates', 'Club esclusi da promozioni di %s: %s; regola/aggiornamento per il 2027.'
+                % (name, ', '.join(excl)))
+    for c in (approval.get('bracketCups') or {}).values():
+        name = c.get('name')
+        m = c.get('match') or {}
+        if m and str(m.get('provenance', '')).upper() in template:
+            add(name, 'match rules', 'Regole partita reali 2026 di %s: panchina, sostituzioni, finestre (ora %s/%s/%s, provvisorie).'
+                % (name, m.get('bench'), m.get('subs'), m.get('windows')))
+        rounds = c.get('rounds') or []
+        if rounds:
+            add(name, 'dates', 'Confermare le date reali 2026 dei turni di %s (ora %s).'
+                % (name, '; '.join('%s..%s' % (r.get('first'), r.get('last')) for r in rounds)))
+        if c.get('next'):
+            add(name, 'future format', 'Regola di composizione/sorteggio delle edizioni future di %s (accoppiamenti, teste di serie, date sorteggi).' % name)
+    for key, val in (dossier or {}).items():
+        if 'openissue' in key.lower() and isinstance(val, list):
+            for item in val:
+                if not isinstance(item, str) or not item.strip():
+                    continue
+                low = item.lower()
+                if any(x in low for x in ('approvato', 'approval ', 'plan_matrix', 'penalit')):
+                    continue        # already approved, already placed or asked above as a specific question
+                add(country, 'open issue', item.strip())
+    text = json.dumps(approval, ensure_ascii=False).lower() + json.dumps(dossier, ensure_ascii=False).lower()
+    has_results = bool(approval.get('nativeLeagues') or approval.get('bracketCups'))
+    if has_results and 'scorer' not in text and 'marcator' not in text:
+        add(country, 'scorers', 'Marcatori delle gare reali 2026 (campionati e coppa) se disponibili: squadra, giocatore, minuti.')
+    if has_results and 'foreign' not in text and 'stranier' not in text and 'maxage' not in text:
+        add(country, 'squad limits', 'Limiti rosa reali (stranieri, eta minima/massima, tesseramenti) per i campionati.')
+    return out
+
+
+def apply_open_answers(root, country):
+    """RULE (user 18/12/2026): the importer itself inserts the answers into the state's JSON (approval file).
+    Reads filled DOMANDA lines from the questions files and applies match rules, dates, penalties and tiebreak
+    (DRAW -> CE LOT, the real draw). Free-text answers are kept in openAnswers and reported as pending notes."""
+    import country_operational
+    root = Path(root)
+    stored = all_domanda_answers(root, country)
+    if not stored:
+        return [], []
+    current = country_operational.approval(root, country, '2627')
+    if not current:
+        return [], []
+    a = json.loads(json.dumps(current))
+    done = a.get('openAnswers') or {}
+    applied, pending, changed = [], [], False
+
+    def find(name):
+        for nl in a.get('nativeLeagues') or []:
+            d = nl.get('definition') or {}
+            if (d.get('name') or '').strip().lower() == (name or '').strip().lower():
+                yield 'league', nl, d
+        for c in (a.get('bracketCups') or {}).values():
+            if (c.get('name') or '').strip().lower() == (name or '').strip().lower():
+                yield 'cup', c, c
+
+    tokens = {'DRAW': 'LOT'}
+    for rid, rec in stored.items():
+        if done.get(rid) == rec:
+            continue
+        done[rid] = rec
+        changed = True
+        topic, val, comp, state = rec.get('topic'), rec.get('value'), rec.get('competition'), rec.get('state')
+        if topic == 'match rules' and isinstance(val, dict):
+            ok = False
+            for _kind, _obj, d in find(comp):
+                m = d.get('match')
+                if not isinstance(m, dict):
+                    continue
+                for k in ('bench', 'subs', 'windows', 'halftime_free'):
+                    if k in val:
+                        m[k] = (1 if val[k] else 0) if k == 'halftime_free' else val[k]
+                if state == 'V':
+                    m['provenance'] = 'VERIFIED'
+                ok = True
+            (applied if ok else pending).append('match rules %s' % comp)
+        elif topic == 'dates' and val:
+            ok = False
+            for kind, obj, d in find(comp):
+                if kind == 'league' and isinstance(val, dict):
+                    phases = d.get('phases') or []
+                    if len(val) == len(phases):
+                        for p, (_nm, span) in zip(phases, val.items()):
+                            p.setdefault('window', {})['first'] = span[0]
+                            p['window']['last'] = span[1]
+                        cal = obj.get('calendar')
+                        if isinstance(cal, dict) and phases:
+                            cal['first_match'] = min(p['window']['first'] for p in phases if p.get('window'))
+                            cal['last_match'] = max(p['window']['last'] for p in phases if p.get('window'))
+                        ok = True
+                elif kind == 'cup' and isinstance(val, list):
+                    rounds = d.get('rounds') or []
+                    if len(val) == len(rounds) and all(isinstance(s, list) and len(s) == 2 for s in val):
+                        for r, span in zip(rounds, val):
+                            r['first'], r['last'] = span[0], span[1]
+                        ok = True
+            (applied if ok else pending).append('dates %s' % comp)
+        elif topic == 'penalties' and isinstance(val, dict):
+            ok = False
+            for kind, obj, _d in find(comp):
+                st = obj.get('start') if kind == 'league' else None
+                if not isinstance(st, dict):
+                    continue
+                ded = {x.get('club'): abs(x.get('points', 0)) for x in st.get('deductions') or []}
+                new = {k: abs(int(v)) for k, v in val.items()}
+                if ded != new:
+                    if new:
+                        st['deductions'] = [{'club': k, 'points': v} for k, v in new.items()]
+                    else:
+                        st.pop('deductions', None)
+                ok = True
+            (applied if ok else pending).append('penalties %s' % comp)
+        elif topic == 'tiebreak' and isinstance(val, list):
+            ok = False
+            seq = [tokens.get(str(x).upper(), str(x).upper()) for x in val]
+            if seq and seq[-1] in ('NAME', 'LOT', 'ACCESS_LIST'):
+                for _kind, _obj, d in find(comp):
+                    t = d.get('table')
+                    if isinstance(t, dict):
+                        t['tiebreak'] = seq
+                        if state == 'V':
+                            t['provenance'] = 'VERIFIED'
+                        ok = True
+            (applied if ok else pending).append('tiebreak %s %s' % (comp, seq))
+        elif topic in ('future format', 'open issue', 'scorers'):
+            pending.append('%s %s: risposta informativa' % (topic, comp))
+    if done != (a.get('openAnswers') or {}):
+        a['openAnswers'] = done
+        changed = True
+    if changed:
+        country_operational.refresh(root, country, '2627', new_approval=a, expected_approval=current)
+    return applied, pending
+
+
+def write_questions(root, country, rows, folder=None, names=None, extra_lines=None):
+    if folder is None:
+        folder = Path(root) / 'diagnostica/LOG/LACUNE' / country
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / 'LACUNE_REGOLE.txt'
+    else:
+        folder = Path(folder)
+        path = folder / ('SWOS_DOMANDE_%s.txt' % country)
     lines = [HEADER + country,
              '# ISTRUZIONI PER L\'AGENTE (incolla tutto il file): cerca i dati reali della stagione 2026 o 2026/27.',
              '# Per ogni riga che comincia con { compila "value" (testo o elenco), "state" ("V" se la fonte e sicura,',
              '# "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.',
-             '# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella del progetto docs/swos rose/scambio.']
-    lines += RECIPE_HELP
-    lines += ['# COPPA di qualsiasi tipo (di Stato, di club di un continente, per nazionali): una riga sola.',
-              '# RICETTA {"template":"coppa","name":"NOME","clubs":["@CLUB"],"groups":4,"qualify":2,"legs":1,'
-              '"season":["08-01","05-31"],"every":1}',
-              '# nazionali: "nations":["80:1"] al posto di "clubs". Senza "groups" e a eliminazione diretta; il',
-              '# tabellone non si scrive: lo sorteggia il gioco. "entry" = chi entra le stagioni dopo.']
+             '# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella del progetto diagnostica/LOG/LACUNE/<Stato>.']
     import adopt
     definition = adopt.structure_path(country, Path(root))
     saved = adopt._load(definition) if definition.is_file() else {}
     wanted = [n for key in ('campionati', 'coppe', 'supercoppe') for n in (saved.get('scope') or {}).get(key) or []]
+    if not wanted:                  # state already placed or not yet approved: use approval or the matrix rows
+        import evidence_publish
+        approval = evidence_publish.load_approval(country, root=Path(root)) or {}
+        wanted = [n.get('definition', {}).get('name') for n in approval.get('nativeLeagues') or []]
+        wanted += [c.get('name') for c in (approval.get('bracketCups') or {}).values()]
+        wanted += [c.get('name') for c in (approval.get('competitions') or {}).values() if isinstance(c, dict)]
+        wanted = [n for n in wanted if n]
+    if not wanted:
+        try:
+            from matrix_storage import read_country
+            import country_data
+            seen = []
+            for r in read_country(Path(root) / country_data.MATRIX, country):
+                n = r.get('name') if r.get('world') == '2627' else None
+                if n and n not in seen:
+                    seen.append(n)
+            wanted = seen
+        except Exception:
+            wanted = []
     if wanted:
         import gap_exchange
         for c in gap_exchange.load_conflicts(root, country).values():
@@ -484,11 +738,13 @@ def write_questions(root, country, rows, folder=None, names=None):
                 lines += ['# CONFLITTO: la risposta cambia un valore gia presente (target %s, campo %s). ATTUALE: %s | NUOVO: %s.' % (
                     c['target'], c['field'], json.dumps(c['held'], ensure_ascii=False)[:160], json.dumps(c['new'], ensure_ascii=False)[:160]),
                     '# Se hai una fonte che decide, rispondi con una riga {...} stato V per lo stesso target e campo; altrimenti decide l utente.']
-        lines += ['# --- ALBO D ORO: per ogni competizione l elenco dei vincitori di tutte le edizioni passate (e, se c e,',
-                  '# del finalista o secondo classificato). Riempi "records" lasciando la riga; senza dati lasciala vuota.']
         have = saved.get('honoursRoll') or {}
-        lines += ['ALBO ' + json.dumps({'competition': n, 'records': (have.get(n) or {}).get('records') or [],
-                                         'sources': [{'url': ''}]}, ensure_ascii=False) for n in wanted]
+        albo_missing = [n for n in wanted if not ((have.get(n) or {}).get('records'))]
+        if albo_missing:
+            lines += ['# --- ALBO D ORO MANCANTE: competizioni senza vincitori salvati; compila "records" nella riga.',
+                      '# Chi ha gia l albo salvato in strutture non compare qui.']
+            lines += ['ALBO ' + json.dumps({'competition': n, 'records': [], 'sources': [{'url': ''}]}, ensure_ascii=False)
+                      for n in albo_missing]
     doubts = saved.get('clubDoubts') or {}
     if saved.get('scope'):
         now = dict(saved['scope'])
@@ -532,7 +788,12 @@ def write_questions(root, country, rows, folder=None, names=None):
         facts = dossier_dates(root, country)
         if facts:
             lines += ['# Date trovate nel dossier (calendari): usale per "first" e "last" delle divisioni:'] + ['#   ' + f for f in facts]
-    lines += matrix_first_lines(root, country)
+    open_q = open_question_lines(root, country)
+    if open_q:
+        lines += ['# --- DOMANDE APERTE (dati provvisori o mancanti): compila "value", "state" e "url" nella stessa riga',
+                  '# DOMANDA; se il dato non esiste lasciala vuota. Non inventare. Albo d oro: righe ALBO qui sopra.',
+                  '# Campi club mancanti: diagnostica/LOG/LACUNE/%s/LACUNE_CLUB.txt. Giocatori reali mancanti: LACUNE_GIOCATORI.txt.' % country]
+        lines += open_q
     asked = [n for n in (saved.get('cupMissing') or {})] + [d['name'] for d in
                                                               (saved.get('leagueTemplate') or {}).get('divisions') or [] if d.get('name')]
     if asked:
@@ -554,27 +815,31 @@ def write_questions(root, country, rows, folder=None, names=None):
         lines += ['# --- NOMI DI CLUB DA CONTROLLARE: per ognuno scrivi, senza # davanti, una riga',
                   '# CLUB <nome> = <club del gioco>     oppure     CLUB <nome> = NUOVO']
         lines += ['# %s: forse %s' % (n, ' o '.join(c)) for n, c in sorted(doubts.items())]
-    import recipes
-    lines += ['# MODULI GIA PRESENTI NEL CE: prima di proporre una regola nuova controlla questo elenco e usa il',
-              '# modulo esistente, con lo stesso nome. Un nome non in elenco viene rifiutato dal controllo.']
-    lines += ['#   ' + line for line in recipes.module_lines(root)]
-    lines += ['# MODELLI: ogni coppa, supercoppa e torneo gia nel gioco si riusa con una riga',
-              '# RICETTA {"template":"come","model":"<nome o id>","name":"NUOVO NOME","clubs":["@CLUB", ...],',
-              '#          "map":{"<id vecchio>": <id nuovo>},"entry":[...]}   (clubs = stesso numero del modello)',
-              '# Campionati: nella divisione "like":[<numero Stato>,<livello>] prende playout, finali, regole di',
-              '# tabella e di partita, calendario, limiti rosa e disciplina di quella divisione; "modules":{...}',
-              '# aggiunge qualsiasi altro campo del calendario dei campionati (scambi, derby, semestri).']
-    lines += ['#   ' + line for line in recipes.model_lines(root)]
-    lines += collected_lines(root, country)
+    NATURAL = {
+        'participants': "l'elenco delle squadre che partecipano",
+        'format': 'il formato del torneo (numero di squadre, gironi, turni, andata e ritorno)',
+        'regulation': 'le regole (punti, criteri di parita, panchina, sostituzioni)',
+        'movement': 'promozioni e retrocessioni',
+        'qualification': 'chi si qualifica e a cosa',
+        'july1': 'la situazione al 1 luglio 2026 (classifica e risultati gia giocati)',
+        'roundDates': 'le date dei turni',
+        'competitionDays': 'i giorni della settimana in cui si gioca',
+        'matchLimits': 'panchina, sostituzioni e finestre',
+        'evolution': 'come cambia il formato nel tempo',
+        'seasonChange': 'quando cambia la stagione'}
     previous = None
+    by_target = {}
     for target, name, field in rows:
-        name = (names or {}).get(target, name)
-        if target != previous:
-            lines.append('# --- %s (%s)' % (name, target))
-            previous = target
-        lines.append('# %s: %s' % (field, ASK[field]))
-        lines.append(json.dumps({'target': target, 'edition': '2026', 'field': field, 'state': '?', 'value': None,
-                                 'sources': [{'url': ''}]}, ensure_ascii=False))
+        by_target.setdefault(target, []).append((name, field))
+    for target, items in by_target.items():
+        name = (names or {}).get(target, items[0][0])
+        missing = [NATURAL.get(f, ASK.get(f, f)) for _n, f in items]
+        lines.append('# --- %s' % name)
+        lines.append('# COSA MANCA per %s (%d): %s.' % (name, len(items), '; '.join(missing)))
+        for _n, field in items:
+            lines.append('#   Mancante: ' + NATURAL.get(field, ASK.get(field, field)))
+            lines.append(json.dumps({'target': target, 'edition': '2026', 'field': field, 'state': '?', 'value': None,
+                                     'sources': [{'url': ''}]}, ensure_ascii=False))
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return path
 
@@ -596,6 +861,7 @@ def answered_keys(root, country):
 
 def pick_answers(root, country, folder=None):
     """Filled lines of the downloaded answer files go to the importer's answer file. -> (accepted, rejected)"""
+    raw_folder = folder
     folder = Path(folder or downloads_folder())
     target = Path(root) / ANSWERS / (country + '.txt')
     have = {}
@@ -605,7 +871,7 @@ def pick_answers(root, country, folder=None):
                 a = json.loads(line)
                 have[(a['target'], a['field'])] = line
     accepted, rejected = 0, []
-    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+    for source in answer_files(country, raw_folder, root):
         for line in source.read_text(encoding='utf-8-sig').splitlines():
             line = line.strip()
             if not line.startswith('{'):
@@ -615,6 +881,20 @@ def pick_answers(root, country, folder=None):
                 urls = [s.get('url') or s.get('ref') for s in a['sources']]
                 if a['value'] in (None, '') or not any(urls):
                     continue          # question left open
+                if 'target' not in a and a.get('competition'):
+                    # favourite generated without a questions file: resolve the competition to its matrix row
+                    from matrix_storage import read_country
+                    import country_data
+                    rows = [r for r in read_country(Path(root) / country_data.MATRIX, country)
+                            if r.get('world') == '2627']
+                    def nm(x):
+                        import unicodedata
+                        return ''.join(c for c in unicodedata.normalize('NFKD', str(x or '')).encode('ascii', 'ignore').decode().lower()
+                                       if c.isalnum())
+                    hits = [r for r in rows if nm(r.get('name')) == nm(a['competition'])]
+                    if len(hits) != 1:
+                        raise ValueError('competizione non trovata o ambigua nella matrice: ' + str(a.get('competition')))
+                    a['target'] = 'row:%s' % hits[0]['row']
                 if a['field'] not in NEEDED + ('matchLimits', 'evolution', 'seasonChange') \
                         or a['state'] not in ('V', 'P') or a['edition'] not in ('2026', '2026/27'):
                     raise ValueError('campo, stato o edizione non ammessi')
@@ -710,10 +990,17 @@ def honours_lines(text):
             records = row['records']
             if not records:
                 continue                                  # asked, not answered yet
-            if not row['competition'] or not isinstance(records, list) or not all(
-                    isinstance(r.get('year'), (int, str)) and r.get('winner') for r in records):
+            if not row['competition'] or not isinstance(records, list):
                 raise ValueError('servono competition e, per ogni anno, year e winner')
-            found[row['competition']] = {k: row[k] for k in ('competition', 'records', 'sources') if k in row}
+            import re as _re
+            bad = _re.compile(r'^[\(\s]*(no champion|no hubo|not held|no |cancel|abandon|sin |no se)|^[—–-]$', _re.I)
+            records = [r for r in records if isinstance(r, dict) and r.get('year') is not None and r.get('winner')
+                       and not bad.search(str(r['winner']).strip())]
+            if not records:
+                continue
+            if not all(isinstance(r.get('year'), (int, str)) and r.get('winner') for r in records):
+                raise ValueError('servono competition e, per ogni anno, year e winner')
+            found[row['competition']] = {k: (records if k == 'records' else row[k]) for k in ('competition', 'records', 'sources') if k in row}
         except (ValueError, KeyError, TypeError, AttributeError) as exc:
             problems.append('%s: %s' % (line[:70], exc))
     return found, problems
@@ -731,6 +1018,15 @@ def check_honours(root, country, found):
         return found, []
     if not names:
         return found, []
+    dossier_text = ''
+    try:
+        import json as _json
+        import country_data
+        dp = Path(root) / country_data.section_path(country, '2627', 'dossier')
+        if dp.is_file():
+            dossier_text = recipes.plain(_json.dumps(_json.loads(dp.read_text(encoding='utf-8-sig')), ensure_ascii=False))
+    except Exception:
+        dossier_text = ''
     kept, problems, lists = {}, [], {}
     for name, rec in found.items():
         records = rec.get('records') if isinstance(rec, dict) else None
@@ -743,7 +1039,8 @@ def check_honours(root, country, found):
         if conflicts * 2 > len(records):
             problems.append('albo d oro di %s scartato: le due fonti non concordano su %d edizioni su %d (una delle pagine e di un altro paese?)'
                             % (name, conflicts, len(records)))
-        elif latest and not any(w in names for w in latest):
+        elif latest and not any(w in names for w in latest) and not any(
+                len(w) >= 5 and w in dossier_text for w in latest):
             problems.append('albo d oro di %s scartato: gli ultimi vincitori (%s) non sono club dello Stato, pagina di un altro paese?'
                             % (name, ', '.join(str(r.get('winner')) for r in records[:3])))
         elif key in lists:
@@ -763,9 +1060,10 @@ def pick_honours(root, country, folder=None):
     """Lines "ALBO {...}" of the answer files: the honours roll (winners of past editions) of a competition. It is
     kept in the state's definition file as it is; nothing is put in the game yet. -> (competitions, problems)"""
     import adopt
+    raw_folder = folder
     folder = Path(folder or downloads_folder())
     found, problems = {}, []
-    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+    for source in answer_files(country, raw_folder, root):
         got, wrong = honours_lines(source.read_text(encoding='utf-8-sig'))
         found.update(got)
         problems += wrong
@@ -787,9 +1085,10 @@ def pick_pyramid(root, country, folder=None):
     """The approved pyramid written as a PIRAMIDE line in the answer file becomes the country's scope.
     -> (taken, problems)"""
     import adopt
+    raw_folder = folder
     folder = Path(folder or downloads_folder())
     scope, problems = None, []
-    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+    for source in answer_files(country, raw_folder, root):
         for line in source.read_text(encoding='utf-8-sig').splitlines():
             if not line.strip().startswith(PYRAMID):
                 continue
@@ -834,9 +1133,10 @@ def pick_finals(root, country, folder=None):
     must exist in the CE. -> (taken, problems)"""
     import adopt
     import recipes
+    raw_folder = folder
     folder = Path(folder or downloads_folder())
     found, problems = {}, []
-    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+    for source in answer_files(country, raw_folder, root):
         for line in source.read_text(encoding='utf-8-sig').splitlines():
             if not line.strip().startswith(FINALS):
                 continue
@@ -866,9 +1166,14 @@ def pick_recipes(root, country, folder=None):
     -> (accepted, problems)"""
     import adopt
     import recipes
+    raw_folder = folder
     folder = Path(folder or downloads_folder())
     found, problems = {}, []
-    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+    # LACUNE_REGOLE.txt is regenerated by the importer and may still carry the previous recipes: read it first so
+    # the operator's SWOS_DOMANDE file always wins for the recipes it writes.
+    files = sorted(answer_files(country, raw_folder, root),
+                   key=lambda x: (x.name != 'LACUNE_REGOLE.txt', x.stat().st_mtime))
+    for source in files:
         try:
             for recipe in recipe_lines(source.read_text(encoding='utf-8-sig')):
                 found[recipe['name']] = recipe
@@ -943,7 +1248,11 @@ def wanted(root, country, folder=None):
            'players': {'done': sorted(n for n, k in clubs.items() if k not in open_keys),
                        'todo': sorted(n for n, k in clubs.items() if k in open_keys)},
            'collected': {k: sorted(v) for k, v in collected.items()}}
-    path = Path(folder or downloads_folder()) / ('SWOS_GIA_FATTI_%s.json' % country)
+    if folder is None:                  # with the other gap files of the state (user 19/12/2026)
+        folder = root / 'diagnostica/LOG/LACUNE' / country
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / ('SWOS_GIA_FATTI_%s.json' % country)
     path.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
     return path, doc
 
@@ -1106,9 +1415,10 @@ CLUB_ANSWER = 'CLUB '
 
 def club_answers(country, folder=None):
     """Lines "CLUB <name> = <game club>" or "CLUB <name> = NUOVO" of the answer files. -> {name: game club or ''}"""
+    raw_folder = folder
     folder = Path(folder or downloads_folder())
     out = {}
-    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+    for source in answer_files(country, raw_folder):
         for line in source.read_text(encoding='utf-8-sig').splitlines():
             line = line.strip()
             if line.startswith(CLUB_ANSWER) and '=' in line:
@@ -1138,7 +1448,8 @@ def top_division_matches(root, structure, source):
     out = {}
     for level, d in enumerate(league.get('divisions') or []):
         block = d.get('results') or ((league.get('apertura_clausura') or {}).get('results') if not level else None)
-        rows = collected.get(block) or [] if block else []
+        blocks = block if isinstance(block, list) else [block] if block else []
+        rows = [r for b in blocks for r in (collected.get(b) or [])]
         if rows and game.get(level):
             out.update(match_top_division([r[k] for r in rows for k in ('home', 'away')], game[level]))
     return out
@@ -1186,8 +1497,9 @@ def create_missing_clubs(root, country, read=None, write=print):
     wanted_names = recipes.new_club_names(s.get('recipes') or [], adopt.country_dossier(root, country))
     seen_names, unique_names = set(), []      # "Bella Vista" and "BELLA VISTA" are one club, not two packets
     for n in wanted_names:
-        if native_clubs.ascii_upper(n, 16) not in seen_names:
-            seen_names.add(native_clubs.ascii_upper(n, 16))
+        key = native_clubs.ascii_upper(n, 64)          # two clubs may share the first 16 letters: they are still two
+        if key not in seen_names:
+            seen_names.add(key)
             unique_names.append(n)
     wanted_names = unique_names
     have = adopt.country_clubs(root, adopt.definition_number(country, root))
@@ -1212,6 +1524,7 @@ def create_missing_clubs(root, country, read=None, write=print):
     all_wanted = set(wanted_names)       # a club registered by an earlier run that the recipes still name stays registered
     wanted_names = [n for n in wanted_names if n not in created and aliases.get(n) not in created]
     matched = top_division_matches(root, s, source)
+    game_names = []
     def save_approval(missing):
         # the decisions of a country live in its matrix file: change them only through the canonical writer
         sys.path.insert(0, str(root / 'tools/competition_research'))
@@ -1220,9 +1533,10 @@ def create_missing_clubs(root, country, read=None, write=print):
         approval = json.loads(json.dumps(current)) if current else {
             'schema': 'SWOS_USER_APPROVALS_1', 'world': '2627', 'country': country, 'competitions': {},
             'approvedBy': 'utente 15/12/2026: club reali con rosa TEST; elenco confermato nell importatore'}
-        approval['testClubs'] = [n for n in (approval.get('testClubs') or [])
-                                 if n in already or n in have or n in missing or n in all_wanted]
-        approval['testClubs'] += [n for n in sorted(already) + missing if n not in approval['testClubs']]
+        approval['testClubs'] = list(game_names) if game_names else (
+            [n for n in (approval.get('testClubs') or [])
+             if n in already or n in have or n in missing or n in all_wanted]
+            + [n for n in sorted(already) + missing if n not in (approval.get('testClubs') or [])])
         # a club of another country with the same name is a different club: declared, or it would be skipped
         elsewhere = {t['team']['team_name'] for f in (root / 'data_json/worlds/2627/teams').glob('*.json')
                      for t in adopt._load(f).get('teams', [])}
@@ -1265,6 +1579,38 @@ def create_missing_clubs(root, country, read=None, write=print):
         s['clubAliases'] = aliases
         adopt._write(structure, s)
         write('Nomi accorciati per il gioco (16 lettere): ' + ', '.join('%s -> %s' % kv for kv in renamed.items()))
+    # 16-letter game names: two distinct new clubs may share the first 16 letters (Academia Puerto Cabello B / C):
+    # the next one gets a shortened game name, kept as an alias of its real name
+    approved_now = [n for n in (country_operational.approval(root, country, '2627') or {}).get('testClubs') or []
+                    if n not in have]
+    ours_cuts = {native_clubs.ascii_upper(c, 16) for c in ours}
+    taken16 = {native_clubs.ascii_upper(c, 16) for c in have} | ours_cuts
+    game_names, renamed16 = [], {}
+    for orig in approved_now + [m for m in missing if m not in approved_now]:
+        cur = aliases.get(orig, orig)
+        cut = native_clubs.ascii_upper(cur, 16)
+        if cut in ours_cuts:                     # already built in an earlier run
+            if cur not in game_names:
+                game_names.append(cur)
+            continue
+        if cut in taken16:
+            cur = short_name(cur, taken16)
+            aliases[orig] = cur
+            renamed16[orig] = cur
+            cut = native_clubs.ascii_upper(cur, 16)
+        taken16.add(cut)
+        if cur not in game_names:
+            game_names.append(cur)
+    if renamed16:
+        s['clubAliases'] = aliases
+        adopt._write(structure, s)
+        write('Nomi accorciati per il gioco (16 lettere): ' + ', '.join('%s -> %s' % kv for kv in sorted(renamed16.items())))
+    said_all = club_answers(country)
+    extra_alias = {k: v for k, v in said_all.items() if v and aliases.get(k) != v}
+    if extra_alias:
+        aliases.update(extra_alias)
+        s['clubAliases'] = aliases
+        adopt._write(structure, s)
     if not missing:
         return save_approval([]) and [] if already else []
     used = set(aliases.values()) | set(matched.values())    # a game club already paired is not offered again
@@ -1277,6 +1623,11 @@ def create_missing_clubs(root, country, read=None, write=print):
             del doubts[n]
             s['clubAliases'] = aliases
     said = club_answers(country)
+    for name, target in said.items():                       # aliases of source names (players files) to game clubs
+        if target:
+            aliases[name] = target
+            if name in missing:
+                missing.remove(name)
     for name, candidates in list(doubts.items()):           # answers written by the agent in the questions file
         if name in said:
             if said[name]:
@@ -1597,6 +1948,17 @@ def scope_gaps(root, country, scope):
     for entry in doc.get('countries', []):          # pool clubs that are ordinary team records
         if entry.get('country') == number:
             count += sum(len(p.get('pool_keys') or []) for p in entry.get('pyramids', []) if p.get('native_pool'))
+    # a division whose native definition draws its members from a shared family pool (pool_draw):
+    # the pool is the listed reserve clubs plus the division's own places
+    divisions_row = row.get('divisions') or [] if row else []
+    for cal in adopt._load(comp / 'league_calendar.json').get('leagues', []):
+        if cal.get('team_number') != number:
+            continue
+        pd = ((cal.get('native_ce_definition') or {}).get('pool_draw'))
+        if isinstance(pd, dict) and isinstance(pd.get('pool'), list):
+            lvl = cal.get('division') or 0
+            teams = divisions_row[lvl]['teams'] if lvl < len(divisions_row) else 0
+            count = max(count, len(pd['pool']) + int(teams))
     if count < scope['pool']:
         missing.append('pool: richiesti %d club, nel gioco %d' % (scope['pool'], count))
     return missing
@@ -1636,11 +1998,17 @@ def insert_state(country, years=3, game=True):
     if not auto_recipe(ROOT, country):
         add_cups(ROOT, country)
     create_missing_clubs(ROOT, country)
+    # First run: the whole batch of missing-data questions (rules, clubs, players) is written before inserting anything
+    gap_dir = ROOT / 'diagnostica/LOG/LACUNE' / country
+    if not all((gap_dir / name).is_file() for name in ('LACUNE_REGOLE.txt', 'LACUNE_CLUB.txt', 'LACUNE_GIOCATORI.txt')):
+        print('Domande iniziali (lacune regole, club, giocatori) in ' + str(gap_dir))
+        write_gap_files(ROOT, country)
     started = time.time()
 
     def files():
         copied = ins.fetch_downloaded_exports(ROOT)
         accepted, rejected = pick_answers(ROOT, country)
+        apply_open_answers(ROOT, country)
         _taken, wrong_finals = pick_finals(ROOT, country)
         rejected += wrong_finals
         described, wrong = pick_recipes(ROOT, country)
@@ -1696,12 +2064,25 @@ def insert_state(country, years=3, game=True):
         return True, 'impostato: le voci originali del paese escono dai menu'
     step(log, 'Competizioni del CE', own_competitions)
     def questions():
-        gaps = ROOT / 'diagnostica/LOG/LACUNE' / country / 'LACUNE_COMPETIZIONI.txt'
-        rows = question_rows(gaps.read_text(encoding='utf-8')) if gaps.is_file() else []
+        import evidence_publish
+        import gap_exchange
+        converted, _ = gap_exchange.prepare(ROOT, country, apply=False, row_overrides={})
+        rule_lines = gap_exchange.gap_log(ROOT, country, converted)
+        rows = question_rows('\n'.join(rule_lines))
         answered = answered_keys(ROOT, country)          # what an accepted answer already holds is not asked again
         asked = len(rows)
         rows = [r for r in rows if (r[0], r[2]) not in answered]
-        path = write_questions(ROOT, country, rows, names=row_names(ROOT, country))
+        placed = evidence_publish.approval_path(country, '2627', ROOT).is_file()
+        if placed:
+            rows = [r for r in rows if not r[0].startswith('legacy:')]
+            extra = []
+        else:
+            def is_question(line):
+                parts = [p.strip() for p in line.lstrip('# ').split('|')]
+                return len(parts) == 4 and parts[1] in NEEDED and parts[3] in ('DATA_MISSING_OR_UNKNOWN',
+                                                                              'SCOPE_OR_BINDING_REVIEW')
+            extra = [l for l in rule_lines[1:] if not is_question(l)]
+        path = write_questions(ROOT, country, rows, names=row_names(ROOT, country), extra_lines=extra)
         return True, '%d domande in %s (%d gia risposte, non richieste)' % (len(rows), path, asked - len(rows))
 
     def skip_list():
@@ -1809,6 +2190,91 @@ def state_team_records(root, country):
 PLACEHOLDER_KITS = (0, 1, 1, 1, 1, 0, 5)       # the provisional kit pair written for a club with no collected kits
 
 
+def expected_club_names(root, country):
+    """Clubs the approved leagues/cups of the state must hold (dossier membership lists / approval)."""
+    root = Path(root)
+    out = []
+
+    def add(value):
+        if isinstance(value, str) and len(value.strip()) > 2 and not value.startswith('http'):
+            if value.strip() not in out:
+                out.append(value.strip())
+
+    def add_list(v):
+        if isinstance(v, list) and 1 <= len(v) <= 80 and all(isinstance(x, str) for x in v):
+            for x in v:
+                add(x)
+
+    try:
+        import country_data
+        dp = root / country_data.section_path(country, '2627', 'dossier')
+        dossier = json.loads(dp.read_text(encoding='utf-8-sig')) if dp.is_file() else {}
+    except Exception:
+        dossier = {}
+    superseded = set()
+    for name, block in dossier.items():
+        if isinstance(block, dict):
+            sup = block.get('supersedes')
+            for x in ([sup] if isinstance(sup, str) else (sup or [])):
+                if isinstance(x, str):
+                    tok = x.split('.')[0].split(' ')[0].strip()
+                    if tok in dossier:
+                        superseded.add(tok)
+
+    def scan(o, path):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == 'membership' and isinstance(v, dict):
+                    for kk in ('names', 'active24', 'reserve12', 'allNames'):
+                        add_list(v.get(kk))
+                elif k == 'groups' and isinstance(v, dict) and 'pyramid' in path:
+                    for gv in v.values():
+                        add_list(gv)
+                elif isinstance(v, (dict, list)):
+                    scan(v, path + '.' + k)
+        elif isinstance(o, list):
+            for v in o:
+                scan(v, path)
+
+    for name, block in dossier.items():
+        if isinstance(block, dict) and name not in superseded:
+            scan(block, name)
+    try:
+        import evidence_publish
+        approval = evidence_publish.load_approval(country, root=root) or {}
+        for nd in approval.get('newDivisions') or []:
+            add_list(nd.get('clubs') or [])
+        for c in (approval.get('bracketCups') or {}).values():
+            add_list(c.get('clubs') or [])
+        add_list(approval.get('testClubs') or [])
+        for n in (approval.get('clubDetails') or {}):
+            add(n)
+    except Exception:
+        pass
+    return out
+
+def _norm_club(s):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().upper()
+                   if c.isalnum())
+
+
+def missing_expected_clubs(root, country, records):
+    import native_clubs
+    have = set()
+    for _source, rec in records:
+        n = rec['team'].get('team_name') or ''
+        have.add(_norm_club(n))
+        have.add(_norm_club(native_clubs.ascii_upper(n, 16)))
+    out = []
+    for n in expected_club_names(root, country):
+        key = _norm_club(native_clubs.ascii_upper(n, 16))
+        if _norm_club(n) in have or key in have:
+            continue
+        out.append(n)
+    return out
+
+
 def club_gap_lines(root, country):
     """Fields a club needs in the game that are still provisional or missing (the name is not asked): kits, coach, tactics.
     Only the clubs with at least one gap are listed, each with the fields (user 18/12/2026)."""
@@ -1827,13 +2293,16 @@ def club_gap_lines(root, country):
             gaps.append('tattica')
         if gaps:
             lines.append('%s (%s): %s' % (t.get('team_name'), source, '; '.join(gaps)))
+    for n in missing_expected_clubs(root, country, state_team_records(root, country)):
+        lines.append('%s (da inserire): squadra non ancora nel gioco; kit casa e trasferta, allenatore, tattica (mancanti)' % n)
     return lines
 
 
 def player_gap_lines(root, country):
     """Clubs whose squad has players with missing data (skills and price all zero = TEST player) and which players."""
     lines = []
-    for source, rec in state_team_records(root, country):
+    records = state_team_records(root, country)
+    for source, rec in records:
         t = rec['team']
         bad = [p for p in rec.get('players') or []
                if not any(p.get(k) for k in ('passing', 'velocity', 'heading', 'tackling', 'control', 'speed', 'finishing', 'price'))]
@@ -1841,6 +2310,8 @@ def player_gap_lines(root, country):
             names = ', '.join(str(p.get('player_name')) for p in bad)
             lines.append('%s (%s): %d giocatori su %d senza dati (%s)' % (t.get('team_name'), source, len(bad),
                                                                          len(rec.get('players') or []), names))
+    for n in missing_expected_clubs(root, country, records):
+        lines.append('%s (da inserire): rosa non ancora creata (26 giocatori TEST da inserire)' % n)
     return lines
 
 
@@ -1853,14 +2324,55 @@ def write_gap_files(root, country, say=print):
     folder = root / 'diagnostica/LOG/LACUNE' / country
     folder.mkdir(parents=True, exist_ok=True)
     frozen = {}
+    apply_open_answers(root, country)
     converted, _changed = gap_exchange.prepare(root, country, apply=False, row_overrides={}, frozen_out=frozen)
-    rules = gap_exchange.gap_log(root, country, converted)
-    gaps = folder / 'LACUNE_COMPETIZIONI.txt'
-    rows = question_rows(gaps.read_text(encoding='utf-8')) if gaps.is_file() else []
+    rule_lines = gap_exchange.gap_log(root, country, converted)
+    rows = question_rows('\n'.join(rule_lines))
     answered = answered_keys(root, country)
     rows = [r for r in rows if (r[0], r[2]) not in answered]
-    questions = write_questions(root, country, rows, names=row_names(root, country))
-    say('LACUNE REGOLE: %s (%d domande in %s)' % (rules, len(rows), questions))
+    # fields already covered by USER_APPROVED dossier decisions are definitive; cup movement is NA, never asked
+    import unicodedata
+
+    def _nm(x):
+        return ''.join(c for c in unicodedata.normalize('NFKD', str(x or '')).encode('ascii', 'ignore').decode().lower()
+                       if c.isalnum())
+    try:
+        import country_data
+        dpath = root / country_data.section_path(country, '2627', 'dossier')
+        dossier = json.loads(dpath.read_text(encoding='utf-8-sig')) if dpath.is_file() else {}
+    except Exception:
+        dossier = {}
+    approved_blocks, approved_parts = set(), []
+    for bk, bv in dossier.items():
+        if isinstance(bv, dict) and str(bv.get('status', '')).upper().startswith(('USER_APPROVED', 'USER_DIRECTION_APPROVED')):
+            approved_blocks.add(bk)
+            approved_parts.append(json.dumps(bv, ensure_ascii=False))
+    approved_text = _nm(' '.join(approved_parts))
+
+    def _definitive(target, name, field):
+        if field == 'movement' and any(w in _nm(name) + _nm(target) for w in ('copa', 'cup', 'supercopa')):
+            return True
+        if target.startswith('legacy:') and target.split(':')[1].split('/')[0] in approved_blocks:
+            return True
+        n = _nm(name)
+        return len(n) >= 3 and n in approved_text
+    names_all = row_names(root, country)
+    rows = [r for r in rows if not _definitive(r[0], names_all.get(r[0], r[1]), r[2])]
+    import evidence_publish
+    placed = evidence_publish.approval_path(country, '2627', root).is_file()
+    if placed:
+        # RULE (user, 18/12/2026): only what is really missing. A state already placed by the importer has no
+        # scope/binding review questions any more: its competitions and rules come from the dossier and approval.
+        rows = [r for r in rows if not r[0].startswith('legacy:')]
+        extra = []
+    else:
+        def is_question(line):
+            parts = [p.strip() for p in line.lstrip('# ').split('|')]
+            return len(parts) == 4 and parts[1] in NEEDED and parts[3] in ('DATA_MISSING_OR_UNKNOWN',
+                                                                          'SCOPE_OR_BINDING_REVIEW')
+        extra = [l for l in rule_lines[1:] if not is_question(l)]
+    questions = write_questions(root, country, rows, names=row_names(root, country), extra_lines=extra)
+    say('LACUNE REGOLE: %d righe informative, %d domande in %s' % (len(extra), len(rows), questions))
     clubs = club_gap_lines(root, country)
     (folder / 'LACUNE_CLUB.txt').write_text(
         '# Campi dei club che il gioco richiede e che mancano o sono provvisori (il nome non si chiede).\n'
@@ -1925,7 +2437,11 @@ if __name__ == '__main__':
         sys.exit(0)
     gaps_only = '--gaps-only' in args
     args = [x for x in args if x != '--gaps-only']
+    quick = '--quick' in args
+    args = [x for x in args if x != '--quick']
     code = (args[0] if args else ask('Sigla dello Stato (es. PER): ')).strip().upper()
     if gaps_only:           # first start: only the gap files, after the sources have been read; nothing is inserted
         sys.exit(write_gap_files(ROOT, code))
+    if quick:               # development: one season only, no game check, no restore (full check stays the default)
+        sys.exit(insert_state(code, years=1, game=False))
     sys.exit(insert_state(code))

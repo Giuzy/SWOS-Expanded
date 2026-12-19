@@ -1,3 +1,38 @@
+## 19/12/2026 — REGOLA UTENTE: MAI SCRIVERE A MANO I JSON DEI DATI (solo importatore)
+
+I JSON operativi/di stato (inclusi `docs/competition_research/structures/<world>/<CC>.json`, `honoursRoll`, approvazioni, dati mondo/pool/coppe) vanno scritti/modificati **solo tramite l'importatore** (comandi/menu ufficiali o sue funzioni chiamate come importatore, mai edit manuali dall'agente). Se un dato manca o una lettura e sbagliata si corregge l'importatore o il file di risposta, poi si rigira l'importatore. Vale anche per l'albo d'oro e ogni riscrittura di JSON.
+
+## 18/12/2026 — NUOVE REGOLE UTENTE PER L'INSERIMENTO DEGLI STATI (prioritarie, valgono per tutti gli agenti)
+
+**Obiettivo: inserire uno Stato completo in meno di mezz'ora.** Il risparmio di contesto e la velocita sono prioritari: solo letture necessarie (file esatti, niente esplorazione autonoma, niente file pesanti/ridondanti), pochi test, output brevi.
+
+**Chi fa cosa.** L'importatore fa tutto: inserimento competizioni (se i moduli CE esistono), club, giocatori TEST fino a 26, collegamento a TUTTI i menu, generazione del file txt delle lacune, ricerca lacune, e **le prove/collaudo** (l'importatore esegue i test; l'agente non rilancia manualmente test gia superati ne test dopo ogni modifica: sicurezza del codice si, test solo alla fine di tutto). L'agente fa il minimo: implementa nel CE e nell'importatore solo i formati/moduli realmente mancanti (dopo aver controllato che non esistano gia, usati da altri Stati) cosi che la volta dopo l'importatore sappia farlo da solo; corregge bug di implementazione; controlla che l'importatore abbia funzionato; corregge letture dati sbagliate/mancanti e riprova. Mostrare a schermo un timer del tempo totale e riferire la durata a fine Stato.
+
+**Moduli.** Prima direttiva: combinare/adattare moduli gia esistenti di parti di competizioni per il nuovo formato, generalizzandoli preservando la vecchia funzionalita (es. classifica a fine torneo -> classifica dopo N turni). Nuovi moduli SOLO se impossibile riusare. Nessun codice specifico per uno Stato. Nessuna modifica lunga (es. un'ora) senza chiedere prima all'utente. NON modificare definizioni CE senza chiedere PRIMA all'utente.
+
+**Ciclo di lavoro.** L'utente prepara club/giocatori EFEM+FM, albo d'oro e regole; l'agente usa l'importatore; l'importatore genera il txt delle lacune al primo giro, l'utente aggiorna le risposte, si riprova in loop finche lo Stato e in gioco. **NESSUNA RICERCA DATI AUTONOMA**: se un dato manca o una regola non e esprimibile, chiedere sempre all'utente prima; mai implementare senza dati o con workaround. Regole e team si controllano prima nella matrice, poi nel file JSON di ricerca in `docs/swos rose`.
+
+**Dati.** Club: tutti presenti (dati OG dove ci sono + tutti i mancanti dagli archivi dello Stato in docs). Giocatori: club senza rosa = 26 TEST; club con rosa incompleta riempiti fino a 26 con TEST; giocatori OG confrontati e collegati ai nuovi dati aggiungendo solo i campi mancanti. Test sul gioco solo alla fine.
+
+**Cosa l'importatore deve inserire per ogni competizione/menu (club e nazionali).**
+- Campionati: promozioni/retrocessioni, pool sotto la serie minore, play-off, play-out, spareggi, giorni partita, regole generali, sostituzioni e panchina, accessi ad altre competizioni.
+- Coppe: qualificazioni, giorni partita, regole generali, sostituzioni e panchina, accessi ad altre competizioni.
+- Schermo calendario: giorni corretti partita e nome comp.
+- Schermo squad: nomi corretti giocatori, nazionalita, ruolo (se esistenti).
+- Schermo competition: tutte le comp del club; tasto competition in offerta club da disoccupato; comp dello stesso livello con tasti affiancati (non uno sopra l'altro) + numero del livello della lega a sinistra; cliccando si apre tabellone/schema coppa con tasti Stats (OG), Pool, Play off/Play out o altre fasi speciali.
+- Pool: lista squadre in tempo reale con menu OG; cliccando si va al menu squadra con i giocatori.
+- Play-off/play-out/fasi speciali: gare in tempo reale; se non iniziata, data della prima partita e nome del turno reali.
+- Stats: 3 tasti — Highest score list (collegato in tempo reale alla comp CE), Competition info, More rules (regole vere), View squad (-> menu squadra/rose).
+- Top Scorer List: collegato ai gol squadra/giocatore per tutte le comp a cui partecipa.
+- World/Debug world: Stato nella rispettiva regione. Togliere collegamenti a stesse comp gestite da OG (automatico importatore).
+- Comp non ancora iniziata: tabellone posizionale (tipo Bolivia 1 o 2 Girone A) se sorteggio avvenuto ma squadre ignote; altrimenti data prima partita + nome turno + data sorteggio con "DRAWING ON" quando applicabile.
+- START: solo leghe per club e Stati/rose per nazionali; no coppe, no pool, no play-off.
+- Nazionali: uguale con tasto Nations nel calendario; View World resta per i club.
+- Offerte manager disoccupato: collegare le nuove leghe ai livelli di offerta (algoritmo esistente).
+- Stemmi competizioni e club: NON ancora implementati, evitare per ora.
+- Albo d'oro: per ora solo salvataggio nei dati JSON via importatore, schermate in seguito.
+- Team B della squadra allenata selezionabile in squad e prepartita per tutte le squadre governate dall'utente.
+
 ## 17/12/2026 — Percorso della partita del manager nel gioco (parole dell'utente, non descriverlo a memoria)
 
 Dal tabellone della competizione (campionato o coppa: vale per TUTTE le competizioni, utente 17/12/2026; verificato nel log solo per i campionati) si preme **MATCH** oppure **RESULT** (gli altri tasti sono STATS ed EXIT). In tutti e due i casi si entra nella **schermata squadra**, e il tasto che compare dipende da quale si e premuto: dopo **MATCH** compare **PLAY/COACH MATCH** (partita a 50 Hz), dopo **RESULT** compare **VIEW RESULT** (risultato rapido originale); mai tutti e due insieme. Finita la partita o il risultato si **torna al tabellone** con il risultato giocato e la classifica aggiornata. Sulla schermata squadra il campo "COACH:" si preme per passare da coach a PLAYER-COACH (giocare davvero). Il tabellone si apre quando la partita del manager e dovuta (prima il tasto e FORWARD TIME); dopo quanti FORWARD dipende dal paese (Paraguay 4, Peru 3). `game_check.py` lo legge dal log del gioco e preme RESULT. Descrivere questo percorso solo dalle schermate vere (diagnostica/RISULTATI_DIAGNOSTICI/game_check_<CC>).

@@ -82,9 +82,12 @@ def supercup(recipe, country, year):
     """Cup winner against the league champion; `champions` = the league competition ids whose winners
     qualify, `annual` the competition that carries the whole-year table."""
     d = _base(recipe, country)
-    d['phases'] = [{'kind': 'KNOCKOUT', 'name': 'FINAL', 'pairing': 'LISTED',
-                    'match': {'legs': 1, 'extra_time': recipe.get('extra_time', 0), 'penalties': 1},
-                    'window': recipe.get('window') or window(recipe['date'], recipe['date'], 0)}]
+    final = {'kind': 'KNOCKOUT', 'name': 'FINAL', 'pairing': 'LISTED',
+             'match': {'legs': 1, 'extra_time': recipe.get('extra_time', 0), 'penalties': 1},
+             'window': recipe.get('window') or window(recipe['date'], recipe['date'], 0)}
+    if recipe.get('skip_same_club'):
+        final['skip_same_club'] = True
+    d['phases'] = [final]
     d['first_edition'] = {'year': recipe.get('first_year', year), 'from_sources': True}
     ranks = [{'competition': c, 'from': 1, 'to': 1} for c in recipe['champions']]
     if recipe.get('runner_up'):       # the cup runner-up plays when the cup winner is also the champion
@@ -190,7 +193,8 @@ def new_club_names(recipes_list, dossier):
             return [r for r in blocks[hits[0]] if not r['date'] or r['date'] < CUTOFF] if len(hits) == 1 else []
         for i, d in enumerate(recipe.get('divisions') or []):
             d = named_by_results(d, recipe.get('apertura_clausura') if not i else None, pick)
-            for c in (d.get('clubs') or []) + ['@' + str(x).lstrip('@') for x in (d.get('pool') or {}).get('clubs') or []]:
+            pool_ce = ((d.get('ce') or {}).get('pool_draw') or {}).get('pool') or []
+            for c in (d.get('clubs') or []) + ['@' + str(x).lstrip('@') for x in (d.get('pool') or {}).get('clubs') or []] + list(pool_ce):
                 if str(c).startswith('@') and c[1:] not in out:
                     out.append(c[1:])
     return out
@@ -422,6 +426,8 @@ def league(recipe, country, year, dossier=None, finals=None):
     comp, divisions = recipe['comp_id'], recipe['divisions']
 
     def results_of(value):
+        if isinstance(value, list):
+            return [r for v in value for r in results_of(v)]
         if not isinstance(value, str):
             return value
         blocks = collected(dossier or {})
@@ -496,6 +502,9 @@ def league(recipe, country, year, dossier=None, finals=None):
              'tiebreak': recipe.get('tiebreak') or ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'LOT']}
 
     def entrants(d):
+        if d.get('groups'):             # groups written in the recipe (club lists, in group order)
+            return [{'club': c, 'source': 'VERIFIED', 'group': gi + 1}
+                    for gi, g in enumerate(d['groups']) for c in g]
         if not d.get('clubs'):
             raise ValueError('%s: con Apertura e Clausura servono i club di ogni divisione' % recipe['name'])
         return [{'club': c, 'source': 'VERIFIED', 'group': 1} for c in d['clubs']]
@@ -511,8 +520,9 @@ def league(recipe, country, year, dossier=None, finals=None):
                                                                                                   ', '.join(bad)))
             d = dict(d, then=finals[more]['phases'], qualify=finals[more].get('qualify'),
                      promote=finals[more].get('promote'), relegate=finals[more].get('relegate'),
-                     first_phase=finals[more].get('first_phase'))
-        record = {'id': ident_, 'name': name, 'country': country, 'type': 0, 'match': match_rules(recipe),
+                     first_phase=dict(d.get('first_phase') or {}, **(finals[more].get('first_phase') or {})))
+        record = {'id': ident_, 'name': name, 'country': country, 'type': 0,
+                  'match': match_rules(dict(recipe, match=dict(recipe.get('match') or {}, **(d.get('match') or {})))),
                   'table': table, 'phases': [{'kind': 'TABLE', 'groups': 1, 'meetings': meetings,
                                               'window': window(*dates)}],
                   'expiry': {'date': dates[1], 'year_offset': 0},
@@ -546,6 +556,36 @@ def league(recipe, country, year, dossier=None, finals=None):
             if bad:
                 raise ValueError('%s: first_phase: regole non presenti nel CE: %s' % (name, ', '.join(bad)))
             record['phases'][0].update(d['first_phase'])
+        extra_hist = []
+        for spec in d.get('start_history') or []:      # a later phase already under way at START
+            ph = int(spec['phase'])                    # 1-based phase number as written in the answers
+            rows = results_of(spec['results'])
+            nm = spec.get('names') or {}
+            played = sorted({nm.get(r[k], r[k]) for r in rows for k in ('home', 'away') if r.get(k)})
+            meetings_ph = spec.get('meetings') or record['phases'][ph - 1].get('meetings', 1)
+            h = history(rows, played, meetings_ph, '%s fase %d' % (name, ph), nm)
+            h['phase'] = ph - 1
+            extra_hist.append(h)
+        if extra_hist:
+            base = record.get('table_start_history')
+            record['table_start_history'] = ([base] if base else []) + extra_hist
+        hist_rows = list(record.get('historical') or [])
+        for spec in d.get('start_ko') or []:           # a knockout phase already played before START
+            ph = int(spec['phase'])
+            nm = spec.get('names') or {}
+            for tie, r in enumerate(results_of(spec['results']), 1):
+                row = {'club_start': True, 'pre_start': True, 'year': year, 'phase': ph, 'tie': tie,
+                       'date': r['date'], 'home': nm.get(r['home'], r['home']), 'away': nm.get(r['away'], r['away']),
+                       'hg': r['homeGoals'], 'ag': r['awayGoals']}
+                if r.get('pens'):
+                    row['pens'] = list(r['pens'])
+                if r.get('et'):
+                    row['et'] = True
+                hist_rows.append(row)
+        if hist_rows:
+            record['historical'] = hist_rows
+        for key, val in (d.get('ce') or {}).items():    # CE definition fields of the division (pool draw, exclusions ...)
+            record[key] = val
         return record
     def paired_lower(level, d):
         """A lower division played as three paired tournaments that count together (Uruguay Segunda: Competencia in
@@ -614,7 +654,8 @@ def league(recipe, country, year, dossier=None, finals=None):
                 record['renew_same_clubs' if len(divisions) == 1 else 'renew_by_ranks'] = True
             calendar[level].update(deferred_first_edition=True, native_ce_definition=record)
         return out
-    apertura = half(first, recipe['name'] + ' Apertura', halves['apertura'], halves.get('meetings', 1), top,
+    apertura = half(first, recipe['name'] + ' Apertura', halves['apertura'], halves.get('meetings', 1),
+                    dict(top, **{k: halves[k] for k in ('start_history', 'start_ko') if halves.get(k)}),
                     halves.get('results'), halves.get('names'))
     apertura['viewer_button'] = True
     fin_a = (finals or {}).get(halves.get('then')) if isinstance(halves.get('then'), str) else None
@@ -630,11 +671,14 @@ def league(recipe, country, year, dossier=None, finals=None):
         if d.get('paired'):
             extra_records += paired_lower(level, d)
             continue
-        low = half(league_id(country, comp, level), '%s %d' % (recipe['name'], level + 1), [d['first'], d['last']],
-                   d.get('meetings', recipe.get('meetings', 2)), d, d.get('results'), d.get('names'))
+        low = half(league_id(country, comp, level), d.get('name') or '%s %d' % (recipe['name'], level + 1),
+                   [d['first'], d['last']], d.get('meetings', recipe.get('meetings', 2)), d, d.get('results'),
+                   d.get('names'))
         calendar[level].update(deferred_first_edition=True, native_ce_definition=low)
+    second_d = dict(top, then=halves.get('then')) if halves.get('then') else dict(top)
+    second_d.pop('rank_after_round', None)      # the interim snapshot belongs to the first half only
     second = half(halves.get('id') or (first & ~0xFF) + 2, recipe['name'] + ' Clausura', halves['clausura'],
-                  halves.get('meetings', 1), dict(top, then=halves.get('then')) if halves.get('then') else top)
+                  halves.get('meetings', 1), second_d)
     second['viewer_button'] = True
     second['next_entrants'] = [{'source': 'LEAGUE_MEMBERS', 'competition': first, 'expected_count': top['teams']}]
     if halves.get('annual'):      # title, continental places and relegation on the table of the two halves together
@@ -763,7 +807,7 @@ def describe(dossier, cutoff='2026-07-01'):
     return out
 
 
-def history(results, clubs, meetings, label, names=None, cutoff=None):
+def history(results, clubs, meetings, label, names=None, cutoff=None, groups=None):
     """The results collected up to the cutoff as the engine's "table_start_history". `results`: records
     {round, date, home, away, homeGoals, awayGoals} or [round, home, away, date, hg, ag]; `names` maps the source
     names to club keys. Only real results are written as played: the matches still to play get their pairings here
@@ -802,15 +846,18 @@ def history(results, clubs, meetings, label, names=None, cutoff=None):
         rows.append({'round': int(r[0]), 'home': home, 'away': away, 'date': r[3], 'hg': int(r[4]), 'ag': int(r[5])})
     if not any('hg' in row for row in rows):
         raise ValueError('%s: nessun risultato prima del %s' % (label, cutoff))
-    group = {c: {c} for c in clubs}
-    for row in rows:
-        joined = group[row['home']] | group[row['away']]
-        for c in joined:
-            group[c] = joined
-    parts = []
-    for c in clubs:
-        if not any(c in p for p in parts):
-            parts.append([x for x in clubs if x in group[c]])
+    if groups is not None:          # groups already written (e.g. a cup group stage under way)
+        parts = [list(g) for g in groups]
+    else:
+        group = {c: {c} for c in clubs}
+        for row in rows:
+            joined = group[row['home']] | group[row['away']]
+            for c in joined:
+                group[c] = joined
+        parts = []
+        for c in clubs:
+            if not any(c in p for p in parts):
+                parts.append([x for x in clubs if x in group[c]])
     # postponed matches: Fridays after the cutoff (two days from both the Sunday and the Wednesday of a league)
     later = [datetime.date.fromisoformat(cutoff) + datetime.timedelta(days=14), set()]
     return {'cutoff': cutoff, 'groups': [_schedule([r for r in rows if r['home'] in p], p, meetings,
@@ -1645,6 +1692,29 @@ def fasi(recipe, country, year, dossier=None):
     if not phases:
         raise ValueError('%s: nessuna fase' % recipe['name'])
     d['phases'] = phases
+    if recipe.get('results'):           # matches already played before START (group stage under way)
+        def rows_of(value):
+            if isinstance(value, list):
+                return [r for v in value for r in rows_of(v)]
+            blocks = collected(dossier or {})
+            hits = [p for p in blocks if p == value or p.endswith(value)]
+            if len(hits) == 1:
+                return [r for r in blocks[hits[0]] if not r['date'] or r['date'] < CUTOFF]
+            cur = dossier or {}                  # a sparse list of fixtures (only some played): dotted path in the dossier
+            for part in value.split('.'):
+                cur = cur.get(part) if isinstance(cur, dict) else None
+            if isinstance(cur, list):
+                played = [m for m in map(_match, cur)
+                          if m and m.get('date') and m['date'] < CUTOFF and m['homeGoals'] is not None]
+                if played:
+                    return played
+            raise ValueError('%s: risultati "%s" non trovati nel dossier' % (recipe['name'], value))
+        groups = recipe.get('groups')
+        clubs = [c for g in groups for c in g] if groups else list(recipe.get('clubs') or [])
+        d['table_start_history'] = history(rows_of(recipe['results']), clubs, phases[0].get('meetings', 1),
+                                           recipe['name'], recipe.get('names'), groups=groups)
+        if phases[0].get('kind') == 'TABLE':
+            d['type'] = 2                       # a cup whose group matches are already played before START
     ents = recipe.get('entrants') or []
     if recipe.get('from_sources'):      # the first edition waits for the rankings it depends on (positional entrants)
         if ents or not recipe.get('entry'):

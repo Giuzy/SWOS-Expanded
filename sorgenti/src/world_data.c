@@ -904,11 +904,12 @@ static CompetitionLeague kWorld2627_danishLeague = {
     { kWorld2627_name60, kWorld2627_name60 }
 };
 
+static char kWorld2627_ecuadorLeague_n0[]="LIGAPRO SERIE A",kWorld2627_ecuadorLeague_n1[]="LIGAPRO",kWorld2627_ecuadorLeague_n2[]="LIGAPRO SERIE B",kWorld2627_ecuadorLeague_n3[]="SERIE B",kWorld2627_ecuadorLeague_n4[]="ASCENSO NACIONAL",kWorld2627_ecuadorLeague_n5[]="ASCENSO";
 static CompetitionLeague kWorld2627_ecuadorLeague = {
-    { { 93, 0, 50, 24, 88, 33, 0, 0, 0 }, 1, 2, 3, 53 },
-    { { 16, 0, 0, 0, 0, 0 } },
+    { { 93, 0, 50, 24, 88, 33, 0, 0, 0 }, 3, 2, 3, 53 },
+    { { 16, 0, 0, 2, 0, 0 }, { 12, 2, 0, 2, 0, 0 }, { 48, 2, 0, 0, 0, 0 } },
     0,
-    { kWorld2627_name61, kWorld2627_name62 }
+    { kWorld2627_ecuadorLeague_n0, kWorld2627_ecuadorLeague_n1, kWorld2627_ecuadorLeague_n2, kWorld2627_ecuadorLeague_n3, kWorld2627_ecuadorLeague_n4, kWorld2627_ecuadorLeague_n5 }
 };
 
 static CompetitionLeague kWorld2627_worldEgyLeague = {
@@ -1361,11 +1362,12 @@ static CompetitionLeague kWorld2627_americanLeague = {
     { kWorld2627_name173, kWorld2627_name174 }
 };
 
+static char kWorld2627_venezuelanLeague_n0[]="LIGA FUTVE",kWorld2627_venezuelanLeague_n1[]="LIGA FUTVE";
 static CompetitionLeague kWorld2627_venezuelanLeague = {
-    { { 107, 0, 77, 24, 88, 33, 0, 0, 0 }, 1, 2, 3, 53 },
-    { { 14, 0, 0, 0, 0, 0 } },
+    { { 107, 0, 77, 24, 88, 33, 0, 0, 0 }, 3, 1, 3, 53 },
+    { { 14, 0, 0, 1, 0, 0 }, { 17, 1, 0, 2, 0, 0 }, { 24, 2, 0, 0, 0, 0 } },
     0,
-    { kWorld2627_name175, kWorld2627_name175 }
+    { kWorld2627_venezuelanLeague_n0, kWorld2627_venezuelanLeague_n1 }
 };
 
 static CompetitionLeague kWorld2627_welshLeague = {
@@ -7302,7 +7304,6 @@ static const WorldCup kWorld2627Cups[] = {
     { 5, 1, &kWorld2627_cypriotCup, 14, 6, 0, 4, kWorld2627_cypriotCupFlips, 1, kWorld2627_cypriotCupQuota, kWorld2627_cypriotCupOrder1, 0, 1 },   /* _cypriotCup */
     { 6, 1, &kWorld2627_czechCup, 15, 7, 0, 4, kWorld2627_czechCupFlips, 1, kWorld2627_czechCupQuota, kWorld2627_czechCupOrder1, 0, 1 },   /* _czechCup */
     { 7, 1, &kWorld2627_danishCup, 9, 1, 0, 4, kWorld2627_danishCupFlips, 1, kWorld2627_danishCupQuota, kWorld2627_danishCupOrder1, 0, 1 },   /* _danishCup */
-    { 50, 1, &kWorld2627_worldEcuCup, 9, 1, 0, 4, kWorld2627_worldEcuCupFlips, 1, kWorld2627_worldEcuCupQuota, kWorld2627_worldEcuCupOrder1, 0, 1 },   /* _worldEcuCup */
     { 59, 1, &kWorld2627_worldEgyCup, 20, 4, 0, 5, kWorld2627_worldEgyCupFlips, 1, kWorld2627_worldEgyCupQuota, kWorld2627_worldEgyCupOrder1, 0, 1 },   /* _worldEgyCup */
     { 59, 2, &kWorld2627_worldEgyLeagueCup, 20, 4, 0, 5, kWorld2627_worldEgyLeagueCupFlips, 1, kWorld2627_worldEgyLeagueCupQuota, kWorld2627_worldEgyLeagueCupOrder1, 0, 1 },   /* _worldEgyLeagueCup */
     { 8, 1, &kWorld2627_englishCup, 64, 32, 0, 6, kWorld2627_englishCupFlips, 3, kWorld2627_englishCupQuota, kWorld2627_englishCupOrder1, 1, 1 },   /* _englishCup */
@@ -7372,7 +7373,6 @@ static const WorldCup kWorld2627Cups[] = {
     { 98, 2, &kWorld2627_worldUaeLeagueCup, 14, 6, 0, 4, kWorld2627_worldUaeLeagueCupFlips, 1, kWorld2627_worldUaeLeagueCupQuota, kWorld2627_worldUaeLeagueCupOrder1, 0, 1 },   /* _worldUaeLeagueCup */
     { 39, 1, &kWorld2627_ukrainianCup, 11, 3, 0, 4, kWorld2627_ukrainianCupFlips, 1, kWorld2627_ukrainianCupQuota, kWorld2627_ukrainianCupOrder1, 0, 1 },   /* _ukrainianCup */
     { 73, 1, &kWorld2627_worldUsaCup, 8, 4, 0, 3, kWorld2627_worldUsaCupFlips, 1, kWorld2627_worldUsaCupQuota, kWorld2627_worldUsaCupOrder1, 0, 1 },   /* _worldUsaCup */
-    { 77, 1, &kWorld2627_worldVenCup, 14, 6, 0, 4, kWorld2627_worldVenCupFlips, 1, kWorld2627_worldVenCupQuota, kWorld2627_worldVenCupOrder1, 0, 1 },   /* _worldVenCup */
     { 40, 1, &kWorld2627_welshCup, 16, 8, 0, 4, kWorld2627_welshCupFlips, 1, kWorld2627_welshCupQuota, kWorld2627_welshCupOrder1, 1, 1 },   /* _welshCup */
     { 40, 2, &kWorld2627_worldWalLeagueCup, 16, 8, 0, 4, kWorld2627_worldWalLeagueCupFlips, 1, kWorld2627_worldWalLeagueCupQuota, kWorld2627_worldWalLeagueCupOrder1, 0, 1 },   /* _worldWalLeagueCup */
 };

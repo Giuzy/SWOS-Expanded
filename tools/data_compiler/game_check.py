@@ -105,7 +105,15 @@ def die_with_me():
 
 
 def game_tree(target):
-    exe = ROOT / 'sorgenti/bin/SWOS.exe'
+    official = ROOT / 'SWOS_Expanded.exe'                 # the file AVVIA_SWOS.bat launches
+    built = ROOT / 'sorgenti/bin/SWOS.exe'                # written by BUILD_SWOS.sh and copied to the root
+    if official.is_file() and (not built.is_file() or official.stat().st_mtime >= built.stat().st_mtime):
+        exe = official
+    else:
+        exe = built
+        if official.is_file():
+            print('ATTENZIONE: SWOS_Expanded.exe in root e piu vecchio della compilazione; '
+                  'avviare AVVIA_SWOS.bat per aggiornarlo. La prova usa sorgenti/bin/SWOS.exe.', file=sys.stderr)
     if not exe.is_file():
         raise SystemExit('Manca il gioco compilato: avviare prima AVVIA_SWOS.bat una volta.')
     shutil.copy2(exe, target / 'SWOS_Expanded.exe')
@@ -122,7 +130,7 @@ def run(folder, country, keys, seconds, capture_from, every, until=None, grace=3
     waits for its full time once its proofs are in the log."""
     import time
     env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_RENDER_DRIVER='software', SDL_AUDIODRIVER='dummy',
-               SWOS_HARNESS_TURBO='1', SWOS_HARNESS_COUNTRY=country, SWOS_HARNESS_OFFER_AUDIT='1',
+               SWOS_HARNESS_TURBO='1', SWOS_HARNESS_SEED='1', SWOS_HARNESS_COUNTRY=country, SWOS_HARNESS_OFFER_AUDIT='1',
                SWOS_KEY_SCRIPT=keys,
                SWOS_PRESENT_CAPTURE=str(every), SWOS_PRESENT_CAPTURE_FROM=str(capture_from))
     log = folder / 'diagnostica/log/SWOS.log'
@@ -212,18 +220,26 @@ def sack_script(steps, weeks, nav=True):
 
 
 def weeks_until_offer(log, steps, probe_weeks=12):
-    """After how many weekly FORWARD presses the game names an offer ("eligible offer team"), counted from the key
-    presses and the offer line in its own log. None if no offer came."""
+    """How many weekly Return keys (including the first one, which may open the unemployment menu) the sack script
+    needs so its cursor moves start just after the weekly key that actually made the offer appear. The key log line
+    can be written just before or just after the offer line: read the frame that triggered it, not the line order.
+    None if no offer came."""
     import re
     first = 21000 + 4000 * steps + 1000 + WEEKLY_AT
-    weekly = {first + 4000 * j for j in range(probe_weeks)}
-    count = 0
-    for line in log.splitlines():
+    weekly = [first + 4000 * j for j in range(probe_weeks)]
+    lines = log.splitlines()
+    last_ret = None
+    for idx, line in enumerate(lines):
         m = re.match(r'\[keys\] frame (\d+): Return', line)
-        if m and int(m.group(1)) in weekly:
-            count += 1
-        elif 'eligible offer' in line:
-            return count or None
+        if m:
+            last_ret = int(m.group(1))
+        if 'eligible offer' in line:
+            for frame in ([last_ret] if last_ret is not None else []) + \
+                    [int(x.group(1)) for x in
+                     (re.match(r'\[keys\] frame (\d+): Return', s) for s in lines[idx + 1:idx + 8]) if x]:
+                if frame in weekly:
+                    return weekly.index(frame) + 1
+            return None
     return None
 
 
@@ -286,8 +302,9 @@ def screen_report(first, sacked):
     later = {r['def']: r for r in screens(sacked, 'new-contract')}
     for r in screens(first):
         l = later.get(r['def'], r)
-        print('    %-28.28s giocate %4s  nuove %4s  con marcatori %4s  play-off %s  pool %s'
-              % (r['name'], r['played'], l['new'], l['scorers'], 'si' if r['playoff'] == '1' else 'no', r['pool']))
+        print('    %-28.28s giocate %4s  nuove %4s  con marcatori %4s  play-off %s (ko %s, playout %s)  pool %s  fasi %s'
+              % (r['name'], r['played'], l['new'], l['scorers'], 'si' if r['playoff'] == '1' else 'no',
+                 r.get('ko', '?'), r.get('playout', '?'), r['pool'], r.get('phases', '?')))
 
 
 def check(code):
@@ -362,12 +379,24 @@ def check(code):
             probe = tree('sonda_offerte')
             probe_log = run(probe, country, CAREER + ' 21000:Return', 75, 99999999, 99999999, until='FORWARD_OK', grace=1)[1]
             steps = forwards_needed(probe_log) or FORWARD_STEPS
-            script = fit_forwards(MATCH, steps)             # the first match, as the match test plays it
-            last = max(int(x.split(':')[0]) for x in script.split())
-            # then arm the offer (a week from the day after the match) and go forward two weeks: the first career menu on or
-            # after the due day serves it
-            script += ' %d:F12 %d:O %d:F12 %d:Return %d:Return %d:Return' % (
-                last + 4000, last + 4600, last + 5200, last + 9000, last + 13000, last + 17000)
+            import datetime
+            import re as _re
+            m_start = _re.search(r'now=(\d{4}-\d\d-\d\d)', probe_log)
+            m_due = _re.search(r'FORWARD_OK target=\S+ next-manager=(\d{4}-\d\d-\d\d)', probe_log)
+            gap_days = None
+            if m_start and m_due:
+                gap_days = (datetime.date.fromisoformat(m_due.group(1)) -
+                            datetime.date.fromisoformat(m_start.group(1))).days
+            if gap_days is not None and gap_days > 7:
+                # no manager match inside the offer week: arm at the career start and step one week to the due day
+                script = CAREER + ' 20000:F12 20600:O 21200:F12 23000:Return 27000:Return 31000:Return'
+            else:
+                script = fit_forwards(MATCH, steps)             # the first match, as the match test plays it
+                last = max(int(x.split(':')[0]) for x in script.split())
+                # then arm the offer (a week from the day after the match) and go forward two weeks: the first career menu on or
+                # after the due day serves it
+                script += ' %d:F12 %d:O %d:F12 %d:Return %d:Return %d:Return' % (
+                    last + 4000, last + 4600, last + 5200, last + 9000, last + 13000, last + 17000)
             # the native generator offers only clubs inside the reputation window of the manager's own league position, which
             # follows the first match: a manager who lost it can be told OFFER_UNAVAILABLE (genuine OG behaviour, not a
             # fault). Up to three runs, the offer must come in one of them.
@@ -457,6 +486,13 @@ def check(code):
              ('marcatori di tutte le partite giocate',
               any(int(r['new']) for r in screens(sacked, 'new-contract')) and
               all(int(r['scorers']) >= int(r['new']) for r in screens(sacked, 'new-contract'))),
+             ('pool e play-off collegati alle competizioni',
+              bool(screens(first)) and
+              all(all(k in r for k in ('phases', 'ko', 'playout', 'pool', 'playoff', 'qualifiers')) and
+                  int(r['playoff']) == (1 if (int(r['ko']) > 0 or int(r['playout']) == 1 or
+                                               int(r['qualifiers']) == 1) else 0)
+                  for r in screens(first)) and
+              any(int(r['playoff']) == 1 for r in screens(first))),
              ('nessun arresto anomalo', not any(w in text for text in [first, second, third, match, offered, sacked]
                                                 + [t for _, t in others]
                                                 for w in ('Assertion failed', 'FATAL', 'PANIC')))]

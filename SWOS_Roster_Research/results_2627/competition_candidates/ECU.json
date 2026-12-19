@@ -10723,234 +10723,497 @@
   "rules": "prima edizione con questi 8 gironi da 6; nessun sorteggio; nessun risultato successivo al 1/7/2026 importato; slot articolo 52 non piu necessari per la prima edizione",
   "supersedes": "ascensoGroupsMapping20261213 predefinito (mapping incompleto del 13/12): sostituito dai gironi effettivi forniti dall'utente"
  },
-  "geminiAudit20261213": {
-    "date": "2026-12-13",
-    "source": "Gemini report supplied by owner, independently checked against existing ledger and sources; report truncated before affiliate section",
-    "rankingDecision": {
-      "status": "APPROVED_GAME_RULE",
-      "criteria": [
-        "furthest national phase",
-        "cumulative points per match (exact ratio)",
-        "cumulative goal difference",
-        "cumulative goals scored",
-        "persistent CE edition draw"
-      ],
-      "scope": "Copa qualification of 20 non-promoted Ascenso clubs, 18 direct and 2 preliminary; preserve final table champion and promoted clubs; not real provincial ranking",
-      "implementation": "v431 phase_campaign_rest opt-in; first two final table places preserved, remaining ranks cumulative by deepest phase, exact PPG/GD/GF, deterministic CE draw and persisted final_order; test execution pending"
+ "geminiAudit20261213": {
+  "date": "2026-12-13",
+  "source": "Gemini report supplied by owner, independently checked against existing ledger and sources; report truncated before affiliate section",
+  "rankingDecision": {
+   "status": "APPROVED_GAME_RULE",
+   "criteria": [
+    "furthest national phase",
+    "cumulative points per match (exact ratio)",
+    "cumulative goal difference",
+    "cumulative goals scored",
+    "persistent CE edition draw"
+   ],
+   "scope": "Copa qualification of 20 non-promoted Ascenso clubs, 18 direct and 2 preliminary; preserve final table champion and promoted clubs; not real provincial ranking",
+   "implementation": "v431 phase_campaign_rest opt-in; first two final table places preserved, remaining ranks cumulative by deepest phase, exact PPG/GD/GF, deterministic CE draw and persisted final_order; test execution pending"
+  },
+  "B": {
+   "status": "V_CUTOFF_TOTALS_P_EXACT_DATES",
+   "tableDerivedFrom": "leagueCutoffLedger20261209.B.matches",
+   "table": [
+    {
+     "club": "9 de Octubre",
+     "pg": 14,
+     "w": 8,
+     "d": 4,
+     "l": 2,
+     "gf": 18,
+     "ga": 10,
+     "raw": 28,
+     "candidateDeduction": 0,
+     "candidateNet": 28
     },
-    "B": {
-      "status": "V_CUTOFF_TOTALS_P_EXACT_DATES",
-      "tableDerivedFrom": "leagueCutoffLedger20261209.B.matches",
-      "table": [
-        {
-          "club": "9 de Octubre",
-          "pg": 14,
-          "w": 8,
-          "d": 4,
-          "l": 2,
-          "gf": 18,
-          "ga": 10,
-          "raw": 28,
-          "candidateDeduction": 0,
-          "candidateNet": 28
-        },
-        {
-          "club": "Independiente Juniors",
-          "pg": 14,
-          "w": 6,
-          "d": 6,
-          "l": 2,
-          "gf": 17,
-          "ga": 10,
-          "raw": 24,
-          "candidateDeduction": 0,
-          "candidateNet": 24
-        },
-        {
-          "club": "Atlético Rojiblanco",
-          "pg": 14,
-          "w": 5,
-          "d": 8,
-          "l": 1,
-          "gf": 14,
-          "ga": 12,
-          "raw": 23,
-          "candidateDeduction": 0,
-          "candidateNet": 23
-        },
-        {
-          "club": "Vinotinto Ecuador",
-          "pg": 14,
-          "w": 5,
-          "d": 5,
-          "l": 4,
-          "gf": 19,
-          "ga": 11,
-          "raw": 20,
-          "candidateDeduction": 0,
-          "candidateNet": 20
-        },
-        {
-          "club": "Cuenca Juniors",
-          "pg": 14,
-          "w": 5,
-          "d": 5,
-          "l": 4,
-          "gf": 16,
-          "ga": 18,
-          "raw": 20,
-          "candidateDeduction": 0,
-          "candidateNet": 20
-        },
-        {
-          "club": "San Antonio",
-          "pg": 14,
-          "w": 4,
-          "d": 7,
-          "l": 3,
-          "gf": 18,
-          "ga": 14,
-          "raw": 19,
-          "candidateDeduction": 0,
-          "candidateNet": 19
-        },
-        {
-          "club": "Liga de Portoviejo",
-          "pg": 14,
-          "w": 5,
-          "d": 3,
-          "l": 6,
-          "gf": 13,
-          "ga": 18,
-          "raw": 18,
-          "candidateDeduction": 0,
-          "candidateNet": 18
-        },
-        {
-          "club": "Santo Domingo",
-          "pg": 14,
-          "w": 4,
-          "d": 6,
-          "l": 4,
-          "gf": 11,
-          "ga": 10,
-          "raw": 18,
-          "candidateDeduction": -3,
-          "candidateNet": 15
-        },
-        {
-          "club": "Cumbayá",
-          "pg": 14,
-          "w": 3,
-          "d": 6,
-          "l": 5,
-          "gf": 14,
-          "ga": 16,
-          "raw": 15,
-          "candidateDeduction": 0,
-          "candidateNet": 15
-        },
-        {
-          "club": "Gualaceo",
-          "pg": 14,
-          "w": 5,
-          "d": 5,
-          "l": 4,
-          "gf": 11,
-          "ga": 9,
-          "raw": 20,
-          "candidateDeduction": -6,
-          "candidateNet": 14
-        },
-        {
-          "club": "22 de Julio",
-          "pg": 14,
-          "w": 3,
-          "d": 3,
-          "l": 8,
-          "gf": 8,
-          "ga": 17,
-          "raw": 12,
-          "candidateDeduction": -6,
-          "candidateNet": 6
-        },
-        {
-          "club": "El Nacional",
-          "pg": 14,
-          "w": 0,
-          "d": 4,
-          "l": 10,
-          "gf": 9,
-          "ga": 23,
-          "raw": 4,
-          "candidateDeduction": -3,
-          "candidateNet": 1
-        }
-      ],
-      "totals": {
-        "pg": 168,
-        "w": 53,
-        "d": 62,
-        "l": 53,
-        "gf": 168,
-        "ga": 168,
-        "raw": 221,
-        "candidateDeduction": -18,
-        "candidateNet": 203
-      },
-      "notes": [
-        "Gemini table rejected: raw points, goals, draws and losses disagree with 84 stored matches; actual 53 decisive +31 draws, 168 goals, 221 raw points.",
-        "23 Oct 2025 initial sanctions independently corroborated; Gualaceo lost both 26 and 29 Oct 2025 matches, contradicting Gemini's three earned points after sanction. Residual -6/-6/-3 corroborated by 2026 later aggregate; exact tranche dates remain unresolved. El Nacional -3 confirmed by 23 Apr 2026, January decision and March effective date not verified. Do not apply unverified amounts/dates; no future fixtures imported.",
-        "Further audit resolves cutoff amounts: Gualaceo -6 at start per El Mercurio 5 April; Vargas Torres/Santo Domingo 4-1 on 30 Oct after -6 decision leaves -3; 22 de Julio 0-3 on 30 Oct and draw on 19 Oct before decision leaves -6. El Nacional -3 by April. R22 aggregate corroborates all four. Exact tranche dates not certified. Apply -18 at 1 July only; no future sporting results or deductions imported."
-      ],
-      "sources": [
-        "https://www.elcomercio.com/deportes/futbol/duras-sanciones-serieb-futbol-ecuatoriano-casos-amano-partidos/",
-        "https://www.scottishfootballrecords.com/team/gualaceo/results",
-        "https://www.ecuavisa.com/amp/futbol-nacional/el-nacional-pagar-usd-89-mil-evitar-descender-segunda-categoria-20260423-0033.html",
-        "https://ligapro.ec/tabla-de-posiciones/",
-        "https://ligapro.ec/acta-de-sanciones-1-2026-fecha-1-fase-clasificacion-serie-b/",
-        "https://ligapro.ec/acta-de-sanciones-14-2026-fecha-14-fase-clasificacion-serie-b/",
-        "https://elmercurio.com.ec/deportes/2026/04/05/azuayos-ganan-en-la-fecha-3-de-la-serie-b/",
-        "https://es.wikipedia.org/wiki/Serie_B_de_Ecuador_2025"
-      ],
-      "runtimeBinding": [
-        {
-          "club": "50:285",
-          "points": 6
-        },
-        {
-          "club": "50:290",
-          "points": 3
-        },
-        {
-          "club": "50:291",
-          "points": 6
-        },
-        {
-          "club": "50:295",
-          "points": 3
-        }
-      ],
-      "implementation": "v431 source; start deductions and ordinary carry, no replay; C/Windows/GP/CAR not tested"
+    {
+     "club": "Independiente Juniors",
+     "pg": 14,
+     "w": 6,
+     "d": 6,
+     "l": 2,
+     "gf": 17,
+     "ga": 10,
+     "raw": 24,
+     "candidateDeduction": 0,
+     "candidateNet": 24
     },
-    "ascenso": {
-      "status": "V_RULES_P_IMPLEMENTATION",
-      "source": "https://web.afna.ec/2025/wp-content/uploads/2026/04/REGLAMENTO-ASCENSO-NACIONAL-2026.pdf",
-      "articles": {
-        "12": "Up to 2 foreign players, both may play simultaneously, one COMET replacement under registration rules.",
-        "15": "5 substitutions plus concussion rule and reciprocal extra substitution",
-        "40": "At least 3 category 2006 from kickoff; if exactly 3, replace only same category; obligation ceases on youth sending-off or qualifying injury when substitutions exhausted."
-      },
-      "limits": "PDF text read, page 9/16 screenshots unavailable. Gemini no actual birthdates, no verified dual nationality/registration, sanctions and future age category not confirmed by these clauses. Do not activate inaccurate squad-limit approximation."
+    {
+     "club": "Atlético Rojiblanco",
+     "pg": 14,
+     "w": 5,
+     "d": 8,
+     "l": 1,
+     "gf": 14,
+     "ga": 12,
+     "raw": 23,
+     "candidateDeduction": 0,
+     "candidateNet": 23
     },
-    "affiliates": {
-      "status": "P",
-      "sources": [
-        "https://ligapro.ec/reglamento-de-convenios-entre-clubes-filiales/",
-        "https://www.elcomercio.com/deportes/futbol/equipos-filiales-liga-pro-ecuador/",
-        "https://www.elcomercio.com/deportes/futbol/serie-b-ecuador-ascenso-tres-filiales/"
-      ],
-      "notes": "Gemini omitted whole affiliate section. Secondary corroboration: no same division, parent relegation causes affiliate relegation; promotion skipped to next eligible. Exact compensation mechanism and effective links need source. No post-cutoff affiliation imported."
+    {
+     "club": "Vinotinto Ecuador",
+     "pg": 14,
+     "w": 5,
+     "d": 5,
+     "l": 4,
+     "gf": 19,
+     "ga": 11,
+     "raw": 20,
+     "candidateDeduction": 0,
+     "candidateNet": 20
+    },
+    {
+     "club": "Cuenca Juniors",
+     "pg": 14,
+     "w": 5,
+     "d": 5,
+     "l": 4,
+     "gf": 16,
+     "ga": 18,
+     "raw": 20,
+     "candidateDeduction": 0,
+     "candidateNet": 20
+    },
+    {
+     "club": "San Antonio",
+     "pg": 14,
+     "w": 4,
+     "d": 7,
+     "l": 3,
+     "gf": 18,
+     "ga": 14,
+     "raw": 19,
+     "candidateDeduction": 0,
+     "candidateNet": 19
+    },
+    {
+     "club": "Liga de Portoviejo",
+     "pg": 14,
+     "w": 5,
+     "d": 3,
+     "l": 6,
+     "gf": 13,
+     "ga": 18,
+     "raw": 18,
+     "candidateDeduction": 0,
+     "candidateNet": 18
+    },
+    {
+     "club": "Santo Domingo",
+     "pg": 14,
+     "w": 4,
+     "d": 6,
+     "l": 4,
+     "gf": 11,
+     "ga": 10,
+     "raw": 18,
+     "candidateDeduction": -3,
+     "candidateNet": 15
+    },
+    {
+     "club": "Cumbayá",
+     "pg": 14,
+     "w": 3,
+     "d": 6,
+     "l": 5,
+     "gf": 14,
+     "ga": 16,
+     "raw": 15,
+     "candidateDeduction": 0,
+     "candidateNet": 15
+    },
+    {
+     "club": "Gualaceo",
+     "pg": 14,
+     "w": 5,
+     "d": 5,
+     "l": 4,
+     "gf": 11,
+     "ga": 9,
+     "raw": 20,
+     "candidateDeduction": -6,
+     "candidateNet": 14
+    },
+    {
+     "club": "22 de Julio",
+     "pg": 14,
+     "w": 3,
+     "d": 3,
+     "l": 8,
+     "gf": 8,
+     "ga": 17,
+     "raw": 12,
+     "candidateDeduction": -6,
+     "candidateNet": 6
+    },
+    {
+     "club": "El Nacional",
+     "pg": 14,
+     "w": 0,
+     "d": 4,
+     "l": 10,
+     "gf": 9,
+     "ga": 23,
+     "raw": 4,
+     "candidateDeduction": -3,
+     "candidateNet": 1
     }
+   ],
+   "totals": {
+    "pg": 168,
+    "w": 53,
+    "d": 62,
+    "l": 53,
+    "gf": 168,
+    "ga": 168,
+    "raw": 221,
+    "candidateDeduction": -18,
+    "candidateNet": 203
+   },
+   "notes": [
+    "Gemini table rejected: raw points, goals, draws and losses disagree with 84 stored matches; actual 53 decisive +31 draws, 168 goals, 221 raw points.",
+    "23 Oct 2025 initial sanctions independently corroborated; Gualaceo lost both 26 and 29 Oct 2025 matches, contradicting Gemini's three earned points after sanction. Residual -6/-6/-3 corroborated by 2026 later aggregate; exact tranche dates remain unresolved. El Nacional -3 confirmed by 23 Apr 2026, January decision and March effective date not verified. Do not apply unverified amounts/dates; no future fixtures imported.",
+    "Further audit resolves cutoff amounts: Gualaceo -6 at start per El Mercurio 5 April; Vargas Torres/Santo Domingo 4-1 on 30 Oct after -6 decision leaves -3; 22 de Julio 0-3 on 30 Oct and draw on 19 Oct before decision leaves -6. El Nacional -3 by April. R22 aggregate corroborates all four. Exact tranche dates not certified. Apply -18 at 1 July only; no future sporting results or deductions imported."
+   ],
+   "sources": [
+    "https://www.elcomercio.com/deportes/futbol/duras-sanciones-serieb-futbol-ecuatoriano-casos-amano-partidos/",
+    "https://www.scottishfootballrecords.com/team/gualaceo/results",
+    "https://www.ecuavisa.com/amp/futbol-nacional/el-nacional-pagar-usd-89-mil-evitar-descender-segunda-categoria-20260423-0033.html",
+    "https://ligapro.ec/tabla-de-posiciones/",
+    "https://ligapro.ec/acta-de-sanciones-1-2026-fecha-1-fase-clasificacion-serie-b/",
+    "https://ligapro.ec/acta-de-sanciones-14-2026-fecha-14-fase-clasificacion-serie-b/",
+    "https://elmercurio.com.ec/deportes/2026/04/05/azuayos-ganan-en-la-fecha-3-de-la-serie-b/",
+    "https://es.wikipedia.org/wiki/Serie_B_de_Ecuador_2025"
+   ],
+   "runtimeBinding": [
+    {
+     "club": "50:285",
+     "points": 6
+    },
+    {
+     "club": "50:290",
+     "points": 3
+    },
+    {
+     "club": "50:291",
+     "points": 6
+    },
+    {
+     "club": "50:295",
+     "points": 3
+    }
+   ],
+   "implementation": "v431 source; start deductions and ordinary carry, no replay; C/Windows/GP/CAR not tested"
+  },
+  "ascenso": {
+   "status": "V_RULES_P_IMPLEMENTATION",
+   "source": "https://web.afna.ec/2025/wp-content/uploads/2026/04/REGLAMENTO-ASCENSO-NACIONAL-2026.pdf",
+   "articles": {
+    "12": "Up to 2 foreign players, both may play simultaneously, one COMET replacement under registration rules.",
+    "15": "5 substitutions plus concussion rule and reciprocal extra substitution",
+    "40": "At least 3 category 2006 from kickoff; if exactly 3, replace only same category; obligation ceases on youth sending-off or qualifying injury when substitutions exhausted."
+   },
+   "limits": "PDF text read, page 9/16 screenshots unavailable. Gemini no actual birthdates, no verified dual nationality/registration, sanctions and future age category not confirmed by these clauses. Do not activate inaccurate squad-limit approximation."
+  },
+  "affiliates": {
+   "status": "P",
+   "sources": [
+    "https://ligapro.ec/reglamento-de-convenios-entre-clubes-filiales/",
+    "https://www.elcomercio.com/deportes/futbol/equipos-filiales-liga-pro-ecuador/",
+    "https://www.elcomercio.com/deportes/futbol/serie-b-ecuador-ascenso-tres-filiales/"
+   ],
+   "notes": "Gemini omitted whole affiliate section. Secondary corroboration: no same division, parent relegation causes affiliate relegation; promotion skipped to next eligible. Exact compensation mechanism and effective links need source. No post-cutoff affiliation imported."
   }
+ },
+ "pilotResearchAudits": [
+  {
+   "name": "A",
+   "country": "ECU",
+   "world": "2627",
+   "season": "?",
+   "category": "UNRESOLVED",
+   "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+   "legacyConversionId": "legacy:scopeAudit20261209/pyramid/A",
+   "fields": {
+    "name": "P",
+    "identity": "?",
+    "participants": "?",
+    "format": "P",
+    "regulation": "?",
+    "movement": "P",
+    "qualification": "?",
+    "july1": "?",
+    "roundDates": "?",
+    "competitionDays": "?",
+    "evolution": "?",
+    "seasonChange": "?"
+   },
+   "legacySourcePointers": {
+    "record": {
+     "path": [
+      "scopeAudit20261209",
+      "pyramid",
+      "A"
+     ],
+     "sha256": "38911718831fd2eed9a91fd53f6514f7451f5bb221fc3198e09402657cf702b7"
+    }
+   },
+   "sources": [
+    "https://es.wikipedia.org/wiki/Serie_A_de_Ecuador_2026"
+   ],
+   "legacySourceLeads": [],
+   "legacySourceAssessment": {},
+   "legacySourceLabel": "A",
+   "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+   "format": {
+    "teams": 16,
+    "regularRounds": 30,
+    "finalGroups": [
+     6,
+     4,
+     6
+    ]
+   },
+   "movement": {
+    "relegated": 2
+   }
+  },
+  {
+   "name": "B",
+   "country": "ECU",
+   "world": "2627",
+   "season": "?",
+   "category": "UNRESOLVED",
+   "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+   "legacyConversionId": "legacy:scopeAudit20261209/pyramid/B",
+   "fields": {
+    "name": "P",
+    "identity": "?",
+    "participants": "?",
+    "format": "P",
+    "regulation": "?",
+    "movement": "P",
+    "qualification": "?",
+    "july1": "?",
+    "roundDates": "?",
+    "competitionDays": "?",
+    "evolution": "?",
+    "seasonChange": "?"
+   },
+   "legacySourcePointers": {
+    "record": {
+     "path": [
+      "scopeAudit20261209",
+      "pyramid",
+      "B"
+     ],
+     "sha256": "068069c184a248679b27ea47ba6a8401d8dce1c3f1bd9e6deb444e30f3334e9b"
+    }
+   },
+   "sources": [
+    "https://ligapro.ec/tabla-de-posiciones/"
+   ],
+   "legacySourceLeads": [],
+   "legacySourceAssessment": {},
+   "legacySourceLabel": "B",
+   "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+   "format": {
+    "teams": 12,
+    "regularRounds": 22,
+    "finalGroups": [
+     6,
+     6
+    ]
+   },
+   "movement": {
+    "promoted": 2,
+    "relegated": 2
+   }
+  },
+  {
+   "name": "C",
+   "country": "ECU",
+   "world": "2627",
+   "season": "?",
+   "category": "UNRESOLVED",
+   "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+   "legacyConversionId": "legacy:scopeAudit20261209/pyramid/C",
+   "fields": {
+    "name": "P",
+    "identity": "?",
+    "participants": "?",
+    "format": "P",
+    "regulation": "?",
+    "movement": "P",
+    "qualification": "?",
+    "july1": "?",
+    "roundDates": "?",
+    "competitionDays": "?",
+    "evolution": "?",
+    "seasonChange": "?"
+   },
+   "legacySourcePointers": {
+    "record": {
+     "path": [
+      "scopeAudit20261209",
+      "pyramid",
+      "C"
+     ],
+     "sha256": "500ce7975b412f0b9f92c7d1f4ef2acb452ec2939b8eb83264806b3f042ea114"
+    }
+   },
+   "sources": [
+    "https://web.afna.ec/2025/wp-content/uploads/2026/04/REGLAMENTO-ASCENSO-NACIONAL-2026.pdf"
+   ],
+   "legacySourceLeads": [],
+   "legacySourceAssessment": {},
+   "legacySourceLabel": "C",
+   "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+   "format": {
+    "nationalClubs": 48,
+    "groups": [
+     8,
+     6
+    ],
+    "legs": 2
+   },
+   "movement": {
+    "promoted": 2
+   }
+  },
+  {
+   "name": "copa",
+   "country": "ECU",
+   "world": "2627",
+   "season": "?",
+   "category": "UNRESOLVED",
+   "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+   "legacyConversionId": "legacy:scopeAudit20261209/cups/copa",
+   "fields": {
+    "name": "P",
+    "identity": "?",
+    "participants": "P",
+    "format": "P",
+    "regulation": "?",
+    "movement": "?",
+    "qualification": "?",
+    "july1": "?",
+    "roundDates": "?",
+    "competitionDays": "?",
+    "evolution": "?",
+    "seasonChange": "?"
+   },
+   "legacySourcePointers": {
+    "record": {
+     "path": [
+      "scopeAudit20261209",
+      "cups",
+      "copa"
+     ],
+     "sha256": "c81bc005afd7648a157e3e62dc27427752497e232f1c64848eadb7eda3360d55"
+    }
+   },
+   "sources": [
+    "https://www.fef.ec/se-viene-el-sorteo-de-la-copa-ecuador-2026/"
+   ],
+   "legacySourceLeads": [],
+   "legacySourceAssessment": {},
+   "legacySourceLabel": "copa",
+   "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+   "format": {
+    "teams": 51,
+    "stages": [
+     2,
+     1,
+     16,
+     16,
+     8,
+     4,
+     4,
+     1
+    ]
+   },
+   "participants": {
+    "distribution": {
+     "A": 16,
+     "B": 12,
+     "secondCategory": 20,
+     "amateur": 3
+    }
+   }
+  },
+  {
+   "name": "supercopa",
+   "country": "ECU",
+   "world": "2627",
+   "season": "?",
+   "category": "UNRESOLVED",
+   "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+   "legacyConversionId": "legacy:scopeAudit20261209/cups/supercopa",
+   "fields": {
+    "name": "P",
+    "identity": "?",
+    "participants": "?",
+    "format": "P",
+    "regulation": "?",
+    "movement": "?",
+    "qualification": "P",
+    "july1": "?",
+    "roundDates": "?",
+    "competitionDays": "?",
+    "evolution": "?",
+    "seasonChange": "?"
+   },
+   "legacySourcePointers": {
+    "record": {
+     "path": [
+      "scopeAudit20261209",
+      "cups",
+      "supercopa"
+     ],
+     "sha256": "916c62840a621ce823f93dd5b32ea8303988bf3e72ffd3de9b6f2609e3e489fa"
+    }
+   },
+   "sources": [
+    "https://www.teleamazonas.com/deportes/futbol/copa-ecuador/final-copa-ecuador-2026-fecha-hora-independiente-valle-vs-universidad-catolica-134249/"
+   ],
+   "legacySourceLeads": [],
+   "legacySourceAssessment": {},
+   "legacySourceLabel": "supercopa",
+   "legacyBindingStatus": "SCOPE_EDITION_OR_IDENTITY_REVIEW",
+   "format": {
+    "teams": 2,
+    "legs": 1
+   },
+   "qualification": "previous A and Copa champions"
+  }
+ ]
 }

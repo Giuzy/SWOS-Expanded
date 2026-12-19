@@ -1,8 +1,26 @@
 {
- "schema": "SWOS_USER_APPROVALS_1",
- "world": "2627",
- "country": "ECU",
- "gateCompletedYears": {"3328002":[2026,2027],"3328258":[2026,2027],"861733121":[2026,2027],"861733377":[2026,2027],"861733633":[2026,2027]},
+ "gateCompletedYears": {
+  "3328002": [
+   2026,
+   2027
+  ],
+  "3328258": [
+   2026,
+   2027
+  ],
+  "861733121": [
+   2026,
+   2027
+  ],
+  "861733377": [
+   2026,
+   2027
+  ],
+  "861733633": [
+   2026,
+   2027
+  ]
+ },
  "approvedBy": "user 13/12/2026: gironi effettivi Ascenso 2026; 33 risultati reali Copa (rigori inclusi); designazioni preliminare; nessun sorteggio; nessun risultato dopo il 1/7/2026",
  "competitions": {},
  "newDivisions": [
@@ -115,17 +133,39 @@
   {
    "row": "_ecuadorLeague",
    "division": 0,
-   "replaceAffiliatePairsFrom": null,
+   "replaceAffiliatePairsFrom": [
+    {
+     "parent": "50:1",
+     "filial": "50:292"
+    },
+    {
+     "parent": "50:4",
+     "filial": "50:294"
+    }
+   ],
    "definition": {
     "name": "LigaPro Serie A",
-    "affiliate_pairs": [{"parent":"50:1","filial":"50:292"},{"parent":"50:4","filial":"50:294"}],
+    "affiliate_pairs": [
+     {
+      "parent": "50:1",
+      "filial": "50:292"
+     },
+     {
+      "parent": "50:4",
+      "filial": "50:294"
+     },
+     {
+      "parent": "50:9",
+      "filial": "50:296"
+     }
+    ],
     "match": {
      "bench": 12,
      "subs": 5,
      "windows": 3,
      "halftime_free": 1,
      "discipline": 1,
-     "provenance": "GAME_TEMPLATE"
+     "provenance": "VERIFIED"
     },
     "table": {
      "points": [
@@ -139,9 +179,9 @@
       "GOALS_FOR",
       "AWAY_GOALS_FOR",
       "H2H_POINTS",
-      "ACCESS_LIST"
+      "LOT"
      ],
-     "provenance": "GAME_TEMPLATE"
+     "provenance": "VERIFIED"
     },
     "phases": [
      {
@@ -172,7 +212,7 @@
       "meetings": 2,
       "window": {
        "first": "10-03",
-       "last": "12-06",
+       "last": "12-13",
        "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
        "rest": 2
       }
@@ -235,19 +275,215 @@
    },
    "calendar": {
     "first_match": "02-20",
-    "last_match": "12-06",
+    "last_match": "12-13",
     "last_match_year_offset": 0,
     "match_weekdays": "FRI,SAT,SUN",
     "extra_weekdays": "MON,TUE,WED,THU",
     "min_rest_days": 2
+   },
+   "replaceDefinitionFrom": {
+    "match": {
+     "bench": 12,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "discipline": 1,
+     "provenance": "GAME_TEMPLATE"
+    },
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "H2H_POINTS",
+      "ACCESS_LIST"
+     ],
+     "provenance": "GAME_TEMPLATE"
+    },
+    "phases": [
+     {
+      "kind": "TABLE",
+      "name": "FASE REGULAR",
+      "groups": 1,
+      "meetings": 2,
+      "pairing": "LISTED",
+      "qualify": 16,
+      "window": {
+       "first": "02-20",
+       "last": "09-14",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "TABLE",
+      "name": "GRUPOS FINALES",
+      "split": {
+       "sizes": [
+        6,
+        4,
+        6
+       ],
+       "carry": true
+      },
+      "meetings": 2,
+      "window": {
+       "first": "10-03",
+       "last": "12-06",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     }
+    ]
+   },
+   "replaceCalendarFrom": {
+    "last_match": "12-06"
    }
   },
   {
    "row": "_ecuadorLeague",
    "division": 1,
-   "replacePromotionExcludeFrom": ["50:292","50:294"],
-   "replaceStartDeductionsFrom": [], "definition": {
+   "replacePromotionExcludeFrom": [
+    "50:292",
+    "50:294"
+   ],
+   "replaceStartDeductionsFrom": [],
+   "definition": {
     "name": "LigaPro Serie B",
+    "match": {
+     "bench": 12,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "discipline": 1,
+     "provenance": "VERIFIED"
+    },
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "H2H_POINTS",
+      "LOT"
+     ],
+     "provenance": "VERIFIED"
+    },
+    "phases": [
+     {
+      "kind": "TABLE",
+      "name": "FASE REGULAR",
+      "groups": 1,
+      "meetings": 2,
+      "pairing": "LISTED",
+      "qualify": 12,
+      "window": {
+       "first": "03-18",
+       "last": "08-21",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "TABLE",
+      "name": "GRUPOS FINALES",
+      "split": {
+       "sizes": [
+        6,
+        6
+       ],
+       "carry": true
+      },
+      "meetings": 2,
+      "window": {
+       "first": "08-26",
+       "last": "10-28",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     }
+    ],
+    "expiry": {
+     "date": "03-17",
+     "year_offset": 1
+    },
+    "renew_by_ranks": true
+   },
+   "start": {
+    "year": 2026,
+    "cutoff": "2026-07-01",
+    "prefixRounds": 14,
+    "deductions": [
+     {
+      "club": "22 de Julio",
+      "points": 6
+     },
+     {
+      "club": "El Nacional",
+      "points": 3
+     },
+     {
+      "club": "Gualaceo",
+      "points": 6
+     },
+     {
+      "club": "Santo Domingo",
+      "points": 3
+     }
+    ],
+    "results": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/ECU.json",
+     "path": [
+      "leagueCutoffLedger20261209",
+      "B",
+      "matches"
+     ]
+    },
+    "roundDates": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/ECU.json",
+     "path": [
+      "calendarIndividualDates20261209",
+      "B",
+      "regular",
+      "rounds15to22"
+     ]
+    },
+    "roundDatesStartRound": 15,
+    "names": {
+     "22 de Julio": "22 DE JULIO FC",
+     "9 de Octubre": "AD 9 DE OCTUBRE",
+     "Atlético Rojiblanco": "ATLETICO ROJIBLA",
+     "Cuenca Juniors": "CD CUENCA JUNIOR",
+     "Cumbayá": "CUMBAYA FC",
+     "El Nacional": "CD EL NACIONAL",
+     "Gualaceo": "GUALACEO SC",
+     "Independiente Juniors": "INDEPENDIENTE JU",
+     "Liga de Portoviejo": "LDU PORTOVIEJO",
+     "San Antonio": "SAN ANTONIO FC",
+     "Santo Domingo": "SD SANTO DOMINGO",
+     "Vinotinto Ecuador": "VINOTINTO ECUADO"
+    }
+   },
+   "calendar": {
+    "first_match": "03-18",
+    "last_match": "10-28",
+    "last_match_year_offset": 0,
+    "match_weekdays": "FRI,SAT,SUN",
+    "extra_weekdays": "MON,TUE,WED,THU",
+    "min_rest_days": 2
+   },
+   "replaceDefinitionFrom": {
     "match": {
      "bench": 12,
      "subs": 5,
@@ -305,64 +541,358 @@
        "rest": 2
       }
      }
-    ],
-    "expiry": {
-     "date": "03-17",
-     "year_offset": 1
-    },
-    "renew_by_ranks": true
+    ]
    },
-   "start": {
-    "year": 2026,
-    "cutoff": "2026-07-01",
-    "prefixRounds": 14,
-    "deductions": [{"club":"22 de Julio","points":6},{"club":"El Nacional","points":3},{"club":"Gualaceo","points":6},{"club":"Santo Domingo","points":3}], "results": {
-     "file": "SWOS_Roster_Research/results_2627/competition_candidates/ECU.json",
-     "path": [
-      "leagueCutoffLedger20261209",
-      "B",
-      "matches"
-     ]
-    },
-    "roundDates": {
-     "file": "SWOS_Roster_Research/results_2627/competition_candidates/ECU.json",
-     "path": [
-      "calendarIndividualDates20261209",
-      "B",
-      "regular",
-      "rounds15to22"
-     ]
-    },
-    "roundDatesStartRound": 15,
-    "names": {
-     "22 de Julio": "22 DE JULIO FC",
-     "9 de Octubre": "AD 9 DE OCTUBRE",
-     "Atlético Rojiblanco": "ATLETICO ROJIBLA",
-     "Cuenca Juniors": "CD CUENCA JUNIOR",
-     "Cumbayá": "CUMBAYA FC",
-     "El Nacional": "CD EL NACIONAL",
-     "Gualaceo": "GUALACEO SC",
-     "Independiente Juniors": "INDEPENDIENTE JU",
-     "Liga de Portoviejo": "LDU PORTOVIEJO",
-     "San Antonio": "SAN ANTONIO FC",
-     "Santo Domingo": "SD SANTO DOMINGO",
-     "Vinotinto Ecuador": "VINOTINTO ECUADO"
-    }
-   },
-   "calendar": {
-    "first_match": "03-18",
-    "last_match": "12-20",
-    "last_match_year_offset": 0,
-    "match_weekdays": "FRI,SAT,SUN",
-    "extra_weekdays": "MON,TUE,WED,THU",
-    "min_rest_days": 2
+   "replaceCalendarFrom": {
+    "last_match": "12-20"
    }
   },
   {
    "row": "_ecuadorLeague",
    "division": 2,
-   "replaceFinalRankingFrom": [{"order":"FIXED","select":[{"table":[3,1]},{"table":[3,2]},{"table":[3,3]},{"table":[3,4]}]},{"order":"FIXED","select":[{"phase_rest":2}]},{"order":"FIXED","select":[{"phase_rest":1}]}], "definition": {
+   "replaceFinalRankingFrom": [
+    {
+     "order": "FIXED",
+     "select": [
+      {
+       "table": [
+        3,
+        1
+       ]
+      },
+      {
+       "table": [
+        3,
+        2
+       ]
+      },
+      {
+       "table": [
+        3,
+        3
+       ]
+      },
+      {
+       "table": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "order": "FIXED",
+     "select": [
+      {
+       "phase_rest": 2
+      }
+     ]
+    },
+    {
+     "order": "FIXED",
+     "select": [
+      {
+       "phase_rest": 1
+      }
+     ]
+    }
+   ],
+   "definition": {
     "name": "Ascenso Nacional",
+    "match": {
+     "bench": 12,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "discipline": 1,
+     "provenance": "VERIFIED"
+    },
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "H2H_POINTS",
+      "LOT"
+     ],
+     "provenance": "GAME_TEMPLATE"
+    },
+    "phases": [
+     {
+      "kind": "TABLE",
+      "name": "FASE DE GRUPOS",
+      "groups": 8,
+      "meetings": 2,
+      "pairing": "POTS",
+      "qualify": 2,
+      "window": {
+       "first": "08-08",
+       "last": "09-26",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "TABLE",
+      "name": "SEGUNDA FASE",
+      "groups": 4,
+      "meetings": 2,
+      "qualify": 1,
+      "compose": {
+       "table_phase": 1,
+       "groups": [
+        [
+         {
+          "group": 1,
+          "rank": 1
+         },
+         {
+          "group": 2,
+          "rank": 2
+         },
+         {
+          "group": 5,
+          "rank": 1
+         },
+         {
+          "group": 6,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 2,
+          "rank": 1
+         },
+         {
+          "group": 1,
+          "rank": 2
+         },
+         {
+          "group": 6,
+          "rank": 1
+         },
+         {
+          "group": 5,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 3,
+          "rank": 1
+         },
+         {
+          "group": 4,
+          "rank": 2
+         },
+         {
+          "group": 7,
+          "rank": 1
+         },
+         {
+          "group": 8,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 4,
+          "rank": 1
+         },
+         {
+          "group": 3,
+          "rank": 2
+         },
+         {
+          "group": 8,
+          "rank": 1
+         },
+         {
+          "group": 7,
+          "rank": 2
+         }
+        ]
+       ]
+      },
+      "window": {
+       "first": "10-02",
+       "last": "11-07",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "TABLE",
+      "name": "CUADRANGULAR FINAL",
+      "groups": 1,
+      "meetings": 2,
+      "window": {
+       "first": "11-14",
+       "last": "12-19",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     }
+    ],
+    "expiry": {
+     "date": "12-31",
+     "year_offset": 0
+    },
+    "renew_by_ranks": true,
+    "pool_draw": {
+     "count": 46,
+     "above": 1,
+     "poolNames": [
+      "CD AAMPETRA",
+      "CD AMERICA DE QU",
+      "AUSSIE FC",
+      "CD MERIDIANO",
+      "CD EVEREST",
+      "ROCAFUERTE FC",
+      "TOREROS FC",
+      "NARANJA MECANICA",
+      "CD OLMEDO",
+      "DEPORTIVO QUEVED",
+      "BONITA BANANA SC",
+      "BALDO BERMEO CAB",
+      "CS 3 DE JULIO",
+      "CHACARITAS FC",
+      "CIMARRON FURIA V",
+      "MIGUEL ITURRALDE"
+     ]
+    },
+    "final_ranking": [
+     {
+      "order": "FIXED",
+      "select": [
+       {
+        "table": [
+         3,
+         1
+        ]
+       },
+       {
+        "table": [
+         3,
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "order": "FIXED",
+      "select": [
+       {
+        "phase_campaign_rest": 3
+       }
+      ]
+     },
+     {
+      "order": "FIXED",
+      "select": [
+       {
+        "phase_campaign_rest": 2
+       }
+      ]
+     },
+     {
+      "order": "FIXED",
+      "select": [
+       {
+        "phase_campaign_rest": 1
+       }
+      ]
+     }
+    ]
+   },
+   "start": {
+    "kind": "groups_listed",
+    "year": 2026,
+    "cutoff": "2026-07-01",
+    "groups": {
+     "A": [
+      "ASTILLERO FC",
+      "JOGA BONITO ZARU",
+      "CORINTHIAN'S DE",
+      "C.D. GRECIA",
+      "PACIFICO FC",
+      "C.S. PATRIA"
+     ],
+     "B": [
+      "SD DEPORTIVO QUI",
+      "CD DUNAMIS 04",
+      "SANTA FE S.C.",
+      "FIRESYSTEM FC",
+      "PELILEO SC",
+      "INTER DE QUITO"
+     ],
+     "C": [
+      "11 DE MAYO FC",
+      "MILAGRO FC",
+      "COBRAS FC",
+      "CLUB PATRIA DE L",
+      "CD POLITECNICO D",
+      "CD SANTO DOMINGO"
+     ],
+     "D": [
+      "CD SAN PEDRO DEL",
+      "INDEPENDIENTE AZ",
+      "LA CASTELLANA FC",
+      "CIUDAD DE YANTZA",
+      "HUAQUILLAS FC",
+      "BUHOS ULVR FC"
+     ],
+     "E": [
+      "LUZ VALDIVIA FC",
+      "LIGA DEPORTIVA D",
+      "SANTA ANA FC",
+      "LA TRONCAL FC",
+      "AVICED FC",
+      "GUARANDA FC"
+     ],
+     "F": [
+      "F.C. INSUTEC",
+      "SAN LUIS DEL VAL",
+      "C.S.D. ALIANZA A",
+      "IMBABURA SC",
+      "SAGRADO CORAZON",
+      "FC REAL PUERTO Q"
+     ],
+     "G": [
+      "CD LA UNION",
+      "DAQUILEMA FC",
+      "BANOS CIUDAD DE",
+      "CD ESPOLI",
+      "CLUB COLORADOS",
+      "MINEROS SC"
+     ],
+     "H": [
+      "ANACONDA FC",
+      "VICENTINO DRAGON",
+      "RIO AGUARICO FC",
+      "CIUDAD CANELA",
+      "ATENAS FC",
+      "NAZARENO S.C."
+     ]
+    },
+    "count": 48
+   },
+   "calendar": {
+    "first_match": "08-08",
+    "last_match": "12-19",
+    "last_match_year_offset": 0,
+    "match_weekdays": "SAT,SUN",
+    "extra_weekdays": "WED,FRI",
+    "min_rest_days": 2
+   },
+   "replaceDefinitionFrom": {
     "match": {
      "bench": 12,
      "subs": 5,
@@ -503,115 +1033,10 @@
        "rest": 2
       }
      }
-    ],
-    "expiry": {
-     "date": "12-31",
-     "year_offset": 0
-    },
-    "renew_by_ranks": true,
-    "pool_draw": {
-     "count": 46,
-     "above": 1,
-     "poolNames": [
-      "CD AAMPETRA",
-      "CD AMERICA DE QU",
-      "AUSSIE FC",
-      "CD MERIDIANO",
-      "CD EVEREST",
-      "ROCAFUERTE FC",
-      "TOREROS FC",
-      "NARANJA MECANICA",
-      "CD OLMEDO",
-      "DEPORTIVO QUEVED",
-      "BONITA BANANA SC",
-      "BALDO BERMEO CAB",
-      "CS 3 DE JULIO",
-      "CHACARITAS FC",
-      "CIMARRON FURIA V",
-      "MIGUEL ITURRALDE"
-     ]
-    },
-    "final_ranking": [{"order":"FIXED","select":[{"table":[3,1]},{"table":[3,2]}]},{"order":"FIXED","select":[{"phase_campaign_rest":3}]},{"order":"FIXED","select":[{"phase_campaign_rest":2}]},{"order":"FIXED","select":[{"phase_campaign_rest":1}]}]
+    ]
    },
-   "start": {
-    "kind": "groups_listed",
-    "year": 2026,
-    "cutoff": "2026-07-01",
-    "groups": {
-     "A": [
-      "ASTILLERO FC",
-      "JOGA BONITO ZARU",
-      "CORINTHIAN'S DE",
-      "C.D. GRECIA",
-      "PACIFICO FC",
-      "C.S. PATRIA"
-     ],
-     "B": [
-      "SD DEPORTIVO QUI",
-      "CD DUNAMIS 04",
-      "SANTA FE S.C.",
-      "FIRESYSTEM FC",
-      "PELILEO SC",
-      "INTER DE QUITO"
-     ],
-     "C": [
-      "11 DE MAYO FC",
-      "MILAGRO FC",
-      "COBRAS FC",
-      "CLUB PATRIA DE L",
-      "CD POLITECNICO D",
-      "CD SANTO DOMINGO"
-     ],
-     "D": [
-      "CD SAN PEDRO DEL",
-      "INDEPENDIENTE AZ",
-      "LA CASTELLANA FC",
-      "CIUDAD DE YANTZA",
-      "HUAQUILLAS FC",
-      "BUHOS ULVR FC"
-     ],
-     "E": [
-      "LUZ VALDIVIA FC",
-      "LIGA DEPORTIVA D",
-      "SANTA ANA FC",
-      "LA TRONCAL FC",
-      "AVICED FC",
-      "GUARANDA FC"
-     ],
-     "F": [
-      "F.C. INSUTEC",
-      "SAN LUIS DEL VAL",
-      "C.S.D. ALIANZA A",
-      "IMBABURA SC",
-      "SAGRADO CORAZON",
-      "FC REAL PUERTO Q"
-     ],
-     "G": [
-      "CD LA UNION",
-      "DAQUILEMA FC",
-      "BANOS CIUDAD DE",
-      "CD ESPOLI",
-      "CLUB COLORADOS",
-      "MINEROS SC"
-     ],
-     "H": [
-      "ANACONDA FC",
-      "VICENTINO DRAGON",
-      "RIO AGUARICO FC",
-      "CIUDAD CANELA",
-      "ATENAS FC",
-      "NAZARENO S.C."
-     ]
-    },
-    "count": 48
-   },
-   "calendar": {
-    "first_match": "08-08",
-    "last_match": "12-20",
-    "last_match_year_offset": 0,
-    "match_weekdays": "SAT,SUN",
-    "extra_weekdays": "WED,FRI",
-    "min_rest_days": 2
+   "replaceCalendarFrom": {
+    "last_match": "12-20"
    }
   }
  ],
@@ -2534,12 +2959,12 @@
     "year_offset": 0
    },
    "match": {
-    "bench": 9,
+    "bench": 12,
     "subs": 5,
     "windows": 3,
     "halftime_free": 1,
     "discipline": 0,
-    "provenance": "GAME_TEMPLATE"
+    "provenance": "VERIFIED"
    },
    "source": "user 13/12/2026: Copa Ecuador 2026 real entrants/rounds; 33 pre-cutoff results with penalties in NATIONAL_CUP.json row 348 block110Research.cutoff.scores; two round-of-32 ties on 8 July; future C performance/amateur selection pending implementation",
    "clubs": [
@@ -3373,7 +3798,59 @@
      "ag": 1
     }
    ],
-   "successorSeedOrder": [36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,6,14,16,18,19,21,23,25,27,29,33,35,5,7,8,9,10,11,12,15,17,20,22,24,26,28,30,31,32,34,3,4,13,1,2],
+   "successorSeedOrder": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    6,
+    14,
+    16,
+    18,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    33,
+    35,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    17,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    31,
+    32,
+    34,
+    3,
+    4,
+    13,
+    1,
+    2
+   ],
    "next": [
     {
      "members": 0,
@@ -3383,8 +3860,41 @@
      "members": 1,
      "join": 3
     },
-    {"raw":{"source":"LEAGUE_RANK","league":{"country":50,"comp_id":93,"division":2},"from":1,"to":18,"join_phase":2,"not_members_of":[861733121,861733377]}},
-    {"raw":{"source":"LEAGUE_RANK","league":{"country":50,"comp_id":93,"division":2},"from":1,"to":2,"join_phase":0,"fill_to":48,"not_members_of":[861733121,861733377]}},
+    {
+     "raw": {
+      "source": "LEAGUE_RANK",
+      "league": {
+       "country": 50,
+       "comp_id": 93,
+       "division": 2
+      },
+      "from": 1,
+      "to": 18,
+      "join_phase": 2,
+      "not_members_of": [
+       861733121,
+       861733377
+      ]
+     }
+    },
+    {
+     "raw": {
+      "source": "LEAGUE_RANK",
+      "league": {
+       "country": 50,
+       "comp_id": 93,
+       "division": 2
+      },
+      "from": 1,
+      "to": 2,
+      "join_phase": 0,
+      "fill_to": 48,
+      "not_members_of": [
+       861733121,
+       861733377
+      ]
+     }
+    },
     {
      "listed": [
       "Quito FC",
@@ -3420,7 +3930,7 @@
     "windows": 3,
     "halftime_free": 1,
     "discipline": 0,
-    "provenance": "GAME_TEMPLATE"
+    "provenance": "VERIFIED"
    },
    "source": "user 13/12/2026: 2026 historical 13/05 Universidad Catolica-Independiente del Valle 0-3; same-winner rule: league champion vs cup winner, cup runner-up when the same club won both",
    "clubs": [
@@ -3473,5 +3983,364 @@
     }
    ]
   }
- }
+ },
+ "openAnswers": {
+  "ecu-ligapro-serie-a-match-rules-3dac1b": {
+   "id": "ecu-ligapro-serie-a-match-rules-3dac1b",
+   "competition": "LigaPro Serie A",
+   "topic": "match rules",
+   "question": "Regole partita reali 2026 di LigaPro Serie A: panchina, sostituzioni, finestre (ora 12/5/3, provvisorie).",
+   "value": {
+    "bench": 12,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": true
+   },
+   "state": "V",
+   "sources": [
+    {
+     "url": "fef.ec"
+    }
+   ]
+  },
+  "ecu-ligapro-serie-a-tiebreak-b329db": {
+   "id": "ecu-ligapro-serie-a-tiebreak-b329db",
+   "competition": "LigaPro Serie A",
+   "topic": "tiebreak",
+   "question": "Criteri di parita reali 2026 di LigaPro Serie A (ora ordine ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'AWAY_GOALS_FOR', 'H2H_POINTS', 'ACCESS_LIST'], provvisorio).",
+   "value": [
+    "POINTS",
+    "GOAL_DIFF",
+    "GOALS_FOR",
+    "AWAY_GOALS_FOR",
+    "H2H_POINTS",
+    "DRAW"
+   ],
+   "state": "V",
+   "sources": [
+    {
+     "url": "wikipedia.org"
+    }
+   ]
+  },
+  "ecu-ligapro-serie-a-dates-794d39": {
+   "id": "ecu-ligapro-serie-a-dates-794d39",
+   "competition": "LigaPro Serie A",
+   "topic": "dates",
+   "question": "Date reali 2026 di LigaPro Serie A per fasi/gironi (ora FASE REGULAR 02-20..09-14; GRUPOS FINALES 10-03..12-06).",
+   "value": {
+    "FASE_INICIAL": [
+     "02-20",
+     "09-13"
+    ],
+    "GRUPOS_FINALES": [
+     "10-03",
+     "12-13"
+    ]
+   },
+   "state": "V",
+   "sources": [
+    {
+     "url": "wikipedia.org"
+    }
+   ]
+  },
+  "ecu-ligapro-serie-b-match-rules-c65eb8": {
+   "id": "ecu-ligapro-serie-b-match-rules-c65eb8",
+   "competition": "LigaPro Serie B",
+   "topic": "match rules",
+   "question": "Regole partita reali 2026 di LigaPro Serie B: panchina, sostituzioni, finestre (ora 12/5/3, provvisorie).",
+   "value": {
+    "bench": 12,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": true
+   },
+   "state": "V",
+   "sources": [
+    {
+     "url": "fef.ec"
+    }
+   ]
+  },
+  "ecu-ligapro-serie-b-tiebreak-d39302": {
+   "id": "ecu-ligapro-serie-b-tiebreak-d39302",
+   "competition": "LigaPro Serie B",
+   "topic": "tiebreak",
+   "question": "Criteri di parita reali 2026 di LigaPro Serie B (ora ordine ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'AWAY_GOALS_FOR', 'H2H_POINTS', 'ACCESS_LIST'], provvisorio).",
+   "value": [
+    "POINTS",
+    "GOAL_DIFF",
+    "GOALS_FOR",
+    "AWAY_GOALS_FOR",
+    "H2H_POINTS",
+    "DRAW"
+   ],
+   "state": "V",
+   "sources": [
+    {
+     "url": "wikipedia.org"
+    }
+   ]
+  },
+  "ecu-ligapro-serie-b-dates-7ae53f": {
+   "id": "ecu-ligapro-serie-b-dates-7ae53f",
+   "competition": "LigaPro Serie B",
+   "topic": "dates",
+   "question": "Date reali 2026 di LigaPro Serie B per fasi/gironi (ora FASE REGULAR 03-18..10-29; GRUPOS FINALES 10-31..12-20).",
+   "value": {
+    "FASE_REGULAR": [
+     "03-18",
+     "08-21"
+    ],
+    "GRUPOS_FINALES": [
+     "08-26",
+     "10-28"
+    ]
+   },
+   "state": "V",
+   "sources": [
+    {
+     "url": "wikipedia.org"
+    }
+   ]
+  },
+  "ecu-ligapro-serie-b-penalties-e501bc": {
+   "id": "ecu-ligapro-serie-b-penalties-e501bc",
+   "competition": "LigaPro Serie B",
+   "topic": "penalties",
+   "question": "Confermare in via definitiva le penalita 2026 di LigaPro Serie B: 22 de Julio -6, El Nacional -3, Gualaceo -6, Santo Domingo -3.",
+   "value": {
+    "22 de Julio": -6,
+    "El Nacional": -3,
+    "Gualaceo": -6,
+    "Santo Domingo": -3
+   },
+   "state": "V",
+   "sources": [
+    {
+     "url": "wikipedia.org"
+    }
+   ]
+  },
+  "ecu-ascenso-nacional-match-rules-4da323": {
+   "id": "ecu-ascenso-nacional-match-rules-4da323",
+   "competition": "Ascenso Nacional",
+   "topic": "match rules",
+   "question": "Regole partita reali 2026 di Ascenso Nacional: panchina, sostituzioni, finestre (ora 12/5/3, provvisorie).",
+   "value": {
+    "bench": 12,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": true
+   },
+   "state": "V",
+   "sources": [
+    {
+     "url": "fef.ec"
+    }
+   ]
+  },
+  "ecu-ascenso-nacional-tiebreak-794fbb": {
+   "id": "ecu-ascenso-nacional-tiebreak-794fbb",
+   "competition": "Ascenso Nacional",
+   "topic": "tiebreak",
+   "question": "Criteri di parita reali 2026 di Ascenso Nacional (ora ordine ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'H2H_POINTS', 'ACCESS_LIST'], provvisorio).",
+   "value": [
+    "POINTS",
+    "GOAL_DIFF",
+    "GOALS_FOR",
+    "AWAY_GOALS_FOR",
+    "H2H_POINTS",
+    "DRAW"
+   ],
+   "state": "P",
+   "sources": [
+    {
+     "url": "fef.ec"
+    }
+   ]
+  },
+  "ecu-ascenso-nacional-dates-ef0ce9": {
+   "id": "ecu-ascenso-nacional-dates-ef0ce9",
+   "competition": "Ascenso Nacional",
+   "topic": "dates",
+   "question": "Date reali 2026 di Ascenso Nacional per fasi/gironi (ora FASE DE GRUPOS 08-08..09-26; SEGUNDA FASE 10-03..11-07; CUADRANGULAR FINAL 11-14..12-20).",
+   "value": {
+    "FASE_DE_GRUPOS": [
+     "08-08",
+     "09-26"
+    ],
+    "SEGUNDA_FASE": [
+     "10-02",
+     "11-07"
+    ],
+    "FASE_FINAL": [
+     "11-14",
+     "12-19"
+    ]
+   },
+   "state": "V",
+   "sources": [
+    {
+     "url": "wikipedia.org"
+    }
+   ]
+  },
+  "ecu-copa-ecuador-match-rules-630f0c": {
+   "id": "ecu-copa-ecuador-match-rules-630f0c",
+   "competition": "COPA ECUADOR",
+   "topic": "match rules",
+   "question": "Regole partita reali 2026 di COPA ECUADOR: panchina, sostituzioni, finestre (ora 9/5/3, provvisorie).",
+   "value": {
+    "bench": 12,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": true
+   },
+   "state": "V",
+   "sources": [
+    {
+     "url": "fef.ec"
+    }
+   ]
+  },
+  "ecu-copa-ecuador-dates-beda52": {
+   "id": "ecu-copa-ecuador-dates-beda52",
+   "competition": "COPA ECUADOR",
+   "topic": "dates",
+   "question": "Confermare le date reali 2026 dei turni di COPA ECUADOR (ora 03-28..03-28; 03-31..03-31; 04-07..04-24; 05-12..07-08; 07-29..08-20; 09-16..10-04; 10-28..11-05; 12-10..12-10).",
+   "value": [
+    [
+     "03-28",
+     "03-28"
+    ],
+    [
+     "03-31",
+     "03-31"
+    ],
+    [
+     "04-07",
+     "04-24"
+    ],
+    [
+     "05-12",
+     "07-08"
+    ],
+    [
+     "07-29",
+     "08-20"
+    ],
+    [
+     "09-16",
+     "10-04"
+    ],
+    [
+     "10-28",
+     "11-05"
+    ],
+    [
+     "12-10",
+     "12-10"
+    ]
+   ],
+   "state": "V",
+   "sources": [
+    {
+     "url": "wikipedia.org"
+    }
+   ]
+  },
+  "ecu-supercopa-ecuador-match-rules-4a751f": {
+   "id": "ecu-supercopa-ecuador-match-rules-4a751f",
+   "competition": "SUPERCOPA ECUADOR",
+   "topic": "match rules",
+   "question": "Regole partita reali 2026 di SUPERCOPA ECUADOR: panchina, sostituzioni, finestre (ora 12/5/3, provvisorie).",
+   "value": {
+    "bench": 12,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": true
+   },
+   "state": "V",
+   "sources": [
+    {
+     "url": "fef.ec"
+    }
+   ]
+  },
+  "ecu-supercopa-ecuador-dates-9ed68f": {
+   "id": "ecu-supercopa-ecuador-dates-9ed68f",
+   "competition": "SUPERCOPA ECUADOR",
+   "topic": "dates",
+   "question": "Confermare le date reali 2026 dei turni di SUPERCOPA ECUADOR (ora 05-13..05-13).",
+   "value": [
+    [
+     "05-13",
+     "05-13"
+    ]
+   ],
+   "state": "V",
+   "sources": [
+    {
+     "url": "wikipedia.org"
+    }
+   ]
+  },
+  "ecu-supercopa-ecuador-future-format-bff842": {
+   "id": "ecu-supercopa-ecuador-future-format-bff842",
+   "competition": "SUPERCOPA ECUADOR",
+   "topic": "future format",
+   "question": "Regola di composizione/sorteggio delle edizioni future di SUPERCOPA ECUADOR (accoppiamenti, teste di serie, date sorteggi).",
+   "value": "Partita unica tra il campione di LigaPro Serie A e il campione di Copa Ecuador (se coincidono, subentra il vicecampione di LigaPro Serie A).",
+   "state": "V",
+   "sources": [
+    {
+     "url": "wikipedia.org"
+    }
+   ]
+  },
+  "ecu-ecu-open-issue-2e8467": {
+   "id": "ecu-ecu-open-issue-2e8467",
+   "competition": "ECU",
+   "topic": "open issue",
+   "question": "dati identitari del CD Santo Domingo Ascenso distinti dal club di B",
+   "value": "Club Deportivo Especializado Santo Domingo (Ascenso Nacional / Segunda Categoria, fondato 02-08-2015, colori rosso e verde, Estadio Etho Vega, dal 2026 gestito come Academia Nino Moi 23) vs Sociedad Deportivo Santo Domingo (LigaPro Serie B, ex Vargas Torres acquisito a fine 2025 e rinominato nel marzo 2026).",
+   "state": "V",
+   "sources": [
+    {
+     "url": "wikipedia.org"
+    }
+   ]
+  },
+  "ecu-ecu-open-issue-2c9d4f": {
+   "id": "ecu-ecu-open-issue-2c9d4f",
+   "competition": "ECU",
+   "topic": "open issue",
+   "question": "compensazioni tra affiliate da regolamento definitivo",
+   "value": "Le squadre filiali (Independiente Juniors, San Antonio FC, e dal 2027 Aucas Juniors ex Vinotinto FC) non possono essere promosse in Serie A ne retrocesse insieme alla prima squadra; lo slot di promozione conquistato sul campo da una filial viene riassegnato alla miglior squadra non filial classificata nel Grupo Ascenso (nel 2026 il 2 posto di Vinotinto FC e stato assegnato al 9 de Octubre, 4 classificato).",
+   "state": "V",
+   "sources": [
+    {
+     "url": "wikipedia.org"
+    }
+   ]
+  },
+  "ecu-copa-ecuador-future-format-ec861d": {
+   "id": "ecu-copa-ecuador-future-format-ec861d",
+   "competition": "COPA ECUADOR",
+   "topic": "future format",
+   "question": "Regola di composizione/sorteggio delle edizioni future di COPA ECUADOR (accoppiamenti, teste di serie, date sorteggi).",
+   "value": "Eliminazione diretta con ingresso scaglionato per categoria (club provinciali di Segunda Categoria e amatoriali nei turni preliminari; Serie B dal secondo turno; Serie A dai sedicesimi di finale), con sorteggio e teste di serie definiti annualmente dal Reglamento de Competicion FEF in base al numero di squadre iscritte.",
+   "state": "P",
+   "sources": [
+    {
+     "url": "https://fef.ec"
+    }
+   ]
+  }
+ },
+ "schema": "SWOS_USER_APPROVALS_1",
+ "country": "ECU",
+ "world": "2627"
 }

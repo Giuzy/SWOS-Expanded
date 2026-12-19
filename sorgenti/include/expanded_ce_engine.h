@@ -36,6 +36,9 @@
 /* "cut_tie": the one-tie phase is played only if two clubs are level on the promedios across the cut line named by its sides
  * ({"average_cut":k,"side":1|2}); with no tie the phase is not played (Uruguay Primera relegation play-off). */
 #define EXP_CE_DEAD_ONLY_IF_CUT_TIE 253u
+/* "vacancy_playoff": a tie between eligible losing semifinalists is played only when one finalist is a
+ * promotion_excluded (reserve) club; otherwise the phase is skipped. */
+#define EXP_CE_DEAD_IF_FINALIST_EXCLUDED 252u
 #define EXP_CE_EDRAW_RESERVED 0xFFFFFFFEu
 #define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
 #define EXP_CE_MAX_ENTRANTS 192u   /* Coppa Italia Serie D: 162 clubs; entry seeds stay uint8 */
@@ -539,7 +542,10 @@ typedef struct ExpCeDef {
     /* v00.13.430 "promotion_exclude":["50:5",...]: these clubs are skipped when the division's top
      * `promoted` ranks are collected (first eligible in ranking order, e.g. a reserve team). */
     uint8_t promo_excl_n;
+    uint8_t promo_excl_entry;   /* "promotion_exclude_entry": reserve sides are also skipped in finals qualification */
     uint32_t promo_excl[8];
+    uint8_t promo_fam_n[8];     /* "promotion_exclude_family": per excluded club, family clubs whose presence in the destination blocks it */
+    uint32_t promo_fam[8][8];
     /* Explicit links on the top of an opted-in three-level family. */
     uint8_t affiliate_n;
     uint32_t affiliate_parent[8],affiliate_filial[8];

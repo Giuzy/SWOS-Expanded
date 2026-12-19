@@ -18,6 +18,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIRS = ('competitions', 'rankings', 'teams', 'squad_extras')
+
+
+def _copy_or_link(src, dst):
+    """Temporary gate tree: hardlink when possible (same volume), copy otherwise. Source files are never written."""
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copy2(src, dst)
 # SAVE/CONTINUE round trips every N months (user 16/12/2026: checks must be fast; set 1 for the full gate).
 RESTORE_EVERY = 6
 # Test metadata matching the targeted C harness, not a sporting rule.
@@ -137,7 +145,9 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, st
     cache = ROOT / 'tools/data_compiler/.cache/gate'
     sources = _sources_key()
     key = '%s_%s_%d_%d_%s' % (sources, _data_key(candidate_files, data_root), years, start_year,
-                             os.environ.get('SWOS_CE_RESTORE_EVERY') or RESTORE_EVERY)
+                             str(os.environ.get('SWOS_CE_RESTORE_EVERY') or RESTORE_EVERY) +
+                             ('_q' + str(os.environ.get('SWOS_CE_QUICK_MONTHS') or '6')
+                              if os.environ.get('SWOS_CE_QUICK') == '1' else ''))
     if not os.environ.get('SWOS_GATE_NO_CACHE'):          # same sources, same data, same horizon: same answer
         saved = cache / (key + '.json')
         if saved.is_file():
@@ -152,12 +162,14 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, st
         for d in WORLD_DIRS:
             src = Path(data_root or ROOT) / 'data_json/worlds/2627' / d
             if src.is_dir():
-                shutil.copytree(src, root / 'data_json/worlds/2627' / d)
+                shutil.copytree(src, root / 'data_json/worlds/2627' / d, copy_function=_copy_or_link)
         for rel, data in candidate_files.items():
             dst = (root / 'data_json/worlds/2627' / rel).resolve()
             if not dst.is_relative_to(root.resolve()):
                 raise ValueError('candidate path escapes the gate tree: ' + rel)
             dst.parent.mkdir(parents=True, exist_ok=True)
+            if dst.exists():
+                dst.unlink()          # never truncate a hardlinked source file
             dst.write_bytes(data)
         report = root / 'gate_report.json'
         env = _env()
@@ -219,9 +231,16 @@ def restores_expected(checks):
 
 def report_cycle_ok(rep, years):
     """The harness must actually traverse every requested month."""
+    quick_checks = None
+    if os.environ.get('SWOS_CE_QUICK') == '1':
+        try:
+            quick_checks = int(os.environ.get('SWOS_CE_QUICK_MONTHS') or '6')
+        except ValueError:
+            quick_checks = 6
+    expected_checks = quick_checks if quick_checks is not None else 12 * years
     return (type(years) is int and 1 <= years <= 200
             and type(rep.get('seasons')) is int and rep['seasons'] == years
-            and type(rep.get('checks')) is int and rep['checks'] == 12 * years
+            and type(rep.get('checks')) is int and rep['checks'] == expected_checks
             and type(rep.get('restores')) is int and rep['restores'] in (rep['checks'], restores_expected(rep['checks']))
             and type(rep.get('dupes')) is int and rep['dupes'] == 0
             and type(rep.get('definitions')) is int and rep['definitions'] > 0

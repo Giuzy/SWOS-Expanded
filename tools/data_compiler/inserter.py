@@ -992,6 +992,7 @@ def main():
     ap.add_argument('--players', help='Real players from the favourite files into the TEST places of a country (preview; add --apply-verified)')
     ap.add_argument('--check-definitions', help='Fast check of the definition files, no engine (country codes or ALL)')
     ap.add_argument('--state-check', help='One engine run, result of every competition of a country in clear words (use --years 3 for pyramids)')
+    ap.add_argument('--quick', action='store_true', help='Con --state-check: controllo rapido di 1 sola stagione (12 mesi) per lo sviluppo')
     ap.add_argument('--export-definitions', action='store_true', help='Write one definition file per country from the competitions now in the game')
     ap.add_argument('--verify-definitions', action='store_true', help='Rebuild every competition of the game from the definitions, on a copy, and compare')
     ap.add_argument('--build-definitions', help='Publish what the definition files have and the game lacks (country codes, comma separated; CE gate applies)')
@@ -1002,7 +1003,11 @@ def main():
         print('CONTROLLO MOTORE: %s' % (error or ('%d regressioni' % len(bad) if bad else 'superato')))
         return 2 if error or bad else 0
     if a.state_check:
-        return state_check(a.state_check.upper(), a.years)
+        if a.quick:
+            os.environ['SWOS_CE_RESTORE_EVERY'] = '99'   # sviluppo: nessun SAVE/CONTINUE nel giro rapido
+            os.environ['SWOS_CE_QUICK'] = '1'            # desarrollo: salta la costruzione viewer (controllo completo resta default)
+            os.environ.setdefault('SWOS_CE_QUICK_MONTHS', '3')  # 3 mesi: agosto-ottobre, ~20 s; il controllo completo resta default
+        return state_check(a.state_check.upper(), 1 if a.quick else a.years)
     if a.check_definitions:
         import adopt
         import recipes
@@ -1649,7 +1654,7 @@ def execute_operation(mode, choice, a, audit=None):
             out.append('CONVERSIONE DOSSIER/TXT: %d audit | %d file %s' %
                        (len(converted), changed, 'aggiornati' if apply else 'proposti'))
             if audit is None:
-                out.append('LACUNE TXT: ' + str(gap_exchange.gap_log(ROOT, country_scope, converted)))
+                out.append('LACUNE TXT: %d righe informative (nel file domande)' % len(gap_exchange.gap_log(ROOT, country_scope, converted)))
         if audit is None and ('K' in domains or 'R' in domains):
             out.append('LACUNE MASSIVE JSON: ' + str(gap_exchange.bulk(ROOT, country_scope)))
     catalogue = approved_catalogue_selection(mode, domains, label)
@@ -1688,7 +1693,7 @@ def execute_operation(mode, choice, a, audit=None):
         if audit is not None:
             audit.extend(line for line in asset_lines if line.startswith('CREST BLOCKED'))
     if converted is not None and (apply or audit is None):
-        out.append('LACUNE TXT (dopo verifica): ' + str(gap_exchange.gap_log(ROOT, country_scope, converted, comp_rows, classify_result=classify)))
+        out.append('LACUNE TXT (dopo verifica): %d righe informative' % len(gap_exchange.gap_log(ROOT, country_scope, converted, comp_rows, classify_result=classify)))
     for line in out:
         print(line)
     heading('RIEPILOGO FINALE')

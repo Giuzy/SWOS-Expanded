@@ -11,8 +11,10 @@ import adopt
 import native_clubs
 
 # favourite position codes (EFEM/FM) -> native position
-POSITIONS = {'GK': 0, 'RB': 1, 'RWB': 1, 'LB': 2, 'LWB': 2, 'CB': 3, 'SW': 3, 'D': 3, 'RW': 4, 'RM': 4, 'LW': 5,
-             'LM': 5, 'DM': 6, 'CM': 6, 'AM': 6, 'M': 6, 'ST': 7, 'CF': 7, 'F': 7, 'CDM': 6, 'CAM': 6, 'LF': 7, 'RF': 7}
+POSITIONS = {'GK': 0, 'RB': 1, 'RWB': 1, 'DR': 1, 'WBR': 1, 'LB': 2, 'LWB': 2, 'DL': 2, 'WBL': 2,
+             'CB': 3, 'SW': 3, 'D': 3, 'DC': 3, 'RW': 4, 'RM': 4, 'MR': 4, 'AMR': 4, 'LW': 5, 'LM': 5, 'ML': 5,
+             'AML': 5, 'DM': 6, 'CM': 6, 'MC': 6, 'AM': 6, 'AMC': 6, 'M': 6, 'ST': 7, 'CF': 7, 'F': 7,
+             'CDM': 6, 'CAM': 6, 'LF': 7, 'RF': 7}
 NOISE = {'CLUB', 'CA', 'CD', 'CS', 'FC', 'SC', 'DE', 'DEL', 'LA', 'EL', 'DEPORTIVO', 'SPORTIVO', 'ATLETICO', 'SPORT'}
 
 
@@ -109,9 +111,14 @@ def confident_pairs(names, free, slugs=None):
 
 
 def position_code(text):
-    for part in re.split(r'[/,() ]+', (text or '').upper()):
+    up = (text or '').upper()
+    for part in re.split(r'[/,() ]+', up):
         if part in POSITIONS:
             return POSITIONS[part]
+    # FM exports the role attached to the position code, e.g. "DCNo-Nonsense Centre-Back", "GKGoalkeeper"
+    for code in sorted((k for k in POSITIONS if len(k) >= 2), key=len, reverse=True):
+        if up.startswith(code) and len(up) > len(code):
+            return POSITIONS[code]
     return None
 
 

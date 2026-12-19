@@ -1555,8 +1555,11 @@ void Expanded_OfferViewLeague(void) {
 }
 int Expanded_WaitForFirstOffer(uint16_t *team) {
     if(!team) return 0;
-    s_randomState=(unsigned)time(NULL) ^ (unsigned)(uintptr_t)team ^
-                  ((unsigned)_expandedManagerStartAge<<16) ^ 0xA529B41Du;
+    {   const char *hseed=getenv("SWOS_HARNESS_SEED");
+        s_randomState=(hseed && *hseed)?(unsigned)strtoul(hseed,NULL,10) ^ 0xA529B41Du:
+                      (unsigned)time(NULL) ^ (unsigned)(uintptr_t)team ^
+                      ((unsigned)_expandedManagerStartAge<<16) ^ 0xA529B41Du;
+    }
     if(!s_randomState) s_randomState=1;
     s_unemployedHadClub=0;
     s_waitWeeks=0; s_waitAccepted=0; s_waitTeam=0;
@@ -1612,6 +1615,10 @@ int Expanded_WaitForRehire(uint16_t *team) {
             (unsigned)live.today.day,s_waitWeeks);
     s_waitAccepted=0;s_waitTeam=0;s_offerSnapshotValid=0;s_offerAgreedWeekly=0;
     s_debug_wait_jump_years=0;
+    {   const char *hseed=getenv("SWOS_HARNESS_SEED");
+        if(hseed && *hseed)s_randomState=(unsigned)strtoul(hseed,NULL,10) ^ 0xA529B41Du;
+        if(!s_randomState)s_randomState=1;
+    }
     s_nextOfferWeek=s_waitWeeks+next_delay();
     ShowMenu(Expanded_UnemployedCalendarMenu());
     if(!s_waitAccepted || !offer_is_valid() || !verify_offer_in_file()) return 0;

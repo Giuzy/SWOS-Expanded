@@ -1906,6 +1906,12 @@ static int qm_simulate_new_quick(const ExpandedUniversalNativeMatch *ctx,
         qm_play_interval(&m,45,68);
         qm_play_interval(&m,68,90);
         m.rec.flags=0u;m.rec.penalties_home=0u;m.rec.penalties_away=0u;
+        /* 22/12/2026 (user): two teams without any strength data (att = def = 0 on both sides, rosters not populated)
+         * cannot be told apart: for now the FIRST team (home) always wins, by at least one goal, so that tie-break
+         * groups and tables never loop on repeated 0-0. Replaced when real rosters exist. */
+        if(m.initial_att[0]==0.0 && m.initial_def[0]==0.0 && m.initial_att[1]==0.0 && m.initial_def[1]==0.0) {
+            while(m.score[0]<=m.score[1])qm_apply_goal(&m,0,89);
+        }
         if(ctx->decides_tie) {
             uint32_t ah=(uint32_t)m.score[0]+ctx->first_leg_home;
             uint32_t aa=(uint32_t)m.score[1]+ctx->first_leg_away;

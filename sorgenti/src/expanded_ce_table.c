@@ -12,9 +12,11 @@ typedef struct HistoryRule {
 } HistoryRule;
 static HistoryRule *s_history;
 static uint32_t s_history_n;
+static void raw_cache_clear(void);
 void ExpCeTable_HistoryReset(void)
 {
     uint32_t i;
+    raw_cache_clear();
     for(i=0;i<s_history_n;++i)free(s_history[i].deductions);
     free(s_history);s_history=NULL;s_history_n=0;
 }
@@ -89,6 +91,55 @@ int ExpCeTable_HistoryAddJoint(ExpandedEditionKey edition,const uint32_t played[
     while(s_history_n>old)free(s_history[--s_history_n].deductions);
     return 0;
 }
+void ExpCeTable_SnapshotWrite(ExpCeSnapBuf *b)
+{
+    uint32_t i;
+    ExpCeSnap_PutU32(b,s_history_n);
+    for(i=0u;i<s_history_n;++i) {
+        const HistoryRule *h=&s_history[i];
+        ExpCeSnap_PutU32(b,h->edition.competition.world);
+        ExpCeSnap_PutU32(b,h->edition.competition.stable_competition);
+        ExpCeSnap_PutI32(b,h->edition.start_day);
+        ExpCeSnap_PutU16(b,h->edition.sequence);
+        ExpCeSnap_PutU32(b,h->stage);
+        ExpCeSnap_PutU32(b,h->carry_stage);
+        ExpCeSnap_PutU32(b,h->played);
+        ExpCeSnap_PutU32(b,h->count);
+        if(h->count)ExpCeSnap_Put(b,h->deductions,(size_t)h->count*sizeof *h->deductions);
+    }
+}
+int ExpCeTable_SnapshotRead(ExpCeSnapRd *r)
+{
+    uint32_t n,i;
+    ExpCeTable_HistoryReset();
+    if(!ExpCeSnap_GetU32(r,&n) || n>1000000u){ExpCeTable_HistoryReset();return 0;}
+    for(i=0u;i<n;++i) {
+        ExpandedEditionKey ed={0};
+        uint32_t w=0u,comp=0u,stage=0u,carry=0u,played=0u,count=0u;
+        int32_t start=0;
+        uint16_t seq=0u;
+        ExpCeInitialDeduction *ded=NULL;
+        if(!ExpCeSnap_GetU32(r,&w) || !ExpCeSnap_GetU32(r,&comp) ||
+           !ExpCeSnap_GetI32(r,&start) || !ExpCeSnap_GetU16(r,&seq) ||
+           !ExpCeSnap_GetU32(r,&stage) || !ExpCeSnap_GetU32(r,&carry) ||
+           !ExpCeSnap_GetU32(r,&played) || !ExpCeSnap_GetU32(r,&count))goto bad;
+        if(count) {
+            if(count>4096u)goto bad;
+            ded=(ExpCeInitialDeduction *)malloc((size_t)count*sizeof *ded);
+            if(!ded)goto bad;
+            if(!ExpCeSnap_Get(r,ded,(size_t)count*sizeof *ded)){free(ded);goto bad;}
+        }
+        ed.competition.world=(uint16_t)w;
+        ed.competition.stable_competition=comp;
+        ed.start_day=start;ed.sequence=seq;
+        if(!ExpCeTable_HistoryAddStage(ed,stage,carry,played,ded,count)){free(ded);goto bad;}
+        free(ded);
+    }
+    return !r->bad;
+bad:
+    ExpCeTable_HistoryReset();
+    return 0;
+}
 static ExpCeAccessRank s_access;
 static ExpCeDisciplineOf s_disc;
 static void *s_hook_user;
@@ -102,6 +153,8 @@ void ExpCeTable_SetHooks(ExpCeAccessRank access,ExpCeDisciplineOf discipline,voi
 {s_access=access;s_disc=discipline;s_hook_user=user;}
 static ExpCeAccessRank s_interim;
 void ExpCeTable_SetInterimHook(ExpCeAccessRank interim){s_interim=interim;}
+static ExpCeAutoWins s_auto_wins;
+void ExpCeTable_SetAutoWinsHook(ExpCeAutoWins auto_wins){s_auto_wins=auto_wins;}
 static ExpCeAccessRank s_fifa;
 void ExpCeTable_SetFifaHook(ExpCeAccessRank fifa){s_fifa=fifa;}
 /* v00.13.376 stage rows: only the fixtures of one (edition, stage), in
@@ -109,10 +162,76 @@ void ExpCeTable_SetFifaHook(ExpCeAccessRank fifa){s_fifa=fifa;}
 static ExpCeStageRows s_rows;
 void ExpCeTable_SetRowsHook(ExpCeStageRows rows){s_rows=rows;}
 typedef struct TbRows { uint32_t *pos; uint32_t n; int idx; uint32_t buf[256]; } TbRows;
+typedef struct TbPosCache {
+    uint8_t used;
+    const ExpandedUniversalRegistry *r;
+    uint64_t rev;
+    uint32_t fixture_count,stage,n,last_use;
+    ExpandedEditionKey edition;
+    ExpCeStageRows hook;
+    uint32_t *pos;
+} TbPosCache;
+#define TB_POS_CACHE_SLOTS 12u
+static TbPosCache s_pos_cache[TB_POS_CACHE_SLOTS];
+static uint32_t s_pos_cache_seq;
+static int s_pos_cache_bypass;
+static void tb_pos_cache_clear(void)
+{
+    uint32_t k;
+    for(k=0u;k<TB_POS_CACHE_SLOTS;++k)free(s_pos_cache[k].pos);
+    memset(s_pos_cache,0,sizeof s_pos_cache);
+    s_pos_cache_seq=0u;
+}
+static TbPosCache *tb_pos_cache_find(const ExpandedUniversalRegistry *r,ExpandedEditionKey ed,
+    uint32_t stage)
+{
+    uint32_t k;
+    if(!r || !r->position_revision)return NULL;
+    for(k=0u;k<TB_POS_CACHE_SLOTS;++k) {
+        const TbPosCache *c=&s_pos_cache[k];
+        if(c->used && c->r==r && c->rev==r->position_revision &&
+           c->fixture_count==r->fixture_count && c->stage==stage && c->hook==s_rows &&
+           ExpandedEditionKey_Equal(c->edition,ed))return &s_pos_cache[k];
+    }
+    return NULL;
+}
+static void tb_pos_cache_store(const ExpandedUniversalRegistry *r,ExpandedEditionKey ed,
+    uint32_t stage,const uint32_t *pos,uint32_t n)
+{
+    uint32_t k,best=0u;
+    TbPosCache *c;
+    if(!r || !r->position_revision)return;
+    for(k=0u;k<TB_POS_CACHE_SLOTS;++k)
+        if(!s_pos_cache[k].used){best=k;break;}
+    if(k==TB_POS_CACHE_SLOTS) {
+        for(k=1u;k<TB_POS_CACHE_SLOTS;++k)
+            if(s_pos_cache[k].last_use<s_pos_cache[best].last_use)best=k;
+    }
+    c=&s_pos_cache[best];
+    free(c->pos);memset(c,0,sizeof *c);
+    if(n) {
+        c->pos=(uint32_t *)malloc((size_t)n*sizeof *c->pos);
+        if(!c->pos)return;
+        memcpy(c->pos,pos,(size_t)n*sizeof *c->pos);
+    }
+    c->r=r;c->rev=r->position_revision;c->fixture_count=r->fixture_count;
+    c->edition=ed;c->stage=stage;c->n=n;c->hook=s_rows;c->used=1u;
+    c->last_use=++s_pos_cache_seq;
+}
 static void tb_rows(const ExpandedUniversalRegistry *r,ExpandedEditionKey ed,uint32_t stage,TbRows *t)
 {
-    uint32_t n=0u;
+    uint32_t n=0u,k;
+    TbPosCache *pc=s_pos_cache_bypass?NULL:tb_pos_cache_find(r,ed,stage);
     t->idx=0;t->pos=t->buf;t->n=0u;
+    if(pc) {
+        if(pc->n>256u) {
+            uint32_t *p=(uint32_t *)malloc((size_t)pc->n*sizeof *p);
+            if(!p)return;
+            memcpy(p,pc->pos,(size_t)pc->n*sizeof *p);t->pos=p;
+        } else if(pc->n) memcpy(t->buf,pc->pos,(size_t)pc->n*sizeof *pc->pos);
+        t->n=pc->n;t->idx=1;pc->last_use=++s_pos_cache_seq;
+        return;
+    }
     if(!s_rows || !s_rows(r,ed,stage,t->buf,256u,&n))return;
     if(n>256u) {
         uint32_t *p=(uint32_t *)malloc((size_t)n*sizeof *p);
@@ -122,6 +241,8 @@ static void tb_rows(const ExpandedUniversalRegistry *r,ExpandedEditionKey ed,uin
         t->pos=p;
     }
     t->n=n;t->idx=1;
+    if(!s_pos_cache_bypass)tb_pos_cache_store(r,ed,stage,t->pos,n);
+    (void)k;
 }
 static void tb_rows_free(TbRows *t){if(t->pos!=t->buf)free(t->pos);t->pos=t->buf;}
 #define TB_COUNT(t,r) ((t).idx?(t).n:(r)->fixture_count)
@@ -192,10 +313,12 @@ static int mini_values(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
                        uint32_t to,uint8_t tb,int64_t *values)
 {
     const ExpandedUniversalRegistry *r=c->r;
+    ExpCeTableRow stack_mini[192];
     ExpCeTableRow *mini;
     uint32_t i,n=to-from;
-    mini=(ExpCeTableRow *)calloc(n?n:1u,sizeof *mini);
+    mini=n<=192u?stack_mini:(ExpCeTableRow *)calloc(n,sizeof *mini);
     if(!mini)return 0;
+    memset(mini,0,(size_t)n*sizeof *mini);
     for(i=0;i<n;++i)mini[i].club=rows[from+i].club;
     {   TbRows tr;uint32_t k;
     tb_context_rows(c,&tr);
@@ -221,7 +344,7 @@ static int mini_values(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
                   tb==EXP_CE_TB_H2H_GOALS_FOR?(int64_t)m->goals_for:
                   (int64_t)m->away_goals_for;
     }
-    free(mini);
+    if(mini!=stack_mini)free(mini);
     return 1;
 }
 static uint64_t lot_key(const TbCtx *c,ExpandedClubKey k)
@@ -291,6 +414,7 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
 {
     const ExpCeTableRules *t=c->rules;
     uint32_t n=to-from,i,j,run;
+    int64_t stack_values[192];
     int64_t *values;
     uint8_t tb;
     if(n<2u || ci>=t->ntb)return 1;
@@ -306,18 +430,18 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
     if(tb>=EXP_CE_TB_H2H_POINTS && tb<=EXP_CE_TB_H2H_AWAY_GOALS &&
        (ci==0u || t->tiebreak[ci-1u]<EXP_CE_TB_H2H_POINTS || t->tiebreak[ci-1u]>EXP_CE_TB_H2H_AWAY_GOALS))
         {h2h_n=n;h2h_from=from;}        /* a new H2H block starts on these clubs */
-    values=(int64_t *)malloc((size_t)n*sizeof *values);
+    values=n<=192u?stack_values:(int64_t *)malloc((size_t)n*sizeof *values);
     if(!values)return 0;
     if(tb>=EXP_CE_TB_H2H_POINTS && tb<=EXP_CE_TB_H2H_AWAY_GOALS) {
-        if(!mini_values(c,rows,from,to,tb,values)){free(values);return 0;}
+        if(!mini_values(c,rows,from,to,tb,values)){ if(values!=stack_values)free(values); return 0; }
     } else if(tb==EXP_CE_TB_H2H_GROUP_GOAL_DIFF) {
         /* Original equal-points group remains contiguous after H2H_POINTS. */
         int64_t *all;
-        if(h2h_n<n || h2h_from>from || to-h2h_from>h2h_n){free(values);return 0;}
+        if(h2h_n<n || h2h_from>from || to-h2h_from>h2h_n){ if(values!=stack_values)free(values); return 0; }
         all=(int64_t *)malloc((size_t)h2h_n*sizeof *all);
-        if(!all){free(values);return 0;}
+        if(!all){ if(values!=stack_values)free(values); return 0; }
         if(!mini_values(c,rows,h2h_from,h2h_from+h2h_n,EXP_CE_TB_H2H_GOAL_DIFF,all)){
-            free(all);free(values);return 0;
+            free(all); if(values!=stack_values)free(values); return 0;
         }
         for(i=0;i<n;++i)values[i]=all[from-h2h_from+i];
         free(all);
@@ -335,7 +459,7 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
         uint32_t k,j2,na=0u;
         if(!all || !op || c->sources ||
            !ExpCeTable_Compute(c->r,c->edition,EXP_CE_OPENING_STAGE,op,NULL,NULL,
-                               all,EXP_CE_OPENING_CAP,&na)){free(all);free(values);return 0;}
+                               all,EXP_CE_OPENING_CAP,&na)){free(all); if(values!=stack_values)free(values); return 0; }
         for(k=0;k<n;++k) {
             values[k]=INT64_MIN/2;
             for(j2=0;j2<na;++j2)
@@ -349,7 +473,7 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
             for(k=0;k<n;++k)values[k]=0;
         } else {
             if(!mini_values(c,rows,from,to,EXP_CE_TB_H2H_POINTS,values) ||
-               !mini_values(c,rows,from,to,EXP_CE_TB_H2H_GOAL_DIFF,gd)){free(values);return 0;}
+               !mini_values(c,rows,from,to,EXP_CE_TB_H2H_GOAL_DIFF,gd)){ if(values!=stack_values)free(values); return 0; }
             for(k=0;k<2u;++k)values[k]=values[k]*1000+gd[k];
         }
     } else if(tb==EXP_CE_TB_DISCIPLINE || tb==EXP_CE_TB_RED_CARDS || tb==EXP_CE_TB_YELLOW_CARDS) {
@@ -409,7 +533,7 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
             }
             rows[j]=x;
         }
-        free(values);
+        if(values!=stack_values)free(values);
         return 1;
     } else {
         for(i=0;i<n;++i) {
@@ -435,10 +559,11 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
     for(i=0;i<n;i=run) {
         for(run=i+1u;run<n && values[run]==values[i];++run){}
         if(run-i>1u && !rank_segment_h(c,rows,from+i,from+run,ci+1u,h2h_n,h2h_from)) {
-            free(values);return 0;
+            if(values!=stack_values)free(values);
+            return 0;
         }
     }
-    free(values);
+    if(values!=stack_values)free(values);
     return 1;
 }
 /* Points lost by `club` for the youth-minutes rule in one COMPLETED stage:
@@ -514,6 +639,200 @@ static void position_bonus(const ExpandedUniversalRegistry *r,ExpandedEditionKey
     }
 }
 
+/* Exact raw-row cache for the ordinary (non-carry) stage table: after each
+ * committed result only the two involved rows change, then the unchanged
+ * canonical post-processing/ranking runs below. No result or rule changes. */
+#define TB_RAW_CACHE_SLOTS 12u
+#define TB_RAW_CACHE_ROWS 192u
+typedef struct TbRawSnap {
+    uint8_t state;
+    uint32_t home,away,pen_home,pen_away,flags;
+} TbRawSnap;
+typedef struct TbRawCache {
+    uint8_t used;
+    const ExpandedUniversalRegistry *r;
+    uint64_t rev;
+    uint32_t fixture_count;
+    ExpandedEditionKey edition;
+    uint32_t stage;
+    uint8_t win,draw,loss,draw_penalties,draw_pen_win,draw_pen_loss;
+    uint32_t n,historical,npos;
+    uint32_t *pos;
+    TbRawSnap *snap;
+    ExpCeTableRow rows[TB_RAW_CACHE_ROWS];
+    uint32_t last_use;
+} TbRawCache;
+static TbRawCache s_raw_cache[TB_RAW_CACHE_SLOTS];
+static uint32_t s_raw_cache_seq;
+static void raw_cache_clear(void)
+{
+    uint32_t k;
+    tb_pos_cache_clear();
+    for(k=0u;k<TB_RAW_CACHE_SLOTS;++k) {
+        free(s_raw_cache[k].pos);free(s_raw_cache[k].snap);
+    }
+    memset(s_raw_cache,0,sizeof s_raw_cache);
+    s_raw_cache_seq=0u;
+}
+static int raw_cache_key_equals(const TbRawCache *c,const ExpandedUniversalRegistry *r,
+    ExpandedEditionKey edition,uint32_t stage,const ExpCeTableRules *rules)
+{
+    return c->used && c->r==r && r->position_revision && c->rev==r->position_revision &&
+           c->fixture_count==r->fixture_count && c->stage==stage &&
+           ExpandedEditionKey_Equal(c->edition,edition) &&
+           c->win==rules->win && c->draw==rules->draw && c->loss==rules->loss &&
+           c->draw_penalties==rules->draw_penalties &&
+           c->draw_pen_win==rules->draw_pen_win && c->draw_pen_loss==rules->draw_pen_loss;
+}
+static TbRawCache *raw_cache_find(const ExpandedUniversalRegistry *r,ExpandedEditionKey edition,
+    uint32_t stage,const ExpCeTableRules *rules)
+{
+    uint32_t k;
+    for(k=0u;k<TB_RAW_CACHE_SLOTS;++k)
+        if(raw_cache_key_equals(&s_raw_cache[k],r,edition,stage,rules))return &s_raw_cache[k];
+    return NULL;
+}
+static TbRawCache *raw_cache_slot(const ExpandedUniversalRegistry *r,ExpandedEditionKey edition,
+    uint32_t stage,const ExpCeTableRules *rules)
+{
+    uint32_t k,best=0u;
+    TbRawCache *c=raw_cache_find(r,edition,stage,rules);
+    if(c)return c;
+    for(k=0u;k<TB_RAW_CACHE_SLOTS;++k)
+        if(!s_raw_cache[k].used){best=k;break;}
+    if(k==TB_RAW_CACHE_SLOTS) {
+        for(k=1u;k<TB_RAW_CACHE_SLOTS;++k)
+            if(s_raw_cache[k].last_use<s_raw_cache[best].last_use)best=k;
+    }
+    c=&s_raw_cache[best];
+    free(c->pos);free(c->snap);memset(c,0,sizeof *c);
+    return c;
+}
+static void raw_snap_from_ledger(TbRawSnap *d,const ExpandedFixtureLedgerEntry *l)
+{
+    d->state=l->state;d->home=l->score.home;d->away=l->score.away;
+    d->pen_home=l->score.penalties_home;d->pen_away=l->score.penalties_away;
+    d->flags=l->score.flags;
+}
+static int raw_snap_equals(const TbRawSnap *s,const ExpandedFixtureLedgerEntry *l)
+{
+    return s->state==l->state && s->home==l->score.home && s->away==l->score.away &&
+           s->pen_home==l->score.penalties_home && s->pen_away==l->score.penalties_away &&
+           s->flags==l->score.flags;
+}
+/* 0 miss/fallback, 1 exact hit, -1 unresolved CLAIMED */
+static int raw_cache_fetch(const ExpandedUniversalRegistry *r,ExpandedEditionKey edition,uint32_t stage,
+    const ExpCeTableRules *rules,ExpCeTableRow *rows,uint32_t capacity,uint32_t *used,uint32_t *historical_out)
+{
+    TbRawCache *c;
+    uint32_t z,changed=UINT32_MAX;
+    ExpFixtureScoreLite s;
+    int hi=(int)-1,ai=(int)-1;
+    if(!r || !r->position_revision || !used || !historical_out)return 0;
+    c=raw_cache_find(r,edition,stage,rules);
+    if(!c || !c->n || c->n>capacity || !c->pos || !c->snap)return 0;
+    for(z=0u;z<c->npos;++z) {
+        const uint32_t q=c->pos[z];
+        const ExpandedUniversalFixture *f;
+        const ExpandedFixtureLedgerEntry *l;
+        if(q>=r->fixture_count)return 0;
+        f=&r->fixtures[q];l=&r->ledger.entries[q];
+        if(!ExpandedFixtureKey_Equal(f->key,l->key))return 0;
+        if(!ExpandedEditionKey_Equal(f->key.edition,edition) || f->key.stage!=stage)return 0;
+        if(f->key.replay!=0u)return 0;
+        if(l->state==EXP_FIXTURE_CLAIMED)return -1;
+        if(raw_snap_equals(&c->snap[z],l))continue;
+        if(changed!=UINT32_MAX)return 0;
+        if(c->snap[z].state!=EXP_FIXTURE_SCHEDULED || l->state!=EXP_FIXTURE_PLAYED)return 0;
+        changed=z;
+    }
+    if(changed!=UINT32_MAX) {
+        const uint32_t q=c->pos[changed];
+        const ExpandedUniversalFixture *f=&r->fixtures[q];
+        const ExpandedFixtureLedgerEntry *l=&r->ledger.entries[q];
+        for(z=0u;z<c->n;++z) {
+            if(ExpandedClubKey_Equal(c->rows[z].club,f->home))hi=(int)z;
+            if(ExpandedClubKey_Equal(c->rows[z].club,f->away))ai=(int)z;
+        }
+        if(hi<0 || ai<0)return 0;
+        s.home=l->score.home;s.away=l->score.away;
+        s.pen=(l->score.flags&EXP_CE_SCORE_PENALTIES)!=0u;
+        s.pen_home=l->score.penalties_home;s.pen_away=l->score.penalties_away;
+        row_apply(&c->rows[hi],&c->rows[ai],&s,rules);
+        if(l->score.flags&EXP_CE_SCORE_START_HISTORY)++c->historical;
+        raw_snap_from_ledger(&c->snap[changed],l);
+    }
+    memcpy(rows,c->rows,(size_t)c->n*sizeof *rows);
+    *used=c->n;*historical_out=c->historical;
+    c->last_use=++s_raw_cache_seq;
+    return 1;
+}
+static void raw_cache_store(const ExpandedUniversalRegistry *r,ExpandedEditionKey edition,uint32_t stage,
+    const ExpCeTableRules *rules,const uint32_t *pos,uint32_t npos,
+    const ExpCeTableRow *rows,uint32_t n,uint32_t historical)
+{
+    TbRawCache *c;
+    uint32_t z;
+    if(!r || !r->position_revision || !pos || !npos || !n || n>TB_RAW_CACHE_ROWS)return;
+    c=raw_cache_slot(r,edition,stage,rules);
+    free(c->pos);free(c->snap);c->pos=NULL;c->snap=NULL;c->used=0;
+    c->pos=(uint32_t *)malloc((size_t)npos*sizeof *c->pos);
+    c->snap=(TbRawSnap *)malloc((size_t)npos*sizeof *c->snap);
+    if(!c->pos || !c->snap){free(c->pos);free(c->snap);c->pos=NULL;c->snap=NULL;return;}
+    for(z=0u;z<npos;++z) {
+        const uint32_t q=pos[z];
+        if(q>=r->fixture_count){free(c->pos);free(c->snap);c->pos=NULL;c->snap=NULL;return;}
+        c->pos[z]=q;
+        raw_snap_from_ledger(&c->snap[z],&r->ledger.entries[q]);
+    }
+    c->r=r;c->rev=r->position_revision;c->fixture_count=r->fixture_count;
+    c->edition=edition;c->stage=stage;
+    c->win=rules->win;c->draw=rules->draw;c->loss=rules->loss;
+    c->draw_penalties=rules->draw_penalties;c->draw_pen_win=rules->draw_pen_win;
+    c->draw_pen_loss=rules->draw_pen_loss;
+    c->n=n;c->historical=historical;c->npos=npos;
+    memcpy(c->rows,rows,(size_t)n*sizeof *rows);
+    c->used=1u;c->last_use=++s_raw_cache_seq;
+}
+
+
+static int s_table_cache_verify=-1;
+/* Reference full raw-row scan for SWOS_CE_MATCH_CACHE_VERIFY=1 only. */
+static int raw_rows_reference(const ExpandedUniversalRegistry *r,ExpandedEditionKey edition,
+    uint32_t stage,const ExpCeTableRules *rules,TbCtx *c,ExpCeTableRow *rows,
+    uint32_t capacity,uint32_t *used,uint32_t *historical)
+{
+    TbRows tr;uint32_t z,n=0u,h=0u;
+    tb_rows(r,edition,stage,&tr);
+    for(z=0u;z<TB_COUNT(tr,r);++z) {
+        const uint32_t pos=TB_AT(tr,z);
+        const ExpandedUniversalFixture *f=&r->fixtures[pos];
+        const ExpandedFixtureLedgerEntry *l=&r->ledger.entries[pos];
+        int hi,ai;ExpFixtureScoreLite sc;
+        if(!ExpandedFixtureKey_Equal(f->key,l->key) || !fixture_in(c,f) ||
+           f->key.replay!=0u || l->state==EXP_FIXTURE_CLAIMED) {
+            tb_rows_free(&tr);return 0;
+        }
+        hi=row_find(rows,n,f->home);
+        if(hi<0) {
+            if(n==capacity){tb_rows_free(&tr);return 0;}
+            memset(&rows[n],0,sizeof rows[n]);rows[n].club=f->home;hi=(int)n++;
+        }
+        ai=row_find(rows,n,f->away);
+        if(ai<0) {
+            if(n==capacity){tb_rows_free(&tr);return 0;}
+            memset(&rows[n],0,sizeof rows[n]);rows[n].club=f->away;ai=(int)n++;
+        }
+        if(l->state!=EXP_FIXTURE_PLAYED)continue;
+        sc.home=l->score.home;sc.away=l->score.away;
+        sc.pen=(l->score.flags&EXP_CE_SCORE_PENALTIES)!=0u;
+        sc.pen_home=l->score.penalties_home;sc.pen_away=l->score.penalties_away;
+        row_apply(&rows[hi],&rows[ai],&sc,rules);
+        if(l->score.flags&EXP_CE_SCORE_START_HISTORY)++h;
+    }
+    tb_rows_free(&tr);
+    *used=n;*historical=h;return 1;
+}
 static int table_compute(const ExpandedUniversalRegistry *r,
                        ExpandedEditionKey edition,uint32_t stage,
                        const ExpCeTableRules *rules,
@@ -524,6 +843,7 @@ static int table_compute(const ExpandedUniversalRegistry *r,
     TbCtx c={0};
     uint32_t i,n=0u,historical=0u,cross_history=0u;
     const HistoryRule *history=history_find(edition,stage);
+    int raw_hit=0;
     if(used)*used=0u;
     if(!r || !rules || !rows || !used || !capacity || !stage ||
        !r->fixtures || !r->ledger.entries ||
@@ -531,7 +851,38 @@ static int table_compute(const ExpandedUniversalRegistry *r,
        !ExpCeRules_ValidateTable(rules,NULL))return 0;
     c.r=r;c.edition=edition;c.stage=stage;c.rules=rules;
     c.name_cmp=name_cmp;c.user=user;c.boundary_class=boundary_class;
-    {   TbRows tr;uint32_t z;
+    if(!rules->carry_stage) {
+        const int hit=raw_cache_fetch(r,edition,stage,rules,rows,capacity,&n,&historical);
+        if(hit<0)return 0;
+        raw_hit=hit>0;
+        if(raw_hit) {
+            if(s_table_cache_verify<0) {
+                const char *v=getenv("SWOS_CE_MATCH_CACHE_VERIFY");
+                s_table_cache_verify=(v && v[0] && v[0]!='0');
+            }
+            if(s_table_cache_verify && capacity<=TB_RAW_CACHE_ROWS) {
+                ExpCeTableRow fresh[TB_RAW_CACHE_ROWS];
+                uint32_t fn=0u,fh=0u;
+                int ok;
+                memset(fresh,0,sizeof fresh);
+                s_pos_cache_bypass=1;
+                ok=raw_rows_reference(r,edition,stage,rules,&c,fresh,capacity,&fn,&fh);
+                s_pos_cache_bypass=0;
+                if(ok && (fn!=n || fh!=historical ||
+                          memcmp(rows,fresh,(size_t)fn*sizeof *rows)!=0)) {
+                    fprintf(stderr,"[ce-table] CACHE_MISMATCH edition=%lu stage=%u "
+                        "cached=%lu/%lu fresh=%lu/%lu\n",
+                        (unsigned long)edition.competition.stable_competition,
+                        (unsigned)stage,(unsigned long)n,(unsigned long)historical,
+                        (unsigned long)fn,(unsigned long)fh);
+                    memcpy(rows,fresh,(size_t)fn*sizeof *rows);
+                    n=fn;historical=fh;
+                }
+            }
+        }
+    }
+    if(!raw_hit) {   TbRows tr;uint32_t z;
+    n=0u;historical=0u;
     tb_rows(r,edition,stage,&tr);
     for(z=0;z<TB_COUNT(tr,r);++z) {
         const ExpandedUniversalFixture *f;
@@ -560,7 +911,20 @@ static int table_compute(const ExpandedUniversalRegistry *r,
         row_apply(&rows[hi],&rows[ai],&s,rules);
         if(l->score.flags&EXP_CE_SCORE_START_HISTORY)++historical;
     }
+    if(s_auto_wins && n) {
+        const uint32_t aw=s_auto_wins(s_hook_user,edition,stage,n);
+        for(i=0u;i<n;++i) for(uint32_t w=0u;w<aw;++w) {
+            ExpCeTableRow ghost; ExpFixtureScoreLite sc;
+            memset(&ghost,0,sizeof ghost); ghost.club=rows[i].club;
+            memset(&sc,0,sizeof sc); sc.home=3u; sc.away=0u;
+            row_apply(&rows[i],&ghost,&sc,rules);
+        }
+    }
+    if(!rules->carry_stage && tr.idx && tr.n && n)
+        raw_cache_store(r,edition,stage,rules,tr.pos,tr.n,rows,n,historical);
     tb_rows_free(&tr);}
+
+
     if(!n && rules->carry_stage && EXP_CE_STAGE_GROUP(rules->carry_stage)==EXP_CE_CROSS_GROUP &&
        EXP_CE_STAGE_GROUP(stage)>=1u && EXP_CE_STAGE_GROUP(stage)<EXP_CE_CROSS_GROUP) {
         /* cross-only groups ("cross_template"): the group has no matches of its own stage; its members are

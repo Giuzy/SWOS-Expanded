@@ -133,6 +133,57 @@ def engine_check(ref='HEAD', years=2, root=ROOT):
             os.environ['SWOS_GATE_DEFER'] = saved
 
 
+SNAPSHOT_REL = 'data_json/worlds/2627/competitions/ce_definitions.snapshot'
+SNAPSHOT_SOURCES = ('leagues.json', 'league_calendar.json', 'ce_competitions.json', 'bottom_pools.json',
+                    'league_start_history.json', 'test_clubs.json', 'club_locations.json')
+
+
+def write_definitions_snapshot(root=ROOT):
+    """Build the single binary definitions snapshot with the real engine (snapshot-only test run).
+    Only called by the importer at the end of an insertion; the game falls back to JSON if stale."""
+    root = Path(root)
+    out = root / SNAPSHOT_REL
+    comp = root / 'data_json/worlds/2627/competitions'
+    try:
+        src_m = max((comp / name).stat().st_mtime_ns for name in SNAPSHOT_SOURCES if (comp / name).is_file())
+        code = [root / 'sorgenti/src/expanded_ce_definitions.c', root / 'sorgenti/src/expanded_ce_engine.c',
+                root / 'sorgenti/src/expanded_ce_table.c', root / 'sorgenti/src/expanded_ce_admin.c',
+                root / 'sorgenti/src/expanded_ce_geo.c', root / 'sorgenti/src/expanded_universal_json_leagues.c',
+                root / 'sorgenti/include/expanded_ce_snapshot.h', root / 'sorgenti/include/expanded_ce_engine.h']
+        src_m = max([src_m] + [p.stat().st_mtime_ns for p in code if p.is_file()])
+        if out.is_file() and out.stat().st_size > 40 and out.stat().st_mtime_ns >= src_m:
+            return True, 'snapshot gia aggiornato'
+    except OSError:
+        pass
+    cache = Path(__file__).resolve().parent / '.cache' / 'gate'
+    sources = _sources_key()
+    env = _env()
+    env['SWOS_CE_BIN'] = str(cache / ('test_' + sources + '.exe')).replace('\\', '/')
+    env['SWOS_CE_DATA_ROOT'] = str(root).replace('\\', '/')
+    env['SWOS_CE_START_YEAR'] = str(active_year(root))
+    env['SWOS_CE_YEARS'] = '1'
+    env['SWOS_CE_SNAPSHOT_ONLY'] = '1'
+    env['SWOS_CE_DEFINITIONS_SNAPSHOT_OUT'] = str(out).replace('\\', '/')
+    env.pop('SWOS_CE_DEFINITIONS_SNAPSHOT_IN', None)
+    try:
+        cache.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
+    bash = env.get('SWOS_CE_BASH') or shutil.which('bash', path=env['PATH']) or 'bash'
+    try:
+        proc = subprocess.run([bash, 'sorgenti/tests/run_test_expanded_ce_world_cycle.sh'], cwd=ROOT, env=env,
+                              capture_output=True, text=True, timeout=600)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return False, 'snapshot non eseguibile: ' + str(e)
+    txt = (proc.stdout or '') + (proc.stderr or '')
+    if proc.returncode != 0 or not out.is_file() or out.stat().st_size <= 40:
+        tail = ' | '.join(txt.strip().splitlines()[-12:])[:1200]
+        return False, 'snapshot non scritto (exit %d): %s' % (proc.returncode, tail)
+    if 'SNAPSHOT_WRITTEN' not in txt and 'SNAPSHOT_LOADED' not in txt:
+        return False, 'snapshot non confermato dal motore: ' + ' | '.join(txt.strip().splitlines()[-8:])[:800]
+    return True, 'snapshot scritto (%d bytes)' % out.stat().st_size
+
+
 def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, start_year=None, data_root=None):
     """candidate_files: {relative path under data_json/worlds/2627/: bytes}.
     Returns the parsed gate report (dict) with 'ok' and 'error' keys added."""

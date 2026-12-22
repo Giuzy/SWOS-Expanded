@@ -267,15 +267,7 @@ TeamFileEx *ExpandedUniversalCatalog_Roster(ExpandedClubKey key)
         const uint32_t to=WorldManifest_AliasOf(key.stable_club);
         if(to)key.stable_club=to;
     }
-    if(s_catalog.audit.sealed && s_catalog.roster_index) {
-        CatalogRosterIndex query={0};
-        const CatalogRosterIndex *found;
-        query.key=key;
-        found=(const CatalogRosterIndex *)bsearch(&query,s_catalog.roster_index,
-            s_catalog.nclubs,sizeof *s_catalog.roster_index,cat_roster_index_cmp);
-        return found?s_catalog.clubs[found->slot].roster:NULL;
-    }
-    if(s_catalog.dup && s_catalog.dupcap) {     /* not sealed yet: the duplicate hash holds every club (O(1), no scan) */
+    if(s_catalog.dup && s_catalog.dupcap) {     /* full club hash: O(1), same equality as the index */
         uint32_t h=cat_key_hash(key)&(s_catalog.dupcap-1u);
         while(s_catalog.dup[h]) {
             if(ExpandedClubKey_Equal(s_catalog.clubs[s_catalog.dup[h]-1u].key,key))
@@ -283,6 +275,14 @@ TeamFileEx *ExpandedUniversalCatalog_Roster(ExpandedClubKey key)
             h=(h+1u)&(s_catalog.dupcap-1u);
         }
         return NULL;
+    }
+    if(s_catalog.audit.sealed && s_catalog.roster_index) {
+        CatalogRosterIndex query={0};
+        const CatalogRosterIndex *found;
+        query.key=key;
+        found=(const CatalogRosterIndex *)bsearch(&query,s_catalog.roster_index,
+            s_catalog.nclubs,sizeof *s_catalog.roster_index,cat_roster_index_cmp);
+        return found?s_catalog.clubs[found->slot].roster:NULL;
     }
     for(i=0;i<s_catalog.nclubs;++i)
         if(ExpandedClubKey_Equal(s_catalog.clubs[i].key,key))

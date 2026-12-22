@@ -1,17 +1,17 @@
-INSERIMENTO VEN: 5 min 17 s
-OK  File scaricati                     11 s  0 file dei preferiti presi dai Download, 2 gia nella cartella (Venezuela  Players Efem.json.gz, Venezuela  Players FM.json.gz); 0 risposte, 3 ricette; 
+INSERIMENTO VEN: 5 min 31 s
+OK  File scaricati                     10 s  0 file dei preferiti presi dai Download, 2 gia nella cartella (Venezuela  Players Efem.json.gz, Venezuela  Players FM.json.gz); 0 risposte, 3 ricette; 
 OK  Registro dei file club              0 s  club file tutti registrati
 OK  Competizioni del CE                 0 s  gia impostato: le voci originali del paese escono dai menu
 OK  Controllo definizioni               1 s  CONTROLLO DEFINIZIONI: 1 Stati, 0 problemi
-OK  Inserimento dati verificati        36 s  PAESI BLOCCATI DAL GATE: VEN |   BLOCCATI=0 | PAESI BLOCCATI DAL GATE: VEN |   BLOCCATI=0
+OK  Inserimento dati verificati        45 s  PAESI BLOCCATI DAL GATE: VEN |   BLOCCATI=0 | PAESI BLOCCATI DAL GATE: VEN |   BLOCCATI=0
 OK  Competizioni dalle definizioni      4 s  ESITO VEN struttura: gia completa, nessuna modifica
 OK  Giocatori nelle rose                5 s  GIOCATORI VEN: 0 giocatori reali inseriti in 28 club (0 senza piu TEST)
 OK  Competizioni richieste              0 s  tutte le competizioni richieste sono nel gioco
-OK  Domande per l'agente                3 s  30 domande in C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\LOG\LACUNE\VEN\LACUNE_REGOLE.txt (20 gia risposte, non richieste)
+OK  Domande per l'agente                2 s  30 domande in C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\LOG\LACUNE\VEN\LACUNE_REGOLE.txt (20 gia risposte, non richieste)
 OK  Elenco per i preferiti              5 s  25 rose complete, 42 da scaricare: C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\LOG\LACUNE\VEN\SWOS_GIA_FATTI_VEN.json
-OK  Prova del motore                    0 s  PROVA VEN su 3 anni: 6 competizioni, 0 problemi
-NO  Prova nel gioco                   245 s  NO  gioco avviato | NO  mappa del paese | NO  carriera iniziata e salvata | NO  salvataggio successivo | NO  carriera continuata dopo il riavvio | NO  rosa aperta dopo il continua | NO  menu aperti dopo il continua | NO  schede competizioni presenti | NO  pool e play-off collegati alle competizioni | NO  offerte da disoccupato: il paese ha club che possono chiamare
-OK  Dati del dossier non usati          3 s  5 temi con frasi nel dossier e nulla nella definizione (elenco: C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\LOG\COPERTURA_VEN.txt)
+OK  Prova del motore                  219 s  PROVA VEN su 3 anni: 6 competizioni, 0 problemi
+OK  Prova nel gioco                   252 s  
+OK  Dati del dossier non usati          2 s  5 temi con frasi nel dossier e nulla nella definizione (elenco: C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\LOG\COPERTURA_VEN.txt)
 OK  Matrice: competizioni inserite      1 s  nessuna riga da segnare (competizioni non ancora nel gioco o gia segnate)
 OK  File delle lacune (regole, club, giocatori)    0 s  aggiornati; 53 club con lacune; 53 con giocatori senza dati
 
@@ -160,7 +160,7 @@ CLUB NUOVI (DOMINIO K): PACCHETTI=0
   SOLA VERIFICA
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO VEN K: 2.703 s; lacune/blocchi=0
+TEMPO VEN K: 1.812 s; lacune/blocchi=0
 
 ================================================================
 ELABORAZIONE - PAESE VEN
@@ -540,7 +540,7 @@ RESULT ROSE
   FILE TEAM/EXTRA SCRITTI=0
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO VEN R: 0.375 s; lacune/blocchi=1
+TEMPO VEN R: 0.219 s; lacune/blocchi=1
   rose: 21 gruppi nominali, nessuna prova completa V
 
 ================================================================
@@ -861,11 +861,11 @@ RESULT COMPETIZIONI
   POOL: PIANIFICABILI=0 SENZA DATI=0
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO VEN C: 7.156 s; lacune/blocchi=1
+TEMPO VEN C: 6.359 s; lacune/blocchi=1
   country gate: VEN
 VEN: ANTEPRIMA_CON_LACUNE
-IMPORT_COUNTRY_METRICS={"country":"VEN","mode":"PREVIEW","elapsedSeconds":10.234,"reportedBlockers":2,"stages":[{"domain":"K","rc":0,"reportedBlockers":0,"elapsedSeconds":2.703},{"domain":"R","rc":0,"reportedBlockers":1,"elapsedSeconds":0.375},{"domain":"C","rc":0,"reportedBlockers":1,"elapsedSeconds":7.156}],"status":"ANTEPRIMA_CON_LACUNE"}
-IMPORT_BATCH_METRICS={"mode":"PREVIEW","countries":1,"elapsedSeconds":10.234,"reportedBlockers":2,"errors":0,"scope":"IMPORTER_ONLY_NOT_OPERATOR_OR_GAMEPLAY"}
+IMPORT_COUNTRY_METRICS={"country":"VEN","mode":"PREVIEW","elapsedSeconds":8.39,"reportedBlockers":2,"stages":[{"domain":"K","rc":0,"reportedBlockers":0,"elapsedSeconds":1.812},{"domain":"R","rc":0,"reportedBlockers":1,"elapsedSeconds":0.219},{"domain":"C","rc":0,"reportedBlockers":1,"elapsedSeconds":6.359}],"status":"ANTEPRIMA_CON_LACUNE"}
+IMPORT_BATCH_METRICS={"mode":"PREVIEW","countries":1,"elapsedSeconds":8.39,"reportedBlockers":2,"errors":0,"scope":"IMPORTER_ONLY_NOT_OPERATOR_OR_GAMEPLAY"}
 Anteprima: nessuna certificazione di pubblicazione; controllare blocchi nel log.
 PUBBLICAZIONE ESPLICITAMENTE AUTORIZZATA DA --apply-verified.
 APPLICA VERIFICATO: VEN
@@ -1002,7 +1002,7 @@ CLUB NUOVI (DOMINIO K): PACCHETTI=0
   MODO SCRITTURA
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO VEN K: 2.281 s; lacune/blocchi=0
+TEMPO VEN K: 2.187 s; lacune/blocchi=0
 
 ================================================================
 ELABORAZIONE - PAESE VEN
@@ -1382,7 +1382,7 @@ RESULT ROSE
   FILE TEAM/EXTRA SCRITTI=0
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO VEN R: 1.579 s; lacune/blocchi=1
+TEMPO VEN R: 1.516 s; lacune/blocchi=1
   rose: 21 gruppi nominali, nessuna prova completa V
 
 ================================================================
@@ -1704,11 +1704,11 @@ RESULT COMPETIZIONI
   POOL: PIANIFICABILI=0 SENZA DATI=0
 
 DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-TEMPO VEN C: 9.468 s; lacune/blocchi=1
+TEMPO VEN C: 9.469 s; lacune/blocchi=1
   country gate: VEN
 VEN: PARZIALE_CONTROLLARE_LOG
-IMPORT_COUNTRY_METRICS={"country":"VEN","mode":"APPLY","elapsedSeconds":13.328,"reportedBlockers":2,"stages":[{"domain":"K","rc":0,"reportedBlockers":0,"elapsedSeconds":2.281},{"domain":"R","rc":0,"reportedBlockers":1,"elapsedSeconds":1.579},{"domain":"C","rc":0,"reportedBlockers":1,"elapsedSeconds":9.468}],"status":"PARZIALE_CONTROLLARE_LOG"}
-IMPORT_BATCH_METRICS={"mode":"APPLY","countries":1,"elapsedSeconds":13.328,"reportedBlockers":2,"errors":0,"scope":"IMPORTER_ONLY_NOT_OPERATOR_OR_GAMEPLAY"}
+IMPORT_COUNTRY_METRICS={"country":"VEN","mode":"APPLY","elapsedSeconds":13.172,"reportedBlockers":2,"stages":[{"domain":"K","rc":0,"reportedBlockers":0,"elapsedSeconds":2.187},{"domain":"R","rc":0,"reportedBlockers":1,"elapsedSeconds":1.516},{"domain":"C","rc":0,"reportedBlockers":1,"elapsedSeconds":9.469}],"status":"PARZIALE_CONTROLLARE_LOG"}
+IMPORT_BATCH_METRICS={"mode":"APPLY","countries":1,"elapsedSeconds":13.172,"reportedBlockers":2,"errors":0,"scope":"IMPORTER_ONLY_NOT_OPERATOR_OR_GAMEPLAY"}
 GIOCATORI VEN: 6 club della fonte non sono nel gioco, nessun alias da cercare
 GIOCATORI VEN: 0 giocatori reali inseriti in 28 club (0 senza piu TEST)
 QA COMPLETA NON ESEGUITA: avviare diagnostica/TEST_OG_WORLD.bat solo al termine.
@@ -1736,22 +1736,30 @@ Schermata del titolo...
 Riapro il gioco e continuo la carriera...
 Apro la rosa e i menu...
     la prima offerta arriva dopo 6 settimane da disoccupato
-NO  gioco avviato
-NO  mappa del paese
-NO  carriera iniziata e salvata
-NO  salvataggio successivo
-NO  carriera continuata dopo il riavvio
-NO  rosa aperta dopo il continua
-NO  menu aperti dopo il continua
+OK  gioco avviato
+OK  mappa del paese
+OK  carriera iniziata e salvata
+OK  salvataggio successivo
+OK  carriera continuata dopo il riavvio
+OK  rosa aperta dopo il continua
+OK  menu aperti dopo il continua
 OK  partita giocata e registrata
 OK  offerta di lavoro ricevuta da allenatore
 OK  esonero dopo la partita
 OK  offerta ricevuta da disoccupato
 OK  offerta accettata: nuovo club
-NO  schede competizioni presenti
+OK  schede competizioni presenti
+OK  tutte le competizioni inserite presenti nelle schede
 OK  campionati gia iniziati: partite vere presenti
 OK  marcatori di tutte le partite giocate
-NO  pool e play-off collegati alle competizioni
+OK  Stats/Pool/Play-off/tabellone collegati
 OK  nessun arresto anomalo
-NO  offerte da disoccupato: il paese ha club che possono chiamare
-CONTROLLO GIOCO VEN: 10 problemi. Schermate in C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\RISULTATI_DIAGNOSTICI\game_check_VEN
+OK  offerte da disoccupato: il paese ha club che possono chiamare
+OK  offerta da disoccupato pilotata nello Stato inserito
+    LIGA FUTVE Apertura          giocate  116  nuove    0  con marcatori    0  play-off si (ko 1, playout 0)  pool 0/1  stats 0  fasi 3  gare 116  future 0
+    Liga FUTVE 2                 giocate  128  nuove   72  con marcatori   72  play-off si (ko 4, playout 0)  pool 0/1  stats 1  fasi 5  gare 256  future 128
+    Liga Nacional Masculina      giocate    0  nuove    0  con marcatori    0  play-off si (ko 5, playout 0)  pool 12/1  stats 1  fasi 6  gare 24  future 24
+    Supercopa de Venezuela       giocate    0  nuove    0  con marcatori    0  play-off si (ko 1, playout 0)  pool 0/1  stats 0  fasi 1  gare 0  future 0
+    LIGA FUTVE Clausura          giocate    0  nuove   35  con marcatori   35  play-off si (ko 2, playout 0)  pool 0/1  stats 1  fasi 4  gare 91  future 91
+    Copa Venezuela               giocate    9  nuove   27  con marcatori   27  play-off si (ko 4, playout 0)  pool 0/1  stats 1  fasi 5  gare 54  future 45
+CONTROLLO GIOCO VEN: superato. Schermate in C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\RISULTATI_DIAGNOSTICI\game_check_VEN

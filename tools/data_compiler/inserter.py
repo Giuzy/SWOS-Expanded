@@ -89,8 +89,36 @@ def selection(mode):
             raise ValueError('Confederazione non valida')
         return (lambda **k: k.get('confederation') == c), 'confederazione ' + c
     if kind == '3':
-        q = prompt('Chiave o parte del nome:').upper()
-        return (lambda **k: q in (k.get('key') or '').upper() or q in (k.get('name') or '').upper()), 'competizione ' + q
+        # Generic international submenu: current catalogue rows, club and national.
+        import matrix_packets
+        packs = matrix_packets.all_packets({'GLOBAL_2627'})
+        seen=set(); items=[]
+        for p in packs:
+            ident=p.get('identity') or {}
+            cat=ident.get('category')
+            if cat not in ('CONTINENTAL_CLUB','INTERCONTINENTAL_CLUB','NATIONAL_TEAM'):
+                continue
+            name=((p.get('fields') or {}).get('identity') or {}).get('value',{}).get('name') or p.get('_name') or ident.get('key')
+            key=(p.get('world'),name)
+            if key in seen: continue
+            seen.add(key); items.append((name,ident.get('key') or ''))
+        items.sort(key=lambda x:(str(x[0]).upper(),str(x[1])))
+        if not items:
+            ui('NESSUNA COMPETIZIONE INTERNAZIONALE IN CATALOGO.')
+            return None, ''
+        lines=['0 - INDIETRO','T - TUTTE LE INTERNAZIONALI']
+        for i,(n,k) in enumerate(items,1):
+            lines.append('%d - %s' % (i,n))
+        choice=prompt('\n'.join(lines)).strip().upper()
+        if choice in ('0',''):
+            return None, ''
+        if choice=='T':
+            return (lambda **k: (k.get('country') or '').startswith('GLOBAL')), 'internazionali'
+        if choice.isdigit() and 1<=int(choice)<=len(items):
+            name=items[int(choice)-1][0]
+            return (lambda **k: (k.get('name') or '').upper()==str(name).upper()), 'competizione ' + str(name)
+        ui('SCELTA NON VALIDA.')
+        return None, ''
     raise ValueError('Scelta non valida')
 
 
@@ -375,6 +403,130 @@ def conversion_report(e, approved=()):
     return ['        CONVERSIONE CE, MANCA: ' + m for m in missing]
 
 
+def write_international_gaps(comp_rows):
+    """Write the gap TXT for international selections (no country scope).
+    Same role as gap_exchange.gap_log for countries: lines for the user/researcher.
+    Returns the relative paths written. Never writes data JSON."""
+    LOG = ROOT / 'diagnostica/LOG/LACUNE'
+    ANS = 'docs/competition_research/gap_answers/2627'
+    groups = {}
+    for p, r, action, post in comp_rows:
+        if p.get('world') != '2627':
+            continue
+        if r['status'] == 'READY':
+            continue
+        conf = (p.get('identity') or {}).get('confederation') or 'INTERNAZIONALI'
+        groups.setdefault(conf, []).append((p, r))
+    written = []
+    import matrix_packets
+    ansmap = matrix_packets._international_answers()
+    def gap_kind(u, st, has_value):
+        tu = str(u).upper()
+        if tu.startswith('MODULE_UNSUPPORTED') or 'module/approval needed' in tu or 'module needed' in tu or 'not expressible' in tu or 'cannot be expressed' in tu or 'ce mechanism' in tu or 'reallocate rule' in tu:
+            return 'MODULE_UNSUPPORTED'
+        if ('missing' in tu or 'no ce' in tu or 'no verified' in tu) and not tu.startswith('CONVERSION'):
+            return 'DATA_MISSING_OR_UNKNOWN'
+        return 'CONVERSION_OR_VALIDATION'
+    for conf, items in sorted(groups.items()):
+        path = LOG / conf / 'LACUNE_COMPETIZIONI.txt'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # Read updated answers from the existing LOG file (if JSON lines were
+        # pasted there), keep them in the canonical answers file, then write
+        # the new gaps back to the SAME LOG file (country loop convention).
+        ans_lines = []
+        if path.exists():
+            try:
+                for ln in path.read_text(encoding='utf-8-sig').splitlines():
+                    t = ln.strip()
+                    if t.startswith('{'):
+                        try:
+                            if isinstance(json.loads(t), dict):
+                                ans_lines.append(t)
+                        except ValueError:
+                            pass
+            except OSError:
+                pass
+        if ans_lines:
+            apath = ROOT / ANS / (conf + '.txt')
+            apath.parent.mkdir(parents=True, exist_ok=True)
+            old_ans = apath.read_text(encoding='utf-8-sig') if apath.exists() else ''
+            merged = {}
+            order = []
+            for x in old_ans.splitlines():
+                xs = x.strip()
+                if not xs.startswith('{'):
+                    continue
+                try: d = json.loads(xs)
+                except ValueError: continue
+                rn = d.get('row_number')
+                if not isinstance(rn, int):
+                    rid = str(d.get('row_id', '')).split(':')[-1]
+                    rn = int(rid) if rid.isdigit() else None
+                if isinstance(rn, int):
+                    if rn not in merged: order.append(rn)
+                    merged[rn] = xs
+            for xs in ans_lines:
+                try: d = json.loads(xs)
+                except ValueError: continue
+                rn = d.get('row_number')
+                if not isinstance(rn, int):
+                    rid = str(d.get('row_id', '')).split(':')[-1]
+                    rn = int(rid) if rid.isdigit() else None
+                if isinstance(rn, int):
+                    if rn not in merged: order.append(rn)
+                    merged[rn] = xs
+            apath.write_text('\n'.join(merged[k] for k in order) + '\n', encoding='utf-8')
+        target = path
+        lines = [
+            'SWOS EXPANDED - LACUNE COMPETIZIONI INTERNAZIONALI ' + conf,
+            '# generato da tools/data_compiler/inserter.py (anteprima importatore); nessun file dati scritto',
+            '# risposte JSON per riga nel file ' + ANS + '/' + conf + '.txt',
+            '# DATA_MISSING_OR_UNKNOWN = dato da reperire; CONVERSION_OR_VALIDATION = dato presente da normalizzare o verificare; MODULE_UNSUPPORTED = modulo CE/importatore mancante',
+        ]
+        for p, r in items:
+            ident = p.get('identity') or {}
+            flds = p.get('fields') or {}
+            rid = ident.get('row')
+            ad = ansmap.get(rid) if isinstance(rid, int) else None
+            lines.append('')
+            lines.append('=== %s | %s | riga %s | %s: %s' % (
+                ident.get('key'), p.get('_name') or '', rid, r['status'], r.get('reason') or ''))
+            if isinstance(ad, dict):
+                lines.append('# RISPOSTE LETTE: %s | status=%s' % (ad.get('_file'), ad.get('status')))
+                if ad.get('status') == 'ALIAS_OF_321':
+                    lines.append('# 2627:GLOBAL_2627:423 | ALIAS_OF_321 | non pubblicare duplicato; usare la riga canonica 321')
+                    continue
+            if r.get('notConnected'):
+                lines.append('# MODULE_UNSUPPORTED | chiavi non lette dal CE: ' + ', '.join(r['notConnected'][:20]))
+            summary = ', '.join('%s=%s' % (k, (r.get('fields') or {}).get(k, '?'))
+                                for k in ('name', 'identity', 'participants', 'format', 'regulation',
+                                          'table', 'calendar', 'roundDates', 'competitionDays',
+                                          'movement', 'qualification', 'july1', 'evolution', 'seasonChange'))
+            lines.append('# campi: ' + summary)
+            for name, f in flds.items():
+                if not isinstance(f, dict):
+                    continue
+                if name == 'evolution' and isinstance(ad, dict) and isinstance((ad.get('answers') or {}).get('evolution'), dict):
+                    continue  # approved human summary, not a CE field
+                st = f.get('state', '?')
+                ms = f.get('matrixState')
+                if f.get('unmapped'):
+                    for u in f['unmapped']:
+                        kind = gap_kind(u, st, 'value' in f)
+                        lines.append('# %s | %s | %s%s | %s | %s' % (
+                            ident.get('key'), name, st, (' (matrix ' + str(ms) + ')') if ms else '',
+                            kind, u))
+                elif st in ('V', 'P', 'I', '?') and name in packets.FIELDS['competition'] and st != 'V' and 'value' not in f:
+                    lines.append('# %s | %s | %s | DATA_MISSING_OR_UNKNOWN | valore CE assente' % (
+                        ident.get('key'), name, st))
+                elif st in ('P', 'I', '?') and 'value' in f:
+                    lines.append('# %s | %s | %s | CONVERSION_OR_VALIDATION | valore CE presente; stato non ancora pubblicabile' % (
+                        ident.get('key'), name, st))
+        target.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+        written.append(str(target.relative_to(ROOT)).replace('\\', '/'))
+    return written
+
+
 def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None, audit=None, country_scope=None, source_audit=None, row_overrides=None, frozen=None):
     import source_coverage
     source_lines, assessments = source_coverage.report(ROOT,match,'C',country_scope)
@@ -573,6 +725,8 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
             bak = compile_ce.publish(patched, guard=guard)
         out.append('ADOZIONE: %d definizioni ora sotto il compilatore (stesso contenuto, aggiunto packet_key; backup: %s)' %
                    (sum(a == 'ADOPTED' for a in actions.values()), bak.relative_to(ROOT) if bak else '-'))
+        snap_ok, snap_note = gate.write_definitions_snapshot(ROOT)
+        out.append('SNAPSHOT DEFINIZIONI: ' + ('aggiornato - ' + snap_note if snap_ok else 'NON AGGIORNATO - ' + snap_note))
         changed = False
     roster_docs = {}
     if changed and semantic:
@@ -662,6 +816,8 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
                 bak = compile_ce.publish(patched, guard=guard)
             published = sum(a in ('ADDED', 'UPDATED') for a in actions.values()) + len(posts)
             out.append('PUBBLICATO ce_competitions.json (backup: %s)' % (bak.relative_to(ROOT) if bak else 'nessuna modifica'))
+            snap_ok, snap_note = gate.write_definitions_snapshot(ROOT)
+            out.append('SNAPSHOT DEFINIZIONI: ' + ('aggiornato - ' + snap_note if snap_ok else 'NON AGGIORNATO - ' + snap_note))
     # league divisions: the reviewed league route, same selection
     ui('VERIFICA CAMPIONATI E CLUB...')
     run_new_country_clubs(match, out)
@@ -1203,6 +1359,9 @@ def state_check(code, years):
     if number is None:
         print('STATO SCONOSCIUTO: ' + code)
         return 2
+    snap_ok, snap_note = gate.write_definitions_snapshot(ROOT)
+    if not snap_ok:
+        print('ATTENZIONE snapshot definizioni: ' + snap_note[:400])
     report = gate.run({}, years=years)
     if not report.get('ok'):
         print('PROVA NON RIUSCITA: %s' % str(report.get('error'))[-1200:])
@@ -1216,6 +1375,7 @@ def state_check(code, years):
             problems += 1
             lines.append('NO  rinnovo fermo: ' + w[:260])
     print('\n'.join(lines))
+    print('SNAPSHOT definizioni: ' + snap_note[:200])
     print('PROVA %s su %d anni: %d competizioni, %d problemi' % (code, years, len(lines), problems))
     return 2 if problems else 0
 
@@ -1670,6 +1830,10 @@ def execute_operation(mode, choice, a, audit=None):
     elif 'C' in domains:
         comp_rows = run_competitions(mode, match, apply, approved, max(1, min(a.years, 70)), out, audit=audit,
                                      country_scope=country_scope, row_overrides=row_overrides, frozen=frozen or None)
+        if comp_rows and not country_scope:
+            intl_gaps = write_international_gaps(comp_rows)
+            if intl_gaps:
+                out.append('LACUNE INTERNAZIONALI: ' + ', '.join(intl_gaps))
     if 'K' in domains and 'C' not in domains and not catalogue:
         run_new_clubs(mode, match, apply, out, audit=audit, country_scope=country_scope, years=max(2,min(a.years,70)))
     if 'R' in domains and 'C' not in domains:

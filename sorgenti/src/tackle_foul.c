@@ -7,6 +7,7 @@
 #include "test_rules.h"
 #include "dos_sound.h"
 #include "contest_log.h"    /* how long a slide leaves a player down (ContestLog_Down) */
+#include "expanded_quick_match.h"
 
 extern int16_t  _gsPlayerDownTimer;   /* Amiga 50 / DOS 55 — dos_gameplay.c */
 
@@ -259,6 +260,12 @@ PlayerTackled(Sprite *player, TeamGeneralInfo *team)
 
 apply_injury:
     pi->isInjured = 1;
+    {
+        unsigned sevi=((unsigned)severity>>5);
+        uint8_t lvl=(uint8_t)(sevi<=1u?1u:sevi==2u?2u:sevi==3u?3u:sevi==4u?4u:5u);
+        ExpandedQuickCE_50HzInjury((uint8_t)(teamNum==1?0:1),
+            (uint16_t)(uint8_t)pi->playerIndex,lvl,(const char *)pi->fullName);
+    }
     DOS_SOUND(DOS_EV_INJURY, team->playerNumber != 0);
 
     /* Only upgrade injury severity, never downgrade */
@@ -367,6 +374,8 @@ TryBookingThePlayer(Sprite *player, TeamGeneralInfo *team)
             _team1NumAllowedInjuries--;
         else
             _team2NumAllowedInjuries--;
+        ExpandedQuickCE_50HzCard((uint8_t)(team->teamNumber==1?0:1),
+            (uint16_t)(uint8_t)pi->playerIndex,0u,1u,(const char *)pi->fullName);
         return 0;
     }
 
@@ -374,6 +383,8 @@ TryBookingThePlayer(Sprite *player, TeamGeneralInfo *team)
     _whichCard = CARD_YELLOW;
     stats = team->teamStatsPtr;
     stats->bookings++;
+    ExpandedQuickCE_50HzCard((uint8_t)(team->teamNumber==1?0:1),
+        (uint16_t)(uint8_t)pi->playerIndex,1u,0u,(const char *)pi->fullName);
     return 0;
 }
 
@@ -451,6 +462,8 @@ TrySendingOffThePlayer(Sprite *player, TeamGeneralInfo *team)
     _bookedPlayer = player;
     _refTimer = 0;
     _whichCard = CARD_RED;
+    ExpandedQuickCE_50HzCard((uint8_t)(team->teamNumber==1?0:1),
+        (uint16_t)(uint8_t)pi->playerIndex,0u,2u,(const char *)pi->fullName);
 
     stats = team->teamStatsPtr;
     if ((uint16_t)player->cards == 1) {

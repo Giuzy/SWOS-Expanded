@@ -20,6 +20,7 @@
 #include "match_sim.h"
 #include "endian_helpers.h"
 #include "menu_system.h"
+#include "text_render.h"
 #include "game_types.h"
 #ifdef SWOS_SDL_BUILD
 #include "uniform.h"            /* the UNIFORM button (entry 68) */
@@ -53,6 +54,7 @@ extern uint16_t _teamSkillCurrent;
 extern uint16_t _teamSkillSnapshot;
 
 extern TeamFileEx _currentTeam;
+extern void *_charTables[];
 extern TeamFileEx _careerTeam;
 extern uint8_t _playerPositions[];
 extern uint8_t _currentMatchPlayers[];
@@ -1814,6 +1816,7 @@ __attribute__((used, externally_visible))
 void DrawPlayerEntries(MenuEntry *a5) {
     int16_t d7 = a5->ordinal - 13;
     int16_t d5 = 0;
+    char nb[16]="";
 #ifdef SWOS_SDL_BUILD
     if(s_extraDrawSlot>=0)d7=s_extraDrawSlot;
 #endif
@@ -1981,13 +1984,23 @@ void DrawPlayerEntries(MenuEntry *a5) {
     valE->isInvisible = 1;
     valE->y = a5->y;
 
-    {
-        if (IsTeamNational((TeamFileEx *)_playMatchTeam1Ptr)) {
-            InitPlayerValueDisplayStruct(player, (uint8_t *)valE);
-        } else {
-            FormatPlayerValueOrStatusText(player, _fundsBuffer);
-            valE->fg = (uintptr_t)_fundsBuffer;
-        }
+    /* Pre-match lineup: replace the money price (overflowed) with the two
+     * debug values actual/base, same as the SQUAD screen. */
+    if (playerPf->playerName[0] && (uint8_t)playerPf->playerName[0] != 0xffu) {
+        unsigned natRole=((unsigned)playerPf->positionAndFace & PF_POSITION_MASK)>>PF_POSITION_SHIFT;
+        unsigned role=natRole;
+        int sr=ExpandedPlayerValue_SlotRole(team,(unsigned)d7);
+        if(sr>=0)role=(unsigned)sr;
+        snprintf(nb,sizeof nb,"%u/%u",
+            (unsigned)ExpandedPlayerValue_Actual(playerPf,(uint8_t)role,(int8_t)playerPf->form,
+                (uint8_t)EXPANDED_PLAYER_MORALE_NEUTRAL,(uint8_t)EXPANDED_PLAYER_STAMINA_NEUTRAL),
+            (unsigned)ExpandedPlayerValue_Base(playerPf));
+        valE->content=ENTRY_STRING;
+        valE->fg=(uintptr_t)nb;
+    } else {
+        nb[0]=0;
+        valE->content=ENTRY_STRING;
+        valE->fg=(uintptr_t)nb;
     }
 
     {
@@ -2015,7 +2028,13 @@ void DrawPlayerEntries(MenuEntry *a5) {
      * Drop solely their yellow skill column (entry35) and value (36):
      * never hide the shared scratch entries used by the starters. */
 #ifdef SWOS_SDL_BUILD
-    DrawMultipleItems(s_extraDrawSlot>=0?4:6, &_menuEntries[31]);
+    if(s_extraDrawSlot>=0) {
+        DrawMultipleItems(4, &_menuEntries[31]);
+        /* Right-hand extra column: its value column lies past the screen
+         * edge; draw the two numbers in the free gap between the panels. */
+        if(nb[0] && _charTables[0])
+            DrawMenuText(170u,(uint16_t)a5->y,15u,(uint8_t *)nb,(uint8_t *)_charTables[0]);
+    } else DrawMultipleItems(6, &_menuEntries[31]);
 #else
     DrawMultipleItems(6, &_menuEntries[31]);
 #endif
@@ -2171,7 +2190,6 @@ int16_t ShowPlayMatchMenu(int16_t controlFlags, int16_t _maxSubstitutes,
             _maxSubstitutesEntries,
             (TeamFileEx *)_playMatchTeam1Ptr);
     }
-
     ShowMenu(_playMatchMenu);
     return (int16_t)_playerNumThatStarted;
 }

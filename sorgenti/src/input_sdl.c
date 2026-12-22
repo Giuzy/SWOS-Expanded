@@ -958,6 +958,16 @@ void InputSDL_HandleEvent(const SDL_Event *e)
         /* ESC is no longer a direct match-abort shortcut. The only way to
          * leave a live match is START -> EXIT confirmation. */
         if (_playGame && e->key.keysym.sym==SDLK_ESCAPE) break;
+        /* Provisional board match-event strip: Up/Down and PageUp/PageDown
+         * scroll all events when they exceed the visible rows. */
+        if (!e->key.repeat && (e->key.keysym.sym==SDLK_UP || e->key.keysym.sym==SDLK_DOWN ||
+            e->key.keysym.sym==SDLK_PAGEUP || e->key.keysym.sym==SDLK_PAGEDOWN)) {
+            extern int ExpandedUniversal_BoardStatsScroll(int);
+            extern void DrawMenu(void);
+            int dir=(e->key.keysym.sym==SDLK_UP || e->key.keysym.sym==SDLK_PAGEUP)?-1:1;
+            int step=(e->key.keysym.sym==SDLK_PAGEUP || e->key.keysym.sym==SDLK_PAGEDOWN)?5:1;
+            if(ExpandedUniversal_BoardStatsScroll(dir*step)){DrawMenu();break;}
+        }
 
         /* The CONTROLS menu is waiting for a key: this is it. */
         if (s_capture) {
@@ -1150,6 +1160,13 @@ void InputSDL_HandleEvent(const SDL_Event *e)
             s_modalBackUntilRelease=0;
         break;
     case SDL_CONTROLLERBUTTONDOWN: {
+        if(e->cbutton.button==SDL_CONTROLLER_BUTTON_DPAD_UP ||
+           e->cbutton.button==SDL_CONTROLLER_BUTTON_DPAD_DOWN) {
+            extern int ExpandedUniversal_BoardStatsScroll(int);
+            extern void DrawMenu(void);
+            int dir=e->cbutton.button==SDL_CONTROLLER_BUTTON_DPAD_UP?-1:1;
+            if(ExpandedUniversal_BoardStatsScroll(dir)){DrawMenu();break;}
+        }
         if(e->cbutton.button==SDL_CONTROLLER_BUTTON_B &&
            s_modalBackUntilRelease)break;
         if(e->cbutton.button==SDL_CONTROLLER_BUTTON_B && !_playGame &&

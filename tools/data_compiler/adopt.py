@@ -1626,6 +1626,101 @@ def fill_test_squads(root=ROOT, numbers=None, complete=()):
     return clubs, players
 
 
+def fill_missing_test_club(root, key, target=SQUAD_TARGET):
+    """Fill ONLY the missing places of one existing native real club with TEST
+    players up to `target` (user rule 09/12/2026: real players are never touched).
+    Native base placeholders (TEST/RESERVE or empty) are replaced by TEST zero
+    records, the club is registered in real_clubs_with_test_players, and the
+    squad_extras file receives the remaining TEST reserves. Uses the importer's
+    own templates, UUID scheme and checksum. -> dict report."""
+    import re
+    import native_clubs
+    world = Path(root) / 'data_json/worlds/2627'
+    try:
+        country, ordinal = (int(x) for x in str(key).split(':'))
+    except ValueError:
+        raise ValueError('club key must be country:ordinal')
+    manifest = _load(world / 'competitions/team_files.json')
+    segment = {e['number']: e.get('country', e['number']) for e in manifest.get('files', [])}
+    found = None
+    for f in sorted((world / 'teams').glob('*.json')):
+        doc = _load(f)
+        number = segment.get(doc.get('country'), doc.get('country'))
+        for rec in doc.get('teams', []):
+            t = rec['team']
+            logical = '%d:%d' % (number, t['team_ordinal'] + 1 + (256 if doc.get('country') != number else 0))
+            if logical == '%d:%d' % (country, ordinal) or (
+                    '%d:%d' % (t['country_number'], t['team_ordinal'] + 1) == '%d:%d' % (country, ordinal)
+                    and doc.get('country') == number):
+                found = (f, doc, rec, number, t['team_ordinal'] + 1 + (256 if doc.get('country') != number else 0))
+                break
+        if found:
+            break
+    if not found:
+        raise ValueError('native club not found: ' + str(key))
+    f, doc, rec, number, logical_ordinal = found
+    logical = '%d:%d' % (number, logical_ordinal)
+    players = rec['players']
+    if len(players) != 16:
+        raise ValueError('unexpected native base size for %s: %d' % (logical, len(players)))
+    replaced = []
+    for i, p in enumerate(players):
+        label = str(p.get('player_name') or '')
+        invalid = (not p.get('uuid')) or (not label.strip()) or bool(re.match(r'^(TEST|RESERVE)(?:\s|$)', label, re.I))
+        if not invalid:
+            continue
+        uid = p.get('uuid') or str(uuid.uuid5(uuid.UUID(rec['uuid']), 'test30/base/%d' % i))
+        shirt = p.get('shirt_number') or (i + 1)
+        role = p.get('position') if isinstance(p.get('position'), int) else 0
+        newp = _test_player(uid, shirt, role)
+        replaced.append({'slot': i + 1, 'old': label, 'shirt': shirt, 'uuid': uid})
+        players[i] = newp
+    if replaced:
+        rec['players'] = players
+        rec['checksum'] = native_clubs.checksum(players)
+    xp = world / 'squad_extras' / f.name
+    extra = _load(xp) if xp.is_file() else {'type': 'squad_extras', 'world': '2627',
+                                           'country': doc['country'],
+                                           'source_fingerprint': 'data-compiler', 'teams': []}
+    entry = next((e for e in extra.get('teams', []) if e.get('uuid') == rec['uuid']), None)
+    old = list(entry.get('extra_players', [])) if entry else []
+    need = max(0, int(target) - len(players) - len(old))
+    taken = {p['shirt_number'] for p in players + old if isinstance(p.get('shirt_number'), int)}
+    new = [_test_player(str(uuid.uuid5(uuid.UUID(rec['uuid']), 'test30/%d' % (len(old) + i))), shirt,
+                        EXTRA_ROLES[(len(old) + i) % len(EXTRA_ROLES)])
+           for i, shirt in enumerate(_free_shirts(taken, need))]
+    if need:
+        if entry is None:
+            entry = {'uuid': rec['uuid'], 'checksum': rec['checksum'], 'team': {
+                k: rec['team'][k] for k in ('country_number', 'team_ordinal', 'team_name')}, 'extra_players': []}
+            extra.setdefault('teams', []).append(entry)
+        entry['checksum'] = rec['checksum']
+        entry['extra_players'] = old + new
+    elif entry is not None and replaced:
+        entry['checksum'] = rec['checksum']
+    _write(f, doc)
+    if need or entry is not None:
+        if xp.parent.is_dir():
+            compact = xp.is_file() and xp.read_bytes().count(b'\n') <= 1
+            xp.write_bytes(json.dumps(extra, ensure_ascii=False, separators=(',', ':')).encode('utf-8') if compact
+                           else (json.dumps(extra, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
+    tc = world / 'competitions/test_clubs.json'
+    if tc.is_file():
+        admin = _load(tc)
+        real = list(admin.get('real_clubs_with_test_players') or [])
+        if logical not in real and logical not in (admin.get('clubs') or []):
+            real.append(logical)
+            real.sort(key=lambda x: tuple(int(v) for v in str(x).split(':')) if str(x).replace(':','').isdigit() else (999999,))
+            admin['real_clubs_with_test_players'] = real
+            _write(tc, admin)
+    else:
+        admin = {'world': '2627', 'clubs': [], 'real_clubs_with_test_players': [logical]}
+        _write(tc, admin)
+    return {'file': f.name, 'logicalKey': logical, 'replaced': replaced,
+            'extraBefore': len(old), 'extraAdded': len(new), 'totalPlayers': len(players) + len(old) + len(new),
+            'checksum': rec['checksum']}
+
+
 # ------------------------------------------------------------- the game's internal league list (world_data.c)
 def _c_name(league):
     return 'kWorld2627' + league['id']

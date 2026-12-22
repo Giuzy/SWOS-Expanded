@@ -13,10 +13,13 @@
  * identical on every platform). Late entrants (seeds) are matched to the groups by minimum total
  * distance. Same input -> same output, always. */
 #include <stdint.h>
+#include "expanded_ce_snapshot.h"
 
 /* lat/lon in micro-degrees. `club` below is the packed (country<<16)|slot of the text key = ExpandedClubKey.stable_club. */
 int  ExpCeGeo_LoadJson(const char *json,int len);   /* replaces the table; clubs loaded, <0 on error */
 void ExpCeGeo_Clear(void);
+void ExpCeGeo_SnapshotWrite(ExpCeSnapBuf *b);
+int ExpCeGeo_SnapshotRead(ExpCeSnapRd *r);
 int  ExpCeGeo_Find(uint32_t club,int32_t *lat_e6,int32_t *lon_e6);
 
 /* n points into `groups` balanced groups (sizes even, differing by at most 2). out[i] = 1..groups.

@@ -47,9 +47,22 @@ int ExpandedUniversalLive_CanRestoreRosters(void);
 enum { EXP_MPF_RULES, EXP_MPF_ECONOMIC, EXP_MPF_PREPARE, EXP_MPF_OG, EXP_MPF_WITNESS,
        EXP_MPF_COMMIT, EXP_MPF_EXECUTE, EXP_MPF_QUICK_CALC, EXP_MPF_COUNT };
 typedef struct ExpPerfProfile { uint64_t us[EXP_MPF_COUNT]; uint32_t n[EXP_MPF_COUNT]; } ExpPerfProfile;
+/* Read-only F12 debug summary of the LAST FORWARD call (RAM only). */
+typedef struct ExpandedForwardDebug {
+    uint32_t valid,matches,competitions;
+    uint64_t elapsed_ms,tick_ms,tick_max_ms,peek_ms,cpu_ms,flush_ms;
+    uint32_t tick_calls,tick_seen,tick_skipped,tick_fullscan;
+    uint32_t editions_total,editions_sleeping;
+    uint32_t prof_n[EXP_MPF_COUNT];
+    double prof_us[EXP_MPF_COUNT];
+} ExpandedForwardDebug;
+void ExpandedUniversalLive_LastForwardDebug(ExpandedForwardDebug *out);
 extern ExpPerfProfile g_expPerf;
+extern int g_expPerfEnabled;
 uint64_t ExpPerf_NowUs(void);
+static inline uint64_t ExpPerf_Begin(void)
+{return g_expPerfEnabled?ExpPerf_NowUs():0u;}
 static inline void ExpPerf_Add(int slot,uint64_t since)
-{const uint64_t now=ExpPerf_NowUs();g_expPerf.us[slot]+=now-since;++g_expPerf.n[slot];}
+{if(!g_expPerfEnabled)return;const uint64_t now=ExpPerf_NowUs();g_expPerf.us[slot]+=now-since;++g_expPerf.n[slot];}
 #endif
 #endif

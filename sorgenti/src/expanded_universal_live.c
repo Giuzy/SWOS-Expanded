@@ -34,6 +34,14 @@ extern uint16_t _quitToDos; /* SDL close: do not durably claim another match */
 #include <time.h>
 #endif
 ExpPerfProfile g_expPerf;
+int g_expPerfEnabled;
+static void exp_perf_env_init(void)
+{
+    static int done;
+    if(done)return;
+    done=1;
+    g_expPerfEnabled=getenv("SWOS_MATCH_PROFILE")!=NULL || getenv("SWOS_DIAGNOSTIC_SESSION")!=NULL;
+}
 uint64_t ExpPerf_NowUs(void)   /* monotonic microseconds (diagnostics only) */
 {
 #ifdef _WIN32
@@ -280,6 +288,13 @@ const ExpCeHost *ExpandedUniversalLive_EngineHost(void){return &s_ce_host;}
  * and CONTINUE, also used by the data validator test. */
 static int exp_live_engine_definitions(void)
 {
+    /* CONTINUE in the same process that already preloaded the valid world:
+     * the definitions (same snapshot fingerprint) need not be reloaded; the
+     * CAR restore replaces only editions/postponements/annual below. */
+    if(ExpCe_WorldDefinitionsActive((uint16_t)World_Current())) {
+        ExpStartPerf_Mark("defs_preloaded_kept");
+        return 1;
+    }
     /* a malformed ce_competitions.json is logged by the builder and leaves
      * only the league definitions: leagues keep their lifecycle */
     return ExpCe_BuildWorldDefinitions((uint16_t)World_Current())!=-2;
@@ -354,9 +369,64 @@ static int exp_live_engine_start(ExpandedUniversalRegistry *r)
     ExpStartPerf_Mark("ce_first_tick");
     return 1;
 }
+/* v00.13.463 START preload (world 2627 only): the loading screen prepares the
+ * same initial world START would build. Consumed once by ChooseTeamAndStartCareer;
+ * invalidated by any restore/start/reset; every count must still match. */
+static struct {
+    int valid;
+    uint16_t world, first_year;
+    uint32_t clubs, defs, eds, fixtures, events, played;
+    int32_t clock_day;
+    uint32_t archive;
+} s_preload;
+void ExpandedStartPreload_Invalidate(void){ s_preload.valid=0; }
+int ExpandedStartPreload_Ready(void){ return s_preload.valid!=0; }
+void ExpandedStartPreload_Mark(void)
+{
+    ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    uint32_t i,played=0u;
+    memset(&s_preload,0,sizeof s_preload);
+    if(!r)return;
+    for(i=0u;i<r->ledger.count;i++)
+        if(r->ledger.entries[i].state==EXP_FIXTURE_PLAYED)++played;
+    s_preload.world=(uint16_t)World_Current();
+    s_preload.first_year=(uint16_t)World_FirstYear();
+    s_preload.clubs=ExpandedUniversalCatalog_RosterCount();
+    s_preload.defs=ExpCe_DefinitionCount();
+    s_preload.eds=ExpCe_EditionCount();
+    s_preload.fixtures=r->fixture_count;
+    s_preload.events=r->scheduler.count;
+    s_preload.played=played;
+    s_preload.clock_day=r->scheduler.clock.day_index;
+    s_preload.archive=ExpandedUniversal_ArchiveCount();
+    s_preload.valid=1;
+}
+int ExpandedStartPreload_Take(void)
+{
+    ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    uint32_t i,played=0u;
+    int ok;
+    if(!s_preload.valid)return 0;
+    s_preload.valid=0;
+    if(!r || World_Current()!=WORLD_2627 || World_Current()!=s_preload.world)return 0;
+    for(i=0u;i<r->ledger.count;i++)
+        if(r->ledger.entries[i].state==EXP_FIXTURE_PLAYED)++played;
+    ok = World_FirstYear()==(uint16_t)s_preload.first_year &&
+         ExpandedUniversalCatalog_RosterCount()==s_preload.clubs &&
+         ExpCe_DefinitionCount()==s_preload.defs &&
+         ExpCe_EditionCount()==s_preload.eds &&
+         r->fixture_count==s_preload.fixtures &&
+         r->scheduler.count==s_preload.events &&
+         played==s_preload.played &&
+         r->scheduler.clock.day_index==s_preload.clock_day &&
+         ExpandedUniversal_ArchiveCount()==s_preload.archive;
+    if(!ok)fprintf(stderr,"[start-preload] DISCARDED world/state changed\n");
+    return ok;
+}
 /* CONTINUE: called by the loader once rosters/catalog are back. */
 int ExpandedUniversalLive_EngineRestore(void)
 {
+    ExpandedStartPreload_Invalidate();
     ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
     char *hex;
     if(World_Current()!=WORLD_2627 || !r){ExpFifa_Reset();return 1;}
@@ -449,6 +519,7 @@ static int exp_event_chrono_cmp(const void *aa,const void *bb)
 }
 int ExpandedUniversalLive_Start(void)
 {
+    ExpandedStartPreload_Invalidate();
     ExpandedUniversalCatalogAudit a={0};
     ExpandedUniversalRegistry *r;
     uint32_t i,registered=0u,skipped=0u;
@@ -620,7 +691,7 @@ static ExpandedUniversalResult run_match(
     ExpandedUniversalResult result;
     uint64_t perf_t0;
     if(!f)return EXP_UNIVERSAL_INVALID;
-    perf_t0=ExpPerf_NowUs();
+    perf_t0=ExpPerf_Begin();
     {
         /* Fase 2: the rules of THIS fixture (competition + phase) from the
          * CE engine: bench, substitutions, OG discipline mode, knockout
@@ -707,12 +778,16 @@ static ExpandedUniversalResult run_match(
     }
     ctx.interactive=(uint8_t)(interactive!=0);
     ExpPerf_Add(EXP_MPF_RULES,perf_t0);
-    perf_t0=ExpPerf_NowUs();
-    /* Only genuine table phases have a rank; KO remains neutral. */
-    if(EXP_CE_STAGE_GROUP(f->key.stage)!=EXP_CE_KO_GROUP)
+    perf_t0=ExpPerf_Begin();
+    /* Only genuine table phases have a rank; KO remains neutral.
+     * The new QUICK CE 2627 model does not consume economic_home/away
+     * (removed with the old CalculateViewResult reference); skip the
+     * table/price scan for non-interactive 2627 quick fixtures only. */
+    if(EXP_CE_STAGE_GROUP(f->key.stage)!=EXP_CE_KO_GROUP &&
+       !(World_Current()==WORLD_2627 && !interactive))
         exp_live_economic(f,&ctx,human,manager);
     ExpPerf_Add(EXP_MPF_ECONOMIC,perf_t0);
-    perf_t0=ExpPerf_NowUs();
+    perf_t0=ExpPerf_Begin();
     _gameType=GAME_TYPE_CAREER; /* unemployed CPU still uses OG match */
     /* The original quick scorer runs identically in both modes. Only
      * unattended CPU/debug matches may defer CAR until block commit. */
@@ -833,10 +908,30 @@ static int exp_live_drain_today(ExpandedUniversalRegistry *r,int32_t today,
 }
 /* One ephemeral profile per call; no clock, RNG or durable state. */
 typedef struct {
-    Uint64 lifecycle_ms, lifecycle_max_ms, cpu_ms, peek_ms, flush_ms;
+    Uint64 lifecycle_ms, lifecycle_max_ms, cpu_ms, peek_ms, flush_ms, total_ms;
     Uint64 last_pump_ms, max_pump_gap_ms, last_title_ms;
     unsigned lifecycle_calls, cpu_calls, peek_calls, pump_calls, title_updates;
 } ExpForwardPerf;
+static ExpandedForwardDebug s_last_fwd_debug;
+static uint32_t s_fwd_comp_hash[16384];
+static uint32_t s_fwd_comp_count;
+static void exp_fwd_comps_reset(void){memset(s_fwd_comp_hash,0,sizeof s_fwd_comp_hash);s_fwd_comp_count=0u;}
+static void exp_fwd_note_comp(const ExpandedUniversalFixture *f)
+{
+    uint32_t key=f?f->key.edition.competition.stable_competition:0u;
+    uint32_t h;
+    if(!key)return;
+    h=(key*2654435761u)&16383u;
+    while(s_fwd_comp_hash[h]) {
+        if(s_fwd_comp_hash[h]==key)return;
+        h=(h+1u)&16383u;
+    }
+    s_fwd_comp_hash[h]=key;++s_fwd_comp_count;
+}
+void ExpandedUniversalLive_LastForwardDebug(ExpandedForwardDebug *out)
+{
+    if(out)*out=s_last_fwd_debug;
+}
 
 static void exp_forward_service(ExpForwardPerf *p)
 {
@@ -857,6 +952,7 @@ static int exp_forward_tick(ExpandedUniversalRegistry *r,int32_t day,
     exp_forward_service(p);
     started=Platform_NowMs();
     result=ExpCe_Tick(r,&s_ce_host,day);
+    ExpPid_ConditionDailyRecover(day);
     elapsed=Platform_NowMs()-started;
     ++p->lifecycle_calls;
     p->lifecycle_ms+=elapsed;
@@ -870,12 +966,15 @@ static int exp_forward_tick(ExpandedUniversalRegistry *r,int32_t day,
 
 static void exp_forward_report(const ExpForwardPerf *p)
 {
+    uint32_t tk_seen=0u,tk_skipped=0u,tk_full=0u,tk_total=0u,tk_sleep=0u;
+    ExpCe_TickFilterTake(&tk_seen,&tk_skipped,&tk_full);
+    ExpCe_TickFilterLast(&tk_total,&tk_sleep);
     fprintf(stderr,"[universal-perf] FORWARD_BREAKDOWN "
-        "tick_calls=%u tick_ms=%llu tick_max_ms=%llu "
+        "tick_calls=%u tick_ms=%llu tick_max_ms=%llu tick_seen=%u tick_skipped=%u tick_fullscan=%u "
         "peek_calls=%u peek_ms=%llu cpu_calls=%u cpu_ms=%llu "
         "initial_flush_ms=%llu os_pumps=%u max_pump_gap_ms=%llu title_updates=%u\n",
         p->lifecycle_calls,(unsigned long long)p->lifecycle_ms,
-        (unsigned long long)p->lifecycle_max_ms,p->peek_calls,
+        (unsigned long long)p->lifecycle_max_ms,tk_seen,tk_skipped,tk_full,p->peek_calls,
         (unsigned long long)p->peek_ms,p->cpu_calls,
         (unsigned long long)p->cpu_ms,(unsigned long long)p->flush_ms,
         p->pump_calls,(unsigned long long)p->max_pump_gap_ms,p->title_updates);
@@ -886,6 +985,26 @@ static void exp_forward_report(const ExpForwardPerf *p)
             o+=(size_t)snprintf(line+o,sizeof line-o," %s=%u/%.1fus",nm[k],g_expPerf.n[k],
                 g_expPerf.n[k]?(double)g_expPerf.us[k]/(double)g_expPerf.n[k]:0.0);
         fprintf(stderr,"[universal-perf] MATCH_PROFILE%s\n",line);
+        s_last_fwd_debug.valid=1u;
+        s_last_fwd_debug.matches=(uint32_t)p->cpu_calls;
+        s_last_fwd_debug.competitions=s_fwd_comp_count;
+        s_last_fwd_debug.elapsed_ms=p->total_ms;
+        s_last_fwd_debug.tick_ms=p->lifecycle_ms;
+        s_last_fwd_debug.tick_max_ms=p->lifecycle_max_ms;
+        s_last_fwd_debug.peek_ms=p->peek_ms;
+        s_last_fwd_debug.cpu_ms=p->cpu_ms;
+        s_last_fwd_debug.flush_ms=p->flush_ms;
+        s_last_fwd_debug.tick_calls=p->lifecycle_calls;
+        s_last_fwd_debug.tick_seen=tk_seen;
+        s_last_fwd_debug.tick_skipped=tk_skipped;
+        s_last_fwd_debug.tick_fullscan=tk_full;
+        s_last_fwd_debug.editions_total=tk_total?tk_total:ExpCe_EditionCount();
+        s_last_fwd_debug.editions_sleeping=tk_sleep;
+        for(k=0;k<EXP_MPF_COUNT;++k) {
+            s_last_fwd_debug.prof_n[k]=g_expPerf.n[k];
+            s_last_fwd_debug.prof_us[k]=g_expPerf.n[k]?
+                (double)g_expPerf.us[k]/(double)g_expPerf.n[k]:0.0;
+        }
         memset(&g_expPerf,0,sizeof g_expPerf);
     }
 }
@@ -897,6 +1016,8 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
     ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
     int32_t to=0,from=0;
     uint32_t cpu_batch_count=0u;
+    exp_perf_env_init();
+    exp_fwd_comps_reset();
     /* The CE clock is the only world clock (v282): no LWE state is read. */
     if(!ExpandedUniversalLive_Active() || !r || r->recovery_required ||
        !ExpandedUniversalLive_TodayIndex(&from) ||
@@ -1074,6 +1195,7 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
                 return 0;
             }
             { if(s_cpu_batch_pending<UINT32_MAX)++s_cpu_batch_pending; exp_backlog_note(r,f); }
+            exp_fwd_note_comp(f);
             day_has_results=1;
         }
     }
@@ -1093,6 +1215,7 @@ int ExpandedUniversalLive_Advance(ExpandedWorldDate target)
     ok=exp_universal_live_advance_impl(target,0,&perf);
     exp_forward_service(&perf);
     if(perf.title_updates)Platform_UniversalCpuProgress(0);
+    perf.total_ms=Platform_NowMs()-started_ms;
     exp_forward_report(&perf);
     Platform_ResourceSample(PLATFORM_RESOURCE_FORWARD_END);
     fprintf(stderr,"[universal-perf] FORWARD_TOTAL "
@@ -1225,6 +1348,7 @@ int ExpandedUniversalLive_DebugAdvance(ExpandedWorldDate target)
     ok=exp_universal_live_advance_impl(target,1,&perf);
     exp_forward_service(&perf);
     if(perf.title_updates)Platform_UniversalCpuProgress(0);
+    perf.total_ms=Platform_NowMs()-started_ms;
     exp_forward_report(&perf);
     Platform_ResourceSample(PLATFORM_RESOURCE_FORWARD_END);
     fprintf(stderr,"[universal-perf] DEBUG_ADVANCE_TOTAL "

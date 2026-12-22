@@ -6319,6 +6319,7 @@ static void Expanded_LevelCompetitionRows(void)
             const uint16_t half=(uint16_t)((a->dwWidth-4u)/2u),freed=b->y;
             a->dwWidth=half;b->dwWidth=half;b->y=a->y;b->x=(uint16_t)(a->x+half+4u);
             a->rightEntry=(int8_t)j;b->leftEntry=(int8_t)k;
+            const int8_t below=(b->downEntry==(int8_t)j || b->downEntry==(int8_t)k)?(int8_t)k:b->downEntry;
             b->upEntry=a->upEntry;b->downEntry=a->downEntry;
             /* the rows below close the gap, and the links step over the second button */
             for(unsigned m=1u;m<=5u;++m) {
@@ -6326,7 +6327,9 @@ static void Expanded_LevelCompetitionRows(void)
                 if(m!=j && c->upEntry==(int8_t)j)c->upEntry=(int8_t)k;
                 if(m!=j && c->downEntry==(int8_t)j)c->downEntry=(int8_t)k;
             }
-            if(a->downEntry==(int8_t)k)a->downEntry=b->downEntry;
+            /* 22/12/2026: DOWN from the pair goes to the row under the SECOND button (both buttons used to point to the
+             * pair itself: the keyboard could not leave the league row, cups and TOP GOAL SCORERS were unreachable) */
+            a->downEntry=below;
             b->downEntry=a->downEntry;
             for(unsigned m=1u;m<=5u;++m)
                 if(m!=j && _menuEntries[m].y>freed)_menuEntries[m].y=(uint16_t)(_menuEntries[m].y-(freed-a->y));
@@ -6636,6 +6639,15 @@ void CareerMenuInit(void)
     _expandedManagerStartAge = 35;
 #ifdef SWOS_SDL_BUILD
     Expanded_NewCareer_Reset();
+    { extern int ExpandedStartPreload_Ready(void);
+      extern int ExpandedStartPreload_AtLoading(void);
+      extern void Platform_QuiesceTimerThread(void);
+      extern void Platform_ResumeTimerThread(void);
+      if(World_Current()==WORLD_2627 && !ExpandedStartPreload_Ready()) {
+          Platform_QuiesceTimerThread();
+          (void)ExpandedStartPreload_AtLoading();
+          Platform_ResumeTimerThread();
+      } }
 #endif
     Expanded_SetAgeText();
     Expanded_UpdateFameText();

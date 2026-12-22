@@ -68,7 +68,7 @@ void Expanded_RegionMap_DrawNativeFlags(SDL_Renderer *r,float sx,float sy)
 }
 /* Temporarily hide international competition entry points from WORLD
  * and all geographic regions; no change to the tournaments themselves. */
-enum { MAP_INTERNATIONAL_OPTIONS_ENABLED=0 };
+enum { MAP_INTERNATIONAL_OPTIONS_ENABLED=1 };
 static unsigned option_count(void){return global_count;}
 
 static const uint8_t *region_countries(unsigned region)
@@ -677,6 +677,23 @@ static void rm_select(void)
                 InputSDL_ClearDebugWorldPickerBack();
             }
             return;
+        }
+        {   /* 22/12/2026: the CE owns the continental club cup (the OG global record is not resident in the
+             * CE world and ended in "fixtures unavailable"): open its CE definition by name */
+            const char *nm=(const char *)_teamNames[opt];
+            extern int ExpCeViewer_OpenDefinition(uint32_t);
+            if(nm && !strcmp(nm,"COPA LIBERTADORES")){
+                for(uint32_t k=0u;k<ExpCe_DefinitionCount();++k){
+                    const ExpCeDef *d=ExpCe_DefinitionAt(k);
+                    if(d && d->country==200u && !strcmp(d->name,"COPA LIBERTADORES") &&
+                       ExpCeViewer_OpenDefinition(d->id)){
+                        _fire=_shortFire=0;_pl1Fire=0;_fireResetFlag=1;
+                        rm_release=1;rm_ready=0;memset(rm_cached_valid,0,sizeof rm_cached_valid);rm_refresh();
+                        InputSDL_ClearDebugWorldPickerBack();
+                        return;
+                    }
+                }
+            }
         }
         _selectedTeamIndex=-1;_selectedLeagueIndex=(int16_t)opt;
         _selectedTeamText=(uintptr_t)_teamNames[opt];

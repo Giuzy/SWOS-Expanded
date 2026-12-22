@@ -26,8 +26,10 @@
 #include "world_cups.h"
 #include "expanded_debug.h"
 #include "expanded_ce_engine.h"
+#include "expanded_universal_live.h"
 #include "expanded_universal_car.h"
 #include "save_format_json.h" /* F12 disk preflight and last real SAVE/LOAD */
+#include "expanded_quick_match.h"
 #include "expanded_world_live.h"
 #include "expanded_midseason_join.h"
 #include "expanded_new_career.h"
@@ -162,8 +164,9 @@ static int expanded_title_main_active(void)
 {
     extern volatile uintptr_t _currentMenuPtr;
     extern uint8_t _swosMainMenu[];
-    return _screen_width==336 && _screen_height==272 &&
-           _currentMenuPtr==(uintptr_t)_swosMainMenu;
+    /* Always present the modern title; never fall back to the legacy packed menu artwork
+     * whatever video resolution or missing SWOS.ini. */
+    return _currentMenuPtr==(uintptr_t)_swosMainMenu;
 }
 /* The user has disabled in-game mouse controls globally.
  * Keep the ABI for title/new-career callers, but report no pointer event;
@@ -795,6 +798,37 @@ static void draw_approved_match_stats(void) {
     match_ui_number(x+209,moraleY,(int)opponentMorale,1);
     match_mood_face(x+171,formY+3,opponentForm);
     match_mood_face(x+171,moraleY+3,opponentMorale);
+    /* Missing details vs quick result: names/types of cards, injuries and
+     * substitutions from the 50 Hz capture (goals are already in the score). */
+    {
+        const ExpandedQuickMatchRecord *rec=ExpandedQuickCE_50HzCurrent();
+        if(rec && rec->valid && rec->nevents) {
+            unsigned idx[EXP_QM_MAX_EVENTS],n=0u,i;
+            int used[2]={0,0};
+            /* interleave both sides in chronological order, cap 2x5 lines */
+            for(i=0u;i<rec->nevents && i<EXP_QM_MAX_EVENTS;++i)
+                if(rec->ev[i].type!=EXP_QM_EV_GOAL)idx[n++]=i;
+            for(i=1u;i<n;++i){unsigned v2=idx[i],j=i;
+                while(j>0u && rec->ev[idx[j-1u]].minute>rec->ev[v2].minute){idx[j]=idx[j-1u];--j;}
+                idx[j]=v2;}
+            for(i=0u;i<n;++i) {
+                const ExpQuickEvent *e=&rec->ev[idx[i]];
+                int sd=e->side?1:0;
+                if(used[sd]>=5)continue;
+                char ln[48];
+                switch(e->type) {
+                case EXP_QM_EV_YELLOW: snprintf(ln,sizeof ln,"%u' %.13s (Y)",(unsigned)e->minute,e->name);break;
+                case EXP_QM_EV_RED: snprintf(ln,sizeof ln,"%u' %.13s (R)",(unsigned)e->minute,e->name);break;
+                case EXP_QM_EV_RED2: snprintf(ln,sizeof ln,"%u' %.13s (R2)",(unsigned)e->minute,e->name);break;
+                case EXP_QM_EV_INJURY: snprintf(ln,sizeof ln,"%u' %.13s (INJ)",(unsigned)e->minute,e->name);break;
+                default: snprintf(ln,sizeof ln,"%u' %.8s>%.8s",(unsigned)e->minute,e->name,e->sub_name);break;
+                }
+                if(y+h+2+used[sd]*8+7 < _screen_height)
+                    match_ui_text(sd?x+122:x+4,y+h+2+used[sd]*8,ln,1,20);
+                ++used[sd];
+            }
+        }
+    }
 }
 static void draw_exit_confirmation(void) {
     if(!InputSDL_ExitConfirmOpen()) return;
@@ -2802,7 +2836,9 @@ static void draw_og_strength_overlay(void)
         if(s_stretch && s_menu_art_fullscreen && _screen_width==336 && _screen_height==272){
             x=x*336/320;y=y*272/256;
         }
-        if(v<0)snprintf(s,sizeof s,"--");else snprintf(s,sizeof s,"%u",(unsigned)v);
+        if(v<0)snprintf(s,sizeof s,"--");
+        else if(v>=1000){unsigned xv=(unsigned)(v-1000);snprintf(s,sizeof s,"%u/%u",(xv>>8)&255u,xv&255u);}
+        else snprintf(s,sizeof s,"%u",(unsigned)v);
         x-=(int)(strlen(s)*7u-2u)/2;
         if(x>=0 && x+7*(int)strlen(s)<_screen_width && y>=0 && y+7<_screen_height)
             splash_text_tinted(x,y,s,255,230,90);
@@ -3119,6 +3155,44 @@ static void draw_world_debug_overlay(void)
             } else
                 diag_f12_line(x,y+17,"N/D - NON ESEGUITO",162,180,193);
         }
+        {
+            ExpandedForwardDebug fd;
+            ExpandedUniversalLive_LastForwardDebug(&fd);
+            if(fd.valid) {
+                snprintf(line,sizeof line,
+                    "ULTIMO FORWARD: %lu MATCH IN %lu COMP | %llu MS TOTALI",
+                    (unsigned long)fd.matches,(unsigned long)fd.competitions,
+                    (unsigned long long)fd.elapsed_ms);
+                diag_f12_line(26,418,line,100,232,145);
+                snprintf(line,sizeof line,
+                    "ISTANZE EDIZIONE CE: %lu TOTALI  DORMIENTI: %lu  TICK VISTE:%lu SALTATE:%lu FULL:%lu",
+                    (unsigned long)fd.editions_total,(unsigned long)fd.editions_sleeping,
+                    (unsigned long)fd.tick_seen,(unsigned long)fd.tick_skipped,
+                    (unsigned long)fd.tick_fullscan);
+                diag_f12_line(26,432,line,226,236,245);
+                snprintf(line,sizeof line,
+                    "FASI: TICK %llu MS (N=%lu MAX %llu) | CPU %llu MS (N=%lu) | PEEK %llu | SALVA %llu",
+                    (unsigned long long)fd.tick_ms,(unsigned long)fd.tick_calls,
+                    (unsigned long long)fd.tick_max_ms,
+                    (unsigned long long)fd.cpu_ms,(unsigned long)fd.matches,
+                    (unsigned long long)fd.peek_ms,
+                    (unsigned long long)fd.flush_ms);
+                diag_f12_line(26,446,line,162,193,226);
+                if(fd.prof_n[EXP_MPF_ECONOMIC])
+                    snprintf(line,sizeof line,
+                        "MATCH US: ECON %.1f PREP %.1f OG %.1f WIT %.1f EXEC %.1f",
+                        fd.prof_us[EXP_MPF_ECONOMIC],fd.prof_us[EXP_MPF_PREPARE],
+                        fd.prof_us[EXP_MPF_OG],fd.prof_us[EXP_MPF_WITNESS],
+                        fd.prof_us[EXP_MPF_EXECUTE]);
+                else
+                    snprintf(line,sizeof line,
+                        "MATCH PROFILE: OFF (SWOS_MATCH_PROFILE=1 per i tempi per-partita)");
+                diag_f12_line(26,460,line,162,180,193);
+            } else {
+                diag_f12_line(26,418,"ULTIMO FORWARD: N/D (nessun FORWARD in questa sessione)",
+                              162,180,193);
+            }
+        }
         diag_f12_line(26,489,"TEMPI OG = SIMULAZIONE NATIVA, NON SECONDA CPU.",
                       162,180,193);
         diag_f12_line(26,509,"F12+9 TEMPI  /  F12+0 STATO  /  F9 SCREENSHOT",
@@ -3209,6 +3283,60 @@ static void draw_world_debug_overlay(void)
                 diag_f12_line(26,y,line,255,194,97);y+=16;++shown;
             }
             if(!shown)diag_f12_line(26,y,"NESSUN BLOCCO (ESCLUSI DATI MANCANTI)",162,180,193);
+            {
+                extern const ExpandedQuickMatchRecord *ExpandedQuickCE_Last(void);
+                const ExpandedQuickMatchRecord *qr=ExpandedQuickCE_Last();
+                int qy=109;
+                if(qr && qr->valid) {
+                    diag_f12_line(395,qy,"ULTIMA PARTITA - QUICK CE NUOVO (DEBUG)",88,207,255);qy+=18;
+                    snprintf(line,sizeof line,"%.16s %u - %u %.16s%s%s",
+                        qr->home_name,(unsigned)qr->score_home,(unsigned)qr->score_away,
+                        qr->away_name,(qr->flags&1u)?" ET":"",(qr->flags&2u)?" P":"");
+                    diag_f12_line(395,qy,line,226,236,245);qy+=17;
+                    if(qr->flags&2u) {
+                        snprintf(line,sizeof line,"RIGORI %u - %u",(unsigned)qr->penalties_home,
+                                 (unsigned)qr->penalties_away);
+                        diag_f12_line(395,qy,line,226,236,245);qy+=17;
+                    }
+                    snprintf(line,sizeof line,"ATT H %.2f  A %.2f   DEF H %.2f  A %.2f",
+                        qr->att_home,qr->att_away,qr->def_home,qr->def_away);
+                    diag_f12_line(395,qy,line,226,236,245);qy+=17;
+                    snprintf(line,sizeof line,"LAMBDA H %.2f  A %.2f  (90')",
+                        qr->lam_home,qr->lam_away);
+                    diag_f12_line(395,qy,line,226,236,245);qy+=17;
+                    snprintf(line,sizeof line,"BOOST H %s %d%% [%d..%d]  A %s %d%% [%d..%d]",
+                        qr->boost_active[0]?"ON":"--",(int)(int8_t)qr->boost_pct[0],
+                        (int)qr->boost_lo[0],(int)qr->boost_hi[0],
+                        qr->boost_active[1]?"ON":"--",(int)(int8_t)qr->boost_pct[1],
+                        (int)qr->boost_lo[1],(int)qr->boost_hi[1]);
+                    diag_f12_line(395,qy,line,226,236,245);qy+=17;
+                    snprintf(line,sizeof line,"MOL %s   ARBITRO %u (x%.2f)   EVENTI %u   SIM %u US",
+                        qr->mol_side<0?"NO":qr->mol_side==0?"H":"A",
+                        (unsigned)qr->ref_profile+1u,(double)qr->ref_mult_x100/100.0,
+                        (unsigned)qr->nevents,(unsigned)qr->sim_us);
+                    diag_f12_line(395,qy,line,226,236,245);qy+=17;
+                    {
+                        unsigned qe;
+                        for(qe=0u;qe<qr->nevents && qe<8u && qy<500;qe++) {
+                            const ExpQuickEvent *ev=&qr->ev[qe];
+                            const char *tn=ev->type==EXP_QM_EV_GOAL?"GOL":
+                                ev->type==EXP_QM_EV_YELLOW?"GIALL":
+                                ev->type==EXP_QM_EV_RED?"ROSSO":
+                                ev->type==EXP_QM_EV_RED2?"ROSSO2":
+                                ev->type==EXP_QM_EV_INJURY?"INFORT":"CAMBIO";
+                            if(ev->type==EXP_QM_EV_SUB)
+                                snprintf(line,sizeof line,"%u' %s %.10s > %.10s",
+                                    (unsigned)ev->minute,tn,ev->name,ev->sub_name);
+                            else
+                                snprintf(line,sizeof line,"%u' %s %.14s %s",
+                                    (unsigned)ev->minute,ev->side==0?"H":"A",ev->name,tn);
+                            diag_f12_line(395,qy,line,162,193,226);qy+=15;
+                        }
+                    }
+                } else {
+                    diag_f12_line(395,qy,"ULTIMA PARTITA - N/D",162,180,193);
+                }
+            }
             diag_f12_line(26,509,"F12+1/2 RISULTATO MANAGER  F12+3 ESONERO  F12+O OFFERTA",162,180,193);
             diag_f12_end("F12_CE_HEALTH");
             goto finish;

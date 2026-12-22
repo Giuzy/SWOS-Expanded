@@ -17,6 +17,7 @@
  * UpdatePlayerPositionAndReturnRole remains in assembly with C-callable bridge.
  */
 
+#include "expanded_player_identity.h"
 #include "match_sim.h"
 #include "test_rules.h"
 #ifdef SWOS_SDL_BUILD
@@ -588,6 +589,24 @@ uint8_t MatchSim_QuickGoalCount(unsigned side,unsigned file_slot)
 {
     if(side>1u || file_slot>=32u)return 0u;
     return (side?_team2GoalCounterByPlayer:_team1GoalCounterByPlayer)[file_slot];
+}
+void MatchSim_QuickResetGoals(void)
+{
+    unsigned i;
+    s_qgN=0u;
+    for(i=0u;i<32u;++i) {
+        _team1GoalCounterByPlayer[i]=0u;
+        _team2GoalCounterByPlayer[i]=0u;
+    }
+}
+void MatchSim_QuickRecordGoal(unsigned side,TeamFileEx *team,unsigned file_slot,unsigned stat_column)
+{
+    PlayerFile *pf;
+    if(side>1u || !team || file_slot>=32u)return;
+    if(side)_team2GoalCounterByPlayer[file_slot]++;else _team1GoalCounterByPlayer[file_slot]++;
+    pf=quickRec(team,(unsigned)file_slot);
+    if(pf && stat_column<4u)pf->goalStats[stat_column]++;
+    if(s_qgN<32u){s_qgTeam[s_qgN]=team;s_qgIdx[s_qgN]=(uint8_t)file_slot;++s_qgN;}
 }
 int MatchSim_QuickPlayerCards(uint8_t *side,uint16_t *player,uint8_t *yellow,uint8_t *red,unsigned cap)
 {
@@ -1772,15 +1791,27 @@ void AdjustPlayerSkills(uint16_t playerIdx, TeamFile *teamFile,
     /* Expanded: adjust only the current managed club at match setup,
      * never PlayerFile stats or unrelated friendly games. */
     unsigned expandedPct=100u;
+    double expandedBoost=1.0;
+    double expandedCond=1.0;
 #ifdef SWOS_SDL_BUILD
     { extern uint16_t _isCareer,_selTeamNumber;
       extern volatile uint16_t _youreSacked;
       extern uint16_t _expandedEconomyClubId;
       extern uint8_t _expandedCurrentForm,_expandedTeamMorale;
+      extern double ExpandedQuickCE_50HzBoostFactor(unsigned side);
       unsigned clubId=((unsigned)tf->countryNumber<<8)|tf->teamOrdinal;
       if(_isCareer && !_youreSacked && _expandedEconomyClubId==_selTeamNumber &&
          clubId==_selTeamNumber)
           expandedPct=Expanded_TeamPerformancePct(_expandedCurrentForm,_expandedTeamMorale);
+      expandedBoost=ExpandedQuickCE_50HzBoostFactor(teamGame==&_topTeamInGame?0u:1u);
+      { uint8_t cm=65u,cs=65u;
+        if(ExpPid_ConditionForSlot((uint16_t)(((uint16_t)tf->countryNumber<<8)|tf->teamOrdinal),
+              (uint8_t)playerIdx,(const char*)pf->playerName,pf->nationality,&cm,&cs)) {
+            int mf=100+((int)cm-65)/3,sf=100+((int)cs-65)/3;
+            if(mf<75)mf=75;if(mf>125)mf=125;if(sf<75)sf=75;if(sf>125)sf=125;
+            expandedCond=(double)mf*(double)sf/10000.0;
+        }
+      }
     }
 #endif
     /* Read packed skills longword from PlayerFile:
@@ -1807,8 +1838,13 @@ void AdjustPlayerSkills(uint16_t playerIdx, TeamFile *teamFile,
 
         uint16_t scaled = ScaleSkill(rawSkill, d4, teamGame);
         if(expandedPct!=100u) scaled=(uint16_t)((scaled*expandedPct+50u)/100u);
-        if (scaled > 7)
-            scaled = 7;
+        if(expandedCond!=1.0) scaled=(uint16_t)((double)scaled*expandedCond+0.5);
+        if(expandedBoost!=1.0 || expandedCond!=1.0) {
+            if(expandedBoost!=1.0) scaled=(uint16_t)((double)scaled*expandedBoost+0.5);
+            if(scaled>15)scaled=15;
+        } else if(scaled>7) {
+            scaled=7;
+        }
         piSkills[i] = (int8_t)scaled;
     }
 
@@ -1856,6 +1892,11 @@ void AdjustPlayerSkills(uint16_t playerIdx, TeamFile *teamFile,
         if(expandedPct!=100u) gkSkill=(int16_t)((gkSkill*(int)expandedPct+50)/100);
         if(gkSkill>7) gkSkill=7;
         if(gkSkill<0) gkSkill=0;
+        if(expandedBoost!=1.0) {
+            gkSkill=(int16_t)((double)gkSkill*expandedBoost+0.5);
+            if(gkSkill>15) gkSkill=15;
+            if(gkSkill<0) gkSkill=0;
+        }
         pi->goalieSkill = (int8_t)gkSkill;
     }
 }
@@ -2601,3 +2642,167 @@ invalid:
     return 0;
 }
 #endif
+
+/* ================================================================
+ * Expanded CE 2627 player value helpers (pure; no OG state touched).
+ * Skills are the original 3-bit nibble values 0..7.
+ * ================================================================ */
+static unsigned epv_nibble(unsigned byte,int high)
+{
+    return high?((byte>>4)&7u):(byte&7u);
+}
+static void epv_skills(const PlayerFile *pf,unsigned s[7])
+{
+    const unsigned p=(uint8_t)pf->passing;
+    const unsigned vh=(uint8_t)pf->velocityHeading;
+    const unsigned tc=(uint8_t)pf->tacklingControl;
+    const unsigned sf=(uint8_t)pf->speedFinishing;
+    s[0]=epv_nibble(p,0);   /* passing */
+    s[1]=epv_nibble(vh,1);  /* velocity */
+    s[2]=epv_nibble(vh,0);  /* heading */
+    s[3]=epv_nibble(tc,1);  /* tackling */
+    s[4]=epv_nibble(tc,0);  /* control */
+    s[5]=epv_nibble(sf,1);  /* speed */
+    s[6]=epv_nibble(sf,0);  /* finishing */
+}
+uint8_t ExpandedPlayerValue_Base(const PlayerFile *pf)
+{
+    /* weights in percent, skills order: passing, velocity, heading,
+     * tackling, control, speed, finishing */
+    static const uint8_t w[8][7]={
+        {15,20,0,0,40,25,0},   /* GK  */
+        {10,5,20,35,15,15,0},  /* DEF */
+        {25,10,10,15,20,15,5}, /* MID */
+        {5,15,10,0,15,25,30}   /* ATT */
+    };
+    unsigned s[7],natural,role,sum=0,i;
+    if(!pf)return 0;
+    natural=((uint8_t)pf->positionAndFace&PF_POSITION_MASK)>>5;
+    role=natural==0u?0u:natural==6u?2u:(natural>=4u&&natural!=6u?3u:1u);
+    epv_skills(pf,s);
+    for(i=0;i<7u;++i)sum+=(unsigned)w[role][i]*(unsigned)s[i];
+    /* Provvisional goalkeeper fallback: current data store all 7 GK skills
+     * at zero (original SWOS uses price for GK). Map price 0..49 -> 0..100
+     * until real GK ability values are populated by the importer. */
+    if(natural==0u && sum==0u) {
+        unsigned pr=(uint8_t)pf->price;
+        if(pr>49u)pr=49u;
+        return (uint8_t)((pr*100u+24u)/49u);
+    }
+    return (uint8_t)((sum*100u+350u)/700u); /* 0..7 weighted -> 0..100 */
+}
+static int epv_adjacent(unsigned a,unsigned b)
+{
+    if(a==b || a>7u || b>7u)return 0;
+    if(a==0u || b==0u)return 0;
+    /* symmetric near-role graph: ST(7)-RW(4),LW(5),MF(6);
+       RW/LW(4/5)-RB/LB(1/2),CD(3); CD(3)-RB/LB; MF(6)-ST,RW,LW,CD */
+    switch(a) {
+    case 1u:return b==3u||b==4u||b==5u;
+    case 2u:return b==3u||b==4u||b==5u;
+    case 3u:return b==1u||b==2u||b==6u;
+    case 4u:return b==1u||b==2u||b==6u||b==7u;
+    case 5u:return b==1u||b==2u||b==6u||b==7u;
+    case 6u:return b==3u||b==4u||b==5u||b==7u;
+    case 7u:return b==4u||b==5u||b==6u;
+    default:return 0;
+    }
+}
+uint8_t ExpandedPlayerValue_RoleKnowledge(const PlayerFile *pf,uint8_t role)
+{
+    unsigned natural;
+    if(!pf)return 0;
+    natural=((uint8_t)pf->positionAndFace&PF_POSITION_MASK)>>5;
+    if(role==natural)return 100u;
+    if(epv_adjacent(natural,role))return 40u;
+    return 0u;
+}
+int ExpandedPlayerValue_RolesAdjacent(uint8_t role_a,uint8_t role_b)
+{
+    return epv_adjacent((unsigned)role_a,(unsigned)role_b);
+}
+int ExpandedPlayerValue_SlotRole(const TeamFileEx *team,unsigned slot)
+{
+    const TeamTactics *t;
+    const PlayerPositions *pp;
+    double ax,ay;
+    unsigned i,j,n=0u;
+    unsigned sx=0u,sy=0u;
+    int idx;
+    int wide;
+    if(!team || slot>10u)return -1;
+    if(slot==0u)return 0;
+    idx=(int8_t)team->team.tactics;
+    if(idx<0 || idx>=19 || !_teamTacticsTable[idx])return -1;
+    t=(const TeamTactics *)_teamTacticsTable[idx];
+    pp=&t->positions[slot-1u];
+    for(i=0u;i<5u;++i)for(j=0u;j<7u;++j) {
+        unsigned v=(uint8_t)pp->positions[i][j];
+        if(v==0xFFu)continue;
+        sx+=(v>>4)&15u;sy+=v&15u;++n;
+    }
+    if(!n)return -1;
+    ax=(double)sx/(double)n;ay=(double)sy/(double)n;
+    wide=(ax<4.5 || ax>10.5);
+    /* Depth bands calibrated on the built-in SWOS formations: y grows
+     * toward the opponent goal, x is left->right (0..15). */
+    if(ay<4.4) {
+        if(!(wide && ay>=4.3))return 3;          /* CD */
+    }
+    if(ay<5.9) {
+        if(wide && ay>=4.3)return ax<7.5?1:2;    /* RB / LB (x low = right side) */
+        if(ay<=4.4)return 3;                     /* CD */
+        return 6;                                /* MF */
+    }
+    if(ay<9.0) {
+        if(wide)return ax<7.5?4:5;               /* RW / LW */
+        return 6;                                /* MF */
+    }
+    if(ay<10.2) {
+        if(ax<5.5)return 4;                      /* RW */
+        if(ax>8.5)return 5;                      /* LW */
+        return 7;                                /* ST */
+    }
+    return 7;                                    /* ST */
+}
+uint8_t ExpandedPlayerValue_RoleEffect(uint8_t knowledge_pct)
+{
+    unsigned k=knowledge_pct>100u?100u:knowledge_pct;
+    unsigned f=50u+(k/2u); /* 50% + 50%*K/100 */
+    if(f<50u)f=50u;
+    if(f>100u)f=100u;
+    return (uint8_t)f;
+}
+uint8_t ExpandedPlayerValue_Actual(const PlayerFile *pf,uint8_t role,int8_t form,
+                                   uint8_t morale,uint8_t stamina)
+{
+    unsigned base=ExpandedPlayerValue_Base(pf);
+    unsigned natural,eff;
+    int factor=100+(int)form/4;
+    int mf=100+((int)morale-65)/3;
+    int sf=100+((int)stamina-65)/3;
+    unsigned v;
+    if(mf<75)mf=75;if(mf>125)mf=125;
+    if(sf<75)sf=75;if(sf>125)sf=125;
+    if(!pf)return 0;
+    natural=((uint8_t)pf->positionAndFace&PF_POSITION_MASK)>>PF_POSITION_SHIFT;
+    if(factor<75)factor=75;
+    if(factor>125)factor=125;
+    if(role==0u && natural!=0u) {
+        /* OG special goalkeeper rule: non-GK in goal ~25% strength; the
+         * role-knowledge curve is not applied a second time. */
+        v=(base*(unsigned)factor*25u+5000u)/10000u;
+    } else {
+        eff=ExpandedPlayerValue_RoleEffect(ExpandedPlayerValue_RoleKnowledge(pf,role));
+        v=(base*eff*(unsigned)factor+5000u)/10000u;
+    }
+    v=(v*(unsigned)mf+50u)/100u;
+    v=(v*(unsigned)sf+50u)/100u;
+    if(v>125u)v=125u;
+    return (uint8_t)v;
+}
+uint8_t ExpandedPlayerValue_Match(const PlayerFile *pf,uint8_t role,int8_t form)
+{
+    return ExpandedPlayerValue_Actual(pf,role,form,
+        (uint8_t)EXPANDED_PLAYER_MORALE_NEUTRAL,(uint8_t)EXPANDED_PLAYER_STAMINA_NEUTRAL);
+}

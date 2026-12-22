@@ -2481,7 +2481,7 @@
     },
     {
       "uuid": "de6e006f-f3b9-58f9-881a-202770f05335",
-      "checksum": "1972fc0e867edc6b",
+      "checksum": "7560ab9109112a8f",
       "team": {
         "country_number": 50,
         "team_ordinal": 5,
@@ -2834,10 +2834,10 @@
         },
         {
           "uuid": "7371813a-fbfa-5770-af36-f63aa0c5fafb",
-          "nationality": 73,
+          "nationality": 0,
           "cached_match_value": 0,
           "shirt_number": 1,
-          "player_name": "RESERVE 12",
+          "player_name": "TEST",
           "position": 0,
           "face": 0,
           "flags": 0,
@@ -2851,7 +2851,7 @@
           "control": 0,
           "speed": 0,
           "finishing": 0,
-          "price": 2,
+          "price": 0,
           "goal_stats": [
             0,
             0,

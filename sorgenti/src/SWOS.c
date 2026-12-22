@@ -405,10 +405,8 @@ skip_title_screens: ;
 #ifdef SWOS_SDL_BUILD
     if(expandedSplashAvailable) {
         Platform_ExpandedSplashSet(100);
-        /* Temporary minimum duration for screenshot review; actual milestones
-         * still represent completed loading work, not a timer. */
-        Platform_ExpandedSplashHoldMinimum(5000);
-        Platform_ExpandedSplashClear();
+        /* The final hold and clear moved to FrontEndPreLoopSetup so the
+         * loading screen covers the world 2627 preload there. */
     }
 #endif
     _assetLoaderAltPathReady = 1;
@@ -423,29 +421,37 @@ skip_title_screens: ;
         extern void ReplayTest_Run(void);
         /* Same hook, same reason as the replay rig: a match needs its data
          * loaded, and neither wants the front end. */
-        if (NetplayLiveTest_Armed())
+        if (NetplayLiveTest_Armed()) {
+            if(expandedSplashAvailable)Platform_ExpandedSplashClear();
             NetplayLiveTest_Run();   /* plays a live match, then exits */
+        }
         {
             extern int32_t SrpResim_Armed(void);
             extern void    SrpResim_Run(void);
-            if (SrpResim_Armed())
+            if (SrpResim_Armed()) {
+                if(expandedSplashAvailable)Platform_ExpandedSplashClear();
                 SrpResim_Run();       /* plays a recorded match again, then exits */
+            }
         }
         {
             extern int32_t ReplayV2_ViewTestArmed(void);
             extern void    ReplayV2_ViewTestRun(void);
-            if (ReplayV2_ViewTestArmed())
+            if (ReplayV2_ViewTestArmed()) {
+                if(expandedSplashAvailable)Platform_ExpandedSplashClear();
                 ReplayV2_ViewTestRun();   /* plays a .SRP, then exits */
+            }
         }
         {
             extern int32_t TeamAudit_Armed(void);
             extern void    TeamAudit_Run(void);
             if (TeamAudit_Armed()) {
+                if(expandedSplashAvailable)Platform_ExpandedSplashClear();
                 TeamAudit_Run();   /* hashes every team's player prices, then exits */
                 return;
             }
         }
         if (ReplayTest_Armed()) {
+            if(expandedSplashAvailable)Platform_ExpandedSplashClear();
             ReplayTest_Run();   /* replays a recording, then exits the process */
             return;
         }
@@ -454,6 +460,7 @@ skip_title_screens: ;
         extern int _gArcadeMode;
         extern void ArcadeMainLoop(void);
         if (_gArcadeMode) {
+            if(expandedSplashAvailable)Platform_ExpandedSplashClear();
             ArcadeMainLoop();   /* coin-op: boot to attract, never the main menu */
             return;
         }

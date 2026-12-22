@@ -3,7 +3,7 @@
 /* All coordinates are original SWOS 320x256 indexed framebuffer pixels. */
 enum { EXP_SQUAD_ROW_TOP=96, EXP_SQUAD_ROW_H=8,
        EXP_SQUAD_TOOLTIP_X=70, EXP_SQUAD_TOOLTIP_W=172,
-       EXP_SQUAD_TOOLTIP_H=52 };
+       EXP_SQUAD_TOOLTIP_H=70 };
 static inline int Expanded_SquadRowY(unsigned row) {
     return EXP_SQUAD_ROW_TOP+(int)row*EXP_SQUAD_ROW_H;
 }

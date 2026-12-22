@@ -6,6 +6,6 @@ Primera Divisional C: 5 frasi; formato 4 (NON nella definizione); promozioni/ret
 
 Divisional D: 10 frasi; formato 6 (NON nella definizione); promozioni/retrocessioni 4 (NON nella definizione); qualificazioni 1 (NON nella definizione); calendario 2 (NON nella definizione); partecipanti 2 (NON nella definizione); pool 2
 
-Copa AUF Uruguay: 25 frasi; formato 5; promozioni/retrocessioni 5 (NON nella definizione); qualificazioni 8; spareggi/classifica 5; calendario 3 (NON nella definizione); partecipanti 5; pool 4
+Copa AUF Uruguay: 30 frasi; formato 5; promozioni/retrocessioni 6 (NON nella definizione); qualificazioni 8; spareggi/classifica 5; calendario 3 (NON nella definizione); partecipanti 5; pool 4
 
 Supercopa Uruguaya: 6 frasi; formato 4; calendario 3; panchina/regole partita 2 (NON nella definizione)

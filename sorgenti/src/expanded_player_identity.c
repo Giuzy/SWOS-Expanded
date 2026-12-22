@@ -21,6 +21,10 @@ typedef struct PidState {
     uint8_t ready;
 } PidState;
 static PidState s;
+static uint8_t *s_cmorale,*s_cstam;
+static int32_t *s_clast;
+static uint32_t s_ccap;
+static int32_t s_cond_recover_day=INT32_MIN;
 /* journal of the latest events (undo, idempotence); not persisted: a played
  * fixture never runs again after CONTINUE */
 #define PID_JOURNAL 4096u
@@ -34,7 +38,7 @@ static void natkey_free(void);
 void ExpPid_Reset(void)
 {
     natkey_free();
-    free(s.p);free(s.rows);free(s.rh);free(s.fh);
+    free(s.p);free(s.rows);free(s.rh);free(s.fh);free(s_cmorale);free(s_cstam);free(s_clast);s_cmorale=s_cstam=NULL;s_clast=NULL;s_ccap=0u;s_cond_recover_day=INT32_MIN;
     memset(&s,0,sizeof s);s_jn=0u;s_jhead=0u;rs_reset(&s_done);
 }
 uint32_t ExpPid_Count(void){return s.n;}
@@ -537,5 +541,126 @@ int ExpPid_Decode(const char *t)
     s=x;
     fh_rebuild();(void)rh_rebuild(s.nrows);
     s.ready=1u;
+    return 1;
+}
+
+/* ---- dynamic condition sidecar: compact dense arrays indexed by pid-1 ---- */
+static void cond_ensure(void)
+{
+    uint8_t *m,*st;int32_t *ld;uint32_t i;
+    if(s_ccap>=s.n)return;
+    m=(uint8_t *)realloc(s_cmorale,s.n);
+    st=(uint8_t *)realloc(s_cstam,s.n);
+    ld=(int32_t *)realloc(s_clast,(size_t)s.n*sizeof *ld);
+    if(!m || !st || !ld){ if(m)s_cmorale=m; if(st)s_cstam=st; if(ld)s_clast=ld; return; }
+    s_cmorale=m;s_cstam=st;s_clast=ld;
+    if(s_ccap<s.n){
+        memset(s_cmorale+s_ccap,65,s.n-s_ccap);
+        memset(s_cstam+s_ccap,65,s.n-s_ccap);
+        for(i=s_ccap;i<s.n;++i)s_clast[i]=INT32_MIN;
+    }
+    s_ccap=s.n;
+}
+uint8_t ExpPid_GetMorale(uint32_t pid){cond_ensure();return (pid&&pid<=s_ccap)?s_cmorale[pid-1u]:65u;}
+uint8_t ExpPid_GetStamina(uint32_t pid){cond_ensure();return (pid&&pid<=s_ccap)?s_cstam[pid-1u]:65u;}
+int32_t ExpPid_GetLastDay(uint32_t pid){cond_ensure();return (pid&&pid<=s_ccap)?s_clast[pid-1u]:INT32_MIN;}
+void ExpPid_SetCondition(uint32_t pid,uint8_t morale,uint8_t stamina)
+{
+    cond_ensure();
+    if(!pid||pid>s_ccap)return;
+    if(morale>100u)morale=100u;
+    if(stamina>100u)stamina=100u;
+    s_cmorale[pid-1u]=morale;s_cstam[pid-1u]=stamina;
+}
+void ExpPid_SetConditionDay(uint32_t pid,uint8_t morale,uint8_t stamina,int32_t day)
+{
+    cond_ensure();
+    if(!pid||pid>s_ccap)return;
+    if(morale>100u)morale=100u;
+    if(stamina>100u)stamina=100u;
+    s_cmorale[pid-1u]=morale;s_cstam[pid-1u]=stamina;s_clast[pid-1u]=day;
+}
+/* CPU/placeholder training calendar between matches:
+ * rest day +1 stamina, normal training 0, heavy training -1.
+ * Weekly cycle after a match: rest, normal, heavy, rest, normal, rest. */
+static int cond_day_delta(int32_t offset)
+{
+    if(offset<=0)return 0;
+    switch((offset-1)%7) {
+    case 0:case 3:case 5:case 6:return 1; /* rest */
+    case 2:return -1;                     /* heavy training */
+    default:return 0;                     /* normal training */
+    }
+}
+void ExpPid_ConditionDailyRecover(int32_t today)
+{
+    uint32_t i;
+    if(!s.n)return;
+    cond_ensure();
+    if(s_cond_recover_day==INT32_MIN){s_cond_recover_day=today;return;}
+    if(today<=s_cond_recover_day)return;
+    {
+        int32_t d;
+        for(i=0;i<s_ccap;++i) {
+            int32_t ld=s_clast[i];
+            if(ld==INT32_MIN)continue;
+            { int v=(int)s_cstam[i];
+              for(d=s_cond_recover_day+1;d<=today;++d) {
+                  if(d>ld)v+=cond_day_delta(d-ld);
+              }
+              if(v<1)v=1;
+              if(v>100)v=100;
+              s_cstam[i]=(uint8_t)v;
+            }
+        }
+    }
+    s_cond_recover_day=today;
+}
+int ExpPid_ConditionForSlot(uint16_t team,uint8_t idx,const char *name,int8_t nat,
+                            uint8_t *morale,uint8_t *stamina)
+{
+    uint32_t pid=ExpPid_ForClub(team,idx,name,nat);
+    if(!pid)return 0;
+    if(morale)*morale=ExpPid_GetMorale(pid);
+    if(stamina)*stamina=ExpPid_GetStamina(pid);
+    return 1;
+}
+char *ExpPid_ConditionEncode(void)
+{
+    cond_ensure();
+    size_t cap=32u+(size_t)s.n*36u;
+    char *t=(char *)malloc(cap);
+    size_t o=0;uint32_t i,n=0u;
+    if(!t)return NULL;
+    for(i=0;i<s.n;++i)if(s_cmorale[i]!=65u || s_cstam[i]!=65u || s_clast[i]!=INT32_MIN)++n;
+    o=(size_t)snprintf(t,cap,"PC01;%lu;",(unsigned long)n);
+    for(i=0;i<s.n && o<cap;++i)if(s_cmorale[i]!=65u || s_cstam[i]!=65u || s_clast[i]!=INT32_MIN)
+        o+=(size_t)snprintf(t+o,cap-o,"%lu,%u,%u,%ld;",(unsigned long)(i+1u),
+            (unsigned)s_cmorale[i],(unsigned)s_cstam[i],(long)s_clast[i]);
+    if(o>=cap){free(t);return NULL;}
+    return t;
+}
+int ExpPid_ConditionValidate(const char *t)
+{
+    unsigned long n=0,i;const char *p;
+    if(!t || strncmp(t,"PC01;",5) || sscanf(t+5,"%lu;",&n)!=1 || n>2000000ul)return 0;
+    p=strchr(t+5,';');if(!p)return 0;++p;
+    for(i=0;i<n;++i){unsigned long pid;unsigned m,st;long ld;int used=0;
+        if(sscanf(p,"%lu,%u,%u,%ld;%n",&pid,&m,&st,&ld,&used)!=4 || !used || !pid || m>100u || st>100u || ld<INT32_MIN || ld>INT32_MAX)return 0;
+        p+=used;}
+    return *p==0;
+}
+int ExpPid_ConditionDecode(const char *t)
+{
+    unsigned long n=0,i;const char *p;
+    if(!ExpPid_ConditionValidate(t))return 0;
+    cond_ensure();
+    for(i=0;i<s.n;++i){s_cmorale[i]=65u;s_cstam[i]=65u;s_clast[i]=INT32_MIN;}
+    p=strchr(t+5,';');++p;
+    s_cond_recover_day=INT32_MIN;
+    for(i=0;i<n;++i){unsigned long pid;unsigned m,st;long ld;int used=0;
+        sscanf(p,"%lu,%u,%u,%ld;%n",&pid,&m,&st,&ld,&used);
+        if(pid<=s.n){s_cmorale[pid-1u]=(uint8_t)m;s_cstam[pid-1u]=(uint8_t)st;s_clast[pid-1u]=(int32_t)ld;}
+        p+=used;}
     return 1;
 }

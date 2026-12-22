@@ -62,6 +62,9 @@ int ExpandedUniversal_NativeTeamKey(const TeamFileEx *team,
 /* Fixture-scoped board preview, before actual formation preparation. */
 int ExpandedUniversal_NativePreviewStrength(const ExpandedUniversalFixture *f,
     TeamFileEx *team,unsigned side,uint16_t bench,uint16_t discipline,int computer,uint16_t *out);
+int ExpandedUniversal_NativeQuickXIStrength(const ExpandedUniversalFixture *f,
+    TeamFileEx *team,unsigned side,uint16_t bench,uint16_t *actual_out,uint16_t *base_out);
+void ExpandedUniversal_NativePreloadAll(void);
 /* 1 = ready, 0 = cancel/invalid. Does not run the game or mutate CAR.
  * A caller must cancel immediately if preparation returns zero. */
 int ExpandedUniversal_NativePrepare(

@@ -1,0 +1,8 @@
+SWOS EXPANDED - LACUNE COMPETIZIONI INTERNAZIONALI CONMEBOL
+# generato da tools/data_compiler/inserter.py (anteprima importatore); nessun file dati scritto
+# risposte JSON per riga nel file docs/competition_research/gap_answers/2627/CONMEBOL.txt
+# DATA_MISSING_OR_UNKNOWN = dato da reperire; CONVERSION_OR_VALIDATION = dato presente da normalizzare o verificare; MODULE_UNSUPPORTED = modulo CE/importatore mancante
+
+=== 2627:GLOBAL_2627:423 | Copa Libertadores | riga 423 | BLOCKED: required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=BLOCKED_BY:identity, format=BLOCKED_BY:identity,participants, calendar=BLOCKED_BY:format
+# RISPOSTE LETTE: docs/competition_research/gap_answers/2627/CONMEBOL.txt | status=ALIAS_OF_321
+# 2627:GLOBAL_2627:423 | ALIAS_OF_321 | non pubblicare duplicato; usare la riga canonica 321

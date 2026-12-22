@@ -232,12 +232,184 @@ static long ce_defs_compact(char *b,long n)
     b[o]=0;
     return o;
 }
+/* Binary definitions snapshot (single file, single read): written only by the
+ * importer after the final insertion; the runtime uses it when the source
+ * fingerprint matches, otherwise it falls back to the JSON loaders below. */
+#define CE_SNAP_MAGIC "SWOSCED1"
+#define CE_SNAP_VERSION 1u
+static const char *const k_ce_snap_rel="data_json/worlds/2627/competitions/ce_definitions.snapshot";
+static uint64_t snap_hash_bytes(uint64_t h,const void *p,size_t n)
+{
+    const unsigned char *b=(const unsigned char *)p;
+    size_t i;
+    for(i=0u;i<n;++i){h^=(uint64_t)b[i];h*=UINT64_C(1099511628211);}
+    return h;
+}
+static uint64_t snap_sources_fingerprint(uint16_t world)
+{
+    static const char *const files[]={
+        "leagues.json","league_calendar.json","ce_competitions.json","bottom_pools.json",
+        "league_start_history.json","test_clubs.json","club_locations.json"
+    };
+    uint64_t h=UINT64_C(14695981039346656037);
+    size_t i;
+    (void)world;
+    for(i=0u;i<sizeof files/sizeof files[0];++i) {
+        char path[1024],rel[160];
+        unsigned char block[65536];
+        FILE *f;
+        long size=0L;
+        size_t got;
+        snprintf(rel,sizeof rel,"data_json/worlds/2627/competitions/%s",files[i]);
+        h=snap_hash_bytes(h,files[i],strlen(files[i])+1u);
+        f=fopen(swos_data_path(rel,path,(uint32_t)sizeof path),"rb");
+        if(!f || fseek(f,0,SEEK_END)!=0 || (size=ftell(f))<0L || fseek(f,0,SEEK_SET)!=0) {
+            unsigned char miss=0u;
+            if(f)fclose(f);
+            h=snap_hash_bytes(h,&miss,1u);
+            continue;
+        }
+        { unsigned char ok=1u;uint64_t sz=(uint64_t)size;
+          h=snap_hash_bytes(h,&ok,1u);h=snap_hash_bytes(h,&sz,sizeof sz); }
+        while((got=fread(block,1,sizeof block,f))>0u)h=snap_hash_bytes(h,block,got);
+        fclose(f);
+    }
+    return h?h:1u;
+}
+static int snap_write_file(const char *path,uint16_t world,uint64_t fp)
+{
+    ExpCeSnapBuf payload={0},head={0};
+    static const unsigned char magic[8]={'S','W','O','S','C','E','D','1'};
+    uint32_t version=CE_SNAP_VERSION;
+    uint16_t w=world,reserved=0u;
+    uint64_t size=0u,hash=UINT64_C(14695981039346656037);
+    char tmp[1100];
+    FILE *f;
+    int ok=0;
+    ExpandedUniversalJsonLeagues_SnapshotWrite(&payload);
+    (void)ExpCe_SnapshotWrite(&payload);
+    ExpCeTable_SnapshotWrite(&payload);
+    ExpCeAdmin_SnapshotWrite(&payload);
+    ExpCeGeo_SnapshotWrite(&payload);
+    if(payload.bad)goto done;
+    size=(uint64_t)payload.n;
+    hash=snap_hash_bytes(hash,payload.p,payload.n);
+    ExpCeSnap_Put(&head,magic,sizeof magic);
+    ExpCeSnap_PutU32(&head,version);
+    ExpCeSnap_PutU16(&head,w);
+    ExpCeSnap_PutU16(&head,reserved);
+    ExpCeSnap_PutU64(&head,fp);
+    ExpCeSnap_PutU64(&head,size);
+    ExpCeSnap_PutU64(&head,hash);
+    if(head.bad)goto done;
+    snprintf(tmp,sizeof tmp,"%s.tmp",path);
+    f=fopen(tmp,"wb");
+    if(!f)goto done;
+    if(fwrite(head.p,1,head.n,f)!=head.n || fwrite(payload.p,1,payload.n,f)!=payload.n) {
+        fclose(f);remove(tmp);goto done;
+    }
+    if(fclose(f)!=0){remove(tmp);goto done;}
+    remove(path);
+    if(rename(tmp,path)!=0){remove(tmp);goto done;}
+    ok=1;
+done:
+    ExpCeSnap_BufFree(&payload);ExpCeSnap_BufFree(&head);
+    return ok;
+}
+static int snap_read_file(const char *path,uint16_t world,uint64_t fp)
+{
+    unsigned char raw[40],*payload=NULL;
+    uint64_t size=0u,hash=0u,got=0u;
+    uint32_t version=0u;
+    uint16_t w=0u;
+    uint32_t reserved=0u;
+    ExpCeSnapRd rd={0};
+    FILE *f;
+    int ok=0,started=0,stage=0;
+    f=fopen(path,"rb");
+    if(!f)return 0;
+    if(fread(raw,1,sizeof raw,f)!=sizeof raw)goto done;
+    stage=1;
+    if(memcmp(raw,CE_SNAP_MAGIC,8)!=0)goto done;
+    memcpy(&version,raw+8,4);memcpy(&w,raw+12,2);memcpy(&reserved,raw+14,2);
+    {
+        uint64_t saved_fp=0u;
+        memcpy(&saved_fp,raw+16,8);memcpy(&size,raw+24,8);memcpy(&hash,raw+32,8);
+        if(version!=CE_SNAP_VERSION || w!=world || reserved!=0u || saved_fp!=fp ||
+           size==0u || size>256ull*1024ull*1024ull){stage=2;goto done;}
+    }
+    payload=(unsigned char *)malloc((size_t)size);
+    if(!payload){stage=3;goto done;}
+    if(fread(payload,1,(size_t)size,f)!=(size_t)size){stage=4;goto done;}
+    got=snap_hash_bytes(UINT64_C(14695981039346656037),payload,(size_t)size);
+    if(got!=hash){stage=5;goto done;}
+    rd.p=payload;rd.n=(size_t)size;rd.off=0u;rd.bad=0;
+    started=1;
+    stage=6;
+    if(!ExpandedUniversalJsonLeagues_SnapshotRead(&rd)){stage=61;goto done;}
+    stage=62;
+    if(!ExpCe_SnapshotRead(&rd))goto done;
+    stage=63;
+    if(!ExpCeTable_SnapshotRead(&rd))goto done;
+    stage=64;
+    if(!ExpCeAdmin_SnapshotRead(&rd))goto done;
+    stage=65;
+    if(!ExpCeGeo_SnapshotRead(&rd))goto done;
+    if(rd.bad || rd.off!=rd.n){stage=66;goto done;}
+    ok=1;
+done:
+    if(!ok && stage>=5)fprintf(stderr,"[ce-engine] SNAPSHOT_REJECTED stage=%d off=%lu size=%lu bad=%d\n",stage,
+        (unsigned long)rd.off,(unsigned long)rd.n,rd.bad);
+    free(payload);fclose(f);
+    if(!ok && started)return -1;
+    return ok;
+}
+static void snap_cleanup_partial(void)
+{
+    ExpandedUniversalJsonLeagues_Reset();
+    ExpCe_Reset();
+    ExpCeTable_HistoryReset();
+    ExpCeAdmin_Reset();
+    ExpCeGeo_Clear();
+    /* the JSON fallback below expects the leagues rows loaded by the catalog */
+    (void)ExpandedUniversalJsonLeagues_Load();
+}
 int ExpCe_BuildWorldDefinitions(uint16_t world)
 {
     uint32_t i,leagues=0u;
     int json=0;
     ExpandedUniversalJsonLeague row;
+    uint64_t snap_fp=0u;
+    int snap_loaded=0;
     ExpCe_Reset();
+    if(world==WORLD_2627 && !getenv("SWOS_CE_NO_SNAPSHOT")) {
+        char spath[1024];
+        const char *sin=getenv("SWOS_CE_DEFINITIONS_SNAPSHOT_IN");
+        const char *sp=sin && *sin ? sin : swos_data_path(k_ce_snap_rel,spath,(uint32_t)sizeof spath);
+        snap_fp=snap_sources_fingerprint(world);
+        {
+            int sr=snap_read_file(sp,world,snap_fp);
+            if(sr==1) {
+                ExpStartPerf_Mark("defs_snapshot_loaded");
+                if(!ExpCe_ValidatePostseasonLinks(world)) {
+                    snap_cleanup_partial();
+                } else {
+                    snap_loaded=1;
+                    fprintf(stderr,"[ce-engine] SNAPSHOT_LOADED world=2627 definitions=%lu fp=%016llx\n",
+                            (unsigned long)ExpCe_DefinitionCount(),(unsigned long long)snap_fp);
+                    ExpStartPerf_Mark("defs_snapshot_validated");
+                }
+            } else if(sr<0) snap_cleanup_partial();
+        }
+    }
+    if(snap_loaded) {
+        if(world==WORLD_2627) {
+            const char *sout=getenv("SWOS_CE_DEFINITIONS_SNAPSHOT_OUT");
+            if(sout && *sout && !snap_write_file(sout,world,snap_fp))
+                fprintf(stderr,"[ce-engine] SNAPSHOT_WRITE_FAILED path=%s\n",sout);
+        }
+        return (int)ExpCe_DefinitionCount();
+    }
     for(i=0;ExpandedUniversalJsonLeagues_At(i,&row);++i) {
         ExpCeDef *d=(ExpCeDef *)calloc(1u,sizeof *d);
         ExpCeWindow w;
@@ -278,7 +450,7 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
     if(world==WORLD_2627) {
         char path[1024],*bytes=NULL;
         long size=0;
-        int finals=-1;
+        int finals=-1,cidx=0;
         FILE *file=fopen(swos_data_path("data_json/worlds/2627/competitions/league_calendar.json",
                      path,(uint32_t)sizeof path),"rb");
         if(file) {
@@ -288,6 +460,7 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                fread(bytes,1,(size_t)size,file)==(size_t)size) {
                 bytes[size]=0;
                 size=ce_defs_compact(bytes,size);
+                cidx=mjson_top_index_begin(bytes,(int)size);
                 finals=ExpCe_LoadLeagueFinals(bytes,(int)size,world);
                 if(finals>=0) { /* v311: parallel levels, then v310 play-outs (same file) */
                     const int pl=ExpCe_LoadParallelLevels(bytes,(int)size,world);
@@ -359,6 +532,7 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                     if(po<0)finals=-1;
                 }
             }
+            mjson_top_index_end(cidx);
             free(bytes);fclose(file);
         } else finals=0; /* no file: no optional finals (isolated tests, reduced data) */
         fprintf(stderr,"[ce-engine] LEAGUE_FINALS definitions=%d\n",finals);
@@ -371,14 +545,17 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
         if(file) {
             long size=0;
             char *bytes=NULL;
+            int jidx=0;
             if(fseek(file,0,SEEK_END)==0 && (size=ftell(file))>0 &&
                size<16L*1024L*1024L && fseek(file,0,SEEK_SET)==0 &&
                (bytes=(char *)malloc((size_t)size+1u))!=NULL &&
                fread(bytes,1,(size_t)size,file)==(size_t)size) {
                 bytes[size]=0;
                 size=ce_defs_compact(bytes,size);
+                jidx=mjson_top_index_begin(bytes,(int)size);
                 json=ExpCe_LoadJsonDefinitions(bytes,(int)size,
                     world,"ce_competitions.json");
+                mjson_top_index_end(jidx);
             } else json=-1;
             free(bytes);fclose(file);
         }
@@ -407,6 +584,17 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
         world==WORLD_2627?"2627":"9697",(unsigned long)leagues,json);
     if(json<0)fprintf(stderr,"[ce-engine] CE_COMPETITIONS_JSON_MALFORMED "
         "cups/multiphase=NOT_LOADED leagues-unaffected=1\n");
+    if(world==WORLD_2627 && json>=0 && !getenv("SWOS_CE_NO_SNAPSHOT")) {
+        const char *sout=getenv("SWOS_CE_DEFINITIONS_SNAPSHOT_OUT");
+        if(sout && *sout) {
+            if(snap_fp==0u)snap_fp=snap_sources_fingerprint(world);
+            if(snap_write_file(sout,world,snap_fp))
+                fprintf(stderr,"[ce-engine] SNAPSHOT_WRITTEN path=%s definitions=%lu fp=%016llx\n",
+                        sout,(unsigned long)ExpCe_DefinitionCount(),(unsigned long long)snap_fp);
+            else
+                fprintf(stderr,"[ce-engine] SNAPSHOT_WRITE_FAILED path=%s\n",sout);
+        }
+    }
     return json<0?json:(int)leagues;
 }
 #endif

@@ -31,6 +31,7 @@
 
 #include "mjson.h"
 #include <string.h>
+#include <stdint.h>
 
 /* The Amiga m68k toolchain ships an incomplete <string.h> that
  * declares memcpy/memset but not memcmp/strlen/strncmp. GCC then
@@ -312,9 +313,18 @@ static int mjson_get_cb(int tok, const char *s, int off, int len, void *ud) {
 #if MJSON_TOP_INDEX
 #include <stdlib.h>
 typedef struct { int koff, klen, voff, vlen, type; } MjsonTopEntry;
-typedef struct {
+typedef struct MjsonNextEntry {
+  int voff, vlen, vtype, koff, klen;
+} MjsonNextEntry;
+typedef struct MjsonNextCache {
+  const char *buf; int len; int n; MjsonNextEntry *e;
+} MjsonNextCache;
+#define MJSON_NEXT_CACHE_MAX 32
+typedef struct MjsonTopIndex {
   const char *buf; int len; int n, cap; MjsonTopEntry *e;
   int depth, pending, ok;
+  const char *sub_buf; int sub_len; MjsonTopEntry *sub_e; int sub_n, sub_cap, sub_ok;
+  MjsonNextCache next[MJSON_NEXT_CACHE_MAX]; int nnext;
 } MjsonTopIndex;
 static MJSON_TLS MjsonTopIndex *s_mjson_top;
 static int mjson_top_cb(int tok, const char *s, int off, int len, void *ud) {
@@ -368,9 +378,133 @@ int mjson_top_index_begin(const char *buf, int len) {
   return 1;
 }
 void mjson_top_index_end(int begun) {
+  int i;
   if (!begun || !s_mjson_top) return;
-  free(s_mjson_top->e); free(s_mjson_top);
+  for (i = 0; i < s_mjson_top->nnext; i++) free(s_mjson_top->next[i].e);
+  free(s_mjson_top->e); free(s_mjson_top->sub_e); free(s_mjson_top);
   s_mjson_top = NULL;
+}
+typedef struct MjsonNextBuild {
+  MjsonNextEntry *e; int n, cap; int depth, idx, open, open_tok, open_off;
+} MjsonNextBuild;
+static int mjson_next_add(MjsonNextBuild *d, int voff, int vlen, int vtype) {
+  if (d->n == d->cap) {
+    int nc = d->cap ? d->cap * 2 : 64;
+    MjsonNextEntry *ne = (MjsonNextEntry *) realloc(d->e, (size_t) nc * sizeof *ne);
+    if (!ne) return 0;
+    d->e = ne; d->cap = nc;
+  }
+  d->e[d->n].koff = d->idx++; d->e[d->n].klen = 0;
+  d->e[d->n].voff = voff; d->e[d->n].vlen = vlen; d->e[d->n].vtype = vtype;
+  d->n++;
+  return 1;
+}
+static int mjson_next_build_cb(int tok, const char *s, int off, int len, void *ud) {
+  MjsonNextBuild *d = (MjsonNextBuild *) ud;
+  (void) s;
+  if (tok == '[' || tok == '{') {
+    if (tok == '[' && d->depth == 0) { d->depth = 1; return 0; }
+    if (d->depth == 1 && !d->open) {
+      d->open = 1; d->open_tok = tok; d->open_off = off;
+    }
+    d->depth++;
+    return 0;
+  }
+  if (tok == ']' || tok == '}') {
+    if (d->depth == 1 && !d->open) { d->depth = 0; return 1; }
+    if (d->depth <= 0) return 0;
+    d->depth--;
+    if (d->depth == 1 && d->open) {
+      if (!mjson_next_add(d, d->open_off, off + len - d->open_off,
+                          d->open_tok == '{' ? MJSON_TOK_OBJECT : MJSON_TOK_ARRAY)) return 1;
+      d->open = 0;
+    }
+    return 0;
+  }
+  if (d->depth == 1 && !d->open && MJSON_TOK_IS_VALUE(tok)) {
+    if (!mjson_next_add(d, off, len, tok)) return 1;
+  }
+  return 0;
+}
+static int mjson_next_cached(MjsonTopIndex *x, const char *s, int n, int off,
+                             int *koff, int *klen, int *voff, int *vlen, int *vtype,
+                             int *handled) {
+  int i;
+  MjsonNextCache *c = NULL;
+  *handled = 0;
+  if (n < 1024 || !s || s[0] != '[') return 0;
+  for (i = 0; i < x->nnext; i++)
+    if (x->next[i].buf == s && x->next[i].len == n) { c = &x->next[i]; break; }
+  if (!c) {
+    MjsonNextBuild d;
+    int rc;
+    if (x->nnext >= MJSON_NEXT_CACHE_MAX) return 0;
+    memset(&d, 0, sizeof d);
+    rc = mjson(s, n, mjson_next_build_cb, &d);
+    if (rc <= 0 || d.depth != 0) { free(d.e); *handled = 0; return 0; }
+    c = &x->next[x->nnext++];
+    c->buf = s; c->len = n; c->n = d.n; c->e = d.e;
+  }
+  for (i = 0; i < c->n; i++) {
+    if (c->e[i].voff > off) {
+      if (koff) *koff = c->e[i].koff;
+      if (klen) *klen = c->e[i].klen;
+      if (voff) *voff = c->e[i].voff;
+      if (vlen) *vlen = c->e[i].vlen;
+      if (vtype) *vtype = c->e[i].vtype;
+      *handled = 1;
+      return c->e[i].voff + c->e[i].vlen;
+    }
+  }
+  *handled = 1;
+  return 0;
+}
+/* Index a small JSON object once while the document index is active. */
+static int mjson_sub_index(MjsonTopIndex *doc, const char *s, int n) {
+  MjsonTopIndex tmp;
+  int rc;
+  if (doc->sub_buf == s && doc->sub_len == n) return doc->sub_e != NULL;
+  free(doc->sub_e);
+  doc->sub_buf = s; doc->sub_len = n; doc->sub_e = NULL; doc->sub_n = doc->sub_cap = 0;
+  if (!s || n < 256 || s[0] != '{') return 0;
+  memset(&tmp, 0, sizeof tmp);
+  tmp.buf = s; tmp.len = n; tmp.pending = -1; tmp.ok = 1;
+  rc = mjson(s, n, mjson_top_cb, &tmp);
+  if (rc <= 0 || !tmp.ok || tmp.depth != 0 || tmp.pending >= 0 || tmp.n <= 0) {
+    free(tmp.e); return 0;
+  }
+  doc->sub_e = tmp.e; doc->sub_n = tmp.n; doc->sub_cap = tmp.cap;
+  return 1;
+}
+/* Shared top-level shortcut for the document index and its last row index. */
+static int mjson_top_try(const MjsonTopEntry *e, int ne, const char *s, int n,
+                         const char *jp, const char **tp, int *tl, int *handled) {
+  const char *seg = jp + 2;
+  int sl = 0, k;
+  (void) n;
+  *handled = 0;
+  if (jp[0] != '$' || jp[1] != '.') return MJSON_TOK_INVALID;
+  while (seg[sl] && seg[sl] != '.' && seg[sl] != '[' && seg[sl] != '\\') sl++;
+  if (sl <= 0 || seg[sl] == '\\') return MJSON_TOK_INVALID;
+  for (k = 0; k < ne; k++)
+    if (e[k].klen == sl && !memcmp(s + e[k].koff, seg, (size_t) sl)) break;
+  if (k == ne) { *handled = 1; return MJSON_TOK_INVALID; }
+  if (!seg[sl]) {
+    if (tp) *tp = s + e[k].voff;
+    if (tl) *tl = e[k].vlen;
+    *handled = 1;
+    return e[k].type;
+  }
+  if (seg[sl] == '.' && e[k].type == MJSON_TOK_OBJECT) {
+    char sub[256];
+    const size_t rl = strlen(seg + sl);
+    if (rl + 2 <= sizeof sub) {
+      sub[0] = '$'; memcpy(sub + 1, seg + sl, rl + 1);
+      *handled = 1;
+      return mjson_find(s + e[k].voff, e[k].vlen, sub, tp, tl);
+    }
+  }
+  return MJSON_TOK_INVALID;
 }
 #endif
 
@@ -379,29 +513,20 @@ int mjson_find(const char *s, int n, const char *jp, const char **tp, int *tl) {
                                 0,  -1, tp, tl, MJSON_TOK_INVALID};
   if (jp[0] != '$') return MJSON_TOK_INVALID;
 #if MJSON_TOP_INDEX
-  if (s_mjson_top && s == s_mjson_top->buf && n == s_mjson_top->len && jp[1] == '.') {
-    const MjsonTopIndex *x = s_mjson_top;
-    const char *seg = jp + 2;
-    int sl = 0, k;
-    while (seg[sl] && seg[sl] != '.' && seg[sl] != '[' && seg[sl] != '\\') sl++;
-    if (sl > 0 && seg[sl] != '\\') {
-      for (k = 0; k < x->n; k++)
-        if (x->e[k].klen == sl && !memcmp(s + x->e[k].koff, seg, (size_t) sl)) break;
-      if (k == x->n) return MJSON_TOK_INVALID;   /* key absent from a valid document */
-      if (!seg[sl]) {
-        if (tp) *tp = s + x->e[k].voff;
-        if (tl) *tl = x->e[k].vlen;
-        return x->e[k].type;
+  if (s_mjson_top && jp[1] == '.') {
+    MjsonTopIndex *x = s_mjson_top;
+    if (s == x->buf && n == x->len) {
+      int handled = 0;
+      const int tok = mjson_top_try(x->e, x->n, s, n, jp, tp, tl, &handled);
+      if (handled) return tok;
+    } else if (n >= 256 && x->buf &&
+               (uintptr_t) s > (uintptr_t) x->buf &&
+               (uintptr_t) s + (size_t) n <= (uintptr_t) x->buf + (size_t) x->len) {
+      if (mjson_sub_index(x, s, n)) {
+        int handled = 0;
+        const int tok = mjson_top_try(x->sub_e, x->sub_n, s, n, jp, tp, tl, &handled);
+        if (handled) return tok;
       }
-      if (seg[sl] == '.' && x->e[k].type == MJSON_TOK_OBJECT) {
-        char sub[256];
-        const size_t rl = strlen(seg + sl);
-        if (rl + 2 <= sizeof sub) {
-          sub[0] = '$'; memcpy(sub + 1, seg + sl, rl + 1);
-          return mjson_find(s + x->e[k].voff, x->e[k].vlen, sub, tp, tl);
-        }
-      }
-      /* other shapes: the original search below */
     }
   }
 #endif
@@ -623,7 +748,19 @@ static int next_cb(int tok, const char *s, int off, int len, void *ud) {
 
 int mjson_next(const char *s, int n, int off, int *koff, int *klen, int *voff,
                int *vlen, int *vtype) {
-  struct nextdata d = {off, 0, 0, 0, 0, -1, koff, klen, voff, vlen, vtype};
+  struct nextdata d;
+#if MJSON_TOP_INDEX
+  if (s_mjson_top && s_mjson_top->buf && n >= 1024 &&
+      (uintptr_t) s > (uintptr_t) s_mjson_top->buf &&
+      (uintptr_t) s + (size_t) n <= (uintptr_t) s_mjson_top->buf + (size_t) s_mjson_top->len) {
+    int handled = 0;
+    int r = mjson_next_cached(s_mjson_top, s, n, off, koff, klen, voff, vlen, vtype, &handled);
+    if (handled) return r;
+  }
+#endif
+  memset(&d, 0, sizeof d);
+  d.off = off; d.arrayindex = -1;
+  d.koff = koff; d.klen = klen; d.voff = voff; d.vlen = vlen; d.vtype = vtype;
   mjson(s, n, next_cb, &d);
   return d.len;
 }

@@ -28,6 +28,8 @@ struct TeamFileEx;
 int MatchSim_QuickScorers(struct TeamFileEx **team,uint8_t *idx,unsigned cap);
 /* Read original OG 32-slot goal counters, accumulated through extra time. */
 uint8_t MatchSim_QuickGoalCount(unsigned side,unsigned file_slot);
+void MatchSim_QuickResetGoals(void);
+void MatchSim_QuickRecordGoal(unsigned side,TeamFileEx *team,unsigned file_slot,unsigned stat_column);
 void CalculateViewResult(DIYCompetition *ctx, uint16_t modeFlag,
                           uint16_t team1GoalsIn, uint16_t team2GoalsIn,
                           uint16_t statColumnIndex,
@@ -79,3 +81,17 @@ uint32_t UpdatePlayerPositionAndReturnRole(TeamFileEx *team, uint16_t playerIdx)
 uint8_t *BuildMatchResultString(uint16_t control, uint16_t leg2, uint16_t leg1,
                                   uint16_t pens, uint8_t *teamA, uint8_t *teamB,
                                   uint16_t flags);
+
+/* Expanded CE 2627 player value (pure helpers; classic/50Hz unaffected). */
+#define EXPANDED_PLAYER_MORALE_NEUTRAL 65u
+#define EXPANDED_PLAYER_STAMINA_NEUTRAL 65u
+uint8_t ExpandedPlayerValue_Base(const PlayerFile *pf);
+uint8_t ExpandedPlayerValue_RoleKnowledge(const PlayerFile *pf,uint8_t role);
+uint8_t ExpandedPlayerValue_RoleEffect(uint8_t knowledge_pct);
+int ExpandedPlayerValue_RolesAdjacent(uint8_t role_a,uint8_t role_b);
+/* Required role of a lineup slot (0 GK, 1..10 outfield) from the team's
+ * formation coordinates; -1 when tactics/coordinates are unavailable. */
+int ExpandedPlayerValue_SlotRole(const TeamFileEx *team,unsigned slot);
+uint8_t ExpandedPlayerValue_Actual(const PlayerFile *pf,uint8_t role,int8_t form,
+                                   uint8_t morale,uint8_t stamina);
+uint8_t ExpandedPlayerValue_Match(const PlayerFile *pf,uint8_t role,int8_t form);

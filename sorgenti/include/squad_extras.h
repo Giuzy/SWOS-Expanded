@@ -59,6 +59,7 @@ extern SqxMatchStore g_sqx_match;
 
 int32_t SquadExtras_On(void);           /* a world career, not a national team's */
 void    SquadExtras_Reset(void);        /* a new career, or a save without the item: none left */
+void    SquadExtras_PreloadAll(void);   /* loading: resident extras blocks for the whole world */
 void    SquadExtras_Changed(void);      /* (the list loaded: what the market sees is read again) */
 
 /* The managed club just loaded from its record (Career_InitializeSelectedTeamAndStartingBalance):

@@ -10,7 +10,8 @@
 #include "world.h"           /* the football world, before the competition tables */
 #include "world_cups.h"      /* its cups into the country tables */
 #include "display.h"
-#include <string.h>   /* memcpy/memset — used by both the SDL decode and the Amiga overlay re-stride */
+#include <string.h>
+#include <stdlib.h>   /* memcpy/memset — used by both the SDL decode and the Amiga overlay re-stride */
 
 /* FrontEndMainLoop */
 extern uint16_t _quitToDos;
@@ -179,6 +180,23 @@ void FrontEndPreLoopSetup(void)
     }
 
     _menuFade = 1;
+#ifdef SWOS_SDL_BUILD
+    {   /* world 2627 only: prepare the initial START world behind the loading
+         * screen, then keep the existing total 5 s loading hold. The timer
+         * worker is paused while the main thread builds the world: it must not
+         * render or advance the key script against half-built data. */
+        extern int ExpandedStartPreload_AtLoading(void);
+        extern void Platform_ExpandedSplashHoldMinimum(unsigned);
+        extern void Platform_ExpandedSplashClear(void);
+        extern void Platform_QuiesceTimerThread(void);
+        extern void Platform_ResumeTimerThread(void);
+        Platform_QuiesceTimerThread();
+        (void)ExpandedStartPreload_AtLoading();
+        Platform_ExpandedSplashHoldMinimum(5000);
+        Platform_ExpandedSplashClear();
+        Platform_ResumeTimerThread();
+    }
+#endif
 }
 
 /* ================================================================

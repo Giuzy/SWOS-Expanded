@@ -192,6 +192,12 @@ def compile_packet(p, contract, approved_partial=()):
                     raise ValueError('publishable field requires normalized object: ' + name)
                 if name == 'format' and 'stages' in val:   # modular spec: two core stages + combinable modules
                     val = blocks.compose(val, blocks.engine_vocab())
+                if name == 'july1' and isinstance(val, dict) and set(val) <= {'historical', 'table_start_history'}:
+                    deep_merge(defn, val)
+                    continue
+                if name == 'qualification' and isinstance(val, dict) and set(val) <= {'next_entrants'}:
+                    deep_merge(defn, val)
+                    continue
                 deep_merge(defn, val)
     except ValueError as e:
         res.update(status='BLOCKED', reason=str(e))
@@ -259,6 +265,13 @@ def merge_into(ce_doc, results):
             continue
         old = comps[same[0]]
         if old.get('packet_key') not in (None, d['packet_key']):
+            if str(old.get('packet_key') or '').startswith('2627:ADOPTED:'):
+                # an adopted provisional definition (from adopt.py) is an
+                # upgradeable placeholder: a ready reviewed packet for the same
+                # id takes ownership and replaces it.
+                comps[same[0]] = d
+                actions[r['key']] = 'UPDATED'
+                continue
             actions[r['key']] = 'CONFLICT: id %d owned by packet %s' % (d['id'], old.get('packet_key'))
             continue
         if old.get('packet_key') is None:
@@ -443,6 +456,9 @@ def selftest():
     hand = {'schema': 'x', 'competitions': [{'id': 99000001, 'name': 'HAND'}]}
     _, a3 = merge_into(hand, [r])
     assert a3['2627:TST:CUP'].startswith('CONFLICT')
+    adopted_old = {'schema': 'x', 'competitions': [{'id': 99000001, 'name': 'OLD', 'packet_key': '2627:ADOPTED:99000001'}]}
+    _, a4 = merge_into(adopted_old, [r])
+    assert a4['2627:TST:CUP'] == 'UPDATED'
     # textual patch: untouched bytes stay identical, CRLF kept, result parses to the plan
     old = ('{\r\n  "competitions": [\r\n    {\r\n      "id": 5,\r\n      "name": "A"\r\n    },\r\n'
            '    {\r\n      "id": 6,\r\n      "name": "B", "x": [1,2]\r\n    }\r\n  ]\r\n}\r\n').encode()

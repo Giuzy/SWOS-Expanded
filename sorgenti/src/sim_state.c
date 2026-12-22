@@ -676,7 +676,7 @@ void SimState_RestoreLocal(const uint8_t *src, uint32_t tiers)
 
 /* ---- what pointers point into ---- */
 extern Sprite      *_teamSpritesTable[];
-extern void        *_kGoalieSkillTables[8];
+extern void        *_kGoalieSkillTables[16];
 extern uint16_t     _teamPlOfs24Table[30];
 extern TeamTactics *_teamTacticsTable[19];
 extern uint8_t      _pitchChunkyBuffer[];
@@ -690,7 +690,7 @@ SIM_FRAME_ARRAYS(X)
 
 #define TEAM_SPRITES_MAX          128   /* _teamSpritesTable, up to its (Sprite *)-1 end */
 #define TACTICS_COUNT             19
-#define GOALIE_SKILL_TABLES       8
+#define GOALIE_SKILL_TABLES       16
 #define PITCH_TILES               2310
 #define MAX_PORTABLE_STRIDE       1024
 

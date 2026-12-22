@@ -302,7 +302,7 @@ static void run(uint32_t total)
 }
 static void pd_scale(uint32_t teams)
 {
-    const ExpPdRules q={2,{3,5},5,1};
+    const ExpPdRules q={.nthr=2,.thr={3,5},.each_after=5,.red_matches=1};
     uint32_t t,k,sp[32];
     uint64_t ev=1;
     double t0,ms;

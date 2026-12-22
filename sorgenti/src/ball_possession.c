@@ -848,6 +848,7 @@ UpdatePlayerShotChanceTable(Sprite *player, TeamGeneralInfo *team)
      * pointer -> SIGSEGV later in UpdatePlayers (gs->field_3A). */
     {
         uint16_t skill = (uint16_t)(uint8_t)pi->goalieSkill;
-        team->shotChanceTable = _kGoalieSkillTables[skill & 7];
+        if(skill>15u)skill=15u;
+        team->shotChanceTable = _kGoalieSkillTables[skill];
     }
 }

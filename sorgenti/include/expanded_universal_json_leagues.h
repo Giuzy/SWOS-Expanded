@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "expanded_universal_pairings.h"
 #include "expanded_calendar_rules.h"
+#include "expanded_ce_snapshot.h"
 #define EXP_JSON_LEAGUE_MAX_BREAKS 8u
 typedef struct ExpandedUniversalJsonLeagueBreak {
     uint8_t from_month, from_day, to_month, to_day;
@@ -47,6 +48,8 @@ void ExpandedUniversalJsonLeagues_Reset(void);
 int ExpandedUniversalJsonLeagues_Find(uint8_t country, uint8_t comp_id,
     uint8_t division, ExpandedUniversalJsonLeague *out);
 uint32_t ExpandedUniversalJsonLeagues_Count(void);
+void ExpandedUniversalJsonLeagues_SnapshotWrite(ExpCeSnapBuf *b);
+int ExpandedUniversalJsonLeagues_SnapshotRead(ExpCeSnapRd *r);
 /* Pure parsers shared with tests: "MM-DD" and "SAT,SUN" (bit0=MON). */
 int ExpandedUniversalJsonLeagues_ParseMonthDay(const char *text,
     uint8_t *month, uint8_t *day);

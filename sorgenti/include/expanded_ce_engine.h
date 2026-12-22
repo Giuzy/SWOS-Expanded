@@ -23,6 +23,7 @@
 #include "expanded_ce_table.h"
 #include "expanded_matchday.h"
 #include "expanded_universal_fixture_registry.h"
+#include "expanded_ce_snapshot.h"
 
 #define EXP_CE_MAX_PHASES 12u   /* 08/12/2026: 12 (ARG Federal A 11 fasi); maschere viewer a 16 bit */
 #define EXP_CE_MAX_GROUPS 24u   /* 08/12/2026: Bolivia second tier, 18 opening groups */
@@ -140,8 +141,10 @@ typedef enum ExpCeSource {
                                          tournament (waits until it is closed): rank_from..rank_to or fill_to */
     EXP_CE_SRC_LEAGUE_POOL = 18,  /* clubs of a league's reserve pool that are in no division this season */
     EXP_CE_SRC_CUP_ACCESS = 17,     /* every club of the member leagues, split into two joining rounds */
-    EXP_CE_SRC_LEAGUE_MEMBERS = 16 /* v00.13.388 member of a competition's edition of the SAME season
+    EXP_CE_SRC_LEAGUE_MEMBERS = 16, /* v00.13.388 member of a competition's edition of the SAME season
                                       (after promotion/relegation), in that edition's order */
+    EXP_CE_SRC_SAME_ASSOC = 20     /* next best unqualified clubs of the same-association top league
+                                      for duplicate holder slots (pending realloc_same_assoc) */
 } ExpCeSource;
 
 typedef struct ExpCeEntrant {
@@ -184,6 +187,7 @@ typedef struct ExpCePhaseDef {
                                      the SAME club (by stable id), is not played: that club passes (walkover without match) */
     uint8_t dead_gap;      /* one-tie play-off not played when the first-phase points gap is larger */
     uint8_t uneven_groups; /* JSON "uneven_groups": drawn groups may differ by one club (9 = 5+4) */
+    uint8_t empty_slots;   /* TABLE POTS: declared empty places (total slots = entrants + empty_slots): each real club beats the missing opponent */
     uint8_t neutral;       /* JSON "neutral": neutral ground, no home advantage */
     /* JSON "alt_days": the federation's second dates of a knockout phase. A tie with one of the "clubs", or with a
      * club at seed alt_from..alt_to of this season's "entrants_of" edition, plays its legs on "days" (MM-DD) */
@@ -198,6 +202,7 @@ typedef struct ExpCePhaseDef {
     uint8_t qualify_from;         /* v309: first qualifying rank (0/1 = from the top);
                                      Serie B play-off: ranks 3..8 */
     uint8_t pairing;              /* ExpCePairing (KO or group formation) */
+    uint8_t allow_same_group;     /* WINNERS_RUNNERS_DRAW: allow any same-group pairing (opt-in, default off) */
     uint8_t byes;                 /* KO: best seeds skip this phase */
     uint8_t host_draw;            /* v00.13.360 KO single match: the host is drawn (CE deterministic) */
     uint8_t higher_home;          /* KO: 1 higher seed hosts leg 1 (or the
@@ -217,6 +222,7 @@ typedef struct ExpCePhaseDef {
      * host_mode 2 LATE_ENTRANT_HOSTS: in a pair with exactly one club that joined THIS phase
      *   (join_phase == phase) that club hosts (single leg). 0 = none. */
     uint8_t draw_in_groups;
+    uint8_t draw_by_assoc;    /* DRAW within groups: entrant groups assigned by association (club key country) */
     uint8_t nfixed_pairs,fixed_pairs[32][2];   /* DRAW: the real draw of the first edition (entry seeds, hi first) */
     uint8_t draw_group_count;   /* >0: groups are generated GEOGRAPHICALLY (balanced) when the edition has none */
     uint8_t host_mode;
@@ -243,6 +249,10 @@ typedef struct ExpCePhaseDef {
     uint8_t nrel,rel_anchor;
     uint16_t rel[4];
     uint8_t has_window;
+    /* cross-competition same-season entrants: TIE_LOSER (1) or GROUP_RANK (2)
+       clubs of phase (1-based) of a defined competition join this phase */
+    uint8_t ncross_in;
+    struct { uint32_t competition; uint8_t phase, kind, rank; } cross_in[4];
     /* FIFA ranking (2627, national editions only). JSON "fifa":
      * {"importance":5|10|15|25|35|40|50|60, "protect":true|false,
      *  "seeding":"FIFA_RANKING"}. importance 0 = not an eligible A-match.
@@ -264,6 +274,7 @@ typedef struct ExpCePhaseDef {
     int8_t gday_off[EXP_CE_MAX_GROUPS][16];
     ExpCeTableRules table;        /* TABLE phases */
     ExpCeMatchRules match;
+    uint8_t first_edition_legs;   /* first edition only legs override (1/2); 0 = match.legs */
     /* v00.13.355 generic multi-path phases (UEFA Nations League):
      *  parallel: generated together with the previous phase (same trigger),
      *  and the edition only goes on when the whole parallel block is done;
@@ -274,6 +285,7 @@ typedef struct ExpCePhaseDef {
     uint8_t legs_phase;   /* "legs_level": n = the two-leg phase (0-based, >=1) whose points decide; 0 = the phase before */
     uint8_t entry_only;            /* independent entrants of this parallel branch */
     uint16_t qualifier_mask;      /* union of qualified entrants from earlier phases */
+    uint8_t qualifier_rank;       /* qualifier_phases: only this TABLE rank enters (0 = all) */
     uint8_t hi[8], lo[8];
     /* v00.13.355 display only (viewer), not part of the rules hash:
      * JSON "name" of the phase and "group_labels" (e.g. "A1") */
@@ -439,6 +451,14 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
     /* LEAGUE_MEMBERS "order":"LAST_SEASON": clubs relegated into the league first (they finished higher),
      * then the clubs that stayed, in last season's order, then the promoted ones */
     uint8_t order_last_season;
+    /* CUP_WINNER slot whose club is already qualified: the place passes to the
+     * next best unqualified club of the SAME association's top league
+     * (SAME_ASSOCIATION_LEAGUE source). */
+    uint8_t realloc_same_assoc;
+    /* "unless_blocked": a source tournament that is blocked (e.g. an unplayable
+     * format) does not block this edition: the slot passes to the next source
+     * ("cup winner or next annual rank"). */
+    uint8_t unless_blocked;
 } ExpCeSourceSpec;
 
 typedef enum ExpCeOrigin {
@@ -740,6 +760,7 @@ typedef struct ExpCeHost {
 void ExpCe_Reset(void);
 int ExpCe_AddDefinition(const ExpCeDef *def);   /* validates, keeps a copy */
 uint32_t ExpCe_DefinitionCount(void);
+int ExpCe_WorldDefinitionsActive(uint16_t world);
 /* "public_ranking" of a country (Brazil: CBF club ranking), shown by the viewer; best first. */
 #define EXP_CE_RANK_ROWS 512u
 /* move: places gained (>0) or lost since the previous published ranking, 0 = same or no reference. */
@@ -794,6 +815,8 @@ uint32_t ExpCe_LeagueCompetitionId(uint8_t country,uint8_t comp_id,
  * ce_competitions.json. Returns league definitions added, -1 when the
  * JSON file exists but is malformed (leagues still added). */
 int ExpCe_BuildWorldDefinitions(uint16_t world);
+int ExpCe_SnapshotWrite(ExpCeSnapBuf *b);
+int ExpCe_SnapshotRead(ExpCeSnapRd *r);
 int ExpCe_LeagueFamilyChainOk(uint8_t country,uint8_t comp_id);
 int ExpCe_FirstMatchDay(const ExpCeDef *d,uint16_t year,int32_t *day);
 int ExpCe_PlanPhaseDays(const ExpCeDef *d,uint16_t year,uint32_t phase,
@@ -807,6 +830,8 @@ int ExpCe_BeginWorld(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                      uint16_t world,uint16_t first_year);
 /* Advance the lifecycle up to `today` (idempotent; never plays a match).
  * Returns the number of transitions made, -1 on an internal fault. */
+void ExpCe_TickFilterLast(uint32_t *total,uint32_t *sleeping);
+void ExpCe_TickFilterTake(uint32_t *seen,uint32_t *skipped,uint32_t *full);
 int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                int32_t today);
 

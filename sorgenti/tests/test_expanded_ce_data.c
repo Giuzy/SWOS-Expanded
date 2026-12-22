@@ -200,7 +200,7 @@ int main(void)
            (unsigned long)ExpCe_DefinitionCount(),(unsigned long)leagues,
            (unsigned long)json,(unsigned long)ready,(unsigned long)missing,
            (unsigned long)chain_ok,(unsigned long)chain_bad);
-    assert(leagues==147u /* v434 catalogue: + Colombia/Ecuador divisions after Chile */);      /* every division of leagues.json (04/12 National League + 3 NPL; 08/12 Argentina has 4 divisions; 09/12 Brazil C and D) */
+    assert(leagues==156u /* 22/12/2026: catalogue grown by the states added since v434 (Peru, Paraguay, Uruguay, Venezuela, Bolivia...); leagues.json is the source */);      /* every division of leagues.json (04/12 National League + 3 NPL; 08/12 Argentina has 4 divisions; 09/12 Brazil C and D) */
     {   /* v309: the REAL Serie B definition: play-off for the 3rd promotion from the data */
         const ExpCeDef *sb=ExpCe_Definition(ExpCe_LeagueCompetitionId(20u,61u,1u));
         const ExpCeDef *sa=ExpCe_Definition(ExpCe_LeagueCompetitionId(20u,61u,0u));
@@ -256,8 +256,8 @@ int main(void)
         assert(ch && ch->type==2u && !ch->missing[0]);   /* v322: bench 7 is within the 15-seat bench */
         puts("AUSTRALIAN_CHAMPIONSHIP_DEFINED_UNBLOCKED_BENCH_UPTO_15=PASS");
     }
-    assert(json==119u /* v434 catalogue (118 explicit definitions plus generated definition); previous additions: Chile Copa Chile, Supercopa, Chile 4 play-off, 3 continental registers (11/12) + Chile Copa de la Liga (11/12) + 11 Brazilian state cups (10/12: ES, PR, SC, Paulista, FGF, Fares Lopes, FMF, Alagoas, Paraiba, Lotese, Rio) + Supercopa Rei, Nordeste, Norte, Centro-Oeste, Verde, Sul-Sudeste, BRA Libertadores/Sudamericana registers (09/12) + Copa do Brasil (09/12) + Paulista, Baiano, Alagoano, Mineiro, Paranaense, Gaucho, Carioca and Catarinense state championships (09/12) + Bolivian promotion play-off,  Libertadores and Sudamericana qualifier registers (08/12) + Jordan Pro League, First and Second Division, FA Cup, Super Cup (04/12) + 9 Australian cup qualifiers (04/12) + FA Cup, EFL Cup, Community Shield (03/12) + 12 (Coppa Italia Serie D) + Cambodian leagues, play-off, Hun Sen Cup and Super Cup + Coppa Italia, + Coppa Italia Serie C + Serie C play-off (Serie D play-offs live inside the leagues), published by the inserter 03/12 */);          /* + FIFA World Cup 2026 historical, WC qualifiers UEFA 2030+ (v00.13.360); Copa Bolivia, Libertadores, Supercoppa, Australia Cup, Australian Championship, UEFA Nations League 2026/27 and 2028/29+ (v00.13.355), UEFA EURO 2028 (v00.13.357), UEFA EURO 2032+ (v00.13.360) */
-    assert(chain_ok==90u && chain_bad==1u); /* Italy: parallel groups */
+    assert(json==142u /* 22/12/2026: 142 JSON definitions (states added after v434: Peru, Paraguay, Uruguay, Venezuela, Bolivia, CONMEBOL cups) */);
+    assert(chain_ok==89u && chain_bad==2u); /* Italy: parallel groups; Peru LIGA1 family is driven by its own native exchange (no generic distribution rule) */
     puts("CE_REAL_DATA_VALIDATOR_AND_MATRIX=PASS_STATIC_DATA_ONLY");
     return 0;
 }

@@ -19,6 +19,7 @@
 #include "expanded_universal_car.h"
 #include "expanded_universal_world_catalog.h"
 #include "expanded_universal_native_match.h"
+#include "expanded_quick_match.h"
 #include "expanded_universal_standings.h" /* canonical CE ledger table, no duplicate score calculation */
 #include "expanded_ce_engine.h" /* Fase 2: competition rules for every CE table */
 #include "expanded_ce_viewer.h"
@@ -10857,6 +10858,7 @@ show_match_view:
 static int s_ceBoardActive;
 static int s_ceBoardHomeRow,s_ceBoardAwayRow,s_ceBoardCommitted;
 static uint64_t s_ceBoardEventId; /* current board fixture (OG current fixture) */
+static uint64_t s_ceBoardDetailEvent; /* last played fixture shown on this board */
 static int s_ceBoardViewOnly; /* no action can write a CE match from WORLD */
 /* OG round of the manager's league: same edition, same civil day, CE order.
  * Only event ids are kept; every state is re-read from the CE ledger. */
@@ -11020,7 +11022,7 @@ static void ce_strength_publish(unsigned board,uint64_t event)
         const int own=hasManager && ExpandedClubKey_Equal(manager,key);
         TeamFileEx *team=own?&_careerTeam:ExpandedUniversalCatalog_Roster(key);
         const MenuEntry *e=&_menuEntries[12u+i];
-        uint16_t strength;
+        uint16_t xact=0u,xbase=0u;
         uint8_t *chars=(uint8_t *)_charTables[(e->stringFlags&STR_FLAGS_MASK)>>4];
         if(e->isInvisible || !e->fg || !chars || e->y<8u)continue;
         {
@@ -11033,8 +11035,8 @@ static void ce_strength_publish(unsigned board,uint64_t event)
             else x[i]=(int)e->x+(int)e->dwWidth/2;
             y[i]=(int)e->y-8;
         }
-        if(ExpandedUniversal_NativePreviewStrength(f,team,i,mr.bench,mr.discipline,!own,&strength))
-            valid[i]=(int)strength;
+        if(ExpandedUniversal_NativeQuickXIStrength(f,team,i,mr.bench,&xact,&xbase))
+            valid[i]=1000+(int)((xact&255u)<<8)+(int)(xbase&255u);
     }
     Platform_DebugStrengthPublish(board,x[0],y[0],valid[0],x[1],y[1],valid[1]);
 }
@@ -11336,6 +11338,7 @@ static void ce_board_action(unsigned action)
     /* Stay in the ORIGINAL OG result/table menu. The same read-only
      * projected standings and fixture score are visible immediately;
      * NEXT MATCH then moves to the following fixture of the round. */
+    s_ceBoardDetailEvent=s_ceBoardEventId;
     {
         const int next=ce_board_select_current();
         if(next<0) {
@@ -11554,6 +11557,7 @@ static int ce_board_project_once(const ExpandedUniversalFixture *f,
         if(ce_board_select_current()!=1)goto restore;
     }
     s_ceBoardCommitted=0;s_ceBoardViewOnly=viewOnly;s_ceBoardActive=1;
+    s_ceBoardDetailEvent=0u;
     if(viewOnly)ce_board_extra_load(f->key.edition,label);
     _careerLoadedFlag=0;
     _diyFixtureViewMode=1;
@@ -11568,7 +11572,7 @@ static int ce_board_project_once(const ExpandedUniversalFixture *f,
     result=viewOnly?1:(s_ceBoardCommitted?2:1);
 restore:
     memset(&s_ceExtra,0,sizeof s_ceExtra);
-    s_ceBoardActive=0;s_ceBoardViewOnly=0;s_ceBoardRoundDone=0;
+    s_ceBoardActive=0;s_ceBoardViewOnly=0;s_ceBoardRoundDone=0;s_ceBoardDetailEvent=0u;
     Platform_DebugStrengthPublish(0u,0,0,-1,0,0,-1);
     s_ceBoardRoundCount=0u;
     ce_board_restore_original();
@@ -11619,6 +11623,146 @@ static int ce_board_project(const ExpandedUniversalFixture *f,
             f=g;
         }
     }
+}
+
+
+/* Provisional MATCH DETAIL strip under the RESULT/NEXT MATCH row of the
+ * native OG league/cup board. Reads only the RAM ring written by the new
+ * QUICK CE 2627 (same venue for manager and CPU fixtures). */
+uint64_t ExpandedUniversal_BoardDetailEvent(void)
+{
+    return s_ceBoardActive?s_ceBoardDetailEvent:0u;
+}
+static uint32_t s_ceBoardStatsScroll;
+static uint64_t s_ceBoardStatsLastId;
+static int ce_board_stats_order(const ExpandedQuickMatchRecord *rec,uint8_t side,
+                                unsigned *order,unsigned cap)
+{
+    unsigned n=0u,i;
+    for(i=0u;i<rec->nevents && i<EXP_QM_MAX_EVENTS && n<cap;++i)
+        if(rec->ev[i].side==side)order[n++]=i;
+    for(i=1u;i<n;++i) {
+        unsigned v=order[i],j=i;
+        while(j>0u && rec->ev[order[j-1u]].minute>rec->ev[v].minute) {
+            order[j]=order[j-1u];--j;
+        }
+        order[j]=v;
+    }
+    return n;
+}
+static void ce_board_stats_column(int x,int y,uint8_t side,
+                                  const ExpandedQuickMatchRecord *rec,
+                                  unsigned offset,unsigned visible)
+{
+    unsigned order[EXP_QM_MAX_EVENTS],n,i;
+    extern void *_charTables[];
+    uint8_t *ct=(uint8_t *)_charTables[0];
+    n=ce_board_stats_order(rec,side,order,EXP_QM_MAX_EVENTS);
+    for(i=offset;i<n && i<offset+visible;++i) {
+        const ExpQuickEvent *e=&rec->ev[order[i]];
+        char line[64];
+        switch(e->type) {
+        case EXP_QM_EV_GOAL:
+            if(e->level)snprintf(line,sizeof line,"%u' %.13s (OG)",
+                (unsigned)e->minute,e->name);
+            else snprintf(line,sizeof line,"%u' %.13s G",
+                (unsigned)e->minute,e->name);
+            break;
+        case EXP_QM_EV_YELLOW:
+            snprintf(line,sizeof line,"%u' %.13s (Y)",
+                (unsigned)e->minute,e->name);break;
+        case EXP_QM_EV_RED:
+            snprintf(line,sizeof line,"%u' %.13s (R)",
+                (unsigned)e->minute,e->name);break;
+        case EXP_QM_EV_RED2:
+            snprintf(line,sizeof line,"%u' %.13s (R2)",
+                (unsigned)e->minute,e->name);break;
+        case EXP_QM_EV_INJURY:
+            snprintf(line,sizeof line,"%u' %.13s (INJ)",
+                (unsigned)e->minute,e->name);break;
+        default:
+            snprintf(line,sizeof line,"%u' %.8s>%.8s",
+                (unsigned)e->minute,e->name,e->sub_name);break;
+        }
+        DrawMenuText((uint16_t)x,(uint16_t)(y+(int)(i-offset)*8),
+                     (uint16_t)(e->type==EXP_QM_EV_GOAL?7u:2u),
+                     (uint8_t *)line,ct);
+    }
+}
+static int ce_board_stats_context(uint64_t *id_out,const ExpandedQuickMatchRecord **rec_out,
+                                  int *bottom_out,int *visible_out)
+{
+    extern uint8_t _diyLeagueTournamentMenu[],_diyCupMenu[];
+    extern uintptr_t _currentMenuPtr;
+    extern uint8_t _aNextMatch[];
+    Menu *menu=(Menu *)_currentMenu;
+    int bottom=0;
+    unsigned i;
+    uint64_t id=0u;
+    if(!menu || menu->numEntries<2u)return 0;
+    if(_menuEntries[1].isInvisible || _menuEntries[1].isDisabled ||
+       _menuEntries[1].fg!=(uintptr_t)_aNextMatch)return 0;
+    if(_currentMenuPtr==(uintptr_t)_diyLeagueTournamentMenu)
+        id=ExpandedUniversal_BoardDetailEvent();
+    else if(_currentMenuPtr==(uintptr_t)_diyCupMenu)
+        id=ce_cup_board_detail_event();
+    if(!id)return 0;
+    {
+        const ExpandedQuickMatchRecord *rec=ExpandedQuickCE_Find(id);
+        if(!rec || !rec->valid)return 0;
+        if(id!=s_ceBoardStatsLastId){s_ceBoardStatsLastId=id;s_ceBoardStatsScroll=0u;}
+        for(i=0u;i<menu->numEntries && i<64u;++i) {
+            MenuEntry *e=&_menuEntries[i];
+            if(e->isInvisible||e->isDisabled)continue;
+            if(e->content==NO_FOREGROUND||e->content==NO_BACKGROUND)continue;
+            if(e->y+(int)e->dwHeight>bottom)bottom=e->y+(int)e->dwHeight;
+        }
+        if(bottom<200)bottom=228;
+        { int vis=(272-(bottom+2))/8; if(vis<1)vis=1;
+          if(id_out)*id_out=id;if(rec_out)*rec_out=rec;
+          if(bottom_out)*bottom_out=bottom;if(visible_out)*visible_out=vis; }
+        return 1;
+    }
+}
+int ExpandedUniversal_BoardStatsScroll(int delta)
+{
+    uint64_t id=0u;
+    const ExpandedQuickMatchRecord *rec=NULL;
+    int bottom=0,vis=0;
+    unsigned oh[EXP_QM_MAX_EVENTS],oa[EXP_QM_MAX_EVENTS];
+    unsigned nh,na,total,maxoff;
+    if(!delta || !ce_board_stats_context(&id,&rec,&bottom,&vis))return 0;
+    (void)bottom;
+    nh=ce_board_stats_order(rec,0u,oh,EXP_QM_MAX_EVENTS);
+    na=ce_board_stats_order(rec,1u,oa,EXP_QM_MAX_EVENTS);
+    total=nh>na?nh:na;
+    if(total<=(unsigned)vis)return 0;
+    maxoff=total-(unsigned)vis;
+    if(delta<0) {
+        unsigned d=(unsigned)(-delta);
+        s_ceBoardStatsScroll=s_ceBoardStatsScroll>d?s_ceBoardStatsScroll-d:0u;
+    } else {
+        s_ceBoardStatsScroll+=(unsigned)delta;
+        if(s_ceBoardStatsScroll>maxoff)s_ceBoardStatsScroll=maxoff;
+    }
+    return 1;
+}
+void ExpandedUniversal_DrawBoardMatchStats(void)
+{
+    uint64_t id=0u;
+    const ExpandedQuickMatchRecord *rec=NULL;
+    int bottom=0,vis=0;
+    unsigned oh[EXP_QM_MAX_EVENTS],oa[EXP_QM_MAX_EVENTS];
+    unsigned nh,na,total,maxoff;
+    if(!ce_board_stats_context(&id,&rec,&bottom,&vis))return;
+    (void)id;
+    nh=ce_board_stats_order(rec,0u,oh,EXP_QM_MAX_EVENTS);
+    na=ce_board_stats_order(rec,1u,oa,EXP_QM_MAX_EVENTS);
+    total=nh>na?nh:na;
+    maxoff=total>(unsigned)vis?total-(unsigned)vis:0u;
+    if(s_ceBoardStatsScroll>maxoff)s_ceBoardStatsScroll=maxoff;
+    ce_board_stats_column(4,bottom+2,0u,rec,s_ceBoardStatsScroll,(unsigned)vis);
+    ce_board_stats_column(172,bottom+2,1u,rec,s_ceBoardStatsScroll,(unsigned)vis);
 }
 
 /* Native group/phase selector: exact materialised CE stage keys.

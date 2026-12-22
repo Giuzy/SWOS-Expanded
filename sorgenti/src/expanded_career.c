@@ -287,9 +287,12 @@ void Expanded_DebugArmFiveYearUnemployment(void) {
         return;
     }
     s_debug_wait_jump_years=5u;
-    fprintf(stderr,"[debug-unemployed] armed +5 CALENDAR YEARS: "
+    { const char *jy=getenv("SWOS_DEBUG_JUMP_YEARS");
+      if(jy && jy[0]=='1' && !jy[1])s_debug_wait_jump_years=1u;
+    }
+    fprintf(stderr,"[debug-unemployed] armed +%u CALENDAR YEARS: "
                    "press FORWARD TIME once; not +260 approximate weeks; "
-                   "OG cups still unverified\n");
+                   "OG cups still unverified\n",s_debug_wait_jump_years);
 }
 /* F12+8: actual 70-season OG progression (not the retired LWE stress).
  * Explicit user action, on a disposable unemployed career; the next
@@ -552,9 +555,13 @@ static void choose_small_club(void) {
     unsigned start=next_random()%numFiles;
     s_waitTeam=0;
     s_offerSnapshotValid=0;
+    {
+        const char *pilot=getenv("SWOS_HARNESS_OFFER_COUNTRY");
+        const unsigned want=pilot&&*pilot?(unsigned)strtoul(pilot,NULL,10):0u;
     for(uint32_t attempt=0;attempt<numFiles;attempt++) {
         uint8_t country=files[(start+attempt)%numFiles];
         const uint8_t worldCountry=World_FileCountry(country);
+        if(want && worldCountry!=want) continue;   /* test harness: offer piloted inside the inserted State */
         _teamsLoaded=0;
         if(LoadTeamFile(country)!=0) continue;
         unsigned count=*(const uint16_t*)_teamFileBuffer;
@@ -617,6 +624,7 @@ static void choose_small_club(void) {
                 return;
             }
         }
+    }
     }
 }
 int Expanded_UnemployedRecordIsEmpty(void) {
@@ -1140,7 +1148,7 @@ void Expanded_UnemployedWait(void) {
 #else
     const int debugOfferDue=0;
 #endif
-    if(jump_years==5u) {
+    if(jump_years==5u || jump_years==1u) {
         ExpandedWorldDate check;
         ExpandedLiveCalendarState after;
         const int ok=ExpandedWorldLive_CalendarState(&after) &&

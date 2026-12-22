@@ -21,6 +21,28 @@ void ExpCeAdmin_Reset(void)
     free(s_admin.real);
     memset(&s_admin,0,sizeof s_admin);
 }
+void ExpCeAdmin_SnapshotWrite(ExpCeSnapBuf *b)
+{
+    ExpCeSnap_PutU16(b,s_admin.world);
+    ExpCeSnap_PutU8(b,s_admin.loaded);
+    ExpCeSnap_PutU32(b,s_admin.nreal);
+    if(s_admin.nreal)ExpCeSnap_Put(b,s_admin.real,(size_t)s_admin.nreal*sizeof *s_admin.real);
+}
+int ExpCeAdmin_SnapshotRead(ExpCeSnapRd *r)
+{
+    uint16_t world=0u;uint8_t loaded=0u;uint32_t n=0u;
+    uint32_t *real=NULL;
+    if(!ExpCeSnap_GetU16(r,&world) || !ExpCeSnap_GetU8(r,&loaded) || !ExpCeSnap_GetU32(r,&n) ||
+       n>1000000u)return 0;
+    if(n) {
+        real=(uint32_t *)malloc((size_t)n*sizeof *real);
+        if(!real)return 0;
+        if(!ExpCeSnap_Get(r,real,(size_t)n*sizeof *real)){free(real);return 0;}
+    }
+    ExpCeAdmin_Reset();
+    s_admin.real=real;s_admin.nreal=n;s_admin.world=world;s_admin.loaded=loaded;
+    return 1;
+}
 static int cmp_u32(const void *a,const void *b)
 {
     const uint32_t x=*(const uint32_t *)a,y=*(const uint32_t *)b;

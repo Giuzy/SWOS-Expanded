@@ -259,6 +259,30 @@ static int decode_blocks(const uint8_t *frame,uint32_t frameSize,
             goto bad;
         buf[raw]=0;
         *json=buf;*jsonSize=raw;
+        /* Keep the verified compressed blocks as cache: after CONTINUE the
+         * next save reuses unchanged frames instead of compressing cold. */
+        if(nb<=CAR4_MAX_BLOCKS) {
+            CarBlockEntry *nc=(CarBlockEntry *)calloc(nb,sizeof *nc);
+            if(nc) {
+                uint64_t kept=0u;uint32_t cnt=0u;
+                size_t iat=CAR4_HEAD,ipay=(size_t)CAR4_HEAD+(size_t)nb*CAR4_ENTRY;
+                for(i=0;i<nb;++i) {
+                    const uint32_t rl=get32(frame+iat),cl=get32(frame+iat+4u);
+                    const uint64_t bh=get64(frame+iat+8u);
+                    if(kept+(uint64_t)cl<=CAR_CACHE_CAP_BYTES) {
+                        uint8_t *cp=(uint8_t *)malloc(cl);
+                        if(cp) {
+                            memcpy(cp,frame+ipay,cl);
+                            nc[cnt].hash=bh;nc[cnt].raw_len=rl;nc[cnt].comp_len=cl;nc[cnt].comp=cp;
+                            ++cnt;kept+=(uint64_t)cl;
+                        }
+                    }
+                    iat+=CAR4_ENTRY;ipay+=cl;
+                }
+                cache_free();
+                s_cache=nc;s_cache_n=cnt;s_stats.cache_bytes=kept;
+            }
+        }
         return 1;
     }
 bad:

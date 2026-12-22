@@ -527,3 +527,37 @@ Still open:
 - skipping the decode of already-verified blocks in the save-time check (A4c);
 - removing the full image (A4b);
 - registry insert is still O(n) per stage.
+
+
+## 21/12/2026 — NUOVO QUICK CE 2627 vs OG (Windows, misure normali)
+
+Settimana normale senza log per-partita (`SWOS_MATCH_PROFILE=1`), URU disoccupato, 4 FORWARD consecutivi; prime due settimane includono caricamento a freddo di rose/extras (prepare 1,79-3,72 ms), dalla terza:
+
+| voce | OG v376 (docs sopra) | quick nuovo 21/12 |
+|---|---:|---:|
+| partite/FORWARD | 256-1.055 | 399-437 |
+| FORWARD totale | 292 ms (256) / 1,3 s (1.055) | 151-199 ms (399-437) |
+| economic | 12-24 us | 17,5-23,5 us |
+| prepare | 2,4-7,9 us | 11,7-17,5 us |
+| OG run | 586-640 us | 15,1-16,8 us |
+| quick calc interno | 360-369 us | 12,7-12,9 us |
+| witness/identita | 1,5-7,7 us | 3,2-4,7 us |
+| execute total | 617-666 us | 48,9-58,8 us |
+| ms/partita totale FORWARD | ~1,14-1,23 | 0,455-0,50 |
+
+- Il nucleo `qm_play_interval` (senza log) e ~9 us; `sim_us` registrato nel quick e 8,9 us medi su 202.653 partite del test 5 anni.
+- Il test 5 anni con `SWOS_QUICK_NEW_LOG=1` logga ogni partita: il `fprintf` pesa ~500 us/partita e gonfia `og_calculate_view_result` a 576,7 us. Non e il costo del gioco normale.
+- Ottimizzazioni: cache valori giocatore per ruolo, forza ATT/DEF calcolata una volta per segmento, edizione cercata una volta, boost range in cache per edizione/club. Tabella gol statica una sola volta.
+
+
+### Aggiornamento 21/12/2026 — nucleo dopo cache
+
+- Nucleo `qm_play_interval` misurato su due salti 5 anni completi: 8,9 us medi prima della cache valori giocatore, **4,7 us medi** dopo (max 29 us) su 210.978 partite.
+- I dati delle due prove sono due estrazioni distinte per seed `_currentTick` del career, non differenze di algoritmo: statistiche globali sostanzialmente sovrapponibili.
+
+
+### 21/12/2026 — micro-ottimizzazioni quick
+
+- `qm_simulate_new_quick` non azzera piu i 96 eventi del record (solo header); `qm_add_event` azzera ogni evento scritto.
+- Ramo quick 2627 salta `memset(scoring)` e `_viewRandomPhase` dello scorer OG.
+- Boost fisico 50 Hz non altera il percorso quick: stesso fattore deterministico riusato a kickoff 50 Hz.

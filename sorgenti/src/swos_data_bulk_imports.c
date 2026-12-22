@@ -197,7 +197,7 @@ int8_t _numberBuffer[16] = { 0 };
 uint8_t _numbersBuffer[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 uint8_t _offerCandidateTeamIndexBuffer[100] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 uint8_t _offerLifespanTable[16] = { 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 5, 6 };
-int8_t _plAvgTacklingBallControlDiffChance[8] = { 16, 17, 18, 19, 20, 21, 22, 23 };
+int8_t _plAvgTacklingBallControlDiffChance[16] = { 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 };
 uint8_t _plNamesLengthTable[32];
 uint8_t _plNamesLengthTableCopy[32];
 uint8_t _plOrdinalsTable[32];

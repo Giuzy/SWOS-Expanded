@@ -178,7 +178,7 @@ extern int               _gDosGameplay;
 extern int16_t           _gMoveDeltaScaleNum, _gMoveDeltaScaleDen;
 
 /* The tables the recording's pointer identities resolve to. */
-extern GoalieSkill *_kGoalieSkillTables[8];
+extern GoalieSkill *_kGoalieSkillTables[16];
 extern uint32_t     _teamPlOfs24Table;   /* the outfield shot-chance table */
 extern Sprite     **_team1SpritesTable;
 extern Sprite     **_team2SpritesTable;

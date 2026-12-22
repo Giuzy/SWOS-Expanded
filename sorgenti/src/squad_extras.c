@@ -24,6 +24,7 @@
 #include "squad_extras.h"
 #include "world.h"
 #include "team_pool.h"
+#include "expanded_universal_world_catalog.h"
 
 #include <string.h>
 #ifdef SWOS_SDL_BUILD
@@ -624,6 +625,25 @@ void SquadExtras_Reset(void)
     SqxMatch_Clear(&g_sqx_match);
 #endif
     SquadExtras_Changed();
+}
+
+void SquadExtras_PreloadAll(void)
+{
+    uint32_t i,n,teams=0u,withx=0u;
+    if(!SquadExtras_On())return;
+    n=ExpandedUniversalCatalog_RosterCount();
+    for(i=0u;i<n;++i) {
+        const TeamFileEx *t=ExpandedUniversalCatalog_RosterAt(i);
+        uint16_t raw;
+        Block *b;
+        if(!t)continue;
+        raw=(uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal);
+        b=block(raw);
+        ++teams;
+        if(b && b->n)++withx;
+    }
+    fprintf(stderr,"[squad-extras] PRELOAD clubs=%lu with_extras=%lu\n",
+            (unsigned long)teams,(unsigned long)withx);
 }
 
 int32_t SquadExtras_TakeAdded(void)

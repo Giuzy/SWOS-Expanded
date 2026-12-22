@@ -6,10 +6,13 @@
 #define EXPANDED_CE_ADMIN_H
 #include <stdint.h>
 #include "expanded_universal_fixture_registry.h"
+#include "expanded_ce_snapshot.h"
 
 #define EXP_CE_SCORE_ADMIN_TEST 0x04u   /* historical result flag; never newly emitted for TEST */
 
 void ExpCeAdmin_Reset(void);
+void ExpCeAdmin_SnapshotWrite(ExpCeSnapBuf *b);
+int ExpCeAdmin_SnapshotRead(ExpCeSnapRd *r);
 /* Reads real-club coverage metadata (runtime). Idempotent. */
 int ExpCe_LoadTestClubs(uint16_t world);
 int ExpCe_LoadClubLocations(uint16_t world);

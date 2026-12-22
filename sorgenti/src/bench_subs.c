@@ -26,6 +26,7 @@
 #endif
 #include "bench_subs.h"
 #include "expanded_match_bench.h"
+#include "expanded_quick_match.h"
 extern int ExpBenchLongSprite(unsigned count,int upper);
 extern void ExpBench_CoverWithGrass(int x0,int y0,int w,int h,int sx,int sy);
 extern void ExpNameSprite_RenderAt(uint16_t spriteIdx,uint16_t shirt,const uint8_t *shortName,uint8_t *lenOut);
@@ -3115,6 +3116,14 @@ void SubstitutePlayer(void)
     uint16_t leaveOff = _ingameTeamPlayerOffsets[leaving];
 
     /* Same full-record swap as the internal OG handler. */
+    {
+        PlayerInfo *outp=piFromOffset(tg,leaveOff),*inp=piFromOffset(tg,enterOff);
+        extern TeamGame _topTeamInGame;
+        unsigned side=(tg==&_topTeamInGame)?0u:1u;
+        ExpandedQuickCE_50HzSub((uint8_t)side,(uint16_t)(uint8_t)outp->playerIndex,
+            (uint16_t)(uint8_t)inp->playerIndex,(const char *)outp->fullName,
+            (const char *)inp->fullName);
+    }
     ExpBench_SwapPlayerRecords(piFromOffset(tg,enterOff),piFromOffset(tg,leaveOff));
 
     InitializePlayerSpriteFrameIndices();

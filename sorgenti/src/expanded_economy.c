@@ -25,6 +25,7 @@
 #include "expanded_universal_car.h" /* CE fixture ledger: read-only manager calendar */
 #include "expanded_universal_live.h" /* active CE world, no legacy fixture fallback */
 #include "expanded_ce_engine.h" /* v303: CE competition names for the calendar */
+#include "expanded_player_identity.h"
 #include "expanded_universal_world_catalog.h" /* roster names; never reconstruct teams */
 #endif
 #include "expanded_midseason_join.h"
@@ -33,6 +34,8 @@
 #include "teams.h"
 #include "expanded_facility_rules.h"
 #include "expanded_team_mood.h"
+#include "match_sim.h"
+#include "squad_extras.h"
 #include "expanded_squad_layout.h"
 #include "expanded_career_job_offer_flash.h" /* native OG new-offer blink */
 #include "expanded_business_rules.h"
@@ -3391,6 +3394,16 @@ void Expanded_SquadPopupToggle(void) {
     s_squadStatsPopupOpen=!s_squadStatsPopupOpen;
 }
 void Expanded_SquadPopupClose(void) { s_squadStatsPopupOpen=0; }
+
+static void ui_player_cond(const PlayerFile *p,unsigned idx,uint8_t *morale,uint8_t *stamina)
+{
+    const TeamFileEx *t=(const TeamFileEx *)_squadTeamFilePtr;
+    *morale=65u;*stamina=65u;
+    if(t && p) {
+        uint16_t tn=(uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal);
+        (void)ExpPid_ConditionForSlot(tn,(uint8_t)idx,(const char *)p->playerName,p->nationality,morale,stamina);
+    }
+}
 static void ui_squad_tooltip(unsigned row,const PlayerFile *p) {
     if(!p) return;
     ExpandedSquadSkills s=ui_player_skills(p);
@@ -3406,8 +3419,15 @@ static void ui_squad_tooltip(unsigned row,const PlayerFile *p) {
     rect(x,y,w,h,40); /* opaque border: no background visible through edges */
     cb_box_outline(x,y,w,h,204);
     rect(x+1,y+1,w-2,11,46);
-    ui_native_ellipsis(x+4,y+4,w-8,15,(const char*)p->playerName,-1);
+    ui_native_ellipsis(x+4,y+4,w-72,15,(const char*)p->playerName,-1);
     char line[32];
+    {
+        int f=(int)(int8_t)p->form;
+        if(f==(int8_t)PLAYER_FORM_TRIALIST)snprintf(line,sizeof line,"TRIAL");
+        else if(f==(int8_t)PLAYER_FORM_RESERVE)snprintf(line,sizeof line,"RESERVE");
+        else snprintf(line,sizeof line,"FORM %+d",f);
+        ui_native_text(x+w-4,y+4,66,15,line,1);
+    }
     for(unsigned i=0;i<7;i++) {
         int col=(int)(i/4u), yy=y+16+(int)(i%4u)*9;
         int xx=x+4+col*82;
@@ -3415,16 +3435,199 @@ static void ui_squad_tooltip(unsigned row,const PlayerFile *p) {
         ui_native_text(xx,yy,53,2,names[i],-1);
         snprintf(line,sizeof line,"%u",values[i]);
         ui_native_text(xx+57,yy,12,15,line,1);
-        /* Display an estimated rounded change based on the same team-wide
-         * multiplier used at match setup. Never mutate PlayerFile attributes.
-         * Half points round away from zero, for both positive and negative. */
         int perf=(int)Expanded_TeamPerformancePct(_expandedCurrentForm,_expandedTeamMorale)-100;
         int delta=(int)((values[i]*(unsigned)(perf<0?-perf:perf)+50u)/100u);
         if(perf<0) delta=-delta;
         snprintf(line,sizeof line,"%+d",delta);
         ui_native_text(xx+61,yy,21,delta>0?3:(delta<0?10:2),line,-1);
     }
+    {
+        uint8_t mor=65u,sta=65u;unsigned idx=Expanded_SquadRowFileIndex(row);
+        ui_player_cond(p,idx,&mor,&sta);
+        int f=(int)(int8_t)p->form;
+        unsigned forma=50u;
+        if((uint8_t)p->form!=PLAYER_FORM_TRIALIST && (uint8_t)p->form!=PLAYER_FORM_RESERVE) {
+            int x2=(f+100)*99/200+1;
+            if(x2<1)x2=1;if(x2>100)x2=100;forma=(unsigned)x2;
+        }
+        const char *nm2[3]={"FORMA","MORALE","STANCHEZZA"};
+        unsigned val2[3]={forma,mor,sta};
+        for(unsigned j=0;j<3;++j) {
+            int col=(int)(j&1u), yy=y+52+(int)(j/2u)*9;
+            int xx=x+4+col*82;
+            if(j&1u) rect(xx-1,yy,w/2-2,9,42);
+            ui_native_text(xx,yy,65,2,nm2[j],-1);
+            snprintf(line,sizeof line,"%u",val2[j]);
+            ui_native_text(xx+67,yy,12,15,line,1);
+        }
+    }
 }
+
+/* Expanded team strengths (menu preview): FORZA ROSA = two equal-weight
+ * averages: the best 11 players of the whole roster (all 16 OG + EXTRA,
+ * no role/GK weight; GK 1.25 deferred to the algorithm) and all remaining
+ * players. XI uses the current starting 11, equal weight, base without
+ * modifiers and actual with role knowledge/form/morale/stamina. */
+static unsigned ui_force_round(double v){return (unsigned)(v+0.5);}
+void ExpandedTeam_ForzaRosa(const TeamFileEx *team,unsigned *best11_out,unsigned *others_out)
+{
+    /* Fixed best XI: 1 GK, 2 CD, 1 RB, 1 LB, 2 MF, 1 RW, 1 LW, 2 ST.
+     * If a role is short, fill the remaining places with the best
+     * unselected players of any role. All players (16 OG + EXTRA) are one
+     * roster; equal weights, no goalkeeper 1.25 here (algorithm later). */
+    struct { unsigned v; uint8_t pos,taken; } list[40];
+    static const uint8_t want[8]={1u,1u,1u,2u,1u,1u,2u,2u};
+    uint8_t missing[11]; unsigned nmiss=0u,m;
+    const PlayerFile *extra[SQX_MAX]; uint16_t ids[SQX_MAX];
+    unsigned n=0,i,j,r,raw,ne,sel=0u;
+    unsigned long top=0,rest=0;
+    if(best11_out)*best11_out=0u;
+    if(others_out)*others_out=0u;
+    if(!team)return;
+    for(i=0;i<16u;++i) {
+        const PlayerFile *pf=&team->players[i];
+        if(!pf->playerName[0] || (uint8_t)pf->playerName[0]==0xFFu)continue;
+        list[n].v=(unsigned)ExpandedPlayerValue_Base(pf);
+        list[n].pos=(uint8_t)(((uint8_t)pf->positionAndFace&PF_POSITION_MASK)>>PF_POSITION_SHIFT);
+        list[n].taken=0u;++n;
+    }
+    raw=((unsigned)team->team.countryNumber<<8)|(unsigned)team->team.teamOrdinal;
+    ne=SquadExtras_PeekBenchRoster((uint16_t)raw,extra,ids);
+    for(i=0;i<ne && n<40u;++i) if(extra[i]) {
+        list[n].v=(unsigned)ExpandedPlayerValue_Base(extra[i]);
+        list[n].pos=(uint8_t)(((uint8_t)extra[i]->positionAndFace&PF_POSITION_MASK)>>PF_POSITION_SHIFT);
+        list[n].taken=0u;++n;
+    }
+    if(!n)return;
+    for(r=0u;r<8u;++r) {
+        unsigned need=want[r];
+        while(need--) {
+            unsigned best=UINT_MAX,bv=0u;
+            for(i=0u;i<n;++i)
+                if(!list[i].taken && list[i].pos==r && (best==UINT_MAX || list[i].v>bv)) {
+                    best=i;bv=list[i].v;
+                }
+            if(best==UINT_MAX) {
+                if(nmiss<11u)missing[nmiss++]=(uint8_t)r;
+                continue;
+            }
+            list[best].taken=1u;++sel;top+=list[best].v;
+        }
+    }
+    /* Missing role places: first use a player of an adjacent role (same
+     * adjacency as role knowledge 40%), then fall back to any remaining. */
+    for(m=0u;m<nmiss && sel<11u && sel<n;++m) {
+        unsigned best=UINT_MAX,bv=0u;
+        for(i=0u;i<n;++i)
+            if(!list[i].taken && ExpandedPlayerValue_RolesAdjacent(missing[m],list[i].pos) &&
+               (best==UINT_MAX || list[i].v>bv)) {best=i;bv=list[i].v;}
+        if(best!=UINT_MAX) {
+            list[best].taken=1u;++sel;top+=list[best].v;
+        }
+    }
+    while(sel<11u && sel<n) {
+        unsigned best=UINT_MAX,bv=0u;
+        for(i=0u;i<n;++i)
+            if(!list[i].taken && (best==UINT_MAX || list[i].v>bv)) {best=i;bv=list[i].v;}
+        if(best==UINT_MAX)break;
+        list[best].taken=1u;++sel;top+=list[best].v;
+    }
+    for(i=0u;i<n;++i)if(!list[i].taken)rest+=list[i].v;
+    {
+        unsigned rem=n-sel;
+        if(best11_out && sel)*best11_out=(unsigned)((top*2u+sel)/(2u*sel));
+        if(others_out && rem)*others_out=(unsigned)((rest*2u+rem)/(2u*rem));
+    }
+}
+static void ui_team_xi_force(const TeamFileEx *team,unsigned *actual_out,unsigned *base_out)
+{
+    double asum=0.0,bsum=0.0; unsigned i,n=0u;
+    for(i=0;i<11u;++i) {
+        const PlayerFile *p=Expanded_SquadRowPlayer(i);
+        unsigned role;
+        int sr;
+        if(!p)continue;
+        role=((uint8_t)p->positionAndFace&PF_POSITION_MASK)>>PF_POSITION_SHIFT;
+        sr=ExpandedPlayerValue_SlotRole(team,i);
+        if(sr>=0)role=(unsigned)sr;
+        else if(i==0u)role=0u;
+        { uint8_t mor=65u,sta=65u; ui_player_cond(p,(unsigned)i,&mor,&sta);
+        asum+=(double)ExpandedPlayerValue_Actual(p,(uint8_t)role,(int8_t)p->form,mor,sta); }
+        bsum+=(double)ExpandedPlayerValue_Base(p);
+        ++n;
+    }
+    *actual_out=n?ui_force_round(asum/(double)n):0u;
+    *base_out=n?ui_force_round(bsum/(double)n):0u;
+}
+
+/* FORZA ROSA overlay on club list buttons (World/Start/CE pool lists).
+ * Layout, hitboxes and names stay untouched; only a small value is drawn
+ * inside the right edge of the existing entry. */
+static const TeamFileEx *s_clubOverlayTeams[64];
+static unsigned s_clubOverlayCount;
+void ExpandedClubList_SetOverlay(const TeamFileEx *const *teams,unsigned n)
+{
+    unsigned i;
+    s_clubOverlayCount=0u;
+    if(!teams)return;
+    if(n>64u)n=64u;
+    for(i=0u;i<n;++i)s_clubOverlayTeams[i]=teams[i];
+    s_clubOverlayCount=n;
+}
+void ExpandedClubList_DrawForce(MenuEntry *entry)
+{
+    extern uintptr_t _currentMenuPtr;
+    extern uint8_t _chooseTeamsFriendlyMenu[],_selectTeamsForTacticsMenu[];
+    extern void *_teamsPtrTable[];
+    extern uint8_t _teamsIndex[];
+    extern uint16_t _chooseTeamsFriendly_numTeamsInLeagueList;
+    extern uint16_t _chooseTeamsFriendly_leftListNumEntries,
+                    _chooseTeamsFriendly_middleListNumEntries;
+    extern uint8_t *_charTables[];
+    const TeamFileEx *team=NULL;
+    uint8_t *ct;
+    char buf[8];
+    if(!entry || entry->content!=ENTRY_STRING || entry->isInvisible)return;
+    if(_currentMenuPtr==(uintptr_t)_chooseTeamsFriendlyMenu &&
+       entry->ordinal>=7u && entry->ordinal<55u) {
+        unsigned d0=entry->ordinal-7u;
+        if(d0>=16u) {
+            if(d0>=32u) {
+                d0-=16u;d0+=_chooseTeamsFriendly_middleListNumEntries;
+            }
+            d0-=16u;d0+=_chooseTeamsFriendly_leftListNumEntries;
+        }
+        if(d0<_chooseTeamsFriendly_numTeamsInLeagueList) {
+            unsigned idx=(uint16_t)(int16_t)(int8_t)_teamsIndex[d0];
+            team=(const TeamFileEx*)_teamsPtrTable[idx];
+        }
+    } else if(_currentMenuPtr==(uintptr_t)_selectTeamsForTacticsMenu && entry->fg) {
+        unsigned i;
+        for(i=0u;i<s_clubOverlayCount && !team;++i) {
+            const TeamFileEx *t=s_clubOverlayTeams[i];
+            char nm[18];
+            if(!t)continue;
+            snprintf(nm,sizeof nm,"%.17s",(const char*)t->team.teamName);
+            if(!strcmp((const char*)entry->fg,nm))team=t;
+        }
+    }
+    if(!team)return;
+    {
+        unsigned best11=0u,others=0u;
+        ExpandedTeam_ForzaRosa(team,&best11,&others);
+        snprintf(buf,sizeof buf,"%u/%u",best11,others);
+    }
+    ct=_charTables[0];
+    if(!ct)return;
+    {
+        const unsigned h=*(uint16_t *)(ct+CHARTABLE_CHARHEIGHT);
+        const int y=(int)entry->y+(entry->dwHeight>=h?(int)((entry->dwHeight-h)/2u):0);
+        const int right=(int)entry->x+(int)entry->dwWidth-2;
+        if(right<2)return;
+        DrawMenuTextRightAligned((uint16_t)right,(uint16_t)y,15,(uint8_t*)buf,ct);
+    }
+}
+
 static void ui_squad_render(void) {
     cb_blit(0,0,CB_W,CB_H,ui_squad);
     /* Two independent layers: complete new stadium art below; SWOS-native
@@ -3441,6 +3644,14 @@ static void ui_squad_render(void) {
     TeamFileEx *team=nominal?NULL:(TeamFileEx*)(uintptr_t)_squadTeamFilePtr;
     if(!nominal && !team) return;
     char line[96];
+    if(!nominal && !startPreview && team) {
+        unsigned xa=0u,xb=0u,fr=0u,fo=0u;
+        ui_team_xi_force(team,&xa,&xb);
+        ExpandedTeam_ForzaRosa(team,&fr,&fo);
+        rect(92,69,136,10,40);
+        snprintf(line,sizeof line,"ROSA %u/%u  XI %u/%u",fr,fo,xa,xb);
+        ui_native_text(160,70,128,15,line,0);
+    }
     rect(92,3,136,18,40);cb_box_outline(92,3,136,18,204);
     ui_native_text(160,8,128,15,"VIEW SQUAD",0);
     rect(94,30,132,17,40);cb_box_outline(94,30,132,17,204);
@@ -3526,7 +3737,7 @@ static void ui_squad_render(void) {
         if(selected==i) selectedPlayer=p;
         snprintf(line,sizeof line,"%u",(unsigned)(uint8_t)p->shirtNumber);
         ui_native_text(24,y,17,2,line,1);
-        ui_native_ellipsis(31,y,108,2,(const char*)p->playerName,-1);
+        ui_native_ellipsis(31,y,76,2,(const char*)p->playerName,-1);
         unsigned pos=((unsigned)p->positionAndFace & PF_POSITION_MASK)>>PF_POSITION_SHIFT;
         ui_native_text(145,y,20,2,posNames[pos<8?pos:0],-1);
         ExpandedSquadSkills skills=ui_player_skills(p);
@@ -3547,6 +3758,17 @@ static void ui_squad_render(void) {
                        p->goalStats[2]+p->goalStats[3];
         snprintf(line,sizeof line,"%u",goals);
         ui_native_text(244,y,22,2,line,0);
+        /* Temporary debug: forza attuale (con forma) / forza base (abilita' e ruolo). */
+        {
+            unsigned base=ExpandedPlayerValue_Base(p);
+            unsigned actualRole=pos;
+            int sr=ExpandedPlayerValue_SlotRole(team,i);
+            if(sr>=0)actualRole=(unsigned)sr;
+            uint8_t mor=65u,sta=65u;ui_player_cond(p,i,&mor,&sta);
+            unsigned actual=ExpandedPlayerValue_Actual(p,(uint8_t)actualRole,(int8_t)p->form,mor,sta);
+            snprintf(line,sizeof line,"%u/%u",actual,base);
+            ui_native_text(109,y,32,15,line,-1);
+        }
         /* The original formatter applies loans, reserves, trialists and
          * market prices; no hand-written replacement money calculations. */
         uint8_t value[80]={0};

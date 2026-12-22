@@ -1,0 +1,99 @@
+SWOS_GAP_ANSWERS_V1	2627	URU
+# ISTRUZIONI PER L'AGENTE (incolla tutto il file): cerca i dati reali della stagione 2026 o 2026/27.
+# Per ogni riga che comincia con { compila "value" (testo o elenco), "state" ("V" se la fonte e sicura,
+# "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.
+# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella del progetto diagnostica/LOG/LACUNE/<Stato>.
+# PIRAMIDE ATTUALE di questo Stato (valori veri: se scrivi la riga PIRAMIDE copia questi, non l esempio): {"campionati": ["Primera División", "Segunda División", "Primera Divisional C", "Divisional D"], "coppe": ["Copa AUF Uruguay"], "supercoppe": ["Supercopa Uruguaya"], "pool": 20, "movements": [[0, 3], [3, 2], [2, 2], [2, 2]]}
+# --- CAMPIONATI CHE MANCANO: fasi finali di Primera Divisional C (ha piu gironi); risultati di Divisional D
+# Completa la riga RICETTA qui sotto, senza # davanti, e togli "name" da ogni divisione: una divisione
+# senza risultati (non ancora iniziata) vuole "first" e "last" (MM-DD), "days" e "clubs" (@NOME CLUB);
+# se ha piu gironi scrivi in "then" il nome delle fasi finali, o toglilo se si decidono altrove.
+# RICETTA {"template": "league", "name": "PRIMERA DIVISIÓN", "replace": true, "divisions": [{"results": "ACutoffLedger20261209.apertura", "first": "02-06", "last": "11-30", "days": "SUN", "up": 0, "down": 3, "name": "Primera División"}, {"results": "BCutoffLedgerAndCerroResolution20261209.B.regular", "first": "05-08", "last": "11-30", "days": "SUN", "up": 3, "down": 2, "name": "Segunda División"}, {"results": "CCutoffLedger20261209.games", "first": "05-02", "last": "11-30", "days": "SUN", "up": 2, "down": 2, "name": "Primera Divisional C", "then": "NOME FINALI"}, {"name": "Divisional D", "results": "TOGLI se non ha risultati", "first": "MM-DD", "last": "MM-DD", "days": "SUN", "clubs": ["@CLUB"], "up": 2, "down": 2, "pool": {"clubs": ["Ferro Carril", "Gladiador", "Wanderers (Durazno)", "Porongos", "Barracas", "Libertad", "CA San Carlos", "Río Negro", "Ituzaingó", "Racing (Durazno)", "Lavalleja", "Polancos", "Nacional (Florida)", "Laureles", "Independiente", "Arsenal"]}}]}
+# --- TORNEO A META STAGIONE (INTERMEDIO) E SUPERCOPPA: nel dossier c e un blocco di risultati "intermedio".
+# Il CE lo tratta come terza meta del campionato (come Apertura e Clausura): niente "interim" nel campionato,
+# e il titolo si scrive con sorgenti {"half":1|2} e {"annual":N} nelle fasi finali (riga FINALI).
+# Controlla nel regolamento chi gioca la supercoppa, poi togli # e completa le date MM-GG.
+# nella RICETTA del campionato, dentro "apertura_clausura" (con "annual":true, "apertura", "clausura", "results" dell Apertura e "then"): "intermedio": {"dates": ["05-15", "MM-DD"], "results": "ACutoffLedger20261209.intermedio", "final": ["MM-DD", "MM-DD"]}
+# RICETTA {"template": "supercup", "name": "SUPERCOPA URUGUAYA", "cup": "PRIMERA DIVISIÓN:intermedio", "champions": ["PRIMERA DIVISIÓN"], "annual": "PRIMERA DIVISIÓN", "runner_up": true, "first_year": 2027, "season_offset": 1, "window": {"first": "MM-DD", "last": "MM-DD", "weekdays": "SUN", "rest": 0}}
+# --- FASI FINALI DA SCRIVERE (la prossima corsa le richiede): Primera Divisional C
+# Per ogni divisione con piu gironi cerca nel regolamento come si assegna il titolo dopo i gironi
+# (spareggi, finali, gironi finali) e scrivi, senza # davanti, UNA riga FINALI con le fasi del CE;
+# poi metti lo stesso nome in "then" della divisione nella RICETTA. Non inventare: senza fonte lascia vuoto.
+# FINALI {"name":"Fasi finali Primera Divisional C","qualify":1,"source":"URL del regolamento","phases":[{"kind":"KNOCKOUT","name":"FINAL","window":{"first":"MM-DD","last":"MM-DD"},"match":{"legs":2,"extra_time":false,"penalties":true,"away_goals":0}}]}
+# --- COPPE CHE PRENDONO CLUB DAL POOL: se una coppa ogni anno ammette club estratti dal pool
+# (regolamento), nella sua RICETTA coppa scrivi "pool_draw": {"league": "PRIMERA DIVISIÓN", "count": N, "join_phase": 0}
+# con N = posti estratti ogni edizione; i club estraibili sono il pool piu quelli della divisione piu bassa.
+# Coppe del perimetro: Copa AUF Uruguay
+# Date trovate nel dossier (calendari): usale per "first" e "last" delle divisioni:
+#   calendarAndPoolAudit20261209.calendar.A.clausuraAnchors: 2026-08-08 .. 2026-11-19 (15 date)
+#   calendarAndPoolAudit20261209.calendar.A.intermedio.pendingR2: 2026-07-05
+#   calendarAndPoolAudit20261209.calendar.A.intermedio.R5Start: 2026-07-10
+#   calendarAndPoolAudit20261209.calendar.A.intermedio.final: 2026-08-05
+#   calendarAndPoolAudit20261209.calendar.A.championshipFinalDates: 2026-12-03 .. 2026-12-06 (2 date)
+#   calendarAndPoolAudit20261209.calendar.B.regularAnchors: 2026-05-10 .. 2026-11-12 (26 date)
+#   calendarAndPoolAudit20261209.calendar.B.playoffSemifinals: 2026-11-15 .. 2026-11-18 (2 date)
+#   calendarAndPoolAudit20261209.calendar.B.playoffFinals: 2026-11-25 .. 2026-12-05 (2 date)
+#   calendarAndPoolAudit20261209.calendar.C.finalR1Start: 2026-07-25
+#   calendarAndPoolAudit20261209.calendar.C.finalR9Window: 2026-09-19 .. 2026-09-22 (2 date)
+#   calendarAndPoolAudit20261209.calendar.C.finalR17Window: 2026-11-19 .. 2026-11-25 (2 date)
+#   calendarAndPoolAudit20261209.calendar.D.start: 2026-08-27
+#   calendarAndPoolAudit20261209.calendar.D.R3Window: 2026-09-11 .. 2026-09-15 (2 date)
+#   calendarAndPoolAudit20261209.calendar.D.R4Window: 2026-09-17 .. 2026-09-21 (2 date)
+#   calendarAndPoolAudit20261209.calendar.D.R7Window: 2026-10-09 .. 2026-10-13 (2 date)
+#   calendarAndPoolAudit20261209.calendar.D.playoffDates: 2026-11-27 .. 2026-11-29 (2 date)
+#   calendarAndPoolAudit20261209.calendar.cup.prelimAnnouncedStart: 2026-08-04
+#   calendarAndPoolAudit20261209.calendar.cup.proGroupsFirstObserved: 2026-08-25
+#   calendarAndPoolAudit20261209.calendar.cup.secondPhaseLast: 2026-10-27
+#   calendarAndPoolAudit20261209.calendar.cup.R16Start: 2026-10-28
+#   calendarAndPoolAudit20261209.calendar.cup.semifinalWindow: 2026-11-26 .. 2026-11-30 (2 date)
+#   calendarAndPoolAudit20261209.calendar.cup.final: 2026-12-05
+#   calendarAndPoolAudit20261209.pool.date: 2026-04-16
+#   calendarSupplement20261209.C.additionalFinalWindows.dates: 2026-08-08 .. 2026-08-11 (3 date)
+#   calendarSupplement20261209.C.additionalFinalWindows.dates: 2026-10-03 .. 2026-10-06 (3 date)
+#   calendarSupplement20261209.C.additionalFinalWindows.dates: 2026-10-10 .. 2026-10-13 (3 date)
+#   calendarSupplement20261209.C.additionalFinalWindows.window: 2026-10-30 .. 2026-11-02 (2 date)
+#   calendarSupplement20261209.cup.quarterfinalWindowCandidate: 2026-11-09 .. 2026-11-10 (2 date)
+#   residualCalendarAndCooperAudit20261209.C.newRows.date: 2026-08-31
+#   residualCalendarAndCooperAudit20261209.C.newRows.date: 2026-11-16
+# --- DOVE HO CERCATO: in tutti i file JSON dello Stato (dossier, matrice, schede, calendari, storia, approvazioni)
+#   Copa AUF Uruguay (24 file letti): 5 frasi
+#       [2627/URU.json tions.structure.data.finals.Definicion del Campeonato.source] Regolamento Campeonato Uruguayo (utente 17/12/2026): semifinale tra vincitori di Apertura e Clausura, finale con la prima della Tabla Anual; date PROVVISORIE (finale 3 e 6 dicembre da dossier, semifinale da confermare); spareggio dei promed
+#       [competition_candidates/URU.json finalCalendarResidualAudit20261209.pendingDecisions.pool] Propose sample20 from 32 verified preSTART OFI identities, subject to real identity and uniqueness; existing persistent CE random draw precedent ARG/BOL, use prior pool for 2 promotions before adding relegated clubs; separate persistent dra
+#       [2627/URU.json sections.structure.data.recipes.source] Copa AUF Uruguay 2026 reglamento e fechas (utente 17/12/2026 dal calendario AUF): gironi 25/08-24/09, seconda fase 7-27/10 (divisione tra professionisti e dilettanti provvisoria), ottavi 28/10-5/11, quarti 9-10/11, semifinali 26-30/11, fina
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione Uruguayo (Peñarol) e vicecampione (Liverpool) alla fase a gironi di Copa Libertadores 2027; 3° e 4° Tabla Anual ai preliminari Libertadores; 5°-8° Tabla Anual a Copa Sudamericana 2027. Ultime 3 della tabella promedios (Cerro Largo,
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione (Plaza Colonia) e 2ª classificata (Rentistas) promosse direttamente in Primera División; 3ª-6ª ai play-off per il 3° posto promozione (vinto da Colón). Ultime 2 della tabella promedios (Cerrito e Uruguay Montevideo) retrocesse in P
+#   Supercopa Uruguaya (24 file letti): 5 frasi
+#       [competition_candidates/URU.json ibilityAndCutoffAudit20261209.supercopa.historicalAnnexArt11] champion league vs Intermedio winner previous edition; if same, Intermedio losing finalist; neutral one week before next season, ET and penalties
+#       [competition_candidates/URU.json scopeAudit20261209.cups.Supercopa.note] Intermedio is league phase, not independent cup. 2027 possible Rio de la Plata supercup only negotiation, not active 2026.
+#       [competition_candidates/URU.json playoffEligibilityAndCutoffAudit20261209.supercopa.status] P historical rule and 2026 match corroborate; 2027 format changes separated
+#       [competition_candidates/URU.json calendarAndPoolAudit20261209.calendar.supercopa.limit] prior source retained; no annual day fixed by exact 2026 regulation
+#       [competition_candidates/URU.json initialRulesAudit20261209.supercopa.remaining] dual-winner fallback, bench, subs, tie/ET and normal calendar
+#   Primera División (24 file letti): 5 frasi
+#       [competition_candidates/URU.json pilotResearchAudits.regulation] Due percorsi separati fino agli ottavi: percorso professionistico (24 club di Primera e Segunda División in 6 gironi da 4 a gara unica, passano le prime 2 e le 4 migliori terze, poi turno eliminatorio a 16 squadre per 8 posti) e percorso di
+#       [2627/URU.json tructure.data.finals.Fasi finali Primera Divisional C.source] Primera Divisional C 2026: dossier initialRulesAudit20261209 e formato AUF (utente 17/12/2026): Inicial a 3 gironi sola andata, semifinali+finale a gara unica tra i 3 vincitori e la migliore seconda, Final a 18 (primi 6 per girone) sola and
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione (Plaza Colonia) e 2ª classificata (Rentistas) promosse direttamente in Primera División; 3ª-6ª ai play-off per il 3° posto promozione (vinto da Colón). Ultime 2 della tabella promedios (Cerrito e Uruguay Montevideo) retrocesse in P
+#       [SOUTH_AMERICA/URU.json value.note] Former Primera B renamed Segunda División Profesional; contemporary June 1996 report calls it Segunda División and August report explicitly identifies former Primera B. Historical naming chronology corroborated by retrospective category his
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Il campione (Nacional) ottiene lo slot Uruguay 4 per il primo turno preliminare di Copa Libertadores 2027 (se gia qualificato tramite campionato, il posto passa alla migliore non qualificata della Tabla Anual di Primera División).
+#   Segunda División (24 file letti): 5 frasi
+#       [competition_candidates/URU.json pilotResearchAudits.regulation] Due percorsi separati fino agli ottavi: percorso professionistico (24 club di Primera e Segunda División in 6 gironi da 4 a gara unica, passano le prime 2 e le 4 migliori terze, poi turno eliminatorio a 16 squadre per 8 posti) e percorso di
+#       [SOUTH_AMERICA/URU.json value.note] Former Primera B renamed Segunda División Profesional; contemporary June 1996 report calls it Segunda División and August report explicitly identifies former Primera B. Historical naming chronology corroborated by retrospective category his
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione Uruguayo (Peñarol) e vicecampione (Liverpool) alla fase a gironi di Copa Libertadores 2027; 3° e 4° Tabla Anual ai preliminari Libertadores; 5°-8° Tabla Anual a Copa Sudamericana 2027. Ultime 3 della tabella promedios (Cerro Largo,
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] 2 promozioni in Segunda División Profesional: Bella Vista (vincitore Torneo Final e campione assoluto) e Sportivo Bella Italia (vincitore spareggio 2-0 contro Deutscher, vincitore Torneo Inicial).
+#       [2627/LEAGUE_DIVISION.json 2ffdd7286b7a76d825.deepEvidence.ruleAndTableEvidence.excerpt] NB: Villa Española excluded and relegated to the Segunda Divisional
+#   Primera Divisional C (24 file letti): 5 frasi
+#       [competition_candidates/URU.json pilotResearchAudits.regulation] Due percorsi separati fino agli ottavi: percorso professionistico (24 club di Primera e Segunda División in 6 gironi da 4 a gara unica, passano le prime 2 e le 4 migliori terze, poi turno eliminatorio a 16 squadre per 8 posti) e percorso di
+#       [2627/URU.json tructure.data.finals.Fasi finali Primera Divisional C.source] Primera Divisional C 2026: dossier initialRulesAudit20261209 e formato AUF (utente 17/12/2026): Inicial a 3 gironi sola andata, semifinali+finale a gara unica tra i 3 vincitori e la migliore seconda, Final a 18 (primi 6 per girone) sola and
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione (Plaza Colonia) e 2ª classificata (Rentistas) promosse direttamente in Primera División; 3ª-6ª ai play-off per il 3° posto promozione (vinto da Colón). Ultime 2 della tabella promedios (Cerrito e Uruguay Montevideo) retrocesse in P
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Prime 8 della Fase Regolare ai Play-off; il campione assoluto (vincente finale tra Keguay, 1° Fase Regolare con 29 pts, e Rincón, vincitore Play-off) ottiene la promozione in Primera Divisional C.
+#       [2627/URU.json sections.structure.data.recipes.divisions.then] Fasi finali Primera Divisional C
+#   Divisional D (24 file letti): 5 frasi
+#       [2627/URU.json ctions.structure.data.finals.Fasi finali Divisional D.source] Divisional D 2026: 12 club sola andata, primi 8 ai play-off a gara unica, finale a due partite tra la prima della fase regolare e il vincitore dei play-off (se coincidono nessuna finale) - AUF temporada 2026 Divisional D, dossier initialRul
+#       [competition_candidates/URU.json pilotResearchAudits.regulation] Due percorsi separati fino agli ottavi: percorso professionistico (24 club di Primera e Segunda División in 6 gironi da 4 a gara unica, passano le prime 2 e le 4 migliori terze, poi turno eliminatorio a 16 squadre per 8 posti) e percorso di
+#       [competition_candidates/URU.json cooperRestorationAndFinalHistoricAudit20261209.D.note] Actual calendar appears two-leg playoff final unlike original published format; 12 Dec future scheduled. No scores or future entrants imported. 2025 historical two promotions, regular winner and playoff winner, source https://www.auf.org.uy
+#       [2627/URU.json tructure.data.finals.Fasi finali Primera Divisional C.source] Primera Divisional C 2026: dossier initialRulesAudit20261209 e formato AUF (utente 17/12/2026): Inicial a 3 gironi sola andata, semifinali+finale a gara unica tra i 3 vincitori e la migliore seconda, Final a 18 (primi 6 per girone) sola and
+#       [competition_candidates/URU.json pilotResearchAudits.gapAnswerEvidence.value] Campione (Plaza Colonia) e 2ª classificata (Rentistas) promosse direttamente in Primera División; 3ª-6ª ai play-off per il 3° posto promozione (vinto da Colón). Ultime 2 della tabella promedios (Cerrito e Uruguay Montevideo) retrocesse in P
+# --- COPPE CHE MANCANO: per ognuna scrivi la riga RICETTA coppa con quello che serve.
+# Se si gioca gia: "results" = blocco delle partite, "played":"knockout", "clubs" = TUTTI i
+# partecipanti, anche quelli che entrano dopo. Rigori: "penalties":[casa,trasferta] sulla partita.
+# Copa AUF Uruguay: partite dei gironi di Copa AUF Uruguay: scrivi la riga RICETTA coppa
+# Supercopa Uruguaya: chi gioca Supercopa Uruguaya (regola scritta)

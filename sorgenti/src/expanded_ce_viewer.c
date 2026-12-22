@@ -89,6 +89,28 @@ int ExpCeViewer_Active(void)
 /* ------------------------------------------------------------------ */
 /* line buffer                                                          */
 /* ------------------------------------------------------------------ */
+/* The WORLD map strip font has no accented capitals: UTF-8 Latin-1 letters are shown without the accent
+ * (COPA AMERICA), as the font draws them as two wrong glyphs otherwise. */
+__attribute__((unused)) static void cv_fold_accents(char *s)
+{
+    char *w=s;
+    for(;*s;++s) {
+        if((unsigned char)s[0]==0xC3u && s[1]) {
+            const unsigned char c=(unsigned char)s[1];
+            char r=0;
+            if((c>=0x80u && c<=0x85u) || (c>=0xA0u && c<=0xA5u))r='A';
+            else if(c==0x87u || c==0xA7u)r='C';
+            else if((c>=0x88u && c<=0x8Bu) || (c>=0xA8u && c<=0xABu))r='E';
+            else if((c>=0x8Cu && c<=0x8Fu) || (c>=0xACu && c<=0xAFu))r='I';
+            else if(c==0x91u || c==0xB1u)r='N';
+            else if((c>=0x92u && c<=0x96u) || (c>=0xB2u && c<=0xB6u))r='O';
+            else if((c>=0x99u && c<=0x9Cu) || (c>=0xB9u && c<=0xBCu))r='U';
+            if(r){*w++=r;++s;continue;}
+        }
+        *w++=*s;
+    }
+    *w=0;
+}
 static void cv_upper(char *s)
 {
     for(;*s;++s)
@@ -1386,24 +1408,36 @@ void Expanded_ViewerAudit(const char *when)
         const ExpCeDef *d=ExpCe_DefinitionAt(i);
         if(!d || d->country!=country)continue;
         const ExpCeEdition *e=cv_pick_edition(d->id);
-        uint32_t played=0u,fresh=0u,scorers=0u,pool=0u,ko=0u,p;
+        extern uint32_t ExpCeViewer_ReserveRosters(uint32_t,const ExpandedEditionKey *);
+        uint32_t played=0u,fresh=0u,scorers=0u,pool=0u,ko=0u,p,total=0u,unplayed=0u,pool_ok=1u,stats=0u;
+        const int32_t today=r->scheduler.clock.day_index;
+        int32_t next_day=0;
         const int playout=ExpCe_PlayoutActive(d),qual=ExpCeViewer_HasQualifiers(d->id);
         for(p=0u;p<d->nphases;++p)if(d->phases[p].kind==EXP_CE_PHASE_KNOCKOUT)++ko;
         if(e) {
             for(uint32_t f=0u;f<r->fixture_count && f<r->ledger.count;++f) {
-                if(!ExpandedEditionKey_Equal(r->fixtures[f].key.edition,e->key) ||
-                   r->ledger.entries[f].state!=EXP_FIXTURE_PLAYED)continue;
+                if(!ExpandedEditionKey_Equal(r->fixtures[f].key.edition,e->key))continue;
+                ++total;
+                if(r->ledger.entries[f].state!=EXP_FIXTURE_PLAYED && r->fixtures[f].day_index>=today) {
+                    ++unplayed;
+                    if(!next_day || r->fixtures[f].day_index<next_day)next_day=r->fixtures[f].day_index;
+                }
+                if(r->ledger.entries[f].state!=EXP_FIXTURE_PLAYED)continue;
                 ++played;
                 if(r->fixtures[f].day_index>=start)++fresh;
             }
             scorers=ExpPid_EditionCoverage(e->key);
             pool=ExpCeViewer_ReserveCount(d->id,&e->key);
+            if(pool)pool_ok=ExpCeViewer_ReserveRosters(d->id,&e->key)==pool;
+            stats=(e->state<EXP_CE_ED_ARCHIVED && e->nentrants)?1u:0u;
         }
         fprintf(stderr,"[viewer-audit] when=%s def=%u division=%u state=%d begun=%d played=%u new=%u scorers=%u "
-                       "playoff=%d qualifiers=%d pool=%u phases=%u ko=%u playout=%d name=%s\n",when,(unsigned)d->id,
+                       "playoff=%d qualifiers=%d pool=%u pool_ok=%u phases=%u ko=%u playout=%d stats=%u entrants=%u "
+                       "fixtures=%u unplayed=%u next_day=%d start_day=%ld name=%s\n",when,(unsigned)d->id,
                 (unsigned)d->division,e?(int)e->state:-1,e && e->key.start_day<start,(unsigned)played,(unsigned)fresh,
-                (unsigned)scorers,(qual||ko>0u||playout)?1:0,qual,(unsigned)pool,(unsigned)d->nphases,(unsigned)ko,
-                playout,d->name);
+                (unsigned)scorers,(qual||ko>0u||playout)?1:0,qual,(unsigned)pool,(unsigned)pool_ok,(unsigned)d->nphases,
+                (unsigned)ko,playout,(unsigned)stats,e?(unsigned)e->nentrants:0u,(unsigned)total,(unsigned)unplayed,
+                (int)next_day,e?(long)e->key.start_day:0L,d->name);
     }
 }
 /* The competitions of one group, in the OG list screen; a pick opens it. */
@@ -1690,7 +1724,7 @@ uint32_t ExpCeViewer_RegionButton(uint8_t region,uint8_t slot,char *name,size_t 
         }
         if(score>best_score){best_score=score;best=d->id;bd=d;}
     }
-    if(bd && name && n){snprintf(name,n,"%s",bd->name);cv_upper(name);
+    if(bd && name && n){snprintf(name,n,"%s",bd->name);cv_upper(name);cv_fold_accents(name);
         if(!strncmp(name,"UEFA ",5))memmove(name,name+5,strlen(name+5)+1u);}
     return best;
 }

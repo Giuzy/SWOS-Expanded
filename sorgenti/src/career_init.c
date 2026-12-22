@@ -20,6 +20,7 @@
 #include "states.h"
 #include "comp_identity.h"
 #include <string.h>   /* memcpy in Rebuild_CupRecordNameSourcePointers */
+#include <stdlib.h>   /* getenv for START preload diagnostic switch */
 #include "endian_helpers.h"
 #include "menu_system.h"
 #include "input_text.h"
@@ -321,6 +322,10 @@ static int career_is_national_team(uint16_t team)
     return team!=0xffffu && file>=80u && file<=85u;
 }
 
+/* True while the current START used a fresh loading-screen preload and no
+ * team has been bound yet: a BACK from the team selector keeps that prepared
+ * world and re-arms the preload instead of rebuilding it. */
+static int s_preloaded_fresh;
 /* ChooseTeamAndStartCareer: let user pick a team, then start career.
  * Called as menu onSelect callback. */
 __attribute__((used, externally_visible))
@@ -329,9 +334,22 @@ void ChooseTeamAndStartCareer(void)
 #ifdef SWOS_SDL_BUILD
     fprintf(stderr,"[start-phase] ENTER native_career_init world=%s\n",World_Tag());
 #endif
-    Career_BeginNewCareer();
-    /* OG world templates and resets are now initialized once above. */
-    _teamsLoaded = 0;
+    {
+        int preloaded=0;
+#ifdef SWOS_SDL_BUILD
+        { extern int ExpandedStartPreload_Take(void); preloaded=ExpandedStartPreload_Take(); }
+#endif
+        if(preloaded) {
+            fprintf(stderr,"[start-phase] PRELOADED world=%s world_import+CE=READY\n",World_Tag());
+            ExpStartPerf_Mark("preloaded_ready");
+            s_preloaded_fresh = 1;
+            InitCareerManager();   /* manager choices/fame/age applied here */
+            _teamsLoaded = 0;
+        } else {
+            s_preloaded_fresh = 0;
+            Career_BeginNewCareer();
+            /* OG world templates and resets are now initialized once above. */
+            _teamsLoaded = 0;
 #ifdef SWOS_SDL_BUILD
     /* START on NEW CAREER is the birth of the world, independently of
      * whether the manager starts employed or unemployed. Never recreate
@@ -370,6 +388,8 @@ void ChooseTeamAndStartCareer(void)
         }
     }
 #endif
+        }
+    }
     /* Expanded 0.8: zero-fame managers start without a club. The waiting
      * screen is outside the career engine; no uninitialised team state can
      * leak into fixtures or transfer processing. */
@@ -413,6 +433,7 @@ void ChooseTeamAndStartCareer(void)
                 "team=%04x og-national-selector=1 provisional-ui=1\n",
                 World_Tag(),(unsigned)_plNationality,(unsigned)(uint16_t)national);
         Expanded_OGWorld_DebugHireCheckpoint(0u);
+        s_preloaded_fresh = 0;
         InitCareer((uint16_t)national);
         { extern void Expanded_NationalPreselectSquad(void);
           Expanded_NationalPreselectSquad(); }   /* v342: national file squad already called up */
@@ -449,6 +470,7 @@ void ChooseTeamAndStartCareer(void)
         /* Snapshot BEFORE binding: diagnose lost/hidden resident OG contexts
          * even when the tester never manually opened F12 unemployed. */
         Expanded_OGWorld_DebugHireCheckpoint(0u);
+        s_preloaded_fresh = 0;
 #endif
         InitCareer(offerTeam);
         /* InitCareer creates a fresh native 1996/97 season. An offer after
@@ -557,6 +579,7 @@ void ChooseTeamAndStartCareer(void)
 #ifdef SWOS_SDL_BUILD
         Expanded_OGWorld_DebugHireCheckpoint(0u);
 #endif
+        s_preloaded_fresh = 0;
         InitCareer(_selectedTeamCountryNumber);
 #ifdef SWOS_SDL_BUILD
         Expanded_OGWorld_DebugHireCheckpoint(1u);
@@ -1288,6 +1311,23 @@ int Expanded_OGWorld_SaveStarted(void){return s_expOGWorldStarted!=0;}
  * Never use this on an active career or after a failed in-game save. */
 static void Expanded_CareerDiscardAbortedStart(const char *reason)
 {
+    if(s_preloaded_fresh && reason &&
+       (!strcmp(reason,"team-selection-back") || !strcmp(reason,"nominal-career-preview-exit") ||
+        !strcmp(reason,"national-team-selection-back"))) {
+        /* The prepared initial world was not bound nor mutated: keep it and
+         * re-arm the preload for the next START in this process. */
+        extern void ExpandedStartPreload_Mark(void);
+        extern void Expanded_NominalPreviewReset(void);
+        Expanded_NominalPreviewReset();
+        s_careerManagerInitialized=0;
+        s_unemployedOgCupSeasons=0;
+        InitCareerVariables(0);
+        ExpandedStartPreload_Mark();
+        fprintf(stderr,"[start-preload] REARMED reason=%s world=%s\n",
+                reason,World_Tag());
+        return;
+    }
+    s_preloaded_fresh=0;
     ExpandedUniversal_CarResetCurrent(); /* RAM only; old CAR disk untouched */
     ExpandedWorldLive_End();
     Expanded_OGWorld_Reset();
@@ -2669,10 +2709,11 @@ int Expanded_CompetitionCoordinator_ValidateRestore(void)
 #endif
 
 /* Explicit NEW career. Do not reset the manager or world on a job offer. */
-__attribute__((used, externally_visible))
-void Career_BeginNewCareer(void)
+static void career_begin_new_career_world(void)
 {
 #ifdef SWOS_SDL_BUILD
+    extern void ExpandedStartPreload_Invalidate(void);
+    ExpandedStartPreload_Invalidate();
     { extern void Expanded_NominalPreviewReset(void); Expanded_NominalPreviewReset(); }
     ExpandedUniversal_CarResetCurrent(); /* new career; no old registry carryover */
     extern void Expanded_ClockTrace_Reset(void);
@@ -2689,8 +2730,67 @@ void Career_BeginNewCareer(void)
 #endif
     InitCareerWorld();
     InitCareerCompetitions();
+}
+__attribute__((used, externally_visible))
+void Career_BeginNewCareer(void)
+{
+    career_begin_new_career_world();
     InitCareerManager(); /* native manager setup; never on a later offer */
 }
+#ifdef SWOS_SDL_BUILD
+/* START preload for world 2627 only (provided by FrontEndPreLoopSetup while
+ * the loading screen is still up). 9697 never enters here.  Manager setup and
+ * manager choices stay at the real START. */
+int ExpandedStartPreload_AtLoading(void)
+{
+    extern void ExpandedWorldLive_LoadOfferCountries(void);
+    extern void ExpandedStartPreload_Mark(void);
+    extern void ExpandedStartPreload_Invalidate(void);
+    const char *off=getenv("SWOS_NO_START_PRELOAD");
+    Uint32 t0;
+    uint16_t game_type_saved=0u;
+    if(World_Current()!=WORLD_2627 || (off && off[0]=='1'))return 0;
+    t0=SDL_GetTicks();
+    fprintf(stderr,"[start-preload] BEGIN world=2627\n");
+    SquadExtras_Reset();   /* clean extras before building the fresh world/identity */
+    career_begin_new_career_world();
+    { extern uint16_t _gameType;
+      game_type_saved = _gameType;
+      _gameType = 4u;   /* career source selection during world import only */ }
+    _teamsLoaded=0;
+    fprintf(stderr,"[start-phase] ENTER world_import world=%s (preload)\n",World_Tag());
+    ExpandedWorldLive_LoadOfferCountries();
+    if(!ExpandedWorldLive_Clubs()) {
+        { extern uint16_t _gameType; _gameType=game_type_saved; }
+        fprintf(stderr,"[start-preload] FAILED world_import no-clubs fallback=START\n");
+        ExpandedStartPreload_Invalidate();
+        return 0;
+    }
+    fprintf(stderr,"[living-world] START imported %lu clubs, %lu league records, %lu LWE fixtures (preload)\n",
+            (unsigned long)ExpandedWorldLive_Clubs(),
+            (unsigned long)ExpandedWorldLive_Leagues(),
+            (unsigned long)ExpandedWorldLive_Fixtures());
+    fprintf(stderr,"[start-phase] ENTER competition_coordinator world=%s (preload)\n",World_Tag());
+    if(!Expanded_CompetitionCoordinator_Start()) {
+        { extern uint16_t _gameType; _gameType=game_type_saved; }
+        fprintf(stderr,"[competition-coordinator] START_BLOCKED preload world=%s fallback=START\n",World_Tag());
+        ExpandedStartPreload_Invalidate();
+        return 0;
+    }
+    { unsigned long tp=SDL_GetTicks();
+      extern void SquadExtras_PreloadAll(void);
+      extern void ExpandedUniversal_NativePreloadAll(void);
+      SquadExtras_PreloadAll();
+      ExpandedUniversal_NativePreloadAll();
+      fprintf(stderr,"[start-preload] ROSE_PRELOAD ms=%lu\n",
+              (unsigned long)(SDL_GetTicks()-tp)); }
+    { extern uint16_t _gameType; _gameType=game_type_saved; }
+    ExpandedStartPreload_Mark();
+    fprintf(stderr,"[start-preload] READY world=2627 ms=%lu active=%d\n",
+            (unsigned long)(SDL_GetTicks()-t0),(int)ExpandedUniversalLive_Active());
+    return 1;
+}
+#endif
 #ifdef SWOS_SDL_BUILD
 /* Native OG domestic cups during unemployed completed seasons: use OG
  * match callbacks instead of inventing another scoring engine.
@@ -2899,7 +2999,8 @@ void InitCareerManager(void)
 
     Career_InitTransferMarketState();
 #ifdef SWOS_SDL_BUILD
-    SquadExtras_Reset(); /* only at NEW career, not on changing club */
+    if(!s_preloaded_fresh)
+        SquadExtras_Reset(); /* only at NEW career, not on changing club; preload already did it before identity */
 #endif
     InitCareerVariables(4);
     /* Expanded lifetime economy must not be reset on an employment change. */

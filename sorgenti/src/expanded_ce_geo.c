@@ -8,6 +8,34 @@ typedef struct {uint32_t club;int32_t lat,lon;} GeoRow;
 static GeoRow *s_rows;
 static uint32_t s_n;
 
+void ExpCeGeo_SnapshotWrite(ExpCeSnapBuf *b)
+{
+    uint32_t i;
+    ExpCeSnap_PutU32(b,s_n);
+    for(i=0u;i<s_n;++i){
+        ExpCeSnap_PutU32(b,s_rows[i].club);
+        ExpCeSnap_PutI32(b,s_rows[i].lat);
+        ExpCeSnap_PutI32(b,s_rows[i].lon);
+    }
+}
+int ExpCeGeo_SnapshotRead(ExpCeSnapRd *r)
+{
+    uint32_t n=0u,i;
+    GeoRow *rows;
+    if(!ExpCeSnap_GetU32(r,&n) || n>10000000u)return 0;
+    rows=n?(GeoRow *)malloc((size_t)n*sizeof *rows):NULL;
+    if(n && !rows)return 0;
+    for(i=0u;i<n;++i){
+        uint32_t club=0u;int32_t lat=0,lon=0;
+        if(!ExpCeSnap_GetU32(r,&club) || !ExpCeSnap_GetI32(r,&lat) || !ExpCeSnap_GetI32(r,&lon)){
+            free(rows);return 0;
+        }
+        rows[i].club=club;rows[i].lat=lat;rows[i].lon=lon;
+    }
+    ExpCeGeo_Clear();
+    s_rows=rows;s_n=n;
+    return 1;
+}
 static int row_cmp(const void *a,const void *b)
 {
     const uint32_t x=((const GeoRow *)a)->club,y=((const GeoRow *)b)->club;

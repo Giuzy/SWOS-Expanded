@@ -13,12 +13,38 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 
 static struct {
     ExpandedUniversalJsonLeague *rows;
     uint32_t count,capacity;
     uint8_t ready;
 } s_json;
+/* Process-local immutable copy of leagues.json + calendar fields: the same
+ * files are loaded both by the loading-screen preload and by the CONTINUE
+ * catalog reset; reuse the parsed rows when file size/mtime did not change. */
+static struct {
+    ExpandedUniversalJsonLeague *rows;
+    uint32_t count,world;
+    uint64_t sig;
+} s_json_cache;
+static uint64_t json_cache_sig(int *ok)
+{
+    static const char *const rels[2]={
+        "data_json/worlds/2627/competitions/leagues.json",
+        "data_json/worlds/2627/competitions/league_calendar.json"};
+    uint64_t h=UINT64_C(14695981039346656037);
+    int i,all_ok=1;
+    for(i=0;i<2;++i) {
+        char path[1024];
+        struct stat st;
+        h^=(uint64_t)(unsigned char)('A'+i);h*=UINT64_C(1099511628211);
+        if(stat(swos_data_path(rels[i],path,(uint32_t)sizeof path),&st)!=0) { all_ok=0; continue; }
+        h^=(uint64_t)st.st_size;h*=UINT64_C(1099511628211);
+        h^=(uint64_t)st.st_mtime;h*=UINT64_C(1099511628211);
+    }
+    *ok=all_ok;return h?h:1u;
+}
 
 void ExpandedUniversalJsonLeagues_Reset(void)
 {
@@ -48,6 +74,29 @@ int ExpandedUniversalJsonLeagues_Find(uint8_t country, uint8_t comp_id,
         }
     }
     return 0;
+}
+void ExpandedUniversalJsonLeagues_SnapshotWrite(ExpCeSnapBuf *b)
+{
+    uint32_t i;
+    ExpCeSnap_PutU32(b,s_json.count);
+    for(i=0u;i<s_json.count;++i) {
+        const ExpandedUniversalJsonLeague *row=&s_json.rows[i];
+        /* raw fixed struct: no pointers; rebuilt by the same compiler/build */
+        ExpCeSnap_Put(b,row,sizeof *row);
+    }
+}
+int ExpandedUniversalJsonLeagues_SnapshotRead(ExpCeSnapRd *r)
+{
+    uint32_t n=0u,i;
+    ExpandedUniversalJsonLeague *rows;
+    if(!ExpCeSnap_GetU32(r,&n) || n>65535u)return 0;
+    rows=n?(ExpandedUniversalJsonLeague *)malloc((size_t)n*sizeof *rows):NULL;
+    if(n && !rows)return 0;
+    for(i=0u;i<n;++i)
+        if(!ExpCeSnap_Get(r,&rows[i],sizeof rows[i])){free(rows);return 0;}
+    ExpandedUniversalJsonLeagues_Reset();
+    s_json.rows=rows;s_json.count=n;s_json.capacity=n;s_json.ready=1u;
+    return 1;
 }
 static int json_append(ExpandedUniversalJsonLeague row)
 {
@@ -127,7 +176,7 @@ static int json_load_calendar(void)
     FILE *file=NULL;
     long file_size=0,declared=0;
     const char *array=NULL;
-    int array_len=0,off=0,ko,kl,vo,vl,vt,rows=0;
+    int array_len=0,off=0,ko,kl,vo,vl,vt,rows=0,idx=0;
     char path[1024];
     const char *rel="data_json/worlds/2627/competitions/league_calendar.json";
     file=fopen(swos_data_path(rel,path,(uint32_t)sizeof path),"rb");
@@ -140,6 +189,7 @@ static int json_load_calendar(void)
     if(!bytes || fread(bytes,1,size,file)!=size)goto failure;
     bytes[size]=0;
     fclose(file);file=NULL;
+    idx=mjson_top_index_begin(bytes,(int)size);
     if(!json_long(bytes,(int)size,"$.schema",1,1,&declared) ||
        !json_long(bytes,(int)size,"$.count",1,65535,&declared) ||
        mjson_find(bytes,(int)size,"$.leagues",&array,&array_len)
@@ -278,12 +328,14 @@ static int json_load_calendar(void)
         ++rows;
     }
     if(off<0 || rows!=(int)declared)goto failure;
+    mjson_top_index_end(idx);
     free(bytes);
     fprintf(stderr,"[universal-json] league-calendar rows=%d divisions=%lu "
         "date-source=CE_JSON_PLANNER og-phase-dates=0 status=READY\n",
         rows,(unsigned long)attached);
     return 1;
 failure:
+    mjson_top_index_end(idx);
     if(file)fclose(file);
     free(bytes);
     for(off=0;off<(int)s_json.count;++off)s_json.rows[off].has_calendar=0u;
@@ -299,12 +351,25 @@ int ExpandedUniversalJsonLeagues_Load(void)
     FILE *file=NULL;
     long file_size=0;
     const char *array=NULL;
-    int array_len=0,off=0,ko,kl,vo,vl,vt;
+    int array_len=0,off=0,ko,kl,vo,vl,vt,idx=0;
     long declared=0;
     char path[1024];
     const char *rel="data_json/worlds/2627/competitions/leagues.json";
+    if(World_Current()!=WORLD_2627){ExpandedUniversalJsonLeagues_Reset();return 1;}
+    { int sigok=0; const uint64_t sig=json_cache_sig(&sigok);
+      if(sigok && s_json_cache.rows && s_json_cache.world==WORLD_2627 && s_json_cache.sig==sig) {
+          ExpandedUniversalJsonLeagues_Reset();
+          s_json.rows=(ExpandedUniversalJsonLeague *)malloc((size_t)s_json_cache.count*sizeof *s_json.rows);
+          if(s_json.rows) {
+              memcpy(s_json.rows,s_json_cache.rows,(size_t)s_json_cache.count*sizeof *s_json.rows);
+              s_json.count=s_json.capacity=s_json_cache.count;s_json.ready=1u;
+              fprintf(stderr,"[universal-json] league-definitions-cache rows=%lu (same source files)\n",
+                      (unsigned long)s_json_cache.count);
+              return 1;
+          }
+      }
+    }
     ExpandedUniversalJsonLeagues_Reset();
-    if(World_Current()!=WORLD_2627)return 1;
     file=fopen(swos_data_path(rel,path,(uint32_t)sizeof path),"rb");
     if(!file || fseek(file,0,SEEK_END)!=0)goto failure;
     file_size=ftell(file);
@@ -315,6 +380,7 @@ int ExpandedUniversalJsonLeagues_Load(void)
     if(!bytes || fread(bytes,1,size,file)!=size)goto failure;
     bytes[size]=0;
     fclose(file);file=NULL;
+    idx=mjson_top_index_begin((const char *)bytes,(int)size);
     if(!json_long((const char *)bytes,(int)size,"$.count",1,65535,&declared) ||
        mjson_find((const char *)bytes,(int)size,"$.leagues",
                   &array,&array_len)!=MJSON_TOK_ARRAY)goto failure;
@@ -371,6 +437,7 @@ int ExpandedUniversalJsonLeagues_Load(void)
         ++definitions;
     }
     if(off<0 || definitions!=(uint32_t)declared || !s_json.count)goto failure;
+    mjson_top_index_end(idx);
     free(bytes);
     s_json.ready=1u;
     fprintf(stderr,"[universal-json] league-definitions=%lu divisions=%lu "
@@ -379,8 +446,20 @@ int ExpandedUniversalJsonLeagues_Load(void)
     /* Structure stays usable; leagues without a calendar row fail closed
      * individually in the catalog (no OG phase date fallback). */
     (void)json_load_calendar();
+    { int sigok=0; const uint64_t sig=json_cache_sig(&sigok);
+      if(sigok && s_json.count) {
+          ExpandedUniversalJsonLeague *copy=(ExpandedUniversalJsonLeague *)malloc((size_t)s_json.count*sizeof *copy);
+          if(copy) {
+              memcpy(copy,s_json.rows,(size_t)s_json.count*sizeof *copy);
+              free(s_json_cache.rows);
+              s_json_cache.rows=copy;s_json_cache.count=s_json.count;
+              s_json_cache.world=WORLD_2627;s_json_cache.sig=sig;
+          }
+      }
+    }
     return 1;
 failure:
+    mjson_top_index_end(idx);
     if(file)fclose(file);
     free(bytes);
     ExpandedUniversalJsonLeagues_Reset();

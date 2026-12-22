@@ -18,6 +18,7 @@
 #endif
 #include <stdarg.h>
 #include <string.h>
+#include <sys/stat.h>
 
 /* ============================================================
  * Minimal libc fallbacks for Amiga.
@@ -456,7 +457,24 @@ int swos_io_load_alloc(const uint8_t *name, uint8_t **out_buf, uint32_t *out_siz
      * Thus all existing JSON preflight/LOAD paths see identical JSON;
      * old uncompressed JSON and other save formats remain unchanged. */
     if (SaveCarZstd_IsFrame(buf,(uint32_t)n)) {
+        static char cache_path[1280];
+        static uint8_t *cache_raw;
+        static uint32_t cache_size;
+        static long long cache_mtime;
         uint8_t *decoded=NULL;uint32_t raw=0u;
+        long long mtime=0;
+        {   struct stat st;
+            if(stat(path,&st)==0)mtime=(long long)st.st_mtime;
+        }
+        if(cache_raw && cache_size && cache_mtime==mtime &&
+           !strcmp(cache_path,path)) {   /* title compatibility probe already decoded this exact save */
+            decoded=(uint8_t *)swos_io_alloc(cache_size+1u);
+            if(!decoded){swos_io_free(buf);return 1;}
+            memcpy(decoded,cache_raw,(size_t)cache_size+1u);
+            swos_io_free(buf);
+            *out_buf=decoded;*out_size=cache_size;
+            return 0;
+        }
         if(!SaveCarZstd_Decode(buf,(uint32_t)n,&decoded,&raw)) {
             fprintf(stderr,"[car-zstd] LOAD_REJECTED file=%s reason=CORRUPT_FRAME_OR_CHECKSUM prior-file-preserved=1\n",
                     (const char *)name);
@@ -464,6 +482,14 @@ int swos_io_load_alloc(const uint8_t *name, uint8_t **out_buf, uint32_t *out_siz
             return 1;
         }
         swos_io_free(buf);
+        {   uint8_t *keep=(uint8_t *)swos_io_alloc(raw+1u);
+            if(keep){
+                memcpy(keep,decoded,(size_t)raw+1u);
+                if(cache_raw)swos_io_free(cache_raw);
+                cache_raw=keep;cache_size=raw;cache_mtime=mtime;
+                snprintf(cache_path,sizeof cache_path,"%s",path);
+            }
+        }
         *out_buf=decoded;*out_size=raw;
         fprintf(stderr,"[car-zstd] DECODE raw=%u stored=%lu level=3 hash=VERIFIED\n",
                 (unsigned)raw,(unsigned long)n);

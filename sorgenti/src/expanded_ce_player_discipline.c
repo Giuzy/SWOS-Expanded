@@ -1,5 +1,6 @@
 /* v00.13.359 player discipline per competition edition: see header. */
 #include "expanded_ce_player_discipline.h"
+#include "expanded_quick_match.h"
 #include "expanded_player_identity.h"
 #include "expanded_recent_set.h"
 #include <stdio.h>
@@ -280,12 +281,14 @@ char *ExpPd_Encode(void)
     }
     if(o>=cap){free(t);return NULL;}
     if(ExpPid_HasData()) {   /* shared identity/edition coverage in the same section */
-        char *pi=ExpPid_Encode();
+        char *pi=ExpPid_Encode(),*pc=ExpPid_ConditionEncode(),*pe=ExpandedQuickCE_EventsEncode();
         char *u;
-        if(!pi){free(t);return NULL;}
-        u=(char *)realloc(t,o+strlen(pi)+1u);
-        if(!u){free(pi);free(t);return NULL;}
-        t=u;memcpy(t+o,pi,strlen(pi)+1u);free(pi);
+        if(!pi || !pc || !pe){free(pi);free(pc);free(pe);free(t);return NULL;}
+        u=(char *)realloc(t,o+strlen(pi)+strlen(pc)+strlen(pe)+1u);
+        if(!u){free(pi);free(pc);free(pe);free(t);return NULL;}
+        t=u;memcpy(t+o,pi,strlen(pi));o+=strlen(pi);
+        memcpy(t+o,pc,strlen(pc));o+=strlen(pc);
+        memcpy(t+o,pe,strlen(pe)+1u);free(pi);free(pc);free(pe);
     }
     return t;
 }
@@ -308,8 +311,31 @@ static int parse(const char *t,PdRec **out,uint32_t *n)
         r[i].yellows=(uint8_t)y;r[i].susp_y=(uint8_t)sy;r[i].susp_r=(uint8_t)sr;
         p+=used;
     }
-    if(*p && strncmp(p,"PI01;",5) && strncmp(p,"PI02;",5)){free(r);return 0;}   /* v00.13.360 identity tail */
-    if(*p && !ExpPid_Validate(p)){free(r);return 0;}
+    if(*p) {   /* v00.13.360 identity + condition + event tails, in any order */
+        const char *cur=p;
+        while(*cur) {
+            const char *end=NULL;
+            if(!strncmp(cur,"PI01;",5)||!strncmp(cur,"PI02;",5)) {
+                const char *a1=strstr(cur+5,"PC01;"),*a2=strstr(cur+5,"PE01;");
+                end=!a1?a2:(!a2?a1:(a1<a2?a1:a2));
+                { size_t len=(size_t)((end?end:cur+strlen(cur))-cur);char *tmp=(char *)malloc(len+1u);
+                  if(!tmp){free(r);return 0;}memcpy(tmp,cur,len);tmp[len]=0;
+                  if(!ExpPid_Validate(tmp)){free(tmp);free(r);return 0;}free(tmp);}
+            } else if(!strncmp(cur,"PC01;",5)) {
+                const char *e2=strstr(cur+5,"PE01;");const char *e1=strstr(cur+5,"PC01;");
+                end=e2&&(!e1||e2<e1)?e2:(e1?e1:NULL);
+                if(e1&&(!e2||e1<e2)){free(r);return 0;}
+                { size_t len=(size_t)((end?end:cur+strlen(cur))-cur);char *tmp=(char *)malloc(len+1u);
+                  if(!tmp){free(r);return 0;}memcpy(tmp,cur,len);tmp[len]=0;
+                  if(!ExpPid_ConditionValidate(tmp)){free(tmp);free(r);return 0;}free(tmp);}
+            } else if(!strncmp(cur,"PE01;",5)) {
+                if(!ExpandedQuickCE_EventsValidate(cur)){free(r);return 0;}
+                end=NULL;
+            } else { free(r); return 0; }
+            if(!end)break;
+            cur=end;
+        }
+    }
     *out=r;*n=cnt;
     return 1;
 }
@@ -321,8 +347,37 @@ int ExpPd_Decode(const char *t)
     if(!parse(t,&r,&n))return 0;
     ExpPd_Reset();
     s_rec=r;s_n=s_cap=n;   /* the index is rebuilt on the next read */
-    pi=strstr(t,"PI01;");
-    if(!pi)pi=strstr(t,"PI02;");
-    if(pi)(void)ExpPid_Decode(pi);   /* validated by parse */
+    {
+        const char *pc=strstr(t,"PC01;");
+        pi=strstr(t,"PI01;");
+        if(!pi)pi=strstr(t,"PI02;");
+        if(pi) {
+            if(pc && pc>pi) {
+                size_t len=(size_t)(pc-pi);
+                char *tmp=(char *)malloc(len+1u);
+                if(tmp){memcpy(tmp,pi,len);tmp[len]=0;(void)ExpPid_Decode(tmp);free(tmp);}
+            } else (void)ExpPid_Decode(pi);
+        }
+        if(pc)(void)ExpPid_ConditionDecode(pc);
+        { const char *pe=strstr(t,"PE01;"); if(pe)(void)ExpandedQuickCE_EventsDecode(pe); }
+    }
     return 1;
 }
+/* The gate's isolated CE cycle does not link the full native match module;
+ * its CAR round-trip only needs a valid empty quick-event tail. */
+#ifdef EXP_CE_VIEWER_MANIFEST_TEST
+char *ExpandedQuickCE_EventsEncode(void)
+{
+    char *t=(char *)malloc(6u);
+    if(t)memcpy(t,"PE01;",6u);
+    return t;
+}
+int ExpandedQuickCE_EventsValidate(const char *text)
+{
+    return text && !strncmp(text,"PE01;",5) && !text[5];
+}
+int ExpandedQuickCE_EventsDecode(const char *text)
+{
+    return ExpandedQuickCE_EventsValidate(text);
+}
+#endif

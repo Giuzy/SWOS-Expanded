@@ -85,6 +85,18 @@ void ExpPid_UndoEvent(uint64_t event_id);
 /* totals: competition 0 = all, kind EXP_PID_KIND_ANY = club + national */
 void ExpPid_Stats(uint32_t pid,uint32_t competition,uint8_t kind,uint32_t *apps,uint32_t *goals);
 char *ExpPid_Encode(void);              /* malloc'd PI01 (legacy) or PI02 */
+/* Dynamic per-person condition sidecar (morale/stamina 0..100, default 65). */
+uint8_t ExpPid_GetMorale(uint32_t pid);
+uint8_t ExpPid_GetStamina(uint32_t pid);
+void ExpPid_SetCondition(uint32_t pid,uint8_t morale,uint8_t stamina);
+int32_t ExpPid_GetLastDay(uint32_t pid);
+void ExpPid_SetConditionDay(uint32_t pid,uint8_t morale,uint8_t stamina,int32_t day);
+void ExpPid_ConditionDailyRecover(int32_t today);
+int ExpPid_ConditionForSlot(uint16_t team,uint8_t idx,const char *name,int8_t nat,
+                            uint8_t *morale,uint8_t *stamina);
+char *ExpPid_ConditionEncode(void);
+int ExpPid_ConditionValidate(const char *text);
+int ExpPid_ConditionDecode(const char *text);
 int ExpPid_Validate(const char *text);
 int ExpPid_Decode(const char *text);    /* transactional */
 #endif

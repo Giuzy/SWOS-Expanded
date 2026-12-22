@@ -243,7 +243,7 @@ int main(void)
             if(ids[j]==2884098u){++ch;assert(!strcmp(names[j],"AUSTRALIAN CHAMPIONSHIP"));}
         }
         assert(ac==1u && ch==1u);
-        assert(ExpCeViewer_TestWorldButtons(20u,ids,names,4u)==1u && ids[0]==SUPERCOPPA);
+        assert(ExpCeViewer_TestWorldButtons(20u,ids,names,4u)==4u && ids[0]==SUPERCOPPA);   /* 22/12/2026: Coppa Italia, Serie C and D cups also carry viewer_button in the data (no OG row in the pure build) */
         assert(ExpCeViewer_TestWorldButtons(44u,ids,names,0u)==0u);
         assert(ExpCeViewer_TestWorldButtons(44u,ids,names,1u)==1u);
         s_world=WORLD_9697;

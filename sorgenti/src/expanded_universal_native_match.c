@@ -12,12 +12,14 @@
 #include "expanded_universal_car.h"
 #include "game_init.h"
 #include "match_sim.h" /* the original OG fast VIEW RESULT scorer */
+#include "expanded_quick_match.h"
 #include "expanded_world_live.h" /* fixture date -> OG view-random phase */
 #include "platform_sdl.h" /* real monotonic OG 50 Hz match duration */
 #include "play_match_menu.h" /* GAME_TYPE_CAREER from existing OG header */
 #include "world.h"
 #include "bench_subs.h" /* v00.13.359 PlayerInfo records of a played match */
 #include <stdint.h>
+#include <stddef.h>
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -187,6 +189,8 @@ static void pd_mark(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileE
 typedef struct { uint32_t key;uint16_t year; } ExpBirth;
 static ExpBirth *s_births;
 static unsigned s_nbirths,s_birth_cap;
+static uint32_t *s_birth_hash;
+static unsigned s_birth_hcap;
 static ExpMdLimits s_squad_limits;
 static uint8_t s_live_youth[2][32];
 static uint16_t s_squad_season;
@@ -228,6 +232,32 @@ static void birth_scan_file(const char *path)
     }
     free(text);
 }
+static const ExpBirth *birth_find(uint32_t key)
+{
+    uint32_t h;
+    if(!s_birth_hash || !s_birth_hcap)return NULL;
+    h=key&(s_birth_hcap-1u);
+    while(s_birth_hash[h]) {
+        const ExpBirth *b=&s_births[s_birth_hash[h]-1u];
+        if(b->key==key)return b;
+        h=(h+1u)&(s_birth_hcap-1u);
+    }
+    return NULL;
+}
+static void birth_hash_build(void)
+{
+    unsigned cap=1024u,i;
+    while(cap<(unsigned)(s_nbirths*2u+2u))cap<<=1;
+    free(s_birth_hash);s_birth_hash=NULL;s_birth_hcap=0u;
+    s_birth_hash=(uint32_t *)calloc(cap,sizeof *s_birth_hash);
+    if(!s_birth_hash)return;
+    s_birth_hcap=cap;
+    for(i=0u;i<s_nbirths;++i) {
+        uint32_t h=s_births[i].key&(cap-1u);
+        while(s_birth_hash[h])h=(h+1u)&(cap-1u);
+        s_birth_hash[h]=i+1u;   /* first duplicate stays first, like the old scan */
+    }
+}
 static void birth_load(void)
 {
     static const char *const folder[2]={"data_json/worlds/2627/teams","data_json/worlds/2627/squad_extras"};
@@ -245,8 +275,16 @@ static void birth_load(void)
         }
         closedir(d);
     }
+    birth_hash_build();
     fprintf(stderr,"[matchday] BIRTH_YEARS players=%u\n",s_nbirths);
 }
+void ExpandedUniversal_NativePreloadAll(void)
+{
+    if(World_Current()!=WORLD_2627)return;
+    ExpandedPlayerIdentity_EnsureBuilt();
+    birth_load();
+}
+
 static ExpCeTableRules s_youth_rule;   /* youth-minutes bag of the prepared fixture */
 static uint8_t s_youth_state[2];       /* 1 eligible youth started, 2 none, 0 unproven */
 /* 1 eligible, 2 provably not, 0 unproven (TEST or no verified birth year) */
@@ -257,8 +295,9 @@ static unsigned youth_of(const PlayerFile *pf)
     if(!strncmp((const char *)pf->playerName,"TEST",5))return 0u;
     if(nationality!=s_youth_rule.youth_nationality)return 2u;
     key=birth_key((const char *)pf->playerName,nationality);
-    for(unsigned i=0;i<s_nbirths;++i)if(s_births[i].key==key)
-        return s_births[i].year>s_squad_season?0u:s_births[i].year>=s_youth_rule.youth_birth_from?1u:2u;
+    {   const ExpBirth *b=birth_find(key);
+        if(b)return b->year>s_squad_season?0u:b->year>=s_youth_rule.youth_birth_from?1u:2u;
+    }
     return 0u;
 }
 /* Starting eleven of the matchday order: only starters count (90), never substitutes. */
@@ -287,15 +326,17 @@ static uint8_t squad_flags(const PlayerFile *pf)
     /* youth-minutes competitions: the young flag is the eligible cohort */
     if(s_youth_rule.youth_minimum && !s_squad_limits.strict_limits && youth_of(pf)==1u)flags|=EXP_MD_YOUNG;
     key=birth_key((const char *)pf->playerName,nationality);
-    for(unsigned i=0;i<s_nbirths;++i)if(s_births[i].key==key) {
-        const unsigned age=s_squad_season>s_births[i].year?(unsigned)(s_squad_season-s_births[i].year):0u;
-        if(s_squad_limits.strict_limits && s_births[i].year>s_squad_season)return flags|EXP_MD_AGE_UNKNOWN;
-        if(s_squad_limits.strict_limits?ExpMd_YouthEligible(&s_squad_limits,s_births[i].year,s_squad_season):
-           !s_youth_rule.youth_minimum && age<=s_squad_limits.young_age)flags|=EXP_MD_YOUNG;
-        if(age<=s_squad_limits.squad_young_age)flags|=EXP_MD_SQUAD_YOUNG;
-        if(age<=s_squad_limits.junior_age)flags|=EXP_MD_JUNIOR;
-        if(age>s_squad_limits.veteran_age)flags|=EXP_MD_VETERAN;
-        return flags;
+    {   const ExpBirth *b=birth_find(key);
+        if(b) {
+            const unsigned age=s_squad_season>b->year?(unsigned)(s_squad_season-b->year):0u;
+            if(s_squad_limits.strict_limits && b->year>s_squad_season)return flags|EXP_MD_AGE_UNKNOWN;
+            if(s_squad_limits.strict_limits?ExpMd_YouthEligible(&s_squad_limits,b->year,s_squad_season):
+               !s_youth_rule.youth_minimum && age<=s_squad_limits.young_age)flags|=EXP_MD_YOUNG;
+            if(age<=s_squad_limits.squad_young_age)flags|=EXP_MD_SQUAD_YOUNG;
+            if(age<=s_squad_limits.junior_age)flags|=EXP_MD_JUNIOR;
+            if(age>s_squad_limits.veteran_age)flags|=EXP_MD_VETERAN;
+            return flags;
+        }
     }
     return flags|(s_squad_limits.strict_limits?EXP_MD_AGE_UNKNOWN:0u);
 }
@@ -355,7 +396,7 @@ int ExpandedUniversal_NativePrepare(
     ExpandedUniversalNativeMatch *context,
     const ExpandedUniversalFixture *fixture)
 {
-    const uint64_t perf_t0=ExpPerf_NowUs();
+    const uint64_t perf_t0=ExpPerf_Begin();
     const int r=exp_native_prepare_inner(context,fixture);
     if(!r)pd_restore();
     ExpPerf_Add(EXP_MPF_PREPARE,perf_t0);
@@ -638,6 +679,103 @@ static uint32_t pid_of_slot(TeamFileEx *t,unsigned idx)
     if(pid_is_national(t))return ExpPid_ForNational(pid_team_no(t),(uint8_t)idx);
     return ExpPid_ForClub(pid_team_no(t),(uint8_t)idx,(const char *)pf->playerName,pf->nationality);
 }
+/* Compact per-person condition update after a played match (all clubs). */
+static void cond_update_team(TeamFileEx *t,int side,uint64_t event_id,int32_t day,int gf,int ga)
+{
+    unsigned i;
+    const uint8_t *nums;
+    uint32_t starter_mask=0u,sub_mask=0u;
+    int sub_min[32],goal_b[32],red_b[32],inj_lvl[32];
+    const ExpandedQuickMatchRecord *rec=NULL;
+    if(!t)return;
+    for(i=0;i<32u;++i){sub_min[i]=-1;goal_b[i]=0;red_b[i]=0;inj_lvl[i]=0;}
+    nums=t==&_careerTeam?_currentMatchPlayers:t->team.playerNumbers;
+    for(i=0;i<11u;++i)if(nums[i]<32u)starter_mask|=UINT32_C(1)<<nums[i];
+    rec=ExpandedQuickCE_Last();
+    if(rec && rec->valid && rec->event_id==event_id) {
+        for(i=0;i<rec->nevents;++i) {
+            const ExpQuickEvent *e=&rec->ev[i];
+            if(e->side!=side)continue;
+            if(e->type==EXP_QM_EV_SUB && e->sub_idx<32u){sub_mask|=UINT32_C(1)<<e->sub_idx;sub_min[e->sub_idx]=(int)e->minute;}
+            else if(e->type==EXP_QM_EV_GOAL && e->player_idx<32u)goal_b[e->player_idx]++;
+            else if((e->type==EXP_QM_EV_RED || e->type==EXP_QM_EV_RED2) && e->player_idx<32u)red_b[e->player_idx]++;
+            else if(e->type==EXP_QM_EV_INJURY && e->player_idx<32u && (int)e->level>inj_lvl[e->player_idx])inj_lvl[e->player_idx]=(int)e->level;
+        }
+    }
+    for(i=0;i<32u;++i) {
+        const uint32_t pid=pid_of_slot(t,i);
+        PlayerFile *pf=pd_player(t,(uint16_t)i);
+        uint8_t m=65u,st=65u;
+        int starter=(starter_mask>>i)&1u,sub=(sub_mask>>i)&1u;
+        int natural=(pf?(((uint8_t)pf->positionAndFace&PF_POSITION_MASK)>>PF_POSITION_SHIFT):-1);
+        int32_t old_last=INT32_MIN;int train_week=0;
+        if(pid){m=ExpPid_GetMorale(pid);st=ExpPid_GetStamina(pid);old_last=ExpPid_GetLastDay(pid);}
+        if(t!=&_careerTeam && old_last!=INT32_MIN && day-old_last>=5)train_week=1;
+        if(pid) {
+            int bonus=3*goal_b[i]-3*red_b[i]+((natural==0&&ga==0)?3:0)+train_week;
+            int nm=(int)m+(gf>ga?5:gf==ga?1:-5)+bonus;
+            int ns=(int)st+(starter?-3:sub?-2:4);
+            if(nm<10)nm=10;if(nm>100)nm=100;
+            if(ns<1)ns=1;if(ns>100)ns=100;
+            ExpPid_SetConditionDay(pid,(uint8_t)nm,(uint8_t)ns,day);
+        }
+        if(!pf||!ExpPid_Ready())continue;
+        if((uint8_t)pf->form==PLAYER_FORM_TRIALIST || (uint8_t)pf->form==PLAYER_FORM_RESERVE)continue;
+        if(!starter && !sub) {
+            if(train_week) {
+                int fv=(int)(int8_t)pf->form+1;
+                if(fv>50)fv=50;if(fv<-50)fv=-50;
+                pf->form=(int8_t)fv;
+            }
+            continue;
+        }
+        {   /* Dynamic form: performance vs expected, end of match only. */
+            const int oldform=(int)(int8_t)pf->form;
+            int role=ExpandedPlayerValue_SlotRole(t,i);
+            double p,e,frac;
+            int delta,fv;
+            if(role<0)role=natural>=0?natural:0;
+            p=(double)ExpandedPlayerValue_Actual(pf,(uint8_t)role,(int8_t)pf->form,m,st);
+            p+=3.0*(double)goal_b[i]-4.0*(double)red_b[i];
+            if(natural==0) {
+                p+=(ga==0)?3.0:-3.0*(double)ga;
+                if(rec && rec->valid && rec->event_id==event_id && (rec->flags&0x02u))
+                    p-=1.0*(double)(side?rec->penalties_home:rec->penalties_away);
+            }
+            e=(double)ExpandedPlayerValue_Base(pf)*(100.0+(double)oldform/4.0)/100.0;
+            frac=starter?1.0:(sub?(double)(90-(sub_min[i]>90?90:(sub_min[i]<0?0:sub_min[i])))/90.0:0.0);
+            if(frac<0.0)frac=0.0;if(frac>1.0)frac=1.0;
+            delta=0;
+            { double d=(p-e)/4.0*frac;
+              if(inj_lvl[i]>=1) {
+                  double k=inj_lvl[i]<=1?0.9375:inj_lvl[i]==2?0.875:inj_lvl[i]==3?0.75:inj_lvl[i]==4?0.625:0.5;
+                  d*=k;
+              }
+              delta=(int)(d>=0.0?d+0.5:d-0.5);
+            }
+            fv=oldform+delta+train_week;
+            if(fv>50)fv=50;
+            if(fv<-50)fv=-50;
+            pf->form=(int8_t)fv;
+        }
+    }
+    { static int cenv=-1;
+      if(cenv<0)cenv=getenv("SWOS_QUICK_NEW_LOG")?1:0;
+      if(cenv && (event_id%16u)==0u) {
+          unsigned n=0;double sm=0,ss=0,sf=0;
+          for(i=0;i<32u;++i) {
+              const uint32_t pid=pid_of_slot(t,i);
+              PlayerFile *pf=pd_player(t,(uint16_t)i);
+              if(!pid||!pf)continue;
+              if((uint8_t)pf->form==PLAYER_FORM_TRIALIST || (uint8_t)pf->form==PLAYER_FORM_RESERVE)continue;
+              sm+=ExpPid_GetMorale(pid);ss+=ExpPid_GetStamina(pid);sf+=(double)(int8_t)pf->form;++n;
+          }
+          if(n)fprintf(stderr,"[cond] day=%d team=%u mor=%.1f sta=%.1f form=%.2f n=%u\n",
+              (int)day,(unsigned)(((unsigned)t->team.countryNumber<<8)|t->team.teamOrdinal),
+              sm/(double)n,ss/(double)n,sf/(double)n,n);
+      }
+    }
+}
 /* national sides: physical state club -> national record (before) / back (after) */
 static void pid_sync(TeamFileEx *home,TeamFileEx *away,int after)
 {
@@ -816,9 +954,24 @@ static void pd_mark(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileE
 static uint8_t s_pd_path;   /* 0 no OG match, 1 QUICK, 2 50 Hz (cards source) */
 static void pd_witness_quick(ExpandedUniversalMatchWitness *w)
 {
-    /* The original QUICK status pass does not certify individual cards or
-     * dismissal type. OG status changes still take place in match_sim.c. */
+    /* New QUICK CE 2627 fills cards from its own event record; legacy QUICK
+     * still has no certified card event log. */
+    unsigned i;
     w->npcards=0u;
+    if(World_Current()!=WORLD_2627)return;
+    {
+        const ExpandedQuickMatchRecord *rec=ExpandedQuickCE_Last();
+        if(!rec || !rec->valid)return;
+        for(i=0u;i<rec->nevents && w->npcards<EXP_WITNESS_MAX_PCARDS;++i) {
+            const ExpQuickEvent *e=&rec->ev[i];
+            if(e->type!=EXP_QM_EV_YELLOW && e->type!=EXP_QM_EV_RED && e->type!=EXP_QM_EV_RED2)continue;
+            w->pc_side[w->npcards]=e->side;
+            w->pc_player[w->npcards]=(uint16_t)e->player_idx;
+            w->pc_yellow[w->npcards]=(uint8_t)(e->type==EXP_QM_EV_YELLOW?1u:0u);
+            w->pc_red[w->npcards]=(uint8_t)(e->type==EXP_QM_EV_RED?2u:e->type==EXP_QM_EV_RED2?1u:0u);
+            ++w->npcards;
+        }
+    }
 }
 static void pd_witness_50hz(ExpandedUniversalMatchWitness *w)
 {
@@ -841,6 +994,1001 @@ static void pd_witness_50hz(ExpandedUniversalMatchWitness *w)
         }
     }
 }
+/* =========================================================================
+ * NEW QUICK CE 2627 model (user-approved design, dry-tested values).
+ * Pure deterministic simulation on the nominated roster; writes the same
+ * PlayerFile counters/status + witness facts as the old quick path.
+ * ========================================================================= */
+#include "expanded_quick_match.h"
+#include "random.h"
+#include <math.h>
+
+static ExpandedQuickMatchRecord s_qm_ring[EXP_QM_RING];
+static unsigned s_qm_next;
+static uint64_t s_new_quick_event;
+void ExpandedQuickCE_Reset(void){ memset(s_qm_ring,0,sizeof s_qm_ring);s_qm_next=0u;s_new_quick_event=0u; }
+void ExpandedQuickCE_Store(const ExpandedQuickMatchRecord *rec)
+{
+    if(!rec || !rec->valid)return;
+    s_qm_ring[s_qm_next%EXP_QM_RING]=*rec;
+    s_qm_next=(s_qm_next+1u)%EXP_QM_RING;
+    s_new_quick_event=rec->event_id;
+}
+const ExpandedQuickMatchRecord *ExpandedQuickCE_Last(void)
+{
+    unsigned i;
+    for(i=0u;i<EXP_QM_RING;++i) {
+        unsigned k=(s_qm_next+EXP_QM_RING-1u-i)%EXP_QM_RING;
+        if(s_qm_ring[k].valid)return &s_qm_ring[k];
+    }
+    return NULL;
+}
+const ExpandedQuickMatchRecord *ExpandedQuickCE_Find(uint64_t event_id)
+{
+    unsigned i;
+    if(!event_id)return NULL;
+    for(i=0u;i<EXP_QM_RING;++i) {
+        unsigned k=(s_qm_next+EXP_QM_RING-1u-i)%EXP_QM_RING;
+        if(s_qm_ring[k].valid && s_qm_ring[k].event_id==event_id)return &s_qm_ring[k];
+    }
+    return NULL;
+}
+char *ExpandedQuickCE_EventsEncode(void)
+{
+    const ExpandedQuickMatchRecord *r=ExpandedQuickCE_Last();
+    size_t n,cap,i,o;
+    char *t;
+    static const char hx[]="0123456789abcdef";
+    if(!r || !r->valid) {
+        t=(char *)malloc(6u);if(t)memcpy(t,"PE01;",6u);return t;
+    }
+    n=sizeof *r;cap=5u+n*2u+1u;
+    t=(char *)malloc(cap);if(!t)return NULL;
+    memcpy(t,"PE01;",5u);o=5u;
+    { const uint8_t *b=(const uint8_t *)r;
+      for(i=0;i<n;++i){t[o++]=hx[b[i]>>4];t[o++]=hx[b[i]&15u];}
+    }
+    t[o]=0;return t;
+}
+int ExpandedQuickCE_EventsValidate(const char *text)
+{
+    size_t n;
+    if(!text || strncmp(text,"PE01;",5))return 0;
+    n=strlen(text+5);
+    if(!n)return 1;
+    if(n!=2u*sizeof(ExpandedQuickMatchRecord))return 0;
+    for(size_t i=0;i<n;++i){char c=text[5+i];if(!((c>='0'&&c<='9')||(c>='a'&&c<='f')))return 0;}
+    { ExpandedQuickMatchRecord r;const char *p=text+5;
+      for(size_t i=0;i<sizeof r;++i){unsigned v=(unsigned)(p[i*2]-'0');if(p[i*2]>='a')v=(unsigned)(p[i*2]-'a'+10);v<<=4;{unsigned w=(unsigned)(p[i*2+1]-'0');if(p[i*2+1]>='a')w=(unsigned)(p[i*2+1]-'a'+10);v|=w;}((uint8_t *)&r)[i]=(uint8_t)v;}
+      if(!r.valid || r.nevents>EXP_QM_MAX_EVENTS)return 0;
+    }
+    return 1;
+}
+int ExpandedQuickCE_EventsDecode(const char *text)
+{
+    ExpandedQuickMatchRecord r;const char *p;
+    if(!ExpandedQuickCE_EventsValidate(text))return 0;
+    if(!text[5])return 1;
+    memset(&r,0,sizeof r);p=text+5;
+    for(size_t i=0;i<sizeof r;++i){unsigned v=(unsigned)(p[i*2]-'0');if(p[i*2]>='a')v=(unsigned)(p[i*2]-'a'+10);v<<=4;{unsigned w=(unsigned)(p[i*2+1]-'0');if(p[i*2+1]>='a')w=(unsigned)(p[i*2+1]-'a'+10);v|=w;}((uint8_t *)&r)[i]=(uint8_t)v;}
+    ExpandedQuickCE_Store(&r);
+    return 1;
+}
+static uint64_t qm_mix(uint64_t x)
+{
+    x^=x>>33;x*=UINT64_C(0xFF51AFD7ED558CCD);x^=x>>33;
+    x*=UINT64_C(0xC4CEB9FE1A85EC53);x^=x>>33;return x;
+}
+static uint32_t qm_hash32(uint64_t x){return (uint32_t)qm_mix(x);}
+static uint32_t qm_skill(const PlayerFile *pf,unsigned which)
+{
+    unsigned b;
+    switch(which){
+    case 0:b=(uint8_t)pf->passing;return b&7u;
+    case 1:b=(uint8_t)pf->velocityHeading;return (b>>4)&7u;
+    case 2:b=(uint8_t)pf->velocityHeading;return b&7u;
+    case 3:b=(uint8_t)pf->tacklingControl;return (b>>4)&7u;
+    case 4:b=(uint8_t)pf->tacklingControl;return b&7u;
+    case 5:b=(uint8_t)pf->speedFinishing;return (b>>4)&7u;
+    default:b=(uint8_t)pf->speedFinishing;return b&7u;
+    }
+}
+typedef struct QP {
+    TeamFileEx *team;PlayerFile *pf;uint16_t idx;uint8_t nat_role,role;
+    uint8_t on,starter,yellow,sent_off,inj;uint16_t enter_min;
+    uint8_t cond_mor,cond_sta;
+    uint16_t base_val[8];uint8_t base_mask;
+} QP;
+typedef struct QS {
+    TeamFileEx *team;QP p[32];unsigned np,subs_used,bench_slots;double factor;
+} QS;
+typedef struct QMatch {
+    QS s[2];ExpandedUniversalFixture fixture;ExpandedUniversalNativeMatch ctx;
+    int score[2];int minute;int stat_col;
+    double initial_att[2],initial_def[2],initial_lam[2];
+    uint8_t ref_profile;double ref_mult;
+    int8_t mol_side;double boost_pct[2];
+    ExpandedQuickMatchRecord rec;
+} QMatch;
+static const double q_attw[8]={0.0,0.30,0.30,0.30,1.10,1.10,0.90,1.40};
+static const double q_defw[8]={1.50,1.00,1.00,1.30,0.50,0.50,0.80,0.20};
+static double qm_role_card(int role)
+{
+    static const double m[8]={0.15,1.10,1.10,1.10,0.95,0.95,1.15,0.85};
+    return m[role>=0&&role<8?role:6];
+}
+static double qm_base_value(QP *q,uint8_t role)
+{
+    uint8_t r=role<8u?role:0u;
+    if(!(q->base_mask&(1u<<r))) {
+        q->base_val[r]=(uint16_t)ExpandedPlayerValue_Actual(q->pf,r,q->pf->form,
+            q->cond_mor?q->cond_mor:(uint8_t)EXPANDED_PLAYER_MORALE_NEUTRAL,
+            q->cond_sta?q->cond_sta:(uint8_t)EXPANDED_PLAYER_STAMINA_NEUTRAL);
+        q->base_mask|=(uint8_t)(1u<<r);
+    }
+    return (double)q->base_val[r];
+}
+static double qm_actual(QP *q,int minute)
+{
+    int mins=minute-(int)q->enter_min;
+    double stam,inj=1.0;
+    if(mins<0)mins=0;
+    stam=1.0-0.005*(double)mins;
+    if(stam<0.60)stam=0.60;
+    if(q->inj==1)inj=0.80;
+    else if(q->inj==2)inj=0.50;
+    else if(q->inj==3)inj=0.20;
+    return qm_base_value(q,q->role)*stam*inj;
+}
+static void qm_strength(QS *s,int minute,double *att,double *def)
+{
+    double a=0.0,da=0.0,d=0.0,dd=0.0;
+    unsigned i;
+    for(i=0u;i<s->np;++i) {
+        QP *q=&s->p[i];
+        double v;
+        int r;
+        if(!q->on || q->sent_off || q->inj>=4)continue;
+        v=qm_actual(q,minute);
+        r=q->role;
+        if(r<0||r>7)r=6;
+        a+=v*q_attw[r];da+=q_attw[r];
+        d+=v*q_defw[r];dd+=q_defw[r];
+    }
+    *att=da>0.0?a/da:0.0;
+    *def=dd>0.0?d/dd:0.0;
+}
+static double qm_clamp_lambda(double x)
+{
+    if(x<0.15)x=0.15;
+    if(x>4.5)x=4.5;
+    return x;
+}
+static uint8_t s_qm_pois[91][256];
+static int s_qm_pois_ready;
+static void qm_pois_init(void)
+{
+    int bi,u,k;
+    if(s_qm_pois_ready)return;
+    for(bi=0;bi<91;++bi) {
+        const double lam=bi*0.05;
+        double cdf[11],term=exp(-lam),sum=term;
+        for(k=0;k<=10;++k) {
+            if(k==0){term=exp(-lam);sum=term;}
+            else {term*=lam/(double)k;sum+=term;}
+            cdf[k]=sum;
+        }
+        for(u=0;u<256;++u) {
+            const double q=((double)u+0.5)/256.0;
+            int pick=10;
+            for(k=0;k<=10;++k)if(q<=cdf[k]){pick=k;break;}
+            s_qm_pois[bi][u]=(uint8_t)pick;
+        }
+    }
+    s_qm_pois_ready=1;
+}
+static int qm_sample_goals(double lam)
+{
+    int bi;
+    if(lam<0.0)lam=0.0;
+    bi=(int)(lam/0.05+0.5);
+    if(bi<0)bi=0;
+    if(bi>90)bi=90;
+    return (int)s_qm_pois[bi][Rand2()&255u];
+}
+static void qm_copy_name(char dst[EXP_QM_NAME],const PlayerFile *pf)
+{
+    unsigned i=0u;
+    if(!pf){dst[0]=0;return;}
+    while(i+1u<EXP_QM_NAME && pf->playerName[i]) {
+        char c=(char)pf->playerName[i];
+        dst[i]=(c>='a'&&c<='z')?(char)(c-32):c;
+        ++i;
+    }
+    dst[i]=0;
+}
+static void qm_add_event(QMatch *m,uint8_t type,uint8_t side,uint8_t minute,
+                         uint16_t pidx,uint16_t subidx,uint8_t level,
+                         const PlayerFile *pf,const PlayerFile *subpf)
+{
+    ExpandedQuickMatchRecord *r=&m->rec;
+    if(r->nevents>=EXP_QM_MAX_EVENTS)return;
+    {
+        ExpQuickEvent *e=&r->ev[r->nevents++];
+        memset(e,0,sizeof *e);
+        e->type=type;e->side=side;e->minute=minute;e->level=level;
+        e->player_idx=pidx;e->sub_idx=subidx;
+        qm_copy_name(e->name,pf);
+        qm_copy_name(e->sub_name,subpf);
+    }
+}
+typedef struct QmBoostCache {
+    uint64_t key;int8_t lo,hi;uint8_t valid;
+} QmBoostCache;
+static QmBoostCache s_qm_boost_cache[1024];
+static void qm_boost_range(const ExpCeEdition *ed,const ExpandedUniversalFixture *f,
+                           const ExpandedClubKey *club,int8_t *lo,int8_t *hi)
+{
+    unsigned n,k,rank=0u,i;
+    uint64_t base,ck;
+    uint32_t mine,h;
+    QmBoostCache *slot;
+    *lo=0;*hi=0;
+    if(!ed || ed->nentrants<2u)return;
+    ck=qm_mix(((uint64_t)f->key.edition.competition.world<<48)^
+        ((uint64_t)f->key.edition.competition.stable_competition<<16)^
+        ((uint64_t)(uint32_t)f->key.edition.start_day<<8)^f->key.edition.sequence^
+        ((uint64_t)club->stable_club<<1)^0x9E3779B97F4A7C15ULL);
+    slot=&s_qm_boost_cache[ck&1023u];
+    if(slot->valid && slot->key==ck) { *lo=slot->lo;*hi=slot->hi;return; }
+    n=ed->nentrants;
+    /* User 21/12/2026: double the frequency of black seasons/surprises
+     * by doubling the boosted clubs per edition (was 1/2/3). */
+    k=n<8u?2u:n<=15u?4u:6u;
+    if(k>n)k=n;
+    base=qm_mix(((uint64_t)f->key.edition.competition.world<<48)^
+        ((uint64_t)f->key.edition.competition.stable_competition<<16)^
+        ((uint64_t)(uint32_t)f->key.edition.start_day<<8)^f->key.edition.sequence);
+    mine=qm_hash32(base ^ ((uint64_t)club->stable_club*UINT64_C(0x9E3779B97F4A7C15)));
+    for(i=0u;i<n;++i) {
+        const ExpandedClubKey *ec=&ed->entrants[i].club;
+        if(ec->stable_club==club->stable_club)continue;
+        h=qm_hash32(base ^ ((uint64_t)ec->stable_club*UINT64_C(0x9E3779B97F4A7C15)));
+        if(h<mine || (h==mine && ec->stable_club<club->stable_club))++rank;
+    }
+    if(rank>=k){
+        slot->key=ck;slot->lo=0;slot->hi=0;slot->valid=1u;
+        return;
+    }
+    {
+        int sign=((qm_hash32(base^((uint64_t)club->stable_club*31u^0x5bd1e995u))&0xffu)>=115u)?1:-1; /* 55% positive: balance black seasons/surprises */
+        unsigned a=20u+qm_hash32(base^((uint64_t)club->stable_club*17u^0x12345u))%41u;
+        unsigned b=20u+qm_hash32(base^((uint64_t)club->stable_club*29u^0x6789au))%41u;
+        if(a>b){unsigned t=a;a=b;b=t;}
+        *lo=(int8_t)(sign*(int)a);
+        *hi=(int8_t)(sign*(int)b);
+    }
+    slot->key=ck;slot->lo=*lo;slot->hi=*hi;slot->valid=1u;
+}
+static double qm_sample_boost(int8_t lo,int8_t hi,uint64_t fid,uint32_t stable,double *pct_out)
+{
+    double u,pct;
+    if(!lo && !hi){if(pct_out)*pct_out=0.0;return 1.0;}
+    u=(double)(qm_hash32(fid*31u+(uint64_t)stable)&0xffffu)/65535.0;
+    pct=(double)lo+((double)hi-(double)lo)*u;
+    if(pct_out)*pct_out=pct;
+    return 1.0+pct/100.0;
+}
+static void qm_init_side(QS *s,TeamFileEx *team,unsigned bench)
+{
+    unsigned slot,n;
+    memset(s,0,sizeof *s);
+    s->team=team;
+    for(slot=0u;slot<11u && s->np<32u;++slot) {
+        uint16_t id=0xffffu;
+        PlayerFile *pf=MatchSim_RosterSlot(team,slot,&id);
+        QP *q;
+        int role;
+        if(!pf)continue;
+        q=&s->p[s->np++];
+        memset(q,0,sizeof *q);
+        q->team=team;q->pf=pf;q->idx=id;
+        q->nat_role=(uint8_t)(((uint8_t)pf->positionAndFace&PF_POSITION_MASK)>>PF_POSITION_SHIFT);
+        role=ExpandedPlayerValue_SlotRole(team,slot);
+        q->role=(uint8_t)(role>=0&&role<=7?role:q->nat_role);
+        q->cond_mor=65u;q->cond_sta=65u;
+        { uint8_t cm=65u,cs=65u;
+          if(ExpPid_ConditionForSlot(pid_team_no(team),(uint8_t)id,(const char*)pf->playerName,pf->nationality,&cm,&cs)){q->cond_mor=cm;q->cond_sta=cs;}
+        }
+        q->on=1u;q->starter=1u;q->enter_min=0u;
+    }
+    n=bench>15u?15u:bench;
+    if(n>15u)n=15u;
+    for(slot=11u;slot<11u+n && s->np<32u;++slot) {
+        uint16_t id=0xffffu;
+        PlayerFile *pf=MatchSim_RosterSlot(team,slot,&id);
+        QP *q;
+        if(!pf)break;
+        q=&s->p[s->np++];
+        memset(q,0,sizeof *q);
+        q->team=team;q->pf=pf;q->idx=id;
+        q->nat_role=(uint8_t)(((uint8_t)pf->positionAndFace&PF_POSITION_MASK)>>PF_POSITION_SHIFT);
+        q->role=q->nat_role;
+        q->on=0u;q->starter=0u;q->enter_min=0u;
+    }
+    s->bench_slots=s->np>11u?(unsigned)(s->np-11u):0u;
+}
+static int qm_sub_one(QS *s,QMatch *m,unsigned out_i,unsigned in_i,int minute)
+{
+    QP *out=&s->p[out_i],*in=&s->p[in_i];
+    if(!out->on || in->on || in->sent_off)return 0;
+    if(out->role==0u && in->nat_role!=0u)return 0;
+    out->on=0u;
+    in->on=1u;in->role=out->role;in->enter_min=(uint16_t)minute;
+    ++s->subs_used;
+    qm_add_event(m,EXP_QM_EV_SUB,(uint8_t)(s==&m->s[1]), (uint8_t)minute,
+                 out->idx,in->idx,0u,out->pf,in->pf);
+    return 1;
+}
+static int qm_immediate_sub(QS *s,QMatch *m,unsigned out_i,int minute)
+{
+    unsigned i,best=0u,found=0u;
+    double bestv=-1.0;
+    if(s->subs_used>=5u || !s->p[out_i].on)return 0;
+    if(s->p[out_i].role==0u) {
+        for(i=0u;i<s->np;++i)if(!s->p[i].on&&s->p[i].starter==0u&&s->p[i].nat_role==0u) {
+            best=i;found=1u;break;
+        }
+        if(!found)return 0;
+    } else {
+        for(i=0u;i<s->np;++i) {
+            QP *q=&s->p[i];
+            double v;
+            if(q->on||q->starter||q->sent_off||q->nat_role==0u)continue;
+            v=qm_base_value(q,s->p[out_i].role);
+            if(!found || v>bestv){bestv=v;best=i;found=1u;}
+        }
+        if(!found)return 0;
+    }
+    return qm_sub_one(s,m,out_i,best,minute);
+}
+int ExpandedUniversal_NativeQuickXIStrength(const ExpandedUniversalFixture *f,
+    TeamFileEx *team,unsigned side,uint16_t bench,uint16_t *actual_out,uint16_t *base_out)
+{
+    ExpandedClubKey key={0};
+    double asum=0.0,bsum=0.0;
+    unsigned slot,n=0u;
+    (void)bench;
+    if(!f || !team || side>1u || !actual_out || !base_out)return 0;
+    if(!ExpandedUniversal_NativeTeamKey(team,&key) ||
+       !ExpandedClubKey_Equal(key,side?f->away:f->home))return 0;
+    for(slot=0u;slot<11u;++slot) {
+        uint16_t id=0xffffu;
+        PlayerFile *pf=MatchSim_RosterSlot(team,slot,&id);
+        unsigned role;
+        int sr;
+        if(!pf)continue;
+        role=((uint8_t)pf->positionAndFace & PF_POSITION_MASK)>>PF_POSITION_SHIFT;
+        sr=ExpandedPlayerValue_SlotRole(team,slot);
+        if(sr>=0)role=(unsigned)sr;
+        else if(slot==0u)role=0u;
+        asum+=(double)ExpandedPlayerValue_Actual(pf,(uint8_t)role,(int8_t)pf->form,
+                (uint8_t)EXPANDED_PLAYER_MORALE_NEUTRAL,
+                (uint8_t)EXPANDED_PLAYER_STAMINA_NEUTRAL);
+        bsum+=(double)ExpandedPlayerValue_Base(pf);
+        ++n;
+    }
+    if(!n)return 0;
+    *actual_out=(uint16_t)(asum/(double)n+0.5);
+    *base_out=(uint16_t)(bsum/(double)n+0.5);
+    return 1;
+}
+static void qm_sub_window(QS *s,QMatch *m,uint8_t side,int minute,int diff)
+{
+    int limit=0;
+    unsigned i,j,used=0u;
+    struct {double gain;unsigned out_i,in_i;} cand[11*15];
+    unsigned nc=0u;
+    if(minute==45) {
+        if(diff!=-2 && diff!=-1)return;
+        limit=2;
+    } else if(minute==68) {
+        limit=5;
+    } else return;
+    if(s->subs_used>=5u)return;
+    for(i=0u;i<s->np;++i) {
+        QP *out=&s->p[i];
+        double cur,v;
+        if(!out->on || out->sent_off || out->inj>=4 || out->role==0u)continue;
+        cur=qm_actual(out,minute);
+        for(j=0u;j<s->np;++j) {
+            QP *in=&s->p[j];
+            double gain;
+            if(in->on || in->starter || in->sent_off || in->nat_role==0u)continue;
+            v=qm_base_value(in,out->role);
+            gain=v-cur;
+            if(gain<=-5.75)continue;
+            if(nc<(sizeof cand/sizeof cand[0])) {
+                cand[nc].gain=gain;cand[nc].out_i=i;cand[nc].in_i=j;++nc;
+            }
+        }
+    }
+    while(used<(unsigned)limit && s->subs_used<5u) {
+        unsigned best=UINT_MAX,bi;
+        unsigned used_out[32]={0},used_in[32]={0};
+        for(i=0u;i<nc;++i) {
+            if(cand[i].gain<-1e9)continue;
+            if(!s->p[cand[i].out_i].on || s->p[cand[i].in_i].on)continue;
+            if(best==UINT_MAX || cand[i].gain>cand[best].gain)best=i;
+        }
+        if(best==UINT_MAX)break;
+        bi=best;
+        if(cand[bi].gain<-1e9)break;
+        qm_sub_one(s,m,cand[bi].out_i,cand[bi].in_i,minute);
+        used++;
+        cand[bi].gain=-1e9;
+        (void)used_out;(void)used_in;
+    }
+}
+static int qm_pick_scorer(QS *s,int minute)
+{
+    unsigned i,n=0u;
+    unsigned act[32];
+    double w[32],tot=0.0,u,acc=0.0;
+    for(i=0u;i<s->np;++i) {
+        QP *q=&s->p[i];
+        double ww;
+        if(!q->on || q->sent_off || q->inj>=4)continue;
+        ww=0.0;
+        switch(q->role) {
+        case 0:ww=0.01;break;case 1:case 2:case 3:ww=0.25;break;
+        case 4:case 5:ww=0.55;break;case 6:ww=0.75;break;default:ww=1.30;break;
+        }
+        ww*=1.0+0.08*(double)qm_skill(q->pf,6)+0.03*(double)qm_skill(q->pf,4);
+        act[n]=(unsigned)q->idx;w[n]=ww;tot+=ww;++n;
+    }
+    if(!n || tot<=0.0)return -1;
+    u=(double)(GetRandomWord()&0xffffu)/65536.0*tot;
+    for(i=0u;i<n;++i) {
+        acc+=w[i];
+        if(u<=acc)return (int)act[i];
+    }
+    return (int)act[n-1u];
+}
+static void qm_apply_goal(QMatch *m,uint8_t side,int minute)
+{
+    QS *s=&m->s[side];
+    const QS *os=&m->s[1-side];
+    unsigned i;
+    if((GetRandomWord()&0xffffu)<0x0780u) { /* ~3% own goal */
+        int pick=-1;
+        unsigned n=0u;
+        for(i=0u;i<os->np;++i) if(os->p[i].on&&!os->p[i].sent_off&&os->p[i].inj<4)++n;
+        if(n){
+            unsigned k=(GetRandomWord()%n);
+            for(i=0u;i<os->np;++i) if(os->p[i].on&&!os->p[i].sent_off&&os->p[i].inj<4) {
+                if(k--==0u){pick=(int)i;break;}
+            }
+        }
+        if(pick>=0) {
+            QP *q=&os->p[pick];
+            m->score[side]++;
+            s->team->team.writesZeroHere++;
+            qm_add_event(m,EXP_QM_EV_GOAL,side,(uint8_t)minute,q->idx,0xffffu,1u,q->pf,NULL);
+            return;
+        }
+    }
+    {
+        int pi=qm_pick_scorer(s,minute);
+        if(pi<0){m->score[side]++;return;}
+        m->score[side]++;
+        for(i=0u;i<s->np;++i)if((int)s->p[i].idx==pi)break;
+        if(i<s->np) {
+            QP *q=&s->p[i];
+            MatchSim_QuickRecordGoal(side,s->team,(unsigned)q->idx,(unsigned)m->stat_col);
+            qm_add_event(m,EXP_QM_EV_GOAL,side,(uint8_t)minute,q->idx,0xffffu,0u,q->pf,NULL);
+        }
+    }
+}
+static void qm_sample_segment(QMatch *m,int m0,int m1)
+{
+    double dt=(double)(m1-m0);
+    double att[2],def[2];
+    int side;
+    if(dt<=0.0)return;
+    qm_strength(&m->s[0],m0,&att[0],&def[0]);
+    qm_strength(&m->s[1],m0,&att[1],&def[1]);
+    for(side=0;side<2;++side) {
+        double lam;
+        int goals,k;
+        lam=1.05*(att[side]/(def[1-side]>0.0?def[1-side]:1.0))*(side==0?1.50:1.0)*m->s[side].factor;
+        lam=qm_clamp_lambda(lam)*dt/90.0;
+        goals=qm_sample_goals(lam);
+        for(k=0;k<goals;++k) {
+            int gmin=m0+(int)((GetRandomWord()*(uint32_t)(m1-m0))>>16);
+            if(gmin>=m1)gmin=m1-1;
+            if(gmin<m0)gmin=m0;
+            qm_apply_goal(m,(uint8_t)side,gmin);
+        }
+    }
+}
+typedef struct QEv {uint8_t side,p,type;uint16_t minute;} QEv;
+static void qm_play_interval(QMatch *m,int m0,int m1)
+{
+    QEv evs[96];unsigned nev=0u;
+    unsigned side,p,i;
+    double dt=(double)(m1-m0);
+    if(dt<=0.0)return;
+    for(side=0;side<2u;++side) {
+        QS *s=&m->s[side];
+        for(p=0u;p<s->np && nev<96u;++p) {
+            QP *q=&s->p[p];
+            double py,pr,pinj,stam;
+            uint16_t wy,wr,wi;
+            uint8_t typ=0u;
+            if(!q->on || q->sent_off || q->inj>=4)continue;
+            stam=1.0-0.005*(double)(m0-(int)q->enter_min);
+            if(stam<0.60)stam=0.60;
+            py=0.127*(dt/90.0)*qm_role_card(q->role)*(0.80+0.07*(double)qm_skill(q->pf,3))*m->ref_mult;
+            pr=0.004*(dt/90.0)*qm_role_card(q->role)*(0.80+0.07*(double)qm_skill(q->pf,3))*m->ref_mult;
+            pinj=(0.13/11.0)*(dt/90.0)*(q->role==0u?0.6:1.0)*(1.0+0.5*(1.0-stam));
+            wy=GetRandomWord();wr=GetRandomWord();wi=GetRandomWord();
+            if((double)wr/65536.0<pr)typ=EXP_QM_EV_RED;
+            else if((double)wy/65536.0<py)typ=EXP_QM_EV_YELLOW;
+            else if((double)wi/65536.0<pinj)typ=EXP_QM_EV_INJURY;
+            if(typ) {
+                QEv *e=&evs[nev++];
+                e->side=(uint8_t)side;e->p=(uint8_t)p;e->type=typ;
+                e->minute=(uint16_t)(m0+(int)((GetRandomWord()*(uint32_t)(m1-m0))>>16));
+                if(e->minute<(uint16_t)m0)e->minute=(uint16_t)m0;
+                if(e->minute>=(uint16_t)m1)e->minute=(uint16_t)(m1-1);
+            }
+        }
+    }
+    for(i=1u;i<nev;++i) {
+        QEv x=evs[i];unsigned j=i;
+        while(j>0u && evs[j-1u].minute>x.minute){evs[j]=evs[j-1u];--j;}
+        evs[j]=x;
+    }
+    {
+        int pos=m0;
+        for(i=0u;i<nev;++i) {
+            QEv *e=&evs[i];
+            QS *s=&m->s[e->side];
+            QP *q=&s->p[e->p];
+            int em=e->minute;
+            if(em>pos)qm_sample_segment(m,pos,em);
+            pos=em;
+            if(!q->on || q->sent_off)continue;
+            if(e->type==EXP_QM_EV_YELLOW) {
+                if(q->yellow) {
+                    unsigned qi=(unsigned)(q-s->p);
+                    q->yellow=1u;q->sent_off=1u;
+                    qm_add_event(m,EXP_QM_EV_RED2,e->side,(uint8_t)em,q->idx,0xffffu,0u,q->pf,NULL);
+                    (void)qm_immediate_sub(s,m,qi,em);
+                    q->on=0u;
+                } else {
+                    q->yellow=1u;
+                    qm_add_event(m,EXP_QM_EV_YELLOW,e->side,(uint8_t)em,q->idx,0xffffu,0u,q->pf,NULL);
+                }
+            } else if(e->type==EXP_QM_EV_RED) {
+                unsigned qi=(unsigned)(q-s->p);
+                q->sent_off=1u;
+                qm_add_event(m,EXP_QM_EV_RED,e->side,(uint8_t)em,q->idx,0xffffu,0u,q->pf,NULL);
+                (void)qm_immediate_sub(s,m,qi,em);
+                q->on=0u;
+            } else if(e->type==EXP_QM_EV_INJURY) {
+                uint16_t r=GetRandomWord()&0xffffu;
+                double x=(double)r/65536.0;
+                uint8_t lvl=x<0.35?1:x<0.65?2:x<0.80?3:x<0.92?4:5;
+                unsigned qi=(unsigned)(q-s->p);
+                q->inj=lvl;
+                qm_add_event(m,EXP_QM_EV_INJURY,e->side,(uint8_t)em,q->idx,0xffffu,lvl,q->pf,NULL);
+                if(lvl>=4) {
+                    (void)qm_immediate_sub(s,m,qi,em);
+                    q->on=0u;
+                }
+            }
+        }
+        if(m1>pos)qm_sample_segment(m,pos,m1);
+    }
+    m->minute=m1;
+    if(m1==45) {
+        for(side=0u;side<2u;++side) {
+            int diff=m->score[side]-m->score[1-side];
+            qm_sub_window(&m->s[side],m,(uint8_t)side,45,diff);
+        }
+    } else if(m1==68) {
+        for(side=0u;side<2u;++side) {
+            int diff=m->score[side]-m->score[1-side];
+            qm_sub_window(&m->s[side],m,(uint8_t)side,68,diff);
+        }
+    }
+}
+static int qm_shootout(QMatch *m,uint16_t *ph,uint16_t *pa)
+{
+    int sh[2][8],nh[2]={0,0},side,i,round;
+    int score[2]={0,0};
+    for(side=0;side<2;++side) {
+        QS *s=&m->s[side];
+        int best[8];
+        for(i=0;i<8;++i)best[i]=-1;
+        /* pick up to 5 best active outfield kickers by finishing+control */
+        for(unsigned k=0;k<s->np && nh[side]<5;++k) {
+            QP *q=&s->p[k];
+            double val;
+            int j,pos;
+            if(!q->on||q->sent_off||q->inj>=4||q->role==0)continue;
+            val=(double)qm_skill(q->pf,6)*2.0+(double)qm_skill(q->pf,4);
+            for(pos=0;pos<nh[side];++pos)if(val>(double)qm_skill(s->p[best[pos]].pf,6)*2.0+(double)qm_skill(s->p[best[pos]].pf,4))break;
+            if(pos<5) {
+                for(j=nh[side];j>pos;--j)if(j<5)best[j]=best[j-1];
+                best[pos]=(int)k;
+                if(nh[side]<5)++nh[side];
+            }
+        }
+        for(i=0;i<5;++i)sh[side][i]=nh[side]?best[i%nh[side]]:-1;
+    }
+    for(round=0;round<5;++round) {
+        for(side=0;side<2;++side) {
+            QP *q=sh[side][round]>=0?&m->s[side].p[sh[side][round]]:NULL;
+            double p=0.75;
+            if(q) p=0.55+0.25*((double)qm_skill(q->pf,6)/7.0)+0.10*((double)qm_skill(q->pf,4)/7.0);
+            if((double)(GetRandomWord()&0xffffu)/65536.0<p)score[side]++;
+        }
+    }
+    for(round=0;round<20 && score[0]==score[1];++round) {
+        for(side=0;side<2 && score[0]==score[1];++side) {
+            QP *q=sh[side][round%5]>=0?&m->s[side].p[sh[side][round%5]]:NULL;
+            double p=0.75;
+            if(q) p=0.55+0.25*((double)qm_skill(q->pf,6)/7.0)+0.10*((double)qm_skill(q->pf,4)/7.0);
+            if((double)(GetRandomWord()&0xffffu)/65536.0<p)score[side]++;
+        }
+        if(score[0]!=score[1])break;
+        /* after each pair, if one scored and other missed loop condition exits */
+        if(round==19) { if(score[0]==score[1]) score[1]++; }
+    }
+    if(score[0]==score[1])score[0]++;
+    *ph=(uint16_t)score[0];*pa=(uint16_t)score[1];
+    return 1;
+}
+static void qm_finalize_status(QMatch *m)
+{
+    int side;
+    unsigned i;
+    for(side=0;side<2;++side) {
+        QS *s=&m->s[side];
+        for(i=0u;i<s->np;++i) {
+            QP *q=&s->p[i];
+            uint8_t ci=(uint8_t)q->pf->cardsInjuries;
+            if(q->sent_off)ci=(uint8_t)((ci&~0x03u)|0x02u);
+            else if(q->yellow)ci=(uint8_t)((ci&~0x03u)|0x01u);
+            if(q->inj) {
+                uint8_t b=q->inj==1?0x04u:q->inj==2?0x08u:q->inj==3?0x0Cu:0x10u;
+                ci=(uint8_t)((ci&~0x1Cu)|b);
+            }
+            q->pf->cardsInjuries=(int8_t)ci;
+        }
+    }
+}
+
+static int s_50hz_active;
+static double s_50hz_boost[2]={1.0,1.0};
+static ExpandedQuickMatchRecord s_50hz_rec;
+static void qm_50_copy(char dst[EXP_QM_NAME],const char *src)
+{
+    unsigned i=0u;
+    if(!src){dst[0]=0;return;}
+    while(i+1u<EXP_QM_NAME && src[i]) {
+        char c=src[i++];
+        dst[i-1]=(c>='a'&&c<='z')?(char)(c-32):c;
+    }
+    dst[i]=0;
+}
+static uint8_t qm_50_minute(void)
+{
+    extern uint8_t _gameTime[];
+    unsigned m=(unsigned)_gameTime[1]*100u+(unsigned)_gameTime[2]*10u+(unsigned)_gameTime[3];
+    if(m>200u)m=200u;
+    return (uint8_t)m;
+}
+void ExpandedQuickCE_50HzBegin(uint64_t event_id,uint16_t comp,uint32_t home,uint32_t away,
+                               int32_t day,const char *home_name,const char *away_name)
+{
+    memset(&s_50hz_rec,0,sizeof s_50hz_rec);
+    s_50hz_rec.valid=1u;s_50hz_rec.event_id=event_id;
+    s_50hz_rec.stable_comp=comp;s_50hz_rec.stable_home=home;s_50hz_rec.stable_away=away;
+    s_50hz_rec.day_index=day;
+    snprintf(s_50hz_rec.home_name,sizeof s_50hz_rec.home_name,"%.16s",home_name?home_name:"");
+    snprintf(s_50hz_rec.away_name,sizeof s_50hz_rec.away_name,"%.16s",away_name?away_name:"");
+    s_50hz_rec.mol_side=-1;
+    s_50hz_boost[0]=s_50hz_boost[1]=1.0;
+    s_50hz_active=1;
+}
+/* Runtime physical boost for the 50 Hz match, derived from the same
+ * fixture/club hash, sampled boost range and MOL roll as the quick model.
+ * PlayerFile attributes are never modified. */
+double ExpandedQuickCE_50HzBoostFactor(unsigned side)
+{
+    if(!s_50hz_active || side>1u)return 1.0;
+    return s_50hz_boost[side];
+}
+static void qm_50hz_set_boost(const ExpandedUniversalNativeMatch *c,
+                              const ExpandedUniversalFixture *fixture)
+{
+    QMatch m;
+    const ExpCeEdition *bed=ExpCe_Edition(fixture->key.edition);
+    int8_t lo[2],hi[2];
+    double pct=0.0,att[2],def[2];
+    int side;
+    s_50hz_boost[0]=s_50hz_boost[1]=1.0;
+    if(!c || !fixture)return;
+    memset(&m,0,(size_t)((uint8_t *)&m.rec-(uint8_t *)&m));
+    qm_init_side(&m.s[0],c->home,(unsigned)(c->maximum_substitutes<0?0:c->maximum_substitutes));
+    qm_init_side(&m.s[1],c->away,(unsigned)(c->maximum_substitutes<0?0:c->maximum_substitutes));
+    if(!m.s[0].np || !m.s[1].np)return;
+    qm_boost_range(bed,fixture,&fixture->home,&lo[0],&hi[0]);
+    qm_boost_range(bed,fixture,&fixture->away,&lo[1],&hi[1]);
+    s_50hz_boost[0]=qm_sample_boost(lo[0],hi[0],fixture->event_id,fixture->home.stable_club,&pct);
+    s_50hz_boost[1]=qm_sample_boost(lo[1],hi[1],fixture->event_id,fixture->away.stable_club,&pct);
+    for(side=0;side<2;++side)qm_strength(&m.s[side],0,&att[side],&def[side]);
+    if(qm_hash32((uint64_t)fixture->event_id*97u+13u)%15u==0u) {
+        unsigned sh=(unsigned)(qm_hash32((uint64_t)fixture->event_id*131u+7u)&0xffffu);
+        int weak=(att[0]+def[0])<=(att[1]+def[1])?0:1;
+        int mol=(double)sh/65535.0<0.60?weak:1-weak;
+        s_50hz_boost[mol]*=1.25;
+    }
+    fprintf(stderr,"[universal-native] PHYSICAL_BOOST event=%llu home=%.3f away=%.3f\n",
+        (unsigned long long)fixture->event_id,s_50hz_boost[0],s_50hz_boost[1]);
+}
+int ExpandedQuickCE_50HzActive(void){return s_50hz_active;}
+const ExpandedQuickMatchRecord *ExpandedQuickCE_50HzCurrent(void)
+{
+    if(s_50hz_active && s_50hz_rec.valid)return &s_50hz_rec;
+    return ExpandedQuickCE_Last();
+}
+void ExpandedQuickCE_50HzCancel(void){s_50hz_active=0;memset(&s_50hz_rec,0,sizeof s_50hz_rec);}
+void ExpandedQuickCE_50HzCard(uint8_t side,uint16_t player_idx,uint8_t yellow,uint8_t red,const char *name)
+{
+    ExpQuickEvent *e;
+    if(!s_50hz_active || s_50hz_rec.nevents>=EXP_QM_MAX_EVENTS)return;
+    e=&s_50hz_rec.ev[s_50hz_rec.nevents++];
+    memset(e,0,sizeof *e);
+    e->type=(uint8_t)(red?(red>=2?EXP_QM_EV_RED:EXP_QM_EV_RED2):EXP_QM_EV_YELLOW);
+    e->side=side;e->minute=qm_50_minute();e->player_idx=player_idx;e->sub_idx=0xffffu;
+    qm_50_copy(e->name,name);
+}
+void ExpandedQuickCE_50HzInjury(uint8_t side,uint16_t player_idx,uint8_t level,const char *name)
+{
+    ExpQuickEvent *e;
+    if(!s_50hz_active || s_50hz_rec.nevents>=EXP_QM_MAX_EVENTS)return;
+    e=&s_50hz_rec.ev[s_50hz_rec.nevents++];
+    memset(e,0,sizeof *e);
+    e->type=EXP_QM_EV_INJURY;e->side=side;e->minute=qm_50_minute();
+    e->player_idx=player_idx;e->sub_idx=0xffffu;e->level=level;
+    qm_50_copy(e->name,name);
+}
+void ExpandedQuickCE_50HzSub(uint8_t side,uint16_t out_idx,uint16_t in_idx,
+                             const char *out_name,const char *in_name)
+{
+    ExpQuickEvent *e;
+    if(!s_50hz_active || s_50hz_rec.nevents>=EXP_QM_MAX_EVENTS)return;
+    e=&s_50hz_rec.ev[s_50hz_rec.nevents++];
+    memset(e,0,sizeof *e);
+    e->type=EXP_QM_EV_SUB;e->side=side;e->minute=qm_50_minute();
+    e->player_idx=out_idx;e->sub_idx=in_idx;
+    qm_50_copy(e->name,out_name);qm_50_copy(e->sub_name,in_name);
+}
+void ExpandedQuickCE_50HzEnd(uint8_t score_home,uint8_t score_away,
+                             uint8_t pen_home,uint8_t pen_away,uint8_t flags)
+{
+    extern TeamGame _topTeamInGame,_bottomTeamInGame;
+    extern ScorerInfo _team1Scorers[],_team2Scorers[];
+    unsigned side,k,g,eidx;
+    if(!s_50hz_active){return;}
+    s_50hz_rec.score_home=score_home;s_50hz_rec.score_away=score_away;
+    s_50hz_rec.penalties_home=pen_home;s_50hz_rec.penalties_away=pen_away;
+    s_50hz_rec.flags=flags;
+    /* goals: reconstruct from the original 50 Hz scorer records with time */
+    for(side=0u;side<2u;++side) {
+        const ScorerInfo *list=side?_team2Scorers:_team1Scorers;
+        const TeamGame *tg=side?&_bottomTeamInGame:&_topTeamInGame;
+        const TeamGame *opp=side?&_topTeamInGame:&_bottomTeamInGame;
+        for(k=0u;k<8u;++k) {
+            const ScorerInfo *sc=&list[k];
+            int own=sc->shirtNum>=100;
+            int shirt=own?sc->shirtNum-100:sc->shirtNum;
+            if(!sc->shirtNum || !sc->numGoals)continue;
+            for(g=0u;g<(unsigned)sc->numGoals && g<10u;++g) {
+                const GoalInfo *gi=&sc->goals[g];
+                unsigned minute=(unsigned)((gi->time[1]-'0')*100+(gi->time[2]-'0')*10+(gi->time[3]-'0'));
+                const TeamGame *ptg=own?opp:tg;
+                const char *nm="";uint16_t pidx=0xffffu;
+                for(eidx=0u;eidx<16u;++eidx) {
+                    const PlayerInfo *pi=&ptg->players[eidx];
+                    if(pi->shirtNumber==shirt) {
+                        nm=(const char *)pi->fullName;
+                        pidx=(uint8_t)pi->playerIndex;
+                        if(pidx==0xffu)pidx=0xffffu;
+                        break;
+                    }
+                }
+                if(s_50hz_rec.nevents<EXP_QM_MAX_EVENTS) {
+                    ExpQuickEvent *e=&s_50hz_rec.ev[s_50hz_rec.nevents++];
+                    memset(e,0,sizeof *e);
+                    e->type=EXP_QM_EV_GOAL;e->side=(uint8_t)side;
+                    e->minute=(uint8_t)(minute>120?120:minute);
+                    e->player_idx=pidx;e->sub_idx=0xffffu;
+                    e->level=(uint8_t)(own?1u:0u);
+                    qm_50_copy(e->name,nm);
+                }
+            }
+        }
+    }
+    s_50hz_rec.valid=1u;
+    ExpandedQuickCE_Store(&s_50hz_rec);
+    s_50hz_active=0;
+}
+
+static int qm_simulate_new_quick(const ExpandedUniversalNativeMatch *ctx,
+    const ExpandedUniversalFixture *fixture,ExpandedUniversalMatchWitness *witness)
+{
+    QMatch m;
+    int32_t fid=(int32_t)(fixture->event_id&0x7fffffffu);
+    double initial_att[2],initial_def[2];
+    /* Do not zero the 96-event array per match: qm_add_event zeroes each
+     * event it writes and readers only inspect < nevents. */
+    memset(&m,0,(size_t)((uint8_t *)&m.rec-(uint8_t *)&m));
+    memset(&m.rec,0,offsetof(ExpandedQuickMatchRecord,ev));
+    m.fixture=*fixture;m.ctx=*ctx;
+    m.stat_col=(ctx->match_postprocess>=0 && ctx->match_postprocess<4)?(int)ctx->match_postprocess:0;
+    qm_pois_init();
+    qm_init_side(&m.s[0],ctx->home,(unsigned)(ctx->maximum_substitutes<0?0:ctx->maximum_substitutes));
+    qm_init_side(&m.s[1],ctx->away,(unsigned)(ctx->maximum_substitutes<0?0:ctx->maximum_substitutes));
+    if(!m.s[0].np || !m.s[1].np)return 0;
+    /* boosts: deterministic per edition/club, sampled inside range per match */
+    {
+        int8_t lo[2],hi[2];
+        double pct=0.0;
+        const ExpCeEdition *bed=ExpCe_Edition(fixture->key.edition);
+        qm_boost_range(bed,fixture,&fixture->home,&lo[0],&hi[0]);
+        qm_boost_range(bed,fixture,&fixture->away,&lo[1],&hi[1]);
+        m.s[0].factor=qm_sample_boost(lo[0],hi[0],fixture->event_id,fixture->home.stable_club,&pct);
+        m.boost_pct[0]=(int8_t)pct;
+        m.rec.boost_lo[0]=lo[0];m.rec.boost_hi[0]=hi[0];m.rec.boost_active[0]=(uint8_t)(lo[0]||hi[0]);
+        m.rec.boost_pct[0]=(uint8_t)(pct<0?(-(int)pct):(int)pct);
+        if(pct<0)m.rec.boost_pct[0]=(uint8_t)(256-(int)(-pct));
+        pct=0.0;
+        m.s[1].factor=qm_sample_boost(lo[1],hi[1],fixture->event_id,fixture->away.stable_club,&pct);
+        m.boost_pct[1]=(int8_t)pct;
+        m.rec.boost_lo[1]=lo[1];m.rec.boost_hi[1]=hi[1];m.rec.boost_active[1]=(uint8_t)(lo[1]||hi[1]);
+        m.rec.boost_pct[1]=(uint8_t)(pct<0?(-(int)pct):(int)pct);
+        if(pct<0)m.rec.boost_pct[1]=(uint8_t)(256-(int)(-pct));
+    }
+    /* referee profile 1.0/1.5/2.0 (25/50/25) deterministic by fixture */
+    {
+        uint32_t rh=qm_hash32((uint64_t)fid*17u+5u)%100u;
+        m.ref_profile=(uint8_t)(rh<25u?0u:rh<75u?1u:2u);
+        m.ref_mult=m.ref_profile==0u?1.0:m.ref_profile==1u?1.5:2.0;
+        m.rec.ref_profile=m.ref_profile;m.rec.ref_mult_x100=(uint16_t)(m.ref_mult*100.0+0.5);
+    }
+    /* initial strength/lambda debug + MOL weaker 60/40 */
+    {
+        double att[2],def[2],lam[2];int side;
+        for(side=0;side<2;++side)qm_strength(&m.s[side],0,&att[side],&def[side]);
+        for(side=0;side<2;++side) {
+            lam[side]=1.05*(att[side]/(def[1-side]>0.0?def[1-side]:1.0))*(side==0?1.50:1.0);
+            lam[side]=qm_clamp_lambda(lam[side]);
+        }
+        m.initial_att[0]=att[0];m.initial_att[1]=att[1];
+        m.initial_def[0]=def[0];m.initial_def[1]=def[1];
+        m.initial_lam[0]=lam[0];m.initial_lam[1]=lam[1];
+        m.rec.att_home=(float)att[0];m.rec.att_away=(float)att[1];
+        m.rec.def_home=(float)def[0];m.rec.def_away=(float)def[1];
+        m.rec.lam_home=(float)(lam[0]*m.s[0].factor);
+        m.rec.lam_away=(float)(lam[1]*m.s[1].factor);
+        m.mol_side=-1;m.rec.mol_side=-1;
+        if(qm_hash32((uint64_t)fid*97u+13u)%15u==0u) {
+            unsigned sh=(unsigned)(qm_hash32((uint64_t)fid*131u+7u)&0xffffu);
+            int weak=(att[0]+def[0])<=(att[1]+def[1])?0:1;
+            int mol=(double)sh/65535.0<0.60?weak:1-weak;
+            m.s[mol].factor*=1.25;
+            m.mol_side=(int8_t)mol;m.rec.mol_side=(int8_t)mol;
+            m.rec.lam_home=(float)(lam[0]*m.s[0].factor);
+            m.rec.lam_away=(float)(lam[1]*m.s[1].factor);
+        }
+    }
+    MatchSim_QuickResetGoals();
+    {
+        uint64_t t0=ExpPerf_NowUs();
+        qm_play_interval(&m,0,23);
+        qm_play_interval(&m,23,45);
+        qm_play_interval(&m,45,68);
+        qm_play_interval(&m,68,90);
+        m.rec.flags=0u;m.rec.penalties_home=0u;m.rec.penalties_away=0u;
+        if(ctx->decides_tie) {
+            uint32_t ah=(uint32_t)m.score[0]+ctx->first_leg_home;
+            uint32_t aa=(uint32_t)m.score[1]+ctx->first_leg_away;
+            int level=ah==aa;
+            if(level && ctx->second_leg && ctx->away_goals &&
+               ctx->first_leg_home!=m.score[1])level=0;
+            if(level && ctx->extra_time) {
+                qm_play_interval(&m,90,105);
+                qm_play_interval(&m,105,120);
+                m.rec.flags|=0x01u;
+                ah=(uint32_t)m.score[0]+ctx->first_leg_home;
+                aa=(uint32_t)m.score[1]+ctx->first_leg_away;
+                level=ah==aa;
+                if(level && ctx->second_leg && ctx->away_goals &&
+                   ctx->first_leg_home!=m.score[1])level=0;
+            }
+            if(level && ctx->penalties) {
+                uint16_t ph=0u,pa=0u;
+                qm_shootout(&m,&ph,&pa);
+                m.rec.penalties_home=(uint8_t)ph;
+                m.rec.penalties_away=(uint8_t)pa;
+                m.rec.flags|=0x02u;
+            }
+        }
+        qm_finalize_status(&m);
+        m.rec.sim_us=(uint32_t)(ExpPerf_NowUs()-t0);
+    }
+    m.rec.valid=1u;m.rec.event_id=fixture->event_id;
+    m.rec.stable_comp=(uint16_t)fixture->key.edition.competition.stable_competition;
+    m.rec.stable_home=(uint32_t)fixture->home.stable_club;
+    m.rec.stable_away=(uint32_t)fixture->away.stable_club;
+    m.rec.day_index=fixture->day_index;
+    snprintf(m.rec.home_name,sizeof m.rec.home_name,"%.16s",(const char*)ctx->home->team.teamName);
+    snprintf(m.rec.away_name,sizeof m.rec.away_name,"%.16s",(const char*)ctx->away->team.teamName);
+    m.rec.score_home=(uint8_t)(m.score[0]>255?255:m.score[0]);
+    m.rec.score_away=(uint8_t)(m.score[1]>255?255:m.score[1]);
+    m.rec.flags=m.rec.flags;
+    ExpandedQuickCE_Store(&m.rec);
+    { static int qenv=-1;
+      if(qenv<0) qenv=(getenv("SWOS_QUICK_NEW_DEBUG")||getenv("SWOS_QUICK_NEW_LOG"))?1:0;
+      if(ctx->home==&_careerTeam || ctx->away==&_careerTeam || qenv) {
+        fprintf(stderr,"[quick-new] event=%llu comp=%u ctype=%u start=%d stage=%u tie=%u leg=%u "
+            "day=%d hid=%u aid=%u %s %u-%u %s att=%.1f/%.1f def=%.1f/%.1f "
+            "lam=%.2f/%.2f eff=%.2f/%.2f boost=%d/%d rng=%d/%d..%d/%d mol=%d ref=%u rm=%.2f "
+            "ev=%u sim_us=%u pen=%u/%u flags=%u | %s | %s\n",
+            (unsigned long long)fixture->event_id,
+            (unsigned)fixture->key.edition.competition.stable_competition,
+            (unsigned)fixture->competition_type,(int)fixture->key.edition.start_day,
+            (unsigned)fixture->key.stage,(unsigned)fixture->key.tie,
+            (unsigned)fixture->key.leg,(int)fixture->day_index,
+            (unsigned)fixture->home.stable_club,(unsigned)fixture->away.stable_club,
+            (const char*)ctx->home->team.teamName,(unsigned)m.score[0],
+            (unsigned)m.score[1],(const char*)ctx->away->team.teamName,
+            m.initial_att[0],m.initial_att[1],m.initial_def[0],m.initial_def[1],
+            m.initial_lam[0],m.initial_lam[1],
+            (double)m.rec.lam_home,(double)m.rec.lam_away,
+            (int)m.boost_pct[0],(int)m.boost_pct[1],
+            (int)m.rec.boost_lo[0],(int)m.rec.boost_hi[0],
+            (int)m.rec.boost_lo[1],(int)m.rec.boost_hi[1],(int)m.mol_side,
+            (unsigned)m.ref_profile,(double)m.ref_mult,
+            (unsigned)m.rec.nevents,(unsigned)m.rec.sim_us,
+            (unsigned)m.rec.penalties_home,(unsigned)m.rec.penalties_away,
+            (unsigned)m.rec.flags,
+            (const char*)ctx->home->team.teamName,(const char*)ctx->away->team.teamName);
+        if(qenv) {
+            unsigned yv=0,rd=0,r2=0,iv=0,ei;
+            for(ei=0;ei<m.rec.nevents;++ei) {
+                const ExpQuickEvent *e=&m.rec.ev[ei];
+                if(e->type==EXP_QM_EV_YELLOW)++yv;
+                else if(e->type==EXP_QM_EV_RED)++rd;
+                else if(e->type==EXP_QM_EV_RED2)++r2;
+                else if(e->type==EXP_QM_EV_INJURY)++iv;
+            }
+            fprintf(stderr,"[quick-cards] event=%llu y=%u rd=%u r2=%u inj=%u\n",
+                (unsigned long long)fixture->event_id,yv,rd,r2,iv);
+        }
+      }
+    }
+    witness->score=(ExpandedFixtureScore){(uint16_t)m.score[0],(uint16_t)m.score[1],
+        m.rec.penalties_home,m.rec.penalties_away,m.rec.flags};
+    return 1;
+}
+
 static int exp_universal_native_quick_result(
     const ExpandedUniversalNativeMatch *c,
     const ExpandedUniversalFixture *fixture,
@@ -878,12 +2026,14 @@ static int exp_universal_native_quick_result(
     }
     _exitGameFlag=0u;
     _gameCanceled=0u;
-    memset(&scoring,0,sizeof scoring);
-    scoring.base.competitionType=0;
-    scoring.base.numTeams=2;
-    scoring.base.substitutesCount=c->match_parameters;
-    scoring.base.viewRandomPhase=day.month;
-    _viewRandomPhase=day.month;
+    if(World_Current()!=WORLD_2627) {
+        memset(&scoring,0,sizeof scoring);
+        scoring.base.competitionType=0;
+        scoring.base.numTeams=2;
+        scoring.base.substitutesCount=c->match_parameters;
+        scoring.base.viewRandomPhase=day.month;
+        _viewRandomPhase=day.month;
+    }
     /* v322 QUICK with a bench above the OG 5 (RG-MATCH-BENCH-EXT): the candidate table has rows
      * for 6..15 seats (ascending/descending/rotated orders of lineup slots 11..), seats >= 16 are the
      * club's extra players (match_sim.c quickSlotFile/quickRec). The pick-count table is indexed by
@@ -905,7 +2055,21 @@ static int exp_universal_native_quick_result(
     c->home->team.playerValuesDirty=TEAM_VALUES_DIRTY;
     c->away->team.playerValuesDirty=TEAM_VALUES_DIRTY;
     const uint8_t own_h=(uint8_t)c->home->team.writesZeroHere,own_a=(uint8_t)c->away->team.writesZeroHere;
-    {   const uint64_t perf_q=ExpPerf_NowUs();   /* v00.13.376 inner OG scorer only */
+    if(World_Current()==WORLD_2627) {
+        const uint64_t perf_q=ExpPerf_Begin();
+        int qok=qm_simulate_new_quick(c,fixture,witness);
+        ExpPerf_Add(EXP_MPF_QUICK_CALC,perf_q);
+        { extern uint8_t g_expQuickStatusComputer; g_expQuickStatusComputer=0u; }
+        if(!qok) {
+            _viewRandomPhase=previous_phase;_inEditTactics=previous_in_edit;
+            return 0;
+        }
+        home=witness->score.home;away=witness->score.away;
+        s_quick_flags=witness->score.flags;
+        s_quick_pen_home=witness->score.penalties_home;
+        s_quick_pen_away=witness->score.penalties_away;
+    } else {
+    {   const uint64_t perf_q=ExpPerf_Begin();   /* v00.13.376 inner OG scorer only */
     CalculateViewResult(&scoring.base,(uint16_t)c->og_mode_flag,
         (uint16_t)(c->minimum_substitutes>5?5:c->minimum_substitutes),
         (uint16_t)c->maximum_substitutes,
@@ -949,6 +2113,7 @@ static int exp_universal_native_quick_result(
                 s_quick_flags|=0x02u; /* EXP_CE_SCORE_PENALTIES */
             }
         }
+    }
     }
     _viewRandomPhase=previous_phase;
     _inEditTactics=previous_in_edit;
@@ -1025,11 +2190,11 @@ int ExpandedUniversal_NativeRunOriginal(
     ExpandedUniversalMatchWitness *witness)
 {
     int r;
-    uint64_t perf_t0=ExpPerf_NowUs();
+    uint64_t perf_t0=ExpPerf_Begin();
     s_pd_path=0u;s_pid_own_goals=0u;s_pid_debug=0;
     r=exp_native_run_inner(user,fixture,witness);
     ExpPerf_Add(EXP_MPF_OG,perf_t0);
-    perf_t0=ExpPerf_NowUs();
+    perf_t0=ExpPerf_Begin();
     if(r && witness && witness->valid) {
         witness->youth_home=s_pd_path?s_youth_state[0]:0u;
         witness->youth_away=s_pd_path?s_youth_state[1]:0u;
@@ -1082,7 +2247,11 @@ int ExpandedUniversal_NativeRunOriginal(
                 recorded[0]+recorded[1]+s_pid_own_goals==
                     (uint32_t)witness->score.home+witness->score.away);
         }
-        if(s_pid_home && s_pid_away)pid_sync(s_pid_home,s_pid_away,1);
+        if(s_pid_home && s_pid_away && witness->valid) {
+            cond_update_team(s_pid_home,0,fixture->event_id,fixture->day_index,(int)witness->score.home,(int)witness->score.away);
+            cond_update_team(s_pid_away,1,fixture->event_id,fixture->day_index,(int)witness->score.away,(int)witness->score.home);
+            pid_sync(s_pid_home,s_pid_away,1);
+        }
     }
     MatchSim_EndMatchday();
     pd_restore();
@@ -1130,7 +2299,8 @@ static int exp_native_run_inner(
     }
     s_youth_state[0]=youth_start_state(c->home);
     s_youth_state[1]=youth_start_state(c->away);
-    MatchSim_SetMatchdayEconomic(c->economic_home,c->economic_away);
+    if(!(World_Current()==WORLD_2627 && !c->interactive))
+        MatchSim_SetMatchdayEconomic(c->economic_home,c->economic_away);
     if(!c->interactive) {
         int quick_ok;
         /* CPU and manager VIEW RESULT use the ORIGINAL OG quick scorer.
@@ -1200,6 +2370,15 @@ static int exp_native_run_inner(
         (unsigned long long)fixture->event_id,
         (unsigned)(c->home==&_careerTeam?c->home->team.teamControls:
                    c->away==&_careerTeam?c->away->team.teamControls:0u));
+    {
+        ExpandedClubKey hk={0},ak={0};
+        uint16_t comp=(uint16_t)fixture->key.edition.competition.stable_competition;
+        ExpandedUniversal_NativeTeamKey(c->home,&hk);
+        ExpandedUniversal_NativeTeamKey(c->away,&ak);
+        ExpandedQuickCE_50HzBegin(fixture->event_id,comp,hk.stable_club,ak.stable_club,
+            fixture->day_index,(const char*)c->home->team.teamName,(const char*)c->away->team.teamName);
+        qm_50hz_set_boost(c,fixture);
+    }
     og_started_ms=Platform_NowMs();
     InitializeInGameTeamsAndStartGame(0,c->minimum_substitutes,
         c->maximum_substitutes,c->match_parameters,c->match_postprocess,
@@ -1240,6 +2419,7 @@ static int exp_native_run_inner(
             (int)_penaltiesState,(unsigned)_statsTeam1Goals,
             (unsigned)_statsTeam2Goals,(unsigned)_statsTeam1GoalsCopy,
             (unsigned)_statsTeam2GoalsCopy);
+        ExpandedQuickCE_50HzCancel();
         if(c->abandoned) {
             fprintf(stderr,"[universal-native] MATCH_ABANDONED event=%llu "
                 "OG=BACK_TO_PRE_MATCH_STATE replay-allowed=1\n",
@@ -1259,6 +2439,11 @@ static int exp_native_run_inner(
         _penaltiesState<0?_team1PenaltyGoals:0u,
         _penaltiesState<0?_team2PenaltyGoals:0u,
         (uint8_t)((_extraTimeState<0?0x01u:0u)|(_penaltiesState<0?0x02u:0u))};
+    ExpandedQuickCE_50HzEnd((uint8_t)(witness->score.home>255u?255u:witness->score.home),
+        (uint8_t)(witness->score.away>255u?255u:witness->score.away),
+        (uint8_t)(witness->score.penalties_home>255u?255u:witness->score.penalties_home),
+        (uint8_t)(witness->score.penalties_away>255u?255u:witness->score.penalties_away),
+        witness->score.flags);
     {   /* v00.13.355 discipline of a real match: bookings + 3 x sendings-off
          * (OG removes the first yellow of a second-yellow dismissal) */
         extern TeamStatisticsData _team1StatsData,_team2StatsData;

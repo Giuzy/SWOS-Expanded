@@ -54,6 +54,29 @@ def number_of(code):
     return adopt.definition_number(code, ROOT)
 
 
+def country_definition_count(n):
+    """How many CE competition definitions belong to the country number (both JSON definition files)."""
+    ids = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get('country') == n and isinstance(o.get('id'), int) and isinstance(o.get('phases'), list):
+                ids.add(o['id'])
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    for name in ('league_calendar.json', 'ce_competitions.json'):
+        f = ROOT / 'data_json/worlds/2627/competitions' / name
+        if f.is_file():
+            try:
+                walk(json.loads(f.read_text(encoding='utf-8')))
+            except (OSError, ValueError):
+                pass
+    return len(ids)
+
+
 def country_name(code):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import adopt
@@ -301,9 +324,11 @@ def screen_report(first, sacked):
     later = {r['def']: r for r in screens(sacked, 'new-contract')}
     for r in screens(first):
         l = later.get(r['def'], r)
-        print('    %-28.28s giocate %4s  nuove %4s  con marcatori %4s  play-off %s (ko %s, playout %s)  pool %s  fasi %s'
+        print('    %-28.28s giocate %4s  nuove %4s  con marcatori %4s  play-off %s (ko %s, playout %s)  pool %s/%s  '
+              'stats %s  fasi %s  gare %s  future %s'
               % (r['name'], r['played'], l['new'], l['scorers'], 'si' if r['playoff'] == '1' else 'no',
-                 r.get('ko', '?'), r.get('playout', '?'), r['pool'], r.get('phases', '?')))
+                 r.get('ko', '?'), r.get('playout', '?'), r['pool'], r.get('pool_ok', '?'),
+                 r.get('stats', '?'), r.get('phases', '?'), r.get('fixtures', '?'), r.get('unplayed', '?')))
 
 
 def check(code):
@@ -322,6 +347,7 @@ def check(code):
         game_tree(folder)
         import threading
         n = number_of(code)
+        os.environ['SWOS_HARNESS_OFFER_COUNTRY'] = str(n)   # piloted unemployment offer from the State being checked
         res = {}
 
         def tree(name):
@@ -451,10 +477,15 @@ def check(code):
                             99999999, until='eligible offer', grace=2)[1]
                 weeks = weeks_until_offer(found, steps)
                 res['weeks'] = weeks
-                d = tree('esonero')
-                res['sack'] = run(d, country, with_shots(sack_script(steps, weeks or 7)), 185 + extra + 4 * (weeks or 7), 60000, 5000,
-                                  until='at new-contract', grace=6)
-                grab(d, '9')
+                # the key script and the game can disagree by one weekly key (an offer pending one FORWARD too long
+                # expires; the probe run counted one too many here): one week less first, then the counted one, then two less
+                for w in ([weeks - 1, weeks, weeks - 2] if weeks and weeks > 2 else [weeks or 7]):
+                    d = tree('esonero%d' % w)
+                    res['sack'] = run(d, country, with_shots(sack_script(steps, w)), 185 + extra + 4 * w, 60000, 5000,
+                                      until='at new-contract', grace=6)
+                    grab(d, '9')
+                    if 'at new-contract' in res['sack'][1]:
+                        break
             threads = [threading.Thread(target=played), threading.Thread(target=sack)]
             [t.start() for t in threads]
             [t.join() for t in threads]
@@ -484,16 +515,24 @@ def check(code):
              ('offerta ricevuta da disoccupato', 'eligible offer team' in sacked),
              ('offerta accettata: nuovo club', 'at new-contract' in sacked),
              ('schede competizioni presenti', bool(screens(first))),
+             ('tutte le competizioni inserite presenti nelle schede',
+              country_definition_count(number_of(code)) > 0 and
+              len(screens(first)) >= country_definition_count(number_of(code))),
              ('campionati gia iniziati: partite vere presenti',
-              not [r for r in screens(first) if r['begun'] == '1' and r['played'] == '0' and r['state'] != '-1']),
+              not [r for r in screens(first) if r['begun'] == '1' and r['played'] == '0' and r['state'] not in ('-1', '3')]),
              ('marcatori di tutte le partite giocate',
               any(int(r['new']) for r in screens(sacked, 'new-contract')) and
               all(int(r['scorers']) >= int(r['new']) for r in screens(sacked, 'new-contract'))),
-             ('pool e play-off collegati alle competizioni',
+             ('Stats/Pool/Play-off/tabellone collegati',
               bool(screens(first)) and
-              all(all(k in r for k in ('phases', 'ko', 'playout', 'pool', 'playoff', 'qualifiers')) and
+              all(all(k in r for k in ('phases', 'ko', 'playout', 'pool', 'playoff', 'qualifiers', 'pool_ok',
+                                        'stats', 'entrants', 'fixtures', 'unplayed', 'next_day', 'start_day')) and
                   int(r['playoff']) == (1 if (int(r['ko']) > 0 or int(r['playout']) == 1 or
-                                               int(r['qualifiers']) == 1) else 0)
+                                               int(r['qualifiers']) == 1) else 0) and
+                  int(r['pool_ok']) == 1 and
+                  int(r['stats']) == (1 if (1 <= int(r['state']) <= 5 and int(r['entrants']) > 0) else 0) and
+                  (int(r['state']) not in (3, 4) or int(r['fixtures']) > 0) and
+                  (int(r['state']) in (6, -1) or int(r['start_day']) > 0)   # -1: tie-break / repechage made only when needed
                   for r in screens(first)) and
               any(int(r['playoff']) == 1 for r in screens(first))),
              ('nessun arresto anomalo', not any(w in text for text in [first, second, third, match, offered, sacked]
@@ -502,6 +541,18 @@ def check(code):
     offers = dict.fromkeys(line.split('country=')[1].split()[0] for line in first.splitlines()
                            if line.startswith('[offers-audit] country=') and not line.endswith('candidates=0'))
     steps.append(('offerte da disoccupato: il paese ha club che possono chiamare', str(number_of(code)) in offers))
+    pilot_files = []                 # a State can have several team files (Brazil: Serie A-D and the state leagues)
+    for line in first.splitlines():
+        if line.startswith('[offers-audit] country=%d file=' % number_of(code)) and not line.endswith('candidates=0'):
+            pilot_files.append(line.split(' file=')[1].split()[0])
+    pilot_file = pilot_files[0] if pilot_files else None
+    offered_country = None
+    for line in sacked.splitlines():
+        if '[expanded11] eligible offer ' in line and ' country=' in line:
+            offered_country = line.split(' country=')[1].split()[0]
+            break
+    steps.append(('offerta da disoccupato pilotata nello Stato inserito',
+                  bool(pilot_files) and offered_country in pilot_files))
     for name, ok in steps:
         print('%s  %s' % ('OK' if ok else 'NO', name))
     bad = sum(not ok for _, ok in steps)

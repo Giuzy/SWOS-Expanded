@@ -412,8 +412,10 @@ static struct {
     uint16_t leg;
     char t1[18],t2[18];
     uint16_t s1,s2;
+    uint64_t detail_event;
 } s_ceCupBoard;
 static int ce_cup_board_is_active(void){return s_ceCupBoard.active;}
+static uint64_t ce_cup_board_detail_event(void){return s_ceCupBoard.active?s_ceCupBoard.detail_event:0u;}
 static void ce_cup_board_stats_select(MenuEntry *e);
 static int ce_cup_board_rows(void)
 {
@@ -527,6 +529,7 @@ static void ce_cup_board_action(unsigned mode)
     if(e && e->state==EXP_FIXTURE_PLAYED) {
         s_ceCupBoard.after=1;
         s_ceCupBoard.s1=e->score.home;s_ceCupBoard.s2=e->score.away;
+        s_ceCupBoard.detail_event=s_ceCupBoard.cur;
     }
     fprintf(stderr,"[universal-og-cup] ACTION mode=%u event=%llu rc=%d played=%d\n",
             mode,(unsigned long long)s_ceCupBoard.cur,rc,s_ceCupBoard.after);
@@ -543,6 +546,7 @@ static void ce_cup_board_next(void)
         const ExpandedFixtureLedgerEntry *e=f?ExpandedUniversal_EntryFor(r,f):NULL;
         if(e && e->state==EXP_FIXTURE_SCHEDULED) {
             s_ceCupBoard.cur=f->event_id;s_ceCupBoard.after=0;
+            s_ceCupBoard.detail_event=0u;
             ce_cup_board_names(f->event_id);
             ce_cup_board_redraw();
             return;
@@ -782,22 +786,37 @@ uint32_t ExpCeViewer_ReserveCount(uint32_t def_id,const ExpandedEditionKey *key)
     uint32_t clubs[64];
     return ce_x_reserves(ExpCe_Definition(def_id),key?ExpCe_Edition(*key):NULL,clubs,64u);
 }
+uint32_t ExpCeViewer_ReserveRosters(uint32_t def_id,const ExpandedEditionKey *key)
+{
+    const ExpCeDef *d=ExpCe_Definition(def_id);
+    uint32_t clubs[64],n=ce_x_reserves(d,key?ExpCe_Edition(*key):NULL,clubs,64u),i,ok=0u;
+    for(i=0u;i<n;++i) {
+        const ExpandedClubKey ck={.world=d?d->world:0u,.stable_club=clubs[i],.kind=EXP_PARTICIPANT_CLUB};
+        if(ExpandedUniversalCatalog_Roster(ck))++ok;
+    }
+    return ok;
+}
 /* Names, then the read-only squad of the chosen club. */
 static void ce_x_clubs_screen(const char *title,uint16_t world,const uint32_t *clubs,uint32_t n)
 {
     char names[64][18];
+    const TeamFileEx *rosters[64];
     uint32_t i,m=0u,have[64];
     extern void Expanded_ShowOfferSquadReadOnly(TeamFileEx *);
+    extern void ExpandedClubList_SetOverlay(const TeamFileEx *const *,unsigned);
     for(i=0u;i<n && m<64u;++i) {
         const ExpandedClubKey key={.world=world,.stable_club=clubs[i],.kind=EXP_PARTICIPANT_CLUB};
         const TeamFileEx *t=ExpandedUniversalCatalog_Roster(key);
         if(!t)continue;
         snprintf(names[m],sizeof names[m],"%.17s",(const char *)t->team.teamName);
+        rosters[m]=t;
         have[m++]=clubs[i];
     }
     if(!m){ce_x_error("NO CLUBS IN THE POOL");return;}
     for(;;) {
+        ExpandedClubList_SetOverlay(rosters,m);
         const uint32_t pick=ce_x_pick(title,names,m);
+        ExpandedClubList_SetOverlay(NULL,0u);
         if(pick>=m)return;
         const ExpandedClubKey key={.world=world,.stable_club=have[pick],.kind=EXP_PARTICIPANT_CLUB};
         TeamFileEx *team=ExpandedUniversalCatalog_Roster(key);
@@ -821,6 +840,7 @@ static void ce_x_pool_open(void)
     const ExpCeEdition *ed=ExpCe_Edition(s_ceExtra.edition);
     const ExpCeDef *d=ExpCe_Definition(s_ceExtra.edition.competition.stable_competition);
     uint32_t i,j,n=0u,pool[64];
+    const TeamFileEx *rosters[64];
     char names[64][18],title[64];
     void *savedNames[64];uint8_t savedIndex[64];
     extern uintptr_t _chooseTeamMenuName;
@@ -829,6 +849,7 @@ static void ce_x_pool_open(void)
     extern uint16_t _selTeamsListTopY,_selTeamsListBottomY;
     extern void *_dwArrayCountries[];
     extern uint8_t _indexCountries[],_selectTeamsForTacticsMenu[];
+    extern void ExpandedClubList_SetOverlay(const TeamFileEx *const *,unsigned);
     const uintptr_t oldTitle=_chooseTeamMenuName;
     const uint16_t oldCount=_numTeamsCountryBuffer,oldSelected=_teamSelected;
     const uint16_t old1=_selTeamsColumn1,old2=_selTeamsColumn2,old3=_selTeamsColumn3;
@@ -851,6 +872,7 @@ static void ce_x_pool_open(void)
                 if(ExpandedClubKey_Equal(other->entrants[k].club,key))goto unavailable;
         }
         snprintf(names[i],sizeof names[i],"%.17s",(const char *)t->team.teamName);
+        rosters[i]=t;
     }
     /* OG team-list renderer. Selection opens the existing read-only squad
      * on the exact CE club key, never VerifyTeamLoaded on a guessed raw ID. */
@@ -862,7 +884,9 @@ static void ce_x_pool_open(void)
     extern void Expanded_ShowOfferSquadReadOnly(TeamFileEx *);
     _chooseTeamMenuName=(uintptr_t)title;_numTeamsCountryBuffer=(uint16_t)n;
     _teamSelected=0xffffu;
+    ExpandedClubList_SetOverlay(rosters,n);
     ShowMenu(_selectTeamsForTacticsMenu);
+    ExpandedClubList_SetOverlay(NULL,0u);
     selected=_teamSelected;
     memcpy(_dwArrayCountries,savedNames,n*sizeof *savedNames);
     memcpy(_indexCountries,savedIndex,n*sizeof *savedIndex);

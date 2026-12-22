@@ -1626,7 +1626,7 @@ static int pyramid_test_has(const uint32_t *a,uint32_t n,uint32_t id)
 {uint32_t i;for(i=0u;i<n;++i)if(a[i]==id)return 1;return 0;}
 static void test_native_pyramid(void)
 {
-    uint32_t i,j,n=0u,ids[20],prom[3],drop[3],pool[2],used=0u;
+    uint32_t i,j,n=0u,ids[20],prom[3],drop[3],pool[4],used=0u;
     char *saved;size_t len=0u;
     ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
     s_ran_n=s_dupes=0u;s_pyramid22=1;
@@ -1656,7 +1656,8 @@ static void test_native_pyramid(void)
     assert(pyramid_test_has(ids+8,4u,drop[1]) && pyramid_test_has(ids+8,4u,drop[2]));
     for(i=2u;i<4u;++i){
         const ExpCeEdition *e=edition_of(ExpCe_LeagueCompetitionId(22u,1u,(uint8_t)i),2027);
-        assert(ExpCe_CurrentPool(e->key,pool,2u,&used) && used==2u);
+        /* pool sizes follow the real membership of each area (pyramid_pools): 1..3 clubs per division, 4 in total */
+        assert(ExpCe_CurrentPool(e->key,pool,4u,&used) && used>=1u && used<=3u);
         for(j=0u;j<used;++j)ids[n++]=pool[j];
     }
     assert(n==20u);for(i=0u;i<n;++i)for(j=0u;j<i;++j)assert(ids[i]!=ids[j]);

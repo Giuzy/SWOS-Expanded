@@ -1012,6 +1012,8 @@ post_draw_callback:
             if(x+GetTextWidth((uint8_t *)owner,ct)<=319u)
                 DrawMenuText((uint16_t)x,(uint16_t)y,2,(uint8_t *)owner,ct);
         }
+        { extern void ExpandedClubList_DrawForce(MenuEntry *);
+          ExpandedClubList_DrawForce(entry); }
     }
 #endif
     if (entry->afterDrawCb != 0) {
@@ -1546,6 +1548,11 @@ void DrawMenu(void)
             Expanded_OfferDraw();
         else if (_currentMenuPtr == (uintptr_t)_expandedOfferPreviewMenu)
             Expanded_OfferPreviewDraw();
+    }
+    /* Provisional CE 2627 match stats strip under RESULT/NEXT MATCH. */
+    {
+        extern void ExpandedUniversal_DrawBoardMatchStats(void);
+        ExpandedUniversal_DrawBoardMatchStats();
     }
     /* Reuse the real contest panel while unemployed; only the fixture text
      * is replaced. It must be drawn AFTER entry18's panel background. */

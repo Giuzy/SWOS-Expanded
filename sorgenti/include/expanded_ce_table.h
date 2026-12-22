@@ -12,6 +12,7 @@
 #define EXPANDED_CE_TABLE_H
 #include "expanded_ce_rules.h"
 #include "expanded_universal_fixture_registry.h"
+#include "expanded_ce_snapshot.h"
 
 #define EXP_CE_STAGE(phase,group) ((((uint32_t)(phase))<<8)|(uint32_t)(group))
 #define EXP_CE_STAGE_PHASE(stage) ((uint32_t)(stage)>>8)
@@ -42,6 +43,8 @@ int ExpCeTable_HistoryAddGroups(ExpandedEditionKey edition,uint32_t groups,
     const uint32_t *played,const ExpCeInitialDeduction *const *deductions,const uint32_t *counts);
 int ExpCeTable_HistoryAddJoint(ExpandedEditionKey edition,const uint32_t played[3],
     const ExpCeInitialDeduction *a,uint32_t na,const ExpCeInitialDeduction *b,uint32_t nb);
+void ExpCeTable_SnapshotWrite(ExpCeSnapBuf *b);
+int ExpCeTable_SnapshotRead(ExpCeSnapRd *r);
 
 typedef struct ExpCeTableRow {
     ExpandedClubKey club;
@@ -111,6 +114,10 @@ void ExpCeTable_SetRedsHook(ExpCeDisciplineOf reds);
 void ExpCeTable_SetYouthHook(ExpCeDisciplineOf youth);
 /* v00.13.357 rank of a club in the edition's interim snapshot (INTERIM_RANK) */
 void ExpCeTable_SetInterimHook(ExpCeAccessRank interim);
+/* Declared empty group slots: returns the automatic wins (3-0) each real club
+ * gets in this stage/group against the missing opponents (0 = none). */
+typedef uint32_t (*ExpCeAutoWins)(void *user,ExpandedEditionKey edition,uint32_t stage,uint32_t real_clubs);
+void ExpCeTable_SetAutoWinsHook(ExpCeAutoWins auto_wins);
 /* rules of the opening table of an edition, for EXP_CE_TB_OPENING_RANK */
 typedef const ExpCeTableRules *(*ExpCeOpeningRules)(ExpandedEditionKey edition);
 void ExpCeTable_SetOpeningHook(ExpCeOpeningRules rules);

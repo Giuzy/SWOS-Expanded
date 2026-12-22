@@ -908,22 +908,26 @@ static int exp_car_parse_ue04(const char *json,int size,const char *text,
     int32_t pstart=0;uint32_t pcomp=0;uint16_t pseq=0;
     const Uint64 tm0=Platform_NowMs();
     Uint64 tm1=0,tm2=0,tm3=0,tm4=0;
-    if(len<5u+2u*(EXP_UE4_HEAD+8u))return 0;
+    const int dbgv=getenv("SWOS_CAR_VALIDATE_DEBUG")!=NULL;
+    if(len<5u+2u*(EXP_UE4_HEAD+8u)){if(dbgv)fprintf(stderr,"[car-validate] ue04 short len=%lu\n",(unsigned long)len);return 0;}
     binlen=ExpCarCompact_HexDecode(text+5,len-5u,NULL,0u);
-    if(binlen==(size_t)-1 || binlen<EXP_UE4_HEAD+8u)return 0;
+    if(binlen==(size_t)-1 || binlen<EXP_UE4_HEAD+8u){if(dbgv)fprintf(stderr,"[car-validate] ue04 hex1 fail binlen=%ld\n",(long)binlen);return 0;}
     bin=(uint8_t *)malloc(binlen);
-    if(!bin || ExpCarCompact_HexDecode(text+5,len-5u,bin,binlen)!=binlen){free(bin);return 0;}
+    if(!bin || ExpCarCompact_HexDecode(text+5,len-5u,bin,binlen)!=binlen){if(dbgv)fprintf(stderr,"[car-validate] ue04 hex2 fail\n");free(bin);return 0;}
     tm1=Platform_NowMs();
     world=(uint16_t)get_le(bin,2u);day=(int32_t)(uint32_t)get_le(bin+2,4u);
     nb=(uint32_t)get_le(bin+6,4u);total=(uint32_t)get_le(bin+10,4u);
     if(world>=WORLD_COUNT || world!=expected_world || day<0 ||
        !ExpandedWorld_IndexToDate(day,&date) ||
        (uint64_t)nb*EXP_UE4_ENTRY+EXP_UE4_HEAD+8u>binlen ||
-       mjson_get_long(json,size,"$.living_world.now",&civil_day)<=0 || civil_day!=day)
+       mjson_get_long(json,size,"$.living_world.now",&civil_day)<=0 || civil_day!=day) {
+        if(dbgv)fprintf(stderr,"[car-validate] ue04 header fail world=%u exp=%u day=%d civil=%ld nb=%u total=%u binlen=%lu\n",
+            (unsigned)world,(unsigned)expected_world,(int)day,civil_day,(unsigned)nb,(unsigned)total,(unsigned long)binlen);
         goto fail0;
+    }
     hlen=EXP_UE4_HEAD+(size_t)nb*EXP_UE4_ENTRY+8u;
-    if(get_le(bin+hlen-8u,8u)!=exp_h64(bin,hlen-8u,0u))goto fail0;
-    if((uint64_t)total*EXP_CCOL_UE02>binlen || !exp_car_alloc(candidate,world,total,date))goto fail0;
+    if(get_le(bin+hlen-8u,8u)!=exp_h64(bin,hlen-8u,0u)){if(dbgv)fprintf(stderr,"[car-validate] ue04 header hash fail\n");goto fail0;}
+    if((uint64_t)total*EXP_CCOL_UE02>binlen || !exp_car_alloc(candidate,world,total,date)){if(dbgv)fprintf(stderr,"[car-validate] ue04 alloc fail total=%u binlen=%lu\n",(unsigned)total,(unsigned long)binlen);goto fail0;}
     candidate->reg.fixture_count=candidate->reg.ledger.count=candidate->reg.scheduler.count=total;
     at=hlen;
     for(i=0;i<nb;++i) {
@@ -1003,7 +1007,7 @@ static int exp_car_parse_ue04(const char *json,int size,const char *text,
         if(candidate->fixtures[i-1u].event_id>=candidate->fixtures[i].event_id) {
             candidate->reg.fixtures_sorted_by_event=0u;break;
         }
-    if(!ExpandedUniversal_ValidateRestore(&candidate->reg))goto fail;   /* global: ids, keys, club/day, pairing */
+    if(!ExpandedUniversal_ValidateRestore(&candidate->reg)){if(dbgv)fprintf(stderr,"[car-validate] ue04 restore validation FAIL rows=%u\n",(unsigned)total);goto fail;}   /* global: ids, keys, club/day, pairing */
     tm4=Platform_NowMs();
     if(getenv("SWOS_UE04_TIMING"))
         fprintf(stderr,"[universal-perf] UE04_PARSE rows=%lu hex_ms=%llu decode_ms=%llu sort_ms=%llu validate_ms=%llu\n",
@@ -1011,6 +1015,8 @@ static int exp_car_parse_ue04(const char *json,int size,const char *text,
             (unsigned long long)(tm3-tm2),(unsigned long long)(tm4-tm3));
     free(bin);*present=1;return 1;
 fail:
+    if(dbgv)fprintf(stderr,"[car-validate] ue04 parse FAIL block=%u/%u row=%u/%u at=%lu binlen=%lu\n",
+        (unsigned)i,(unsigned)nb,(unsigned)row,(unsigned)total,(unsigned long)at,(unsigned long)binlen);
     exp_car_clear(candidate);
 fail0:
     free(bin);return 0;
@@ -1224,13 +1230,27 @@ static int exp_car_parse(const char *json,int size,
 {
     const char *tok=NULL;
     int tlen=0,kind;
-    if(!exp_car_parse_registry(json,size,candidate,present,expected_world))
+    const int dbgv=getenv("SWOS_CAR_VALIDATE_DEBUG")!=NULL;
+    if(!exp_car_parse_registry(json,size,candidate,present,expected_world)) {
+        if(dbgv)fprintf(stderr,"[car-validate] FAIL registry world=%u\n",(unsigned)expected_world);
         return 0;
-    if(!exp_car_parse_lifecycle(json,size,candidate,*present,expected_world) ||
-       !exp_car_parse_fifa(json,size,candidate,*present,expected_world) ||
-       !exp_car_parse_disc(json,size,candidate,*present) ||
-       !exp_car_parse_pdisc(json,size,candidate,*present))
+    }
+    if(!exp_car_parse_lifecycle(json,size,candidate,*present,expected_world)) {
+        if(dbgv)fprintf(stderr,"[car-validate] FAIL lifecycle present=%d\n",*present);
         goto fail;
+    }
+    if(!exp_car_parse_fifa(json,size,candidate,*present,expected_world)) {
+        if(dbgv)fprintf(stderr,"[car-validate] FAIL fifa\n");
+        goto fail;
+    }
+    if(!exp_car_parse_disc(json,size,candidate,*present)) {
+        if(dbgv)fprintf(stderr,"[car-validate] FAIL disc\n");
+        goto fail;
+    }
+    if(!exp_car_parse_pdisc(json,size,candidate,*present)) {
+        if(dbgv)fprintf(stderr,"[car-validate] FAIL pdisc\n");
+        goto fail;
+    }
     kind=mjson_find(json,size,"$.universal_archive",&tok,&tlen);
     if(kind==MJSON_TOK_INVALID || kind==MJSON_TOK_NULL) {
         if(*present && !ExpArchive_AuditFixtures(&candidate->archive,

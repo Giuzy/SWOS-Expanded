@@ -3179,6 +3179,18 @@ static int savejson_key_cmp(const void *aa,const void *bb)
     const uint32_t a=*(const uint32_t *)aa,b=*(const uint32_t *)bb;
     return a<b?-1:a>b?1:0;
 }
+/* Staged copies parsed by the read-only preflight, reused by the restore of
+ * the SAME file (same pointer/len, same call): no second TEAM decoding. */
+static TeamFileEx *s_car_rosters_stage;
+static uint32_t s_car_rosters_stage_n;
+static const char *s_car_rosters_stage_json;
+static int s_car_rosters_stage_len;
+static void car_rosters_stage_clear(void)
+{
+    free(s_car_rosters_stage);
+    s_car_rosters_stage=NULL;s_car_rosters_stage_n=0u;
+    s_car_rosters_stage_json=NULL;s_car_rosters_stage_len=0;
+}
 static int universal_rosters_validate(const char *json,int len)
 {
     const char *root=NULL,*arr=NULL;
@@ -3186,20 +3198,27 @@ static int universal_rosters_validate(const char *json,int len)
     long requested=0;
     uint32_t i=0,n=0;
     uint32_t *keys=NULL;
-    TeamFileEx *scratch=NULL;
+    TeamFileEx *copies=NULL;
     ExpCeSharedPoolData pool={0};
     int pool_ok=0;
     const int token=mjson_find(json,len,"$.universal_engine",&root,&root_len);
+    car_rosters_stage_clear();
     if(token==MJSON_TOK_NULL || token==MJSON_TOK_INVALID)return 1; /* old CAR */
+#if MJSON_TOP_INDEX
+    const int vidx=mjson_top_index_begin(json,len);
+#endif
     if(token!=MJSON_TOK_STRING || World_Current()!=WORLD_2627 ||
        mjson_get_long(json,len,"$.universal_rosters_count",&requested)<=0 ||
        requested<1 || requested>1000000L ||
        mjson_find(json,len,"$.universal_rosters",&arr,&arr_len)!=MJSON_TOK_ARRAY)
         goto done;
     n=(uint32_t)requested;
+#if SIZE_MAX < UINT64_MAX
+    if((size_t)n>SIZE_MAX/sizeof *copies)goto done;
+#endif
     keys=(uint32_t *)malloc((size_t)n*sizeof *keys);
-    scratch=(TeamFileEx *)calloc(1,sizeof *scratch);
-    if(!keys || !scratch)goto done;
+    copies=(TeamFileEx *)calloc(n,sizeof *copies);
+    if(!keys || !copies)goto done;
     pool_ok=ExpCeSharedPool_Load(&pool);
     if(!pool_ok)fprintf(stderr,"[ce-bottom-pool] CAR_POOL_DEFINITION_INVALID\n");
     while(i<n && (off=fast_array_next(arr,arr_len,off,&vo,&vl,&vt))!=0) {
@@ -3210,21 +3229,29 @@ static int universal_rosters_validate(const char *json,int len)
            mjson_find(arr+vo,vl,"$.team",&check,&checklen)!=MJSON_TOK_OBJECT ||
            mjson_find(arr+vo,vl,"$.players",&check,&checklen)!=MJSON_TOK_ARRAY)
             goto done;
-        memset(scratch,0,sizeof *scratch);
-        load_team_file_ex_slice(arr+vo,vl,(uint8_t *)scratch);
-        if(!ExpandedUniversalCatalog_KeyOf(scratch,&key))goto done;
+        memset(&copies[i],0,sizeof copies[i]);
+        load_team_file_ex_slice(arr+vo,vl,(uint8_t *)&copies[i]);
+        if(!ExpandedUniversalCatalog_KeyOf(&copies[i],&key))goto done;
         /* No fresh roster may be substituted at CONTINUE. A tail slot
          * must have the exact immutable mapping in the common data. */
-        if(!ExpCeSharedPool_SavedRosterOK(&pool,scratch))goto done;
+        if(!ExpCeSharedPool_SavedRosterOK(&pool,&copies[i]))goto done;
         keys[i++]=key.stable_club;
     }
     if(i!=n || fast_array_next(arr,arr_len,off,&vo,&vl,&vt)!=0)goto done;
     qsort(keys,(size_t)n,sizeof *keys,savejson_key_cmp);
     for(i=1;i<n;++i)if(keys[i]==keys[i-1u])goto done;
     ok=ExpandedUniversal_CarCoversClubs(json,len,keys,n);
+    if(ok) {
+        s_car_rosters_stage=copies;s_car_rosters_stage_n=n;
+        s_car_rosters_stage_json=json;s_car_rosters_stage_len=len;
+        copies=NULL;
+    }
 done:
+#if MJSON_TOP_INDEX
+    mjson_top_index_end(vidx);
+#endif
     ExpCeSharedPool_Free(&pool);
-    free(keys);free(scratch);
+    free(keys);free(copies);
     if(!ok)fprintf(stderr,"[universal-car-rosters] PREFLIGHT_REJECTED "
         "invalid-or-incomplete-rosters old-save-preserved=1\n");
     return ok;
@@ -3234,16 +3261,29 @@ done:
  * Stage the restored CPU rosters off-heap before replacing the catalogue.
  * A missing or invalid roster is not permission to import a fresh TEAM file.
  */
+static int savejson_car_restore_indexed(const char *json,int len)
+{
+#if MJSON_TOP_INDEX
+    const int idx=mjson_top_index_begin(json,len);
+    const int ok=ExpandedUniversal_CarRestore(json,len);
+    mjson_top_index_end(idx);
+    return ok;
+#else
+    return ExpandedUniversal_CarRestore(json,len);
+#endif
+}
 static int universal_rosters_restore(const char *json,int len)
 {
     const char *root=NULL,*arr=NULL;
     int root_len=0,arr_len=0,token,off=0,vo,vl,vt;
     long requested=0;
     uint32_t i=0,n=0;
+    int staged=0;
     TeamFileEx *copies=NULL;
     ExpandedUniversalCatalogAudit audit={0};
     token=mjson_find(json,len,"$.universal_engine",&root,&root_len);
     if(token==MJSON_TOK_NULL || token==MJSON_TOK_INVALID) {
+        car_rosters_stage_clear();
         ExpandedUniversalCatalog_Reset();
         return 1; /* old CAR retains native OG semantics */
     }
@@ -3256,21 +3296,31 @@ static int universal_rosters_restore(const char *json,int len)
 #if SIZE_MAX < UINT64_MAX
     if((size_t)n>SIZE_MAX/sizeof *copies)return 0;
 #endif
-    copies=(TeamFileEx *)calloc(n,sizeof *copies);
-    if(!copies)return 0;
-    while(i<n && (off=fast_array_next(arr,arr_len,off,
-                                       &vo,&vl,&vt))!=0) {
-        const char *check=NULL;
-        int checklen=0;
-        if(vt!=MJSON_TOK_OBJECT ||
-           mjson_find(arr+vo,vl,"$.team",&check,&checklen)!=MJSON_TOK_OBJECT ||
-           mjson_find(arr+vo,vl,"$.players",&check,&checklen)!=MJSON_TOK_ARRAY)
-            goto fail;
-        load_team_file_ex_slice(arr+vo,vl,(uint8_t *)&copies[i]);
-        ++i;
+    if(s_car_rosters_stage && s_car_rosters_stage_json==json &&
+       s_car_rosters_stage_len==len && s_car_rosters_stage_n==n) {
+        copies=s_car_rosters_stage;
+        s_car_rosters_stage=NULL;s_car_rosters_stage_n=0u;
+        s_car_rosters_stage_json=NULL;s_car_rosters_stage_len=0;
+        staged=1;
+    } else {
+        car_rosters_stage_clear();
+        copies=(TeamFileEx *)calloc(n,sizeof *copies);
+        if(!copies)return 0;
+        while(i<n && (off=fast_array_next(arr,arr_len,off,
+                                           &vo,&vl,&vt))!=0) {
+            const char *check=NULL;
+            int checklen=0;
+            if(vt!=MJSON_TOK_OBJECT ||
+               mjson_find(arr+vo,vl,"$.team",&check,&checklen)!=MJSON_TOK_OBJECT ||
+               mjson_find(arr+vo,vl,"$.players",&check,&checklen)!=MJSON_TOK_ARRAY)
+                goto fail;
+            load_team_file_ex_slice(arr+vo,vl,(uint8_t *)&copies[i]);
+            ++i;
+        }
+        if(i!=n || fast_array_next(arr,arr_len,off,&vo,&vl,&vt)!=0)goto fail;
     }
-    if(i!=n || fast_array_next(arr,arr_len,off,&vo,&vl,&vt)!=0 ||
-       !ExpandedUniversalCatalog_Begin() ||
+    (void)staged;
+    if(!ExpandedUniversalCatalog_Begin() ||
        !ExpandedUniversalCatalog_Audit(&audit) ||
        audit.json_rule_failures!=0u)goto fail;
     for(i=0;i<n;++i)
@@ -9577,7 +9627,13 @@ int16_t SaveJson_LoadCareer(uint8_t *filename, const uint8_t *src_unused,
     PROF_END(memset_buf, "career-load");
 
     PROF_START(apply_semantic);
+#if MJSON_TOP_INDEX
+    { const int aidx=mjson_top_index_begin((const char *)src, (int)src_size);
+      apply_semantic_load((const char *)src, (int)src_size);
+      mjson_top_index_end(aidx); }
+#else
     apply_semantic_load((const char *)src, (int)src_size);
+#endif
     PROF_END(apply_semantic, "career-load");
 
     /* Re-derive all pointer fields and distribute the loaded primary
@@ -9599,7 +9655,7 @@ int16_t SaveJson_LoadCareer(uint8_t *filename, const uint8_t *src_unused,
         if((!savejson_universal_owner((const char *)src,(int)src_size) &&
             !Expanded_OGWorld_ReadSaveJson((const char *)src,(int)src_size,1)) ||
            !sqx_match_records_read((const char *)src,(int)src_size,1) ||
-           !ExpandedUniversal_CarRestore((const char *)src,(int)src_size) ||
+           !savejson_car_restore_indexed((const char *)src,(int)src_size) ||
            !universal_rosters_restore((const char *)src,(int)src_size) ||
            !Expanded_CompetitionCoordinator_ValidateRestore() ||
            !ExpandedUniversalLive_CanRestoreRosters() ||

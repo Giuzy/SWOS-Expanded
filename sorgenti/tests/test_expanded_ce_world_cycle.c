@@ -1190,6 +1190,10 @@ int main(void)
     end_y=ce_end_year();
     if(end_y>2200u){fputs("CE horizon beyond civil date range\n",stderr);return 2;}
     setup();
+    if(getenv("SWOS_CE_SNAPSHOT_ONLY")) {
+        printf("[world] SNAPSHOT_ONLY definitions=%lu\n",(unsigned long)ExpCe_DefinitionCount());
+        return 0;
+    }
     if(s_start_year!=2026u)puts("CE_2026_CATALOGUE_SPECIFIC_WITNESSES=NOT_APPLICABLE_TO_NEW_CUTOFF");
     printf("[world] leagues=%u skipped=%u fixtures=%lu definitions=%lu\n",(unsigned)s_leagues,(unsigned)s_skipped,
            (unsigned long)R()->fixture_count,(unsigned long)ExpCe_DefinitionCount());

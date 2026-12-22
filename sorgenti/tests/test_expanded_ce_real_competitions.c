@@ -264,8 +264,8 @@ int main(void)
          const unsigned win=view_count(2884098u,"WINNER",NULL);
          const unsigned n=ExpCeViewer_TestBuild(2884098u,title,sizeof title);
          for(i=0u;i<n;++i)if(ExpCeViewer_TestLine(i,line,sizeof line))printf("[view] %s\n",line);
-         assert(view_count(2884098u,"13 OF 16",NULL)==1u && view_count(2884098u,"TO BE DECIDED",NULL)==0u);
-         assert(head==1u && tbd==3u && win==3u && tot>=1u+16u);   /* 8 foundation + 5 listed TEST names, 3 regional premiers */
+         assert(view_count(2884098u,"8 OF 16",NULL)==1u && view_count(2884098u,"TO BE DECIDED",NULL)==0u);   /* 22/12/2026: no TEST club names any more, 8 foundation clubs */
+         assert(head==1u && tbd==6u && win==8u && tot>=1u+16u);   /* 8 foundation + 5 listed TEST names, 3 regional premiers */
          puts("CE_VIEWER_EXPECTED_SLOTS_KNOWN_NAMES_AND_QUALIFIER_LABELS=PASS");
      }}
 

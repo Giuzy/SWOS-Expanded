@@ -11519,7 +11519,10 @@ static int ce_board_project_once(const ExpandedUniversalFixture *f,
         row->points=(uint16_t)st->points;
         totalGames+=st->played;
     }
-    if((totalGames&1u) || totalGames/2u>UINT16_MAX)goto restore;
+    /* 22/12/2026: a group with empty places (Copa America: each real club beats the missing opponent 3-0) has games
+     * with no second row in this table, so the total of played games is odd; the board still shows the right rows */
+    if(((totalGames&1u) && !(def && stagePhase<def->nphases && def->phases[stagePhase].empty_slots)) ||
+       totalGames/2u>UINT16_MAX)goto restore;
     _diyCompetitionStart.matchesPlayedCount=(uint16_t)(totalGames/2u);
     /* Original table renderer consumes offset rows in rank order: the CE
      * rank order (competition rules), into a COPY, never the CE ledger. */

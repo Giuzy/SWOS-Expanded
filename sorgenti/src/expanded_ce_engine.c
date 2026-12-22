@@ -6890,6 +6890,9 @@ static void ed_block(ExpandedUniversalRegistry *r,const ExpCeHost *host,
         uint32_t k;
         if(o==e || o->block || o->state!=EXP_CE_ED_CREATED || !od ||
            o->nentrants)continue; /* listed entrants need no source */
+        /* 22/12/2026 (user): a blocked national/regional edition must not stop the CONMEBOL/continental cups: their
+         * resolution skips that source (the next sources and the reallocation take its slot) */
+        if(od->country==200u)continue;
         for(k=0;k<od->nsources;++k)
             if(od->sources[k].competition==e->key.competition.stable_competition) {
                 char w[96];
@@ -8609,7 +8612,11 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                 }
             }
             if(!ie->ninterim) {
-                if(ie->block){snprintf(why,wl,"source %lu blocked",(unsigned long)sp->competition);return -2;}
+                if(ie->block){
+                    if(d->country==200u){fprintf(stderr,"[ce-engine] SOURCE_SKIPPED_BLOCKED def=%lu source=%lu\n",
+                        (unsigned long)d->id,(unsigned long)sp->competition);continue;}
+                    snprintf(why,wl,"source %lu blocked",(unsigned long)sp->competition);return -2;
+                }
                 return 0;                       /* interim phase still being played */
             }
             if(!sp->rank_from || sp->rank_to<sp->rank_from || sp->rank_to>ie->ninterim) {
@@ -8703,6 +8710,8 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
         if(!src) {
             if(blocked) {
                 if(sp->unless_blocked)continue; /* "winner or next annual rank": next source takes it */
+                if(d->country==200u){fprintf(stderr,"[ce-engine] SOURCE_SKIPPED_BLOCKED def=%lu source=%lu\n",
+                    (unsigned long)d->id,(unsigned long)sp->competition);continue;}
                 snprintf(why,wl,"source %lu blocked",(unsigned long)sp->competition);
                 return -2; /* dependency */
             }

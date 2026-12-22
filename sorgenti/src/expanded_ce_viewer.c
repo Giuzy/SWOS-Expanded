@@ -1790,6 +1790,7 @@ void ExpCeViewer_DefName(uint32_t def_id,char *out,size_t n)
     if(!d){snprintf(out,n,"COMPETITION");return;}
     cv_def_name(d,out,n);
     cv_upper(out);
+    cv_fold_accents(out);   /* the board font has no accented capitals */
 }
 #endif /* !EXP_CE_VIEWER_PURE */
 #ifdef EXP_CE_VIEWER_PURE

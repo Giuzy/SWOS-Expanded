@@ -1,0 +1,15 @@
+SWOS_GAP_ANSWERS_V1	2627	ARG
+# ISTRUZIONI PER L'AGENTE (incolla tutto il file): cerca i dati reali della stagione 2026 o 2026/27.
+# Per ogni riga che comincia con { compila "value" (testo o elenco), "state" ("V" se la fonte e sicura,
+# "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.
+# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella del progetto diagnostica/LOG/LACUNE/<Stato>.
+# --- ALBO D ORO MANCANTE: competizioni senza vincitori salvati; compila "records" nella riga.
+# Chi ha gia l albo salvato in strutture non compare qui.
+ALBO {"competition": "Liga Profesional de Fútbol", "records": [], "sources": [{"url": ""}]}
+ALBO {"competition": "Primera Nacional", "records": [], "sources": [{"url": ""}]}
+ALBO {"competition": "Primera División B", "records": [], "sources": [{"url": ""}]}
+ALBO {"competition": "Copa Argentina AXION energy", "records": [], "sources": [{"url": ""}]}
+ALBO {"competition": "Recopa de Campeones", "records": [], "sources": [{"url": ""}]}
+ALBO {"competition": "Supercopa Argentina", "records": [], "sources": [{"url": ""}]}
+ALBO {"competition": "Supercopa Internacional", "records": [], "sources": [{"url": ""}]}
+ALBO {"competition": "Trofeo de Campeones", "records": [], "sources": [{"url": ""}]}

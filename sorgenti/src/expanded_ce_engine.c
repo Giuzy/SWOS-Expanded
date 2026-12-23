@@ -10010,7 +10010,10 @@ static int pyramid_decide(const ExpandedUniversalRegistry *r,const ExpCeHost *ho
             cut=n-need;
 #define DECIDER_LEVEL(a,b) (rows[a].points==rows[b].points && rows[a].goals_for==rows[b].goals_for && \
                             rows[a].goals_against+rows[b].goals_for==rows[b].goals_against+rows[a].goals_for)
-            if(!DECIDER_LEVEL(cut-1u,cut)) {
+            /* 22/12/2026 (AFA art. 111, user check): a single round robin decides; when the clubs are still level after it,
+             * the group table's own remaining criteria (head to head, then name: never a lot) give the order and the
+             * decider is NOT repeated (a repeat found no room in the window and stopped the whole Argentine pyramid) */
+            if(1 || !DECIDER_LEVEL(cut-1u,cut)) {
                 for(i=n;i>cut;--i)out[got++]=rows[i-1u].club.stable_club;
                 return 1;
             }

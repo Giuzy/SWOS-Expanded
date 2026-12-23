@@ -1199,6 +1199,14 @@ def _pattern_slot_rules(iso, target, slot_texts, slots, clar_hint=None):
         rules[-1] = last
         rules.append({'source': 'INTERIM_RANK', 'competition': claus, 'season_offset': 1,
                       'fill_to': len(slots), 'join_phase': last.get('join_phase')})
+    # 23/12/2026: a cup winner already qualified through the league gives the place to the next club of the
+    # annual table (rule used for every CONMEBOL cup: the loser of the cup final does NOT take the place). Only
+    # where an annual-table rule follows the cup winner directly (the chain that already scrolls).
+    if target in ('LIBERTADORES', 'SUDAMERICANA'):
+        for i in range(len(rules) - 1):
+            if rules[i].get('source') == 'CUP_WINNER' and not rules[i].get('skip_qualified') \
+                    and rules[i + 1].get('source') == 'INTERIM_RANK' and rules[i + 1].get('fill_to'):
+                rules[i] = dict(rules[i], skip_qualified=True)
     return rules
 
 

@@ -1025,7 +1025,8 @@
           "source": "CUP_WINNER",
           "competition": 2924546,
           "season_offset": 1,
-          "join_phase": 3
+          "join_phase": 3,
+          "skip_qualified": true
         },
         {
           "source": "INTERIM_RANK",
@@ -49916,24 +49917,24 @@
     "from_sources": true
    },
    "next_entrants": [
-    {
-     "source": "CUP_WINNER",
-     "competition": 844890369,
-     "season_offset": 1
-    },
-    {
-     "source": "CUP_WINNER",
-     "competition": 3211522,
-     "season_offset": 1,
-     "reallocate": true
-    },
-    {
-     "source": "INTERIM_RANK",
-     "competition": 3211522,
-     "season_offset": 1,
-     "fill_to": 2
-    }
-   ]
+        {
+          "source": "CUP_WINNER",
+          "competition": 844890369,
+          "season_offset": 1
+        },
+        {
+          "source": "CUP_WINNER",
+          "competition": 3211522,
+          "season_offset": 1,
+          "skip_qualified": true
+        },
+        {
+          "source": "INTERIM_RANK",
+          "competition": 3211522,
+          "season_offset": 1,
+          "fill_to": 2
+        }
+      ]
   },
   {
    "id": 3213058,

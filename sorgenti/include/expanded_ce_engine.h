@@ -407,7 +407,7 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
      *    the place (e.g. super cup: champion v cup runner-up after a double). */
     uint8_t join_phase;
     uint8_t skip_qualified;
-    uint8_t else_next;
+    uint8_t else_next; /* 2 = only the runner-up, subject to next-season membership */
     /* the source applies only when an earlier "skip_qualified" source found its club already in */
     uint8_t after_duplicate;
     /* club already in: the first free one of these (competition, place) of the same season takes the place */
@@ -434,7 +434,7 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
     uint8_t draw_sample;
     /* "successor":"FIRST" / "LATER": the source holds only for the edition that follows the first one, or only for
      * the ones after it (a regulation that changes the number of relegations once); 0 = every edition */
-    uint8_t successor_only;
+    uint8_t successor_only; /* FIRST/LATER successor or INITIAL/AFTER_INITIAL edition gate */
     /* LISTED "not_members_of":[competition id,..]: a listed club that already plays in the same-season edition of one
      * of these is not taken (a reserve list never fields a club twice in one pyramid) */
     uint8_t nnot_members;

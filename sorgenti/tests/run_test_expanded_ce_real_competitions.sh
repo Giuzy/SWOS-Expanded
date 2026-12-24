@@ -23,4 +23,4 @@ done
   src/expanded_ce_rules.c src/expanded_ce_geo.c src/expanded_ce_table.c src/expanded_ce_discipline.c src/expanded_ce_engine.c src/expanded_ce_player_discipline.c tests/stub_quick_events.c src/expanded_player_identity.c src/expanded_ce_draw.c src/expanded_fifa_ranking.c src/expanded_ce_calendar_validator.c \
   src/expanded_universal_date_planner.c src/expanded_ce_viewer.c -DEXP_CE_VIEWER_PURE=1 \
   tests/test_expanded_ce_real_competitions.c "$DIR/mjson.o" -lm -o "$DIR/ce_real"
-"$DIR/ce_real"
+"$DIR/ce_real" "$@"

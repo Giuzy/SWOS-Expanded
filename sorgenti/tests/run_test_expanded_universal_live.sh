@@ -23,6 +23,6 @@ done
   src/expanded_ce_rules.c src/expanded_ce_geo.c src/expanded_ce_table.c src/expanded_ce_discipline.c src/expanded_ce_engine.c src/expanded_ce_player_discipline.c src/expanded_player_identity.c src/expanded_ce_draw.c src/expanded_fifa_ranking.c src/expanded_ce_calendar_validator.c \
   src/expanded_ce_definitions.c src/expanded_ce_admin.c \
   src/expanded_universal_date_planner.c \
-  tests/test_expanded_universal_live.c "$DIR/mjson.o" -lm \
+  tests/stub_quick_events.c tests/test_expanded_universal_live.c "$DIR/mjson.o" -lm \
   -o "$DIR/universal_live"
 "$DIR/universal_live"

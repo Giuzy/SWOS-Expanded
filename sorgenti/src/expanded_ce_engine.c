@@ -785,6 +785,11 @@ static uint64_t def_hash(const ExpCeDef *d)
         if(sp->draw_phase_n){unsigned i;h^=0xEBu;h*=UINT64_C(1099511628211);
             for(i=0;i<sp->draw_phase_n && i<16u;++i){h^=sp->draw_phase[i];h*=UINT64_C(1099511628211);}}
         if(sp->successor_only){h^=0x5C00u|sp->successor_only;h*=UINT64_C(1099511628211);h^=p;h*=UINT64_C(1099511628211);}
+        if(sp->else_next==2u){
+            uint32_t i;
+            h^=0xE2u;h*=UINT64_C(1099511628211);
+            for(i=0u;i<sp->nmembers_of;++i){h^=sp->members_of[i];h*=UINT64_C(1099511628211);}
+        }
         if(sp->else_next){h^=0xE1u;h*=UINT64_C(1099511628211);h^=p;h*=UINT64_C(1099511628211);}
         if(sp->order_last_season){h^=0x4C53u;h*=UINT64_C(1099511628211);h^=p;h*=UINT64_C(1099511628211);}
         {unsigned i;for(i=0;i<sp->nonly_ranks;++i){h^=0x4F00u|p;h*=UINT64_C(1099511628211);h^=sp->only_comp[i];h*=UINT64_C(1099511628211);
@@ -1565,7 +1570,19 @@ static int edition_start_day(const ExpCeDef *d,uint16_t year,int32_t *out)
     if(!d->phases[0].has_window)return 0;
     if(d->ranked_groups && (uint32_t)year+d->ranked_start_offset>UINT16_MAX)return 0;
     ExpandedWorldDate x={(uint16_t)(d->ranked_groups?year+d->ranked_start_offset:year-d->start_year_offset),w->first_m,w->first_d};
-    return ExpandedWorld_DateToIndex(x,out);
+    uint32_t i;
+    if(!ExpandedWorld_DateToIndex(x,out))return 0;
+    /* The opening parallel block shares one edition key. Anchor it to
+     * the earliest window so a preliminary cannot wrap into the next year. */
+    for(i=1u;i<d->nphases && d->phases[i].parallel;++i) {
+        const ExpCePhaseDef *p=&d->phases[i];
+        int32_t first;
+        if(!p->has_window)continue;
+        x.month=p->window.first_m;x.day=p->window.first_d;
+        if(!ExpandedWorld_DateToIndex(x,&first))return 0;
+        if(first<*out)*out=first;
+    }
+    return 1;
 }
 static int edition_expiry_day(const ExpCeDef *d,uint16_t year,int32_t start,
                               int32_t *out)
@@ -4856,8 +4873,10 @@ static int form_groups(const ExpCeDef *d,const ExpCeEdition *e,uint32_t phase,
             uint32_t at[2]={n,n},first=EXP_CE_MAX_GROUPS,second=EXP_CE_MAX_GROUPS;
             for(i=0u;i<n;++i)for(side=0u;side<2u;++side)
                 if(ent[i].club.stable_club==ph->cross[k][side])at[side]=i;
-            if(at[0]==n && at[1]==n)continue;      /* neither rival is in this edition */
-            /* the two groups with most room; the first free one follows the shuffled entrant order */
+            /* Balance intact derby pairs first. Single replacements fill
+             * the spaces left afterwards, keeping inter-group opponents available. */
+            if(at[0]==n || at[1]==n)continue;
+            /* The two groups with most room; ties follow the shuffled entrant order. */
             for(q=0u;q<ph->groups;++q) {
                 g=(uint32_t)((q+at[0]+at[1])%ph->groups);
                 if(size[g]>=cap)continue;
@@ -4865,7 +4884,6 @@ static int form_groups(const ExpCeDef *d,const ExpCeEdition *e,uint32_t phase,
                 else if(second==EXP_CE_MAX_GROUPS || size[g]<size[second])second=g;
             }
             for(side=0u;side<2u;++side) {
-                if(at[side]==n)continue;
                 g=side?second:first;
                 if(g==EXP_CE_MAX_GROUPS) {
                     snprintf(why,whylen,"phase %u: rivals cannot be separated",(unsigned)phase);
@@ -6084,6 +6102,7 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                 ExpandedClubKey pr[sizeof ph->cross/sizeof ph->cross[0]][2];
                 ExpandedClubKey odd[EXP_CE_MAX_ENTRANTS];
                 uint8_t at[EXP_CE_MAX_ENTRANTS],taken[EXP_CE_MAX_ENTRANTS]={0};
+                uint32_t remaining[EXP_CE_MAX_GROUPS]={0};
                 uint32_t np=0u,no=0u,q,side,x,y;
                 for(k=0u;k<ph->ncross;++k) {
                     uint32_t found=0u;
@@ -6094,13 +6113,31 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                 for(gi=0u;gi<ph->groups;++gi)for(q=0u;q<size[gi];++q) {
                     for(x=0u;x<np && !ExpandedClubKey_Equal(pr[x][0],groups[gi][q]) &&
                              !ExpandedClubKey_Equal(pr[x][1],groups[gi][q]);++x){}
-                    if(x==np && no<EXP_CE_MAX_ENTRANTS){odd[no]=groups[gi][q];at[no++]=(uint8_t)gi;}
+                    if(x==np && no<EXP_CE_MAX_ENTRANTS) {
+                        odd[no]=groups[gi][q];at[no++]=(uint8_t)gi;
+                        ++remaining[gi];
+                    }
                 }
-                for(x=0u;x<no && np<ph->ncross;++x) {
-                    if(taken[x])continue;
-                    for(y=x+1u;y<no && (taken[y] || at[y]==at[x]);++y){}
-                    if(y==no)for(y=x+1u;y<no && taken[y];++y){}
-                    if(y==no)break;
+                /* Start with the two largest unmatched groups. Pairing merely
+                 * in draw order can leave both final clubs in the same group. */
+                if(no!=2u*(ph->ncross-np)) {
+                    snprintf(why,whylen,"cross_rivals: incomplete replacement field");goto done;
+                }
+                while(np<ph->ncross) {
+                    uint32_t first=EXP_CE_MAX_GROUPS,second=EXP_CE_MAX_GROUPS;
+                    for(gi=0u;gi<ph->groups;++gi) {
+                        if(!remaining[gi])continue;
+                        if(first==EXP_CE_MAX_GROUPS || remaining[gi]>remaining[first]) {
+                            second=first;first=gi;
+                        } else if(second==EXP_CE_MAX_GROUPS || remaining[gi]>remaining[second])
+                            second=gi;
+                    }
+                    if(second==EXP_CE_MAX_GROUPS) {
+                        snprintf(why,whylen,"cross_rivals: replacements cannot be separated");goto done;
+                    }
+                    for(x=0u;taken[x] || at[x]!=first;++x){}
+                    for(y=0u;taken[y] || at[y]!=second;++y){}
+                    --remaining[first];--remaining[second];
                     taken[x]=taken[y]=1u;pr[np][0]=odd[x];pr[np++][1]=odd[y];
                 }
                 for(leg=0u;leg<2u;++leg)for(k=0u;k<np;++k) {
@@ -8296,7 +8333,10 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
         const ExpCeEdition *src;
         uint32_t want,rank,taken=0u;
         const int league=sp->source==EXP_CE_SRC_LEAGUE_RANK;
-        if(sp->successor_only && (sp->successor_only==1u)!=(e->year==d->first_year+1u))continue;
+        if(sp->successor_only==1u && e->year!=d->first_year+1u)continue;
+        if(sp->successor_only==2u && e->year==d->first_year+1u)continue;
+        if(sp->successor_only==3u && e->year!=d->first_year)continue;
+        if(sp->successor_only==4u && e->year==d->first_year)continue;
         if(sp->after_duplicate && !duplicates)continue;
         if(sp->source==EXP_CE_SRC_SAME_ASSOC) {
             uint32_t ai;
@@ -8756,6 +8796,12 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
             ExpandedClubKey c;
             uint32_t xi;
             int skip=0;
+            if(sp->else_next==2u &&
+               (rank>2u || (rank==2u && src->nfinal<2u))) {
+                snprintf(why,wl,"cup %lu: no eligible runner-up for the duplicate winner",
+                         (unsigned long)sp->competition);
+                return -1;
+            }
             if(capped && rank>sp->rank_to)break;
             if(rank<1u || rank>(league?league_rank_count(src):src->nfinal)) {
                 if(league && sp->reallocate) { /* table too short: the slots go
@@ -8782,7 +8828,7 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                 }
                 if(skip){++rank;continue;}
             }
-            {   const int el=source_eligible(sp,e,c);
+            {   const int el=(sp->else_next==2u && rank==1u)?1:source_eligible(sp,e,c);
                 if(el<0)return 0;
                 if(!el){++rank;if(sp->skip_qualified && want>taken)--want;continue;}
             }
@@ -8827,6 +8873,7 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
             if(k>=EXP_CE_MAX_ENTRANTS)return -1;
             e->entrants[k]=(ExpCeEntrant){c,
                 (league && rank!=sp->rank_from+taken)?EXP_CE_SRC_REALLOCATED:
+                (sp->else_next==2u && rank==2u)?EXP_CE_SRC_CUP_RUNNER_UP:
                     sp->source,
                 (uint8_t)rank,0u,(uint8_t)(k+1u),sp->join_phase,sp->competition,
                 src->key.start_day};
@@ -15112,9 +15159,10 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                     if(o3<0 && !d->missing[0])snprintf(d->missing,sizeof d->missing,"draw_phases");
                 }
                 if(mjson_get_number(sj,svl,"$.join_phase",&v)>0 && v>=0 && v<8)sp->join_phase=(uint8_t)v;
-                {   char sw[8];
+                {   char sw[16];
                     if(json_str(sj,svl,"$.successor",sw,sizeof sw))
-                        sp->successor_only=strcmp(sw,"FIRST")==0?1u:strcmp(sw,"LATER")==0?2u:0u;
+                        sp->successor_only=strcmp(sw,"FIRST")==0?1u:strcmp(sw,"LATER")==0?2u:
+                            strcmp(sw,"INITIAL")==0?3u:strcmp(sw,"AFTER_INITIAL")==0?4u:0u;
                 }
                 {   int b2=0;
                     const char *ma=NULL;
@@ -15127,6 +15175,8 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                     }
                     b2=0;
                     if(mjson_get_bool(sj,svl,"$.else_next",&b2)>0)sp->else_next=(uint8_t)(b2!=0);
+                    b2=0;
+                    if(mjson_get_bool(sj,svl,"$.else_runner_up",&b2)>0 && b2)sp->else_next=2u;
                     {double ft2=0;if(mjson_get_number(sj,svl,"$.fill_to",&ft2)>0 && ft2>=1 && ft2<=250)sp->fill_to=(uint8_t)ft2;}
                     {int lw=0;if(mjson_get_bool(sj,svl,"$.lone_wins",&lw)>0)sp->fill_lone=(uint8_t)(lw!=0);}
                     b2=0;
@@ -15204,6 +15254,13 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                         sp->rank_groups=(uint8_t)(flag!=0);
                     }
                     {int sn=0;if(mjson_get_bool(sj,svl,"$.rank_snake",&sn)>0 && sn && sp->rank_groups)sp->rank_snake=1u;}
+                }
+                if(sp->else_next==2u &&
+                   (sp->source!=EXP_CE_SRC_CUP_WINNER || !sp->nmembers_of || sp->nonly_ranks ||
+                    sp->rank_from || sp->rank_to || sp->skip_qualified || sp->reallocate ||
+                    sp->realloc_same_assoc || sp->nfallback)) {
+                    if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"invalid cup runner-up rule");
+                    continue;
                 }
                 if(sp->source==EXP_CE_SRC_LISTED ? (!sp->count || !sp->nclubs) : (sp->source!=EXP_CE_SRC_SAME_ASSOC && !sp->competition))continue;
                 ++d->nsources;

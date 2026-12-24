@@ -89,6 +89,11 @@ const char *swos_data_path(const char *rel,char *buf,uint32_t n)
 /* Fase 2: the two test leagues as one 2-division OG league family
  * (country 16, comp 1), OG native rules 3 points, 3 subs from 5,
  * no promotion/relegation (closed chain), CE calendar window. */
+/* These two synthetic definitions are always available in this fixture. */
+int ExpandedUniversalJsonLeagues_Load(void){return 1;}
+void ExpandedUniversalJsonLeagues_Reset(void){}
+void ExpandedUniversalJsonLeagues_SnapshotWrite(ExpCeSnapBuf *b){(void)b;}
+int ExpandedUniversalJsonLeagues_SnapshotRead(ExpCeSnapRd *r){(void)r;return 0;}
 int ExpandedUniversalJsonLeagues_At(uint32_t i,ExpandedUniversalJsonLeague *o)
 {
     if(i>=2u || !o)return 0;
@@ -130,6 +135,7 @@ const ExpandedUniversalCatalogFixture *ExpandedUniversalCatalog_Fixture(uint32_t
 {
     return i<s_cat_count?&s_cat[i]:NULL;
 }
+uint32_t ExpandedUniversalCatalog_RosterCount(void){return CLUBS;}
 TeamFileEx *ExpandedUniversalCatalog_Roster(ExpandedClubKey key)
 {
     if(key.world!=WORLD_2627 || key.stable_club<1u || key.stable_club>CLUBS ||

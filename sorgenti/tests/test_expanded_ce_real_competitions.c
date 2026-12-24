@@ -102,6 +102,7 @@ static int32_t D(int y,int m,int d)
 }
 static ExpandedUniversalRegistry *R(void){return ExpandedUniversal_CarRegistry();}
 static unsigned s_games,s_real;
+static int s_pacena;
 /* OG mock: a level 1-1 after 120 minutes decided on penalties, as the OG
  * adapters do for a single-leg knockout */
 static int og_mock(void *u,const ExpandedUniversalFixture *f,ExpandedUniversalMatchWitness *w)
@@ -115,6 +116,8 @@ static int og_mock(void *u,const ExpandedUniversalFixture *f,ExpandedUniversalMa
     ++s_real;
     w->score=(ExpandedFixtureScore){1u,1u,5u,4u,
         (uint8_t)(EXP_CE_SCORE_EXTRA_TIME|EXP_CE_SCORE_PENALTIES)};
+    if(s_pacena && EXP_CE_STAGE_PHASE(f->key.stage)==0u)
+        w->score=(ExpandedFixtureScore){0};
     w->valid=1u;
     return 1;
 }
@@ -204,8 +207,103 @@ static void add_league_first_season(uint8_t country,uint8_t comp_id,uint32_t clu
     assert(ExpandedUniversal_GenerateRoundRobin(clubs,2u,rr,&u) && u.n==clubs*(clubs-1u));
     assert(ExpandedUniversal_CarInsertFixtures(fx,u.n));
 }
-int main(void)
+static void test_pacena_rival_replacements(const ExpCeDef *real)
 {
+    static ExpCeDef cup;
+    const uint32_t id=real->id;
+    uint32_t changed,i;
+    assert(real->nfirst==16u && real->phases[0].groups==4u && real->phases[0].ncross==8u);
+    cup=*real;
+    cup.nsources=1u;
+    memset(cup.sources,0,sizeof cup.sources);
+    cup.sources[0].source=EXP_CE_SRC_LISTED;
+    cup.sources[0].count=cup.sources[0].nclubs=16u;
+    s_pacena=1;
+    /* Exercise deterministic changes in membership using the real cup rules. */
+    for(changed=0u;changed<64u;++changed) {
+        const ExpCeEdition *edition;
+        ExpandedUniversal_CarResetCurrent();
+        ExpCe_Reset();
+        for(i=0u;i<16u;++i) {
+            const uint32_t spread=(changed/16u)*2u+1u;
+            const uint32_t replacements=(changed/16u+1u)*2u;
+            cup.sources[0].clubs[i]=(i*spread+changed)%16u<replacements ?
+                (45u<<16)|(100u+i) : cup.first[i].club.stable_club;
+        }
+        assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},64u));
+        assert(ExpCe_AddDefinition(&cup));
+        assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026u));
+        run_until(D(2027,10,10));
+        edition=edition_of(id,2026u);
+        assert(edition && !edition->block && edition->state>=EXP_CE_ED_COMPLETED);
+        edition=edition_of(id,2027u);
+        if(!edition || edition->block || edition->phase<1u)
+            fprintf(stderr,"PACENA successor case %lu: %s\n",(unsigned long)changed,
+                    edition?edition->why:"missing edition");
+        assert(edition && !edition->block && edition->phase>=1u);
+    }
+    puts("COPA_PACENA_ZERO_DRAWS_SUCCESSOR_QUARTERFINALS=PASS");
+}
+
+
+
+#define ECU_TEST_CUP_RULES(date) \
+    "\"country\":50,\"type\":1," \
+    "\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"}," \
+    "\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1," \
+    "\"match\":{\"legs\":1,\"penalties\":1},\"window\":{\"first\":\"" date "\",\"last\":\"" date "\"," \
+    "\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],"
+
+static void test_ecuador_four(void)
+{
+    static const char format[]=
+        "{\"schema\":1,\"competitions\":[{"
+        "\"id\":3328002,\"name\":\"ECU TEST CUP\"," ECU_TEST_CUP_RULES("08-04")
+        "\"first_edition\":{\"year\":2026,\"entrants\":["
+        "{\"club\":\"50:1\",\"source\":\"VERIFIED\"},{\"club\":\"50:%u\",\"source\":\"VERIFIED\"}]}},"
+        "{\"id\":13107458,\"name\":\"ECU TEST Q1\"," ECU_TEST_CUP_RULES("09-01")
+        "\"first_edition\":{\"year\":2026,\"from_sources\":true},"
+        "\"next_entrants\":[{\"source\":\"LISTED\",\"count\":1,\"clubs\":[\"50:%u\"]},"
+        "{\"source\":\"CUP_WINNER\",\"competition\":3328002,\"season_offset\":0,\"else_runner_up\":true,"
+        "\"only_members_of\":[{\"country\":50,\"comp_id\":93,\"division\":0}]}]}]}";
+    unsigned scenario;
+    for(scenario=0;scenario<3;++scenario) {
+        char json[2048];
+        const unsigned finalist=scenario==0u?2u:5u;
+        const unsigned already_qualified=scenario==2u?3u:1u;
+        const ExpCeEdition *cup,*q1;
+        const int len=snprintf(json,sizeof json,format,finalist,already_qualified);
+        assert(len>0 && len<(int)sizeof json);
+        ExpandedUniversal_CarResetCurrent();
+        ExpCe_Reset();
+        assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},64u));
+        add_league_first_season(50u,93u,4u);
+        assert(ExpCe_LoadJsonDefinitions(json,len,WORLD_2627,"ecuador-four-test")==2);
+        assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026u));
+        run_until(D(2026,9,2));
+        cup=edition_of(3328002u,2026u);
+        assert(cup && cup->nfinal==2u && cup->final_order[0]==((50u<<16)|1u));
+        q1=edition_of(13107458u,2026u);
+        assert(q1);
+        if(scenario==1u) {
+            assert(q1->block==EXP_CE_BLOCK_ENTRANTS && strstr(q1->why,"no eligible runner-up"));
+        } else {
+            assert(!q1->block && q1->nentrants==2u);
+            assert(q1->entrants[1].source==(scenario==0u?EXP_CE_SRC_CUP_RUNNER_UP:EXP_CE_SRC_CUP_WINNER));
+            assert(q1->entrants[1].club.stable_club==((50u<<16)|(scenario==0u?2u:1u)));
+        }
+    }
+    puts("ECUADOR_4_RUNNER_UP_SERIE_A_ELIGIBILITY=PASS");
+}
+
+#undef ECU_TEST_CUP_RULES
+
+int main(int argc,char **argv)
+{
+    if(argc==2 && !strcmp(argv[1],"--ecuador4")) {
+        test_ecuador_four();
+        return 0;
+    }
     int len=0;
     char *json=slurp("../data_json/worlds/2627/competitions/ce_competitions.json",&len);
     const uint32_t SUPERCOPPA=1310978u;
@@ -217,6 +315,23 @@ int main(void)
     assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},64u));
     assert(ExpCe_LoadJsonDefinitions(json,len,WORLD_2627,"ce_competitions.json")>=3);
     free(json);
+    if(argc==2 && !strcmp(argv[1],"--auf-calendar")) {
+        const ExpCeDef *cup=ExpCe_Definition(1212272130u);
+        int32_t day=0;
+        assert(cup && !cup->missing[0]);
+        assert(ExpCe_PlanPhaseDays(cup,2026u,1u,D(2026,7,1),1u,&day));
+        assert(day==D(2026,8,4));
+        assert(ExpCe_PlanPhaseDays(cup,2026u,0u,D(2026,7,1),1u,&day));
+        assert(day==D(2026,8,25));
+        puts("COPA_AUF_PARALLEL_PRELIMINARY_IN_SAME_YEAR=PASS");
+        return 0;
+    }
+    if(argc==2 && !strcmp(argv[1],"--pacena")) {
+        const ExpCeDef *pacena=ExpCe_Definition(2949378u);
+        assert(pacena && !pacena->missing[0]);
+        test_pacena_rival_replacements(pacena);
+        return 0;
+    }
     assert(ExpCe_Definition(13180930u) && !ExpCe_Definition(13180930u)->missing[0]);   /* v00.13.357 EURO 2028 */
     {   int tl=0;
         char *tj=slurp("../data_json/worlds/2627/competitions/test_clubs.json",&tl);

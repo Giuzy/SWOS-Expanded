@@ -1258,7 +1258,14 @@
           "competition": 3328002,
           "season_offset": 1,
           "join_phase": 0,
-          "reallocate": true
+          "else_runner_up": true,
+          "only_members_of": [
+            {
+              "country": 50,
+              "comp_id": 93,
+              "division": 0
+            }
+          ]
         },
         {
           "source": "LEAGUE_RANK",
@@ -41410,8 +41417,6 @@
      "competition": 3022850,
      "from": 1,
      "to": 2,
-     "reallocate": true,
-     "skip_qualified": true,
      "not_members_of": [
       3032834,
       3033090
@@ -41433,8 +41438,6 @@
      "competition": 3024386,
      "from": 1,
      "to": 2,
-     "reallocate": true,
-     "skip_qualified": true,
      "not_members_of": [
       3032834,
       3033090
@@ -41455,8 +41458,6 @@
      "competition": 3023618,
      "from": 1,
      "to": 2,
-     "reallocate": true,
-     "skip_qualified": true,
      "not_members_of": [
       3032834,
       3033090
@@ -41476,8 +41477,6 @@
      "competition": 3024130,
      "from": 1,
      "to": 1,
-     "reallocate": true,
-     "skip_qualified": true,
      "not_members_of": [
       3032834,
       3033090
@@ -41507,8 +41506,6 @@
      "competition": 3023874,
      "from": 1,
      "to": 2,
-     "reallocate": true,
-     "skip_qualified": true,
      "not_members_of": [
       3032834,
       3033090
@@ -41530,8 +41527,6 @@
      "competition": 3024642,
      "from": 1,
      "to": 2,
-     "reallocate": true,
-     "skip_qualified": true,
      "not_members_of": [
       3032834,
       3033090
@@ -58210,16 +58205,42 @@
      "competition": 1214775810
     },
     {
+     "source": "LISTED",
+     "competition": 0,
+     "count": 4,
+     "join_phase": 1,
+     "successor": "INITIAL",
+     "clubs": [
+      "71:268",
+      "71:269",
+      "71:305",
+      "71:262"
+     ]
+    },
+    {
+     "source": "LISTED",
+     "competition": 0,
+     "count": 4,
+     "join_phase": 1,
+     "successor": "INITIAL",
+     "clubs": [
+      "71:314",
+      "71:266",
+      "71:261",
+      "71:264"
+     ]
+    },
+    {
      "source": "INTERIM_RANK",
      "join_phase": 1,
      "from": 1,
      "to": 4,
-     "competition": 1214776065
+     "competition": 1214776065,
+     "successor": "AFTER_INITIAL"
     },
     {
      "source": "LEAGUE_RANK",
      "season_offset": 1,
-     "skip_qualified": 1,
      "join_phase": 1,
      "clubs": [
       "71:314",
@@ -58229,7 +58250,9 @@
      ],
      "from": 1,
      "to": 4,
-     "competition": 1214776065
+     "competition": 1214776065,
+     "successor": "AFTER_INITIAL",
+     "reallocate": true
     },
     {
      "source": "LEAGUE_RANK",

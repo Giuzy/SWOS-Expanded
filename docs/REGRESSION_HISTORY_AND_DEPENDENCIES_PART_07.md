@@ -1685,3 +1685,30 @@ Anche **morale e stanchezza** (oltre alla forma) sono proprieta' del giocatore e
 - L'importatore imposta `else_runner_up` sulla fonte 3328002 di Libertadores e rimuove il deficit trasferibile. Il CE usa la lista partecipanti della LigaPro Serie A (paese 50, comp_id 93, divisione 0) dell'anno della Libertadores soltanto per la finalista. Conserva la provenienza CUP_RUNNER_UP e blocca esplicitamente la fonte se non c'è una finalista idonea.
 - Test Windows isolato `run_test_expanded_ce_real_competitions.sh --ecuador4` PASS: campionessa libera, finalista idonea e finalista fuori dalla Serie A. Build Windows 00.13.464 aggiornata.
 - Gate finale 2 anni PASS: Libertadores 2026 e 2027 completate e archiviate. Nel gioco Windows, una carriera di prova è arrivata al 01/07/2027: Q1 con sei squadre, Q2 e Q3 conclusi, gironi disputati e ottavi generati. Log `ce_libertadores_ecuador4_serie_a.log` e `libertadores_ecuador4_gioco_20261224_141710.log`.
+
+### 24/12/2026 — Rinnovi e collaudo delle offerte ancora aperti
+
+- Uruguay: nel log Windows la prima classificata della División 4 vince anche il playoff. La finale per il titolo è saltata perché i due ingressi identificano lo stesso club. I selettori correnti di promozione (leader di tabella, vincitrice playoff) restituiscono lo stesso ID e `ruled_set` rifiuta il doppione. Il rinnovo della famiglia resta in attesa, quindi la Copa AUF 2027 non riceve tutte le fonti. Da confermare il destinatario della seconda promozione.
+- Australia Cup: il messaggio del deficit ora identifica la fonte che lo ha lasciato. La sostituzione con la finalista della stessa federazione riguarda una quota statale. Il caso della quota A-League richiede la sua regola.
+- CHI/ECU: ogni tentativo del collaudo offerte ha ora una directory distinta. Prima il secondo tentativo poteva fallire creando una directory già esistente. La prova ECU ha raggiunto il tabellone e avviato il percorso MATCH mentre la sequenza era attesa al calendario. Il log `offerta_ecu_allineamento.log` mostra ARM_BLOCKED dopo l'avvio della partita. La sequenza sperimentale resta fuori da game_check.py.
+- Copa Sul-Sudeste: attesa la conferma della destinazione della seconda quota RS. Forma, morale e stamina restano in attesa di un obiettivo di calibrazione. Windows 00.13.464 ricompilato e regressione mirata Ecuador 4 PASS.
+
+### 24/12/2026 — Rinnovo Divisional D, quote Gaúcho e offerte da allenatore
+
+- Su conferma utente, nel modello a due promozioni la prima è del campione della Divisional D, anche se il titolo è automatico. Se la seconda selezione ripete il campione, scorre la classifica della fase regolare. Se campione e leader coincidono, la seconda promossa è la seconda della Tabla Anual. La Copa AUF usa le prime due idonee della classifica regolare D della stagione precedente. Rimane il formato attivo con 16 Primera e 8 Segunda nei gironi professionistici.
+- Nel calendario simulato la Copa Sul-Sudeste resta attiva. Le due quote RS vengono dalla classifica finale del Gaúcho precedente con le esclusioni CONMEBOL esistenti, attraverso l'importatore. La Copa FGF non fornisce più una quota. Una rinuncia documentata usa l'esclusione dalla stessa graduatoria.
+- Collaudo offerte CHI/ECU PASS su build Windows. Il test armato con F12+O usa l'avanzamento diagnostico CE già disponibile per la singola settimana. Le partite dovute passano attraverso OG Quick e OFFER_READY mode=EMPLOYED arriva dal generatore nativo. CHI dal 01/07 al 08/07, ECU dal 07/07 al 14/07. Le prove dei menu partita e dei riscontri di rosa rimangono separate. Log: `offerta_finale_CHI.log` e `offerta_finale_ECU.log`.
+- Gate finale biennale PASS per Copa AUF e Copa Sul-Sudeste. F12+7 a un anno PASS fino al 01/07/2027. Nel gioco, il doppio successo in División 4 nel 2026 ha prodotto il titolo automatico e la conferma del rinnovo 2027. La Copa Sul-Sudeste 2027 ha generato i gironi con 12 entranti e ha concluso la finale. Australia Cup ha riprodotto il deficit senza destinatario con fonte 760742145, la A-League. Log: verifica_rinnovo_uru_gaucho_20261224_151343.log.
+
+### 24/12/2026 - Australia Cup, sovrapposizione delle quote nazionali
+
+- L'edizione 2026 contiene i dieci club australiani di A-League e South Melbourne.
+- Nel log `australia_trace_0_20261224_152551.log`, Lions (44:47) vince l'Australian Championship 2026 ed e gia nella graduatoria di A-League che alimenta la Cup 2027. Con Auckland e Wellington esclusi e Lions inserito dalla prima fonte, il selettore A-League trova nove club aggiuntivi.
+- Una carriera senza sovrapposizione ha generato 32 entranti e 16 partite al primo turno (`australia_trace_20261224_152317.log`). La destinazione dell'undicesima quota nazionale in caso di sovrapposizione attende una decisione.
+
+### 24/12/2026 - Australia Cup, finalista dell'Australian Championship
+
+- Decisione utente: con la campionessa gia qualificata tramite A-League, l'undicesimo posto nazionale va alla finalista perdente. L'importatore assegna prima i dieci posti A-League e poi applica questa regola, prima delle quote statali. Stesse esclusioni per Auckland e Wellington.
+- Il CE accetta la regola della finalista anche senza filtro di appartenenza a una divisione. Il filtro resta operativo quando presente, come per Ecuador 4. La finalista gia qualificata in A-League e rilevata come duplicato.
+- Test deterministico sul CE con le fonti nazionali del JSON reale e 21 qualificate statali di prova: la campionessa gia in A-League lascia il posto alla finalista, con provenienza CUP_RUNNER_UP. Tabellone 2027 con 32 club unici, inclusi tutti i dieci australiani di A-League.
+- Build Windows 00.13.464 ricompilata. Snapshot rigenerato dai JSON: il precedente, ancora valido per impronta dei dati, conservava la vecchia validazione. Nella build corretta il gioco genera i sedicesimi 2027 con 32 entranti e 16 partite (australia_2027_snapshot_20261224_153706.log). Regressione Ecuador 4 PASS.

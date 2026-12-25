@@ -708,6 +708,11 @@ static int parse_moves(const char *c,int cl,ExpCeDef *d)
             if(mjson_get_number(a+vo,vl,"$.winner[0]",&x)>0 && mjson_get_number(a+vo,vl,"$.winner[1]",&y)>0) {
                 if(x<0 || x>15 || y<1 || y>48)return 0;
                 kind=1u;phase=(uint8_t)x;group=(uint8_t)y;
+                if(mjson_find(a+vo,vl,"$.duplicate_regular_rank",NULL,NULL)!=MJSON_TOK_INVALID) {
+                    if(mjson_get_number(a+vo,vl,"$.duplicate_regular_rank",&z)<=0 ||
+                       z<1 || z>64 || z!=(int)z)return 0;
+                    rank=(int8_t)z;
+                }
             } else if(mjson_get_number(a+vo,vl,"$.table[0]",&x)>0 && mjson_get_number(a+vo,vl,"$.table[1]",&y)>0 &&
                       mjson_get_number(a+vo,vl,"$.table[2]",&z)>0) {
                 if(x<0 || x>15 || y<1 || y>16 || !z || z<-64 || z>64)return 0;
@@ -8297,7 +8302,7 @@ static const ExpandedUniversalRegistry *s_res_r;     /* set around the entrant r
 static const ExpCeHost *s_res_host;
 static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl)
 {
-    uint32_t s,k=0u,deficit=0u,duplicates=0u;
+    uint32_t s,k=0u,deficit=0u,deficit_source=0u,duplicates=0u;
     uint8_t pending_assoc[8],pending_n[8],npending=0u;
     memset(pending_n,0,sizeof pending_n);
     if(!d->nsources) {
@@ -8701,7 +8706,7 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                     e->entrants[k]=(ExpCeEntrant){c,EXP_CE_SRC_LISTED,0u,0u,(uint8_t)(k+1u),sp->join_phase,0u,0};
                     ++k;++taken;
                 }
-                if(sp->reallocate && !sp->fill_to && taken<want)deficit+=want-taken;
+                if(sp->reallocate && !sp->fill_to && taken<want) { deficit+=want-taken;deficit_source=sp->competition; }
                 continue;
             }
         }
@@ -8806,7 +8811,7 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
             if(rank<1u || rank>(league?league_rank_count(src):src->nfinal)) {
                 if(league && sp->reallocate) { /* table too short: the slots go
                                                   to the next receiving rule */
-                    deficit+=want-taken;
+                    deficit+=want-taken;deficit_source=sp->competition;
                     break;
                 }
                 snprintf(why,wl,"source %lu has no rank %lu",
@@ -8867,7 +8872,7 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                              (unsigned long)c.stable_club,(unsigned long)s,(unsigned long)sp->competition,(unsigned long)rank);
                     return -1;
                 }
-                if(!league && !sp->rank_from){++deficit;break;} /* slot passes on */
+                if(!league && !sp->rank_from){++deficit;deficit_source=sp->competition;break;} /* slot passes on */
                 ++rank;continue;
             }
             if(k>=EXP_CE_MAX_ENTRANTS)return -1;
@@ -8907,8 +8912,8 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
         return -1;
     }
     if(deficit) {
-        snprintf(why,wl,"%lu reallocated slot(s) without a receiving rule",
-                 (unsigned long)deficit);
+        snprintf(why,wl,"%lu reallocated slot(s) without a receiving rule (source %lu)",
+                 (unsigned long)deficit,(unsigned long)deficit_source);
         return -1;
     }
     if(d->nsuccessor_seed_order && e->year!=d->first_year) {
@@ -9189,10 +9194,25 @@ static uint32_t ruled_set(const ExpandedUniversalRegistry *r,const ExpCeDef *dd,
         const int rank=up?dd->up_rule[i].rank:dd->dn_rule[i].rank;
         uint32_t club=0u;
         if(kind==1u) {
-            ExpandedClubKey w,l;
-            if(phase>=dd->nphases || ExpCeTie_Resolve(r,o->key,EXP_CE_STAGE(phase,EXP_CE_KO_GROUP),group,
-                   &dd->phases[phase].match,&w,&l)!=EXP_CE_TIE_DECIDED)return UINT32_MAX;
-            club=w.stable_club;
+            ExpandedClubKey winner;
+            if(!ko_side(r,dd,o,phase,group,1,&winner))return UINT32_MAX;
+            club=winner.stable_club;
+            if(rank>0) {
+                for(j=0u;j<n && out[j]!=club;++j){}
+                if(j<n) {
+                    ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
+                    uint32_t used=0u,candidate;
+                    if(dd->phases[0].groups!=1u ||
+                       !ExpCeTable_Compute(r,o->key,EXP_CE_STAGE(0u,1u),&dd->phases[0].table,
+                           NULL,NULL,rows,EXP_CE_MAX_ENTRANTS,&used))return UINT32_MAX;
+                    for(candidate=(uint32_t)rank-1u;candidate<used;++candidate) {
+                        club=rows[candidate].club.stable_club;
+                        for(j=0u;j<n && out[j]!=club;++j){}
+                        if(j==n)break;
+                    }
+                    if(candidate==used)return UINT32_MAX;
+                }
+            }
         } else if(kind==2u) {
             ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
             uint32_t used=0u;
@@ -15256,7 +15276,7 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                     {int sn=0;if(mjson_get_bool(sj,svl,"$.rank_snake",&sn)>0 && sn && sp->rank_groups)sp->rank_snake=1u;}
                 }
                 if(sp->else_next==2u &&
-                   (sp->source!=EXP_CE_SRC_CUP_WINNER || !sp->nmembers_of || sp->nonly_ranks ||
+                   (sp->source!=EXP_CE_SRC_CUP_WINNER || sp->nonly_ranks ||
                     sp->rank_from || sp->rank_to || sp->skip_qualified || sp->reallocate ||
                     sp->realloc_same_assoc || sp->nfallback)) {
                     if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"invalid cup runner-up rule");

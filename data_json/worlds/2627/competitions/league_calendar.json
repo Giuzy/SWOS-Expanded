@@ -82349,20 +82349,20 @@
           ]
         },
         "promote": [
-          {
-            "table": [
-              0,
-              1,
-              1
-            ]
-          },
-          {
-            "winner": [
-              3,
-              1
-            ]
-          }
-        ]
+            {
+              "winner": [
+                4,
+                1
+              ]
+            },
+            {
+              "winner": [
+                3,
+                1
+              ],
+              "duplicate_regular_rank": 1
+            }
+          ]
       },
       "pool": {
         "direct": 2,

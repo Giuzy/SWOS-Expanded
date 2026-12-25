@@ -4129,6 +4129,18 @@ static int exp_universal_contest_action(MenuEntry *entry)
     (void)entry;
     if(_gameType!=GAME_TYPE_CAREER ||
        !ExpandedUniversalLive_Active())return 0;
+    {
+        extern int ExpandedDebug_HarnessAdvanceOfferWeek(void);
+        const int offered=ExpandedDebug_HarnessAdvanceOfferWeek();
+        if(offered) {
+            if(offered>0) {
+                ContestMenuOnReturn();
+                SetCurrentEntry(7u);
+                DrawMenu();
+            }
+            return 1;
+        }
+    }
     state=ExpandedUniversalLive_ManagerNext(&due);
     if(state==2) {
         /* The real native runner stores CLAIMED before OG50Hz and the

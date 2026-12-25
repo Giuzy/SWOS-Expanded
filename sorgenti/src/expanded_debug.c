@@ -26,6 +26,8 @@ void ExpandedDebug_ForceScore(int career_home, uint16_t *home, uint16_t *away) {
 #include "expanded_debug_offer_week.h"
 #include "expanded_world_live.h"
 #include "expanded_world_time.h"
+#include "expanded_universal_live.h"
+#include <stdlib.h>
 #include "world.h"
 #include <stdio.h>
 /* Transient developer request, not saved; one civil clock, one OG world. */
@@ -64,6 +66,17 @@ int ExpandedDebug_OfferWeekToggle(void)
         (unsigned)live.today.day,(long)s_offerWeek.due);
     return result;
 }
+/* The offer harness tests the ordinary offer writer after a real
+ * debug advance. The separate manager-match test retains interactive play. */
+int ExpandedDebug_HarnessAdvanceOfferWeek(void)
+{
+    ExpandedWorldDate target;
+    if(!getenv("SWOS_HARNESS_OFFER_WEEK") || !s_offerWeek.armed ||
+       s_offerWeek.world!=(uint16_t)World_Current())return 0;
+    if(!ExpandedWorld_IndexToDate(s_offerWeek.due,&target))return -1;
+    return ExpandedUniversalLive_DebugAdvance(target)?1:-1;
+}
+
 /* Call ONLY after a successfully committed OG/civil forward and when
  * the real contest/unemployed UI can safely publish an OG offer. */
 int ExpandedDebug_OfferWeekTake(void)

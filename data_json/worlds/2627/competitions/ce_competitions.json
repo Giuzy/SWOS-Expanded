@@ -2986,10 +2986,6 @@
    },
    "next_entrants": [
     {
-     "source": "CUP_WINNER",
-     "competition": 2884098
-    },
-    {
      "source": "LEAGUE_RANK",
      "league": {
       "country": 44,
@@ -2998,11 +2994,15 @@
      },
      "from": 1,
      "to": 10,
-     "reallocate": true,
      "exclude": [
       "44:3",
       "44:8"
      ]
+    },
+    {
+     "source": "CUP_WINNER",
+     "competition": 2884098,
+     "else_runner_up": true
     },
     {
      "source": "CUP_WINNER",
@@ -41476,7 +41476,7 @@
      "source": "LEAGUE_RANK",
      "competition": 3024130,
      "from": 1,
-     "to": 1,
+     "to": 2,
      "not_members_of": [
       3032834,
       3033090
@@ -41490,15 +41490,6 @@
       "46:86",
       "46:82",
       "46:79"
-     ]
-    },
-    {
-     "source": "CUP_RUNNER_UP",
-     "competition": 3034626,
-     "skip_qualified": true,
-     "not_members_of": [
-      3032834,
-      3033090
      ]
     },
     {
@@ -58257,7 +58248,6 @@
     {
      "source": "LEAGUE_RANK",
      "season_offset": 1,
-     "skip_qualified": 1,
      "join_phase": 3,
      "clubs": [
       "71:283",
@@ -58265,7 +58255,8 @@
      ],
      "from": 1,
      "to": 2,
-     "competition": 1214776321
+     "competition": 1214776321,
+     "reallocate": true
     },
     {
      "source": "LISTED",

@@ -51,7 +51,14 @@ def sul_sudeste_state_rows(rows):
     changed = 0
     result = []
     for row in rows:
+        if row.get("competition") == 3034626:
+            if row.get("source") != "CUP_RUNNER_UP":
+                raise ValueError("unexpected Copa FGF qualification source")
+            changed += 1
+            continue
         updated = dict(row)
+        if row.get("competition") == 3024130:
+            updated["to"] = 2
         if updated.get("source") == "LEAGUE_RANK":
             # Continental exclusions still scan further down this same table.
             # A shortage cannot be passed to another state's quota.
@@ -60,6 +67,21 @@ def sul_sudeste_state_rows(rows):
         changed += updated != row
         result.append(updated)
     return result, changed
+
+
+def australia_cup_rows(rows):
+    a_league = {"country": 44, "comp_id": 88, "division": 0}
+    league_rows = [r for r in rows if r.get("source") == "LEAGUE_RANK" and r.get("league") == a_league]
+    championship_rows = [r for r in rows if r.get("source") == "CUP_WINNER" and r.get("competition") == 2884098]
+    if len(league_rows) != 1 or len(championship_rows) != 1:
+        raise ValueError("unexpected Australia Cup national qualification sources")
+    league, championship = league_rows[0], championship_rows[0]
+    direct = dict(league)
+    direct.pop("reallocate", None)
+    national = dict(championship, else_runner_up=True)
+    # Reserve the ten A-League places before checking for a duplicate cup winner.
+    result = [direct, national, *(r for r in rows if r is not league and r is not championship)]
+    return result, int(result != rows)
 
 
 def apply(path=PATH, check=False):
@@ -71,7 +93,10 @@ def apply(path=PATH, check=False):
     total = 0
     for c in comps:
         sul_sudeste = c.get('id') == 3031554
-        if sul_sudeste:
+        australia = c.get('id') == 2884866
+        if australia:
+            rows, n = australia_cup_rows(c.get('next_entrants') or [])
+        elif sul_sudeste:
             rows, n = sul_sudeste_state_rows(c.get('next_entrants') or [])
         elif c.get('name') in CUPS:
             rows, n = scroll_rows(c.get('next_entrants') or [])
@@ -84,7 +109,7 @@ def apply(path=PATH, check=False):
             continue
         at = text.index('[', text.index('"next_entrants"', text.index('"id": %d,' % c['id'])))
         stop = json.JSONDecoder().raw_decode(text, at)[1]
-        indent, prefix = (1, '\n   ') if sul_sudeste else (2, '\n      ')
+        indent, prefix = (1, '\n   ') if sul_sudeste or australia else (2, '\n      ')
         text = text[:at] + json.dumps(rows, indent=indent).replace('\n', prefix) + text[stop:]
     if text != original and not check:
         json.loads(text)

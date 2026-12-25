@@ -147,7 +147,7 @@ def game_tree(target):
         shutil.copy2(dll, target / dll.name)
 
 
-def run(folder, country, keys, seconds, capture_from, every, until=None, grace=3):
+def run(folder, country, keys, seconds, capture_from, every, until=None, grace=3, *, offer_week=False):
     """Run the game with a key script. `seconds` is the limit; `until` is what the game's own log must say before the
     run is closed `grace` seconds later: a text, or a list of (text, times) that must ALL be there. The run no longer
     waits for its full time once its proofs are in the log."""
@@ -156,6 +156,10 @@ def run(folder, country, keys, seconds, capture_from, every, until=None, grace=3
                SWOS_HARNESS_TURBO='1', SWOS_HARNESS_SEED='1', SWOS_HARNESS_COUNTRY=country, SWOS_HARNESS_OFFER_AUDIT='1',
                SWOS_KEY_SCRIPT=keys,
                SWOS_PRESENT_CAPTURE=str(every), SWOS_PRESENT_CAPTURE_FROM=str(capture_from))
+    if offer_week:
+        env['SWOS_HARNESS_OFFER_WEEK'] = '1'
+    else:
+        env.pop('SWOS_HARNESS_OFFER_WEEK', None)
     log = folder / 'diagnostica/log/SWOS.log'
     proc = subprocess.Popen([str(folder / 'SWOS_Expanded.exe'), '--fullscreen=off'], cwd=folder, env=env,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -193,6 +197,13 @@ def run(folder, country, keys, seconds, capture_from, every, until=None, grace=3
 
 
 FORWARD_STEPS = 4              # the weeks forward that the MATCH and SACK scripts below are written for (Paraguay)
+
+
+def offer_week_script():
+    """Arm F12+O on the career calendar before advancing the offer week."""
+    keys = [(int(t) // 4, key) for t, key in (item.split(':') for item in CAREER.split())]
+    keys.extend(((5000, 'F12'), (5250, 'O'), (5500, 'F12'), (6000, 'Return')))
+    return ' '.join('%d:%s' % item for item in keys)
 
 
 def forwards_needed(log):
@@ -400,39 +411,15 @@ def check(code):
                        others=[(label, texts.get(label, '')) for label, _ in MENUS])
 
         def offers():
-            # F12+O arms an offer for a week from now; it is served at the first career menu on or after that day. The
-            # first match of a country can fall inside that week (FORWARD stops before it), so the run goes through the
-            # first match as the match test does, and the offer is read from the game's own log (user 18/12/2026:
-            # Uruguay's first match is due before the week is over, the old script only pressed FORWARD twice)
             print('Aspetto un\'offerta di lavoro...', flush=True)
-            probe = tree('sonda_offerte')
-            probe_log = run(probe, country, CAREER + ' 21000:Return', 75, 99999999, 99999999, until='FORWARD_OK', grace=1)[1]
-            steps = forwards_needed(probe_log) or FORWARD_STEPS
-            import datetime
-            import re as _re
-            m_start = _re.search(r'now=(\d{4}-\d\d-\d\d)', probe_log)
-            m_due = _re.search(r'FORWARD_OK target=\S+ next-manager=(\d{4}-\d\d-\d\d)', probe_log)
-            gap_days = None
-            if m_start and m_due:
-                gap_days = (datetime.date.fromisoformat(m_due.group(1)) -
-                            datetime.date.fromisoformat(m_start.group(1))).days
-            if gap_days is not None and gap_days > 7:
-                # no manager match inside the offer week: arm at the career start and step one week to the due day
-                script = CAREER + ' 20000:F12 20600:O 21200:F12 23000:Return 27000:Return 31000:Return'
-            else:
-                script = fit_forwards(MATCH, steps)             # the first match, as the match test plays it
-                last = max(int(x.split(':')[0]) for x in script.split())
-                # then arm the offer (a week from the day after the match) and go forward two weeks: the first career menu on or
-                # after the due day serves it
-                script += ' %d:F12 %d:O %d:F12 %d:Return %d:Return %d:Return' % (
-                    last + 4000, last + 4600, last + 5200, last + 9000, last + 13000, last + 17000)
+            script = offer_week_script()
             # the native generator offers only clubs inside the reputation window of the manager's own league position, which
             # follows the first match: a manager who lost it can be told OFFER_UNAVAILABLE (genuine OG behaviour, not a
             # fault). Up to three runs, the offer must come in one of them.
             for attempt in range(3):
-                d = tree('offerte')
-                offered = run(d, country, with_shots(script), 170 + max(0, steps - FORWARD_STEPS) * 6, 33000, 2000,
-                              until='OFFER_READY', grace=2)[1]
+                d = tree('offerte%d' % (attempt + 1))
+                offered = run(d, country, script, 160, 4400, 1000,
+                              until='OFFER_READY mode=EMPLOYED', grace=2, offer_week=True)[1]
                 if 'OFFER_READY' in offered or 'OFFER_UNAVAILABLE' not in offered:
                     break
                 print('    nessuna offerta nella finestra di reputazione (partita persa?), riprovo', flush=True)
@@ -510,7 +497,7 @@ def check(code):
              ('rosa aperta dopo il continua', '[autosave] restored career' in third),
              ('menu aperti dopo il continua', all('[autosave] restored career' in t for _, t in others)),
              ('partita giocata e registrata', 'at universal-fixture-complete' in match),
-             ('offerta di lavoro ricevuta da allenatore', 'OFFER_READY' in offered),
+             ('offerta di lavoro ricevuta da allenatore', 'OFFER_READY mode=EMPLOYED' in offered),
              ('esonero dopo la partita', 'REHIRE_RESUME' in sacked),
              ('offerta ricevuta da disoccupato', 'eligible offer team' in sacked),
              ('offerta accettata: nuovo club', 'at new-contract' in sacked),

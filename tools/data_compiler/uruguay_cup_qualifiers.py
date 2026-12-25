@@ -7,13 +7,47 @@ from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[2]
 PATH = ROOT / "data_json/worlds/2627/competitions/ce_competitions.json"
+LEAGUE_PATH = PATH.with_name("league_calendar.json")
+
+
+def write_array(path, text, anchor, key, rows, indent, prefix):
+    start = text.index("[", text.index(f'"{key}"', text.index(anchor)))
+    stop = json.JSONDecoder().raw_decode(text, start)[1]
+    newline = "\r\n" if "\r\n" in text else "\n"
+    replacement = json.dumps(rows, indent=indent).replace("\n", newline + prefix)
+    updated = text[:start] + replacement + text[stop:]
+    json.loads(updated)
+    temporary = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, delete=False) as out:
+            temporary = Path(out.name)
+            out.write(updated.encode("utf-8"))
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def apply_divisional_d(path=LEAGUE_PATH, *, check=False):
+    path = Path(path)
+    text = path.read_bytes().decode("utf-8")
+    league = next(r["native_ce_definition"] for r in json.loads(text)["leagues"]
+                  if r.get("native_ce_definition", {}).get("id") == 1214776321)
+    original = [{"table": [0, 1, 1]}, {"winner": [3, 1]}]
+    updated = [{"winner": [4, 1]}, {"winner": [3, 1], "duplicate_regular_rank": 1}]
+    if league["promote"] == updated:
+        return False
+    if league["promote"] != original:
+        raise ValueError("unexpected Divisional D promotion rules")
+    if not check:
+        write_array(path, text, '"id": 1214776321,', "promote", updated, 2, "          ")
+    return True
 
 
 def apply(path=PATH, *, check=False):
     path = Path(path)
     raw = path.read_bytes()
     text = raw.decode("utf-8")
-    newline = "\r\n" if "\r\n" in text else "\n"
     competition = next(c for c in json.loads(text)["competitions"] if c["id"] == 1212272130)
     if competition["first_edition"] != {"year": 2026, "from_sources": True}:
         raise ValueError("unexpected Copa AUF baseline")
@@ -46,24 +80,18 @@ def apply(path=PATH, *, check=False):
     league.pop("skip_qualified", None)
     league["reallocate"] = True
     replacement_rows = historical + [interim, league]
-    if phase_one == replacement_rows:
+    divisional_d = [r for r in rows if r.get("competition") == 1214776321]
+    if len(divisional_d) != 1 or divisional_d[0].get("source") != "LEAGUE_RANK":
+        raise ValueError("unexpected Copa AUF Divisional D source")
+    d_row = divisional_d[0]
+    table = dict(d_row, **{"from": 1, "to": 2, "reallocate": True})
+    table.pop("skip_qualified", None)
+    if phase_one == replacement_rows and d_row == table:
         return False
+    rows[rows.index(d_row)] = table
     rows[index:stop] = replacement_rows
     if not check:
-        start = text.index("[", text.index('"next_entrants"', text.index('"id": 1212272130,')))
-        stop = json.JSONDecoder().raw_decode(text, start)[1]
-        replacement = json.dumps(rows, indent=1).replace("\n", newline + "   ")
-        updated = text[:start] + replacement + text[stop:]
-        json.loads(updated)
-        temporary = None
-        try:
-            with NamedTemporaryFile(dir=path.parent, delete=False) as out:
-                temporary = Path(out.name)
-                out.write(updated.encode("utf-8"))
-            temporary.replace(path)
-        finally:
-            if temporary is not None:
-                temporary.unlink(missing_ok=True)
+        write_array(path, text, '"id": 1212272130,', "next_entrants", rows, 1, "   ")
     return True
 
 
@@ -72,5 +100,7 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     changed = apply(check=args.check)
+    changed_d = apply_divisional_d(check=args.check)
     status = ("pending" if args.check else "updated") if changed else "up to date"
-    print("Copa AUF preliminary:", status)
+    print("Copa AUF:", status)
+    print("Divisional D:", ("pending" if args.check else "updated") if changed_d else "up to date")

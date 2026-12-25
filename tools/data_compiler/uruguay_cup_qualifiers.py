@@ -44,6 +44,22 @@ def apply_divisional_d(path=LEAGUE_PATH, *, check=False):
     return True
 
 
+def apply_tercera(path=LEAGUE_PATH, *, check=False):
+    path = Path(path)
+    text = path.read_bytes().decode("utf-8")
+    league = next(r["native_ce_definition"] for r in json.loads(text)["leagues"]
+                  if r.get("native_ce_definition", {}).get("id") == 1214776065)
+    original = [{"table": [3, 1, 1]}, {"winner": [4, 1]}]
+    updated = [original[0], dict(original[1], duplicate_regular_rank=2)]
+    if league["promote"] == updated:
+        return False
+    if league["promote"] != original:
+        raise ValueError("unexpected Tercera promotion rules")
+    if not check:
+        write_array(path, text, '"id": 1214776065,', "promote", updated, 2, "          ")
+    return True
+
+
 def apply(path=PATH, *, check=False):
     path = Path(path)
     raw = path.read_bytes()
@@ -101,6 +117,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     changed = apply(check=args.check)
     changed_d = apply_divisional_d(check=args.check)
+    if apply_tercera(check=args.check):
+        print("TERCERA promotion fallback updated")
     status = ("pending" if args.check else "updated") if changed else "up to date"
     print("Copa AUF:", status)
     print("Divisional D:", ("pending" if args.check else "updated") if changed_d else "up to date")

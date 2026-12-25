@@ -236,7 +236,7 @@ static long ce_defs_compact(char *b,long n)
  * importer after the final insertion; the runtime uses it when the source
  * fingerprint matches, otherwise it falls back to the JSON loaders below. */
 #define CE_SNAP_MAGIC "SWOSCED1"
-#define CE_SNAP_VERSION 1u
+#define CE_SNAP_VERSION 2u
 static const char *const k_ce_snap_rel="data_json/worlds/2627/competitions/ce_definitions.snapshot";
 static uint64_t snap_hash_bytes(uint64_t h,const void *p,size_t n)
 {

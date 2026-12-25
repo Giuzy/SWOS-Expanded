@@ -1063,7 +1063,8 @@
           "competition": 3031042,
           "season_offset": 1,
           "join_phase": 3,
-          "reallocate": true
+          "reallocate": true,
+          "unless_blocked": true
         },
         {
           "source": "LEAGUE_RANK",
@@ -1178,7 +1179,16 @@
           "competition": 3146242,
           "season_offset": 1,
           "join_phase": 1,
-          "reallocate": true
+          "skip_qualified": true
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "competition": 828047617,
+          "season_offset": 1,
+          "from": 1,
+          "to": 4,
+          "fill_to": 21,
+          "join_phase": 1
         },
         {
           "source": "CUP_WINNER",
@@ -1258,14 +1268,31 @@
           "competition": 3328002,
           "season_offset": 1,
           "join_phase": 0,
-          "else_runner_up": true,
           "only_members_of": [
             {
               "country": 50,
               "comp_id": 93,
               "division": 0
             }
-          ]
+          ],
+          "else_next": true,
+          "to": 4
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "competition": 861733121,
+          "season_offset": 1,
+          "from": 4,
+          "to": 6,
+          "fill_to": 29,
+          "only_members_of": [
+            {
+              "country": 50,
+              "comp_id": 93,
+              "division": 0
+            }
+          ],
+          "join_phase": 0
         },
         {
           "source": "LEAGUE_RANK",
@@ -3001,8 +3028,7 @@
     },
     {
      "source": "CUP_WINNER",
-     "competition": 2884098,
-     "else_runner_up": true
+     "competition": 2884098
     },
     {
      "source": "CUP_WINNER",
@@ -17857,340 +17883,6 @@
      }
     }
    ]
-  },
-  {
-   "id": 2885122,
-   "packet_key": "2627:AUS:NATIONAL_CUP:npl promotion a",
-   "name": "NPL PROMOTION A",
-   "country": 44,
-   "viewer_button": false,
-   "type": 1,
-   "seeded_bracket": true,
-   "source": "user 03-04/12/2026: 6 NPL premiers + 2 best runners-up (rank, goal difference, goals for), two paths of four, single matches, better ranked at home, extra time and penalties; dates 23 and 27 September (game template)",
-   "match": {
-    "bench": 7,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "et_extra_subs": 1,
-    "et_extra_windows": 1,
-    "provenance": "GAME_TEMPLATE",
-    "source": "A-League Men match card (user 04/12: extra time and penalties)"
-   },
-   "phases": [
-    {
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "match": {
-      "legs": 1,
-      "extra_time": 1,
-      "penalties": 1
-     },
-     "window": {
-      "first": "09-23",
-      "last": "09-23",
-      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "ties": [
-      {
-       "home": {
-        "entry_seed": 1
-       },
-       "away": {
-        "entry_seed": 4
-       }
-      },
-      {
-       "home": {
-        "entry_seed": 2
-       },
-       "away": {
-        "entry_seed": 3
-       }
-      }
-     ],
-     "host_rule": {
-      "type": "ENTRY_SEED_HOSTS"
-     },
-     "name": "SEMI-FINALS"
-    },
-    {
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "match": {
-      "legs": 1,
-      "extra_time": 1,
-      "penalties": 1
-     },
-     "window": {
-      "first": "09-27",
-      "last": "09-27",
-      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "ties": [
-      {
-       "home": {
-        "winner": [
-         0,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         0,
-         2
-        ]
-       }
-      }
-     ],
-     "host_rule": {
-      "type": "ENTRY_SEED_HOSTS"
-     },
-     "name": "FINAL"
-    }
-   ],
-   "expiry": {
-    "date": "09-29",
-    "year_offset": 0
-   },
-   "first_edition": {
-    "year": 2026,
-    "from_sources": true
-   },
-   "next_entrants": [],
-   "regional_rank": {
-    "policy": "RANK_GD_GF",
-    "leagues": [
-     760742401,
-     760742657,
-     760742913,
-     760743169,
-     760743425,
-     760743681
-    ],
-    "per_group": 1,
-    "additional": 2,
-    "slots": [
-     1,
-     4,
-     5,
-     8
-    ]
-   }
-  },
-  {
-   "id": 2885378,
-   "packet_key": "2627:AUS:NATIONAL_CUP:npl promotion b",
-   "name": "NPL PROMOTION B",
-   "country": 44,
-   "viewer_button": false,
-   "type": 1,
-   "seeded_bracket": true,
-   "source": "user 03-04/12/2026: 6 NPL premiers + 2 best runners-up (rank, goal difference, goals for), two paths of four, single matches, better ranked at home, extra time and penalties; dates 23 and 27 September (game template)",
-   "match": {
-    "bench": 7,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "et_extra_subs": 1,
-    "et_extra_windows": 1,
-    "provenance": "GAME_TEMPLATE",
-    "source": "A-League Men match card (user 04/12: extra time and penalties)"
-   },
-   "phases": [
-    {
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "match": {
-      "legs": 1,
-      "extra_time": 1,
-      "penalties": 1
-     },
-     "window": {
-      "first": "09-23",
-      "last": "09-23",
-      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "ties": [
-      {
-       "home": {
-        "entry_seed": 1
-       },
-       "away": {
-        "entry_seed": 4
-       }
-      },
-      {
-       "home": {
-        "entry_seed": 2
-       },
-       "away": {
-        "entry_seed": 3
-       }
-      }
-     ],
-     "host_rule": {
-      "type": "ENTRY_SEED_HOSTS"
-     },
-     "name": "SEMI-FINALS"
-    },
-    {
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "match": {
-      "legs": 1,
-      "extra_time": 1,
-      "penalties": 1
-     },
-     "window": {
-      "first": "09-27",
-      "last": "09-27",
-      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "ties": [
-      {
-       "home": {
-        "winner": [
-         0,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         0,
-         2
-        ]
-       }
-      }
-     ],
-     "host_rule": {
-      "type": "ENTRY_SEED_HOSTS"
-     },
-     "name": "FINAL"
-    }
-   ],
-   "expiry": {
-    "date": "09-29",
-    "year_offset": 0
-   },
-   "first_edition": {
-    "year": 2026,
-    "from_sources": true
-   },
-   "next_entrants": [],
-   "regional_rank": {
-    "policy": "RANK_GD_GF",
-    "leagues": [
-     760742401,
-     760742657,
-     760742913,
-     760743169,
-     760743425,
-     760743681
-    ],
-    "per_group": 1,
-    "additional": 2,
-    "slots": [
-     2,
-     3,
-     6,
-     7
-    ]
-   }
-  },
-  {
-   "id": 2887938,
-   "packet_key": "2627:AUS:NATIONAL_CUP:a-league playoff",
-   "name": "A-LEAGUE PLAYOFF",
-   "country": 44,
-   "viewer_button": false,
-   "type": 1,
-   "seeded_bracket": true,
-   "source": "user 04/12/2026: losing finalists v A-League 9th and 10th (better ranked loser v 10th), single match at the A-League side, 30 September",
-   "match": {
-    "bench": 7,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "et_extra_subs": 1,
-    "et_extra_windows": 1,
-    "provenance": "GAME_TEMPLATE",
-    "source": "A-League Men match card (user 04/12: extra time and penalties)"
-   },
-   "phases": [
-    {
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "match": {
-      "legs": 1,
-      "extra_time": 1,
-      "penalties": 1
-     },
-     "window": {
-      "first": "09-30",
-      "last": "09-30",
-      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "ties": [
-      {
-       "home": {
-        "entry_seed": 2
-       },
-       "away": {
-        "entry_seed": 3
-       }
-      },
-      {
-       "home": {
-        "entry_seed": 1
-       },
-       "away": {
-        "entry_seed": 4
-       }
-      }
-     ],
-     "name": "PLAY-OFF"
-    }
-   ],
-   "expiry": {
-    "date": "10-02",
-    "year_offset": 0
-   },
-   "first_edition": {
-    "year": 2026,
-    "from_sources": true
-   },
-   "next_entrants": [
-    {
-     "source": "LEAGUE_RANK",
-     "league": {
-      "country": 44,
-      "comp_id": 88,
-      "division": 0
-     },
-     "from": 9,
-     "to": 10
-    },
-    {
-     "source": "CUP_RUNNER_UP",
-     "competition": 2885122
-    },
-    {
-     "source": "CUP_RUNNER_UP",
-     "competition": 2885378
-    }
-   ],
-   "order_by_regional_rank": true
   },
   {
    "id": 6801410,
@@ -36186,14 +35878,13 @@
      "successor": "FIRST"
     },
     {
-     "source": "LEAGUE_RANK",
+     "source": "LEAGUE_MEMBERS",
      "league": {
       "country": 46,
       "comp_id": 90,
       "division": 0
      },
-     "from": 1,
-     "to": 20,
+     "expected_count": 20,
      "join_phase": 4,
      "successor": "LATER"
     },
@@ -36558,14 +36249,7 @@
      "successor": "LATER"
     },
     {
-     "source": "LEAGUE_RANK",
-     "league": {
-      "country": 46,
-      "comp_id": 90,
-      "division": 1
-     },
-     "from": 1,
-     "to": 20,
+     "source": "PUBLIC_RANK",
      "fill_to": 128,
      "join_phase": 0,
      "successor": "LATER"
@@ -51148,6 +50832,74 @@
     "discipline": 0,
     "provenance": "VERIFIED"
    },
+   "final_ranking": [
+    {
+     "select": [
+      {
+       "winner": [
+        8,
+        1
+       ]
+      },
+      {
+       "loser": [
+        8,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "order": "CAMPAIGN",
+     "select": [
+      {
+       "losers": 7
+      }
+     ]
+    },
+    {
+     "select": [
+      {
+       "losers": 6
+      }
+     ]
+    },
+    {
+     "select": [
+      {
+       "losers": 5
+      }
+     ]
+    },
+    {
+     "select": [
+      {
+       "losers": 4
+      }
+     ]
+    },
+    {
+     "select": [
+      {
+       "losers": 3
+      }
+     ]
+    },
+    {
+     "select": [
+      {
+       "losers": 2
+      }
+     ]
+    },
+    {
+     "select": [
+      {
+       "losers": 1
+      }
+     ]
+    }
+   ],
    "phases": [
     {
      "kind": "KNOCKOUT",
@@ -61346,12 +61098,16 @@
         {
           "source": "CUP_WINNER",
           "join_phase": 0,
-          "competition": 13107714
+          "competition": 13107714,
+          "season_offset": 1,
+          "unless_blocked": false
         },
         {
           "source": "CUP_WINNER",
           "join_phase": 0,
-          "competition": 13107458
+          "competition": 13107458,
+          "season_offset": 1,
+          "unless_blocked": false
         }
       ],
       "match": {

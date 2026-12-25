@@ -143,6 +143,7 @@ typedef enum ExpCeSource {
     EXP_CE_SRC_CUP_ACCESS = 17,     /* every club of the member leagues, split into two joining rounds */
     EXP_CE_SRC_LEAGUE_MEMBERS = 16, /* v00.13.388 member of a competition's edition of the SAME season
                                       (after promotion/relegation), in that edition's order */
+    EXP_CE_SRC_PUBLIC_RANK = 21,  /* unqualified clubs in the published national ranking */
     EXP_CE_SRC_SAME_ASSOC = 20     /* next best unqualified clubs of the same-association top league
                                       for duplicate holder slots (pending realloc_same_assoc) */
 } ExpCeSource;
@@ -458,7 +459,7 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
     /* "unless_blocked": a source tournament that is blocked (e.g. an unplayable
      * format) does not block this edition: the slot passes to the next source
      * ("cup winner or next annual rank"). */
-    uint8_t unless_blocked;
+    uint8_t blocked_source_policy; /* 0 default, 1 pass the slot, 2 require the source */
 } ExpCeSourceSpec;
 
 typedef enum ExpCeOrigin {

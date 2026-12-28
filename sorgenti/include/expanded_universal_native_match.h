@@ -57,6 +57,8 @@ void ExpandedUniversal_NativeMarkMatchCompleted(void);
  */
 /* v00.13.360 shared identity registry of the CE world (built once, 2627) */
 void ExpandedPlayerIdentity_EnsureBuilt(void);
+/* NEW career: assign the initial per-player form/morale/stamina once. */
+void ExpandedPlayerIdentity_InitializeConditions(int32_t start_day);
 int ExpandedUniversal_NativeTeamKey(const TeamFileEx *team,
                                     ExpandedClubKey *club);
 /* Fixture-scoped board preview, before actual formation preparation. */

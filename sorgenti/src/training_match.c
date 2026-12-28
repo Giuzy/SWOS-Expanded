@@ -544,7 +544,7 @@ void TrainingMatch_AddTrialPlayersForNewSeason(void)
 }
 
 /* ================================================================
- * Chunk 200 — PlayTrainingGame + TrainingMatch_BuildCurrentTeamFromCareerTeam
+ * Chunk 200 — Expanded_OpenTrainingMenu + TrainingMatch_BuildCurrentTeamFromCareerTeam
  * ================================================================ */
 
 /* Additional externs for Chunk 200 */
@@ -762,7 +762,7 @@ allAssigned:
 }
 
 /* ================================================================
- * PlayTrainingGame  (SWOS2.s line 32771)
+ * Expanded_OpenTrainingMenu  (SWOS2.s line 32771)
  *
  * Launches a training match from career mode:
  * 1. Adjusts roster for trialists
@@ -773,7 +773,7 @@ allAssigned:
  * 6. Cleans up
  * ================================================================ */
 __attribute__((used, externally_visible))
-void PlayTrainingGame(void)
+void Expanded_OpenTrainingMenu(void)
 {
     _trainingGame = 1;
 
@@ -782,13 +782,8 @@ void PlayTrainingGame(void)
     TrainingMatch_RestoreSavedTeamSelectionState();
     TrainingMatch_BuildCurrentTeamFromCareerTeam();
 
-    _pitchTypeOrSeason = 0;
-    _friendlyPitchType = 0xFFFF; /* RANDOM */
-    _friendlySeason = 8;
-    _minSubstitutes = 2;
-    _maxSubstitutes = 2;
-
-    InitAndPlayGame(&_careerTeam, &_currentTeam);
+    extern int16_t ShowPlayMatchMenu(int16_t,int16_t,int16_t,int16_t,int16_t,TeamFileEx *,TeamFileEx *);
+    ShowPlayMatchMenu(3,2,1,1,1,&_careerTeam,&_currentTeam);
 
     _currentTeamNumber = 0xFFFF;
     _trainingGame = 0;

@@ -86,6 +86,8 @@ uint8_t *BuildMatchResultString(uint16_t control, uint16_t leg2, uint16_t leg1,
 #define EXPANDED_PLAYER_MORALE_NEUTRAL 65u
 #define EXPANDED_PLAYER_STAMINA_NEUTRAL 65u
 uint8_t ExpandedPlayerValue_Base(const PlayerFile *pf);
+uint8_t ExpandedPlayerValue_ActualForPerson(const PlayerFile *pf,uint8_t role,int8_t form,
+                                            uint8_t morale,uint8_t stamina,uint32_t pid);
 uint8_t ExpandedPlayerValue_RoleKnowledge(const PlayerFile *pf,uint8_t role);
 uint8_t ExpandedPlayerValue_RoleEffect(uint8_t knowledge_pct);
 int ExpandedPlayerValue_RolesAdjacent(uint8_t role_a,uint8_t role_b);

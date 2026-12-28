@@ -56,8 +56,9 @@ const ExpPidPerson *ExpPid_At(uint32_t i);
 const ExpPidPerson *ExpPid_Get(uint32_t pid);
 uint32_t ExpPid_ForNational(uint16_t team,uint8_t idx);
 uint32_t ExpPid_ForClub(uint16_t team,uint8_t idx,const char *name,int8_t nationality);
-/* Exact OG club scorer record, distinct from national/discipline linkage.
- * Created only for a scorer without a verified shared-person identity. */
+/* Exact OG club-scorer record, distinct from national/discipline linkage.
+ * Created for a player without a verified shared-person identity; the same
+ * stable record also holds the player's per-match physical condition. */
 uint32_t ExpPid_ForClubScorer(uint16_t team,uint8_t idx,const char *name,int8_t nationality);
 /* the club record moved (transfer/loan): new cached location */
 void ExpPid_SetClubLocation(uint32_t pid,uint16_t team,uint8_t idx);
@@ -91,9 +92,16 @@ uint8_t ExpPid_GetStamina(uint32_t pid);
 void ExpPid_SetCondition(uint32_t pid,uint8_t morale,uint8_t stamina);
 int32_t ExpPid_GetLastDay(uint32_t pid);
 void ExpPid_SetConditionDay(uint32_t pid,uint8_t morale,uint8_t stamina,int32_t day);
-void ExpPid_ConditionDailyRecover(int32_t today);
+void ExpPid_ConditionDailyRecover(int32_t today,uint16_t club,unsigned fitness);
+void ExpPid_TrainingUsage(int32_t day,unsigned *daily,unsigned *weekly,uint32_t *rest);
+void ExpPid_RecordTraining(int32_t day,unsigned cost,uint32_t rest);
 int ExpPid_ConditionForSlot(uint16_t team,uint8_t idx,const char *name,int8_t nat,
                             uint8_t *morale,uint8_t *stamina);
+uint32_t ExpPid_ConditionPerson(uint16_t team,uint8_t idx,const char *name,int8_t nat);
+uint8_t ExpPid_TrainingValue(uint32_t pid,int role,unsigned index);
+void ExpPid_SetTrainingValue(uint32_t pid,int role,unsigned index,uint8_t value);
+int ExpPid_TrainAfterMatch(void);
+void ExpPid_ToggleTrainAfterMatch(void);
 char *ExpPid_ConditionEncode(void);
 int ExpPid_ConditionValidate(const char *text);
 int ExpPid_ConditionDecode(const char *text);

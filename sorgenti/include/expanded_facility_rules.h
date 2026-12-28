@@ -42,12 +42,14 @@ static inline unsigned Expanded_FitnessRecovery(unsigned level) {
     if(level>5) level=5;
     return 2u*level;
 }
-static inline unsigned Expanded_TrainingGain(unsigned train,unsigned fitness) {
-    if(train<1) train=1;
-    if(train>5) train=5;
-    if(fitness<1) fitness=1;
-    if(fitness>5) fitness=5;
-    return 2u*train + fitness;
+static inline unsigned Expanded_FacilityLevel(unsigned level) {
+    return level<1 ? 1u : level>5 ? 5u : level;
+}
+static inline unsigned Expanded_TrainingDailySlots(unsigned training) {
+    return 1u+(Expanded_FacilityLevel(training)+1u)/2u;
+}
+static inline unsigned Expanded_TrainingWeeklySlots(unsigned training) {
+    return 3u+Expanded_FacilityLevel(training);
 }
 static inline unsigned Expanded_YouthPriceBonus(unsigned level) {
     return level<1?0:level>5?8:(level-1)*2u;

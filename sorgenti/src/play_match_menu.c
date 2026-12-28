@@ -1,3 +1,4 @@
+#include "expanded_player_identity.h"
 /*
  * Amiga SWOS RE Project
  * SWOS Amiga C/68000 Reversed by Ben Baker (https://github.com/benbaker76)
@@ -24,6 +25,9 @@
 #include "game_types.h"
 #ifdef SWOS_SDL_BUILD
 #include "squad_extras.h"
+#include "expanded_facility_rules.h"
+#include "expanded_universal_live.h"
+extern uint8_t _expandedFacilityLevels[8];
 #include "uniform.h"            /* the UNIFORM button (entry 68) */
 #include <stdio.h>
 #include <stdlib.h>
@@ -395,48 +399,409 @@ static void PreMatchOrderTrainingRoster(void)
     }
 }
 
+/* Training uses the original roster records, even when the displayed list is sorted. */
+enum { DRILL_FITNESS=39, DRILL_REST, DRILL_SKILL=42, DRILL_ROLE=50,
+       DRILL_TALK=59, DRILL_FANS, DRILL_ACCEPT, DRILL_CANCEL, DRILL_MESSAGE, DRILL_RECOVERY, DRILL_SLOTS };
+static int trainingDrill, trainingPlayer, trainingRole, trainingCalendarDay;
+extern int Expanded_TrainingCalendarDay(uint16_t team);
+
+static int32_t trainingDay=-1;
+static char trainingSlotsText[32];
+
+static unsigned trainingSlotCost(int drill)
+{
+    return drill==DRILL_REST ? 0u : (drill==DRILL_FITNESS || drill==DRILL_TALK ? 2u : 1u);
+}
+
+static unsigned trainingSlotsAvailable(void)
+{
+    unsigned daily,weekly;
+    uint32_t rest;
+    ExpPid_TrainingUsage(trainingDay,&daily,&weekly,&rest);
+    unsigned limit=Expanded_TrainingDailySlots(_expandedFacilityLevels[1]);
+    unsigned weekLimit=Expanded_TrainingWeeklySlots(_expandedFacilityLevels[1]);
+    daily=daily<limit ? limit-daily : 0;
+    weekly=weekly<weekLimit ? weekLimit-weekly : 0;
+    snprintf(trainingSlotsText,sizeof trainingSlotsText,"SLOTS %u TODAY %u WEEK",daily<weekly ? daily : weekly,weekly);
+    return daily<weekly ? daily : weekly;
+}
+
+static int trainingBlocked(int drill)
+{
+    return trainingDay<0 || trainingCalendarDay==2 ||
+           trainingSlotCost(drill)>trainingSlotsAvailable() ||
+           (trainingCalendarDay==1 && drill!=DRILL_REST && !ExpPid_TrainAfterMatch());
+}
+static char trainingMessage[48], trainingTarget[32];
+static const char *const trainingLabels[]={
+    "PHYSICAL","TEAM FITNESS","REST","TECHNICAL","PASSING","SHOT POWER",
+    "HEADING","TACKLING","CONTROL","SPEED","FINISHING","TACTICAL",
+    "GOALKEEPER","RIGHT BACK","LEFT BACK","CENTRE BACK","RIGHT WING",
+    "LEFT WING","MIDFIELD","STRIKER","MOTIVATIONAL","TEAM TALK","MEET FANS"
+};
+enum { TRAIN_FORM, TRAIN_MORALE, TRAIN_FATIGUE, TRAIN_DRILL_VALUE, TRAIN_PROGRESS, TRAIN_METRICS };
+static struct { unsigned count, before[TRAIN_METRICS], after[TRAIN_METRICS]; int drill; } trainingResult;
+static char trainingValues[TRAIN_METRICS][32], trainingRoles[8][32];
+
+static PlayerFile *trainingRecord(unsigned row, uint16_t *file)
+{
+    uint16_t slot;
+    extern uint8_t *GetPlayerInfoBreakPosition(TeamFileEx *, uint16_t, uint16_t *, uint16_t *);
+    if(row>=s_trainingRosterCount)return NULL;
+    uint8_t *record=GetPlayerInfoBreakPosition(&_careerTeam,s_trainingSlots[row],&slot,file);
+    return record ? (PlayerFile *)(record+76) : NULL;
+}
+
+static uint32_t trainingPerson(PlayerFile *p,uint16_t file)
+{
+    const unsigned team=(_careerTeam.team.countryNumber<<8)|_careerTeam.team.teamOrdinal;
+    uint32_t pid=ExpPid_ConditionPerson(team,(uint8_t)file,(const char *)p->playerName,p->nationality);
+    return pid ? pid : ExpPid_ForClubScorer(team,(uint8_t)file,(const char *)p->playerName,p->nationality);
+}
+
+static unsigned trainingClamp(int value)
+{
+    return value<0 ? 0u : value>100 ? 100u : (unsigned)value;
+}
+
+static unsigned trainingForm(const PlayerFile *p)
+{
+    return p->form < -100 || p->form > 100 ? 50u : (unsigned)(50+p->form/2);
+}
+
+static unsigned trainingRoleKnowledge(PlayerFile *p,unsigned role,uint32_t pid)
+{
+    return trainingClamp(ExpandedPlayerValue_RoleKnowledge(p,(uint8_t)role)+
+                         ExpPid_TrainingValue(pid,1,role));
+}
+
+static unsigned trainingRoleGain(unsigned naturalKnowledge,unsigned knowledge)
+{
+    return naturalKnowledge ? 2+(100-knowledge)/20 : 1+(100-knowledge)/35;
+}
+
+static int tacticalDrill(int drill)
+{
+    return drill>=DRILL_ROLE && drill<DRILL_ROLE+8;
+}
+
+static void trainPlayer(unsigned row,int drill)
+{
+    uint16_t file;
+    PlayerFile *p=trainingRecord(row,&file);
+    if(!p || file>=32)return;
+    const uint32_t pid=trainingPerson(p,file);
+    if(!pid) {
+        snprintf(trainingMessage,sizeof trainingMessage,"PLAYER DATA UNAVAILABLE");
+        return;
+    }
+    int morale=ExpPid_GetMorale(pid), stamina=ExpPid_GetStamina(pid), cost=0;
+    unsigned before[TRAIN_METRICS]={trainingForm(p),(unsigned)morale,100u-(unsigned)stamina,0,0};
+    unsigned after[TRAIN_METRICS]={0};
+    const unsigned fitness=Expanded_FacilityLevel(_expandedFacilityLevels[4]);
+    const unsigned training=Expanded_FacilityLevel(_expandedFacilityLevels[1]);
+    if(drill==DRILL_FITNESS) {
+        const int form=(int)p->form+2*(3+(int)(fitness-1u)/2);
+        if(p->form>=-100 && p->form<=100)p->form=(int8_t)(form>100 ? 100 : form);
+        cost=6;
+    } else if(drill==DRILL_REST) {
+        unsigned daily,weekly;
+        uint32_t rest;
+        ExpPid_TrainingUsage(trainingDay,&daily,&weekly,&rest);
+        const uint32_t playerBit=UINT32_C(1)<<file;
+        if(rest&playerBit) {
+            snprintf(trainingMessage,sizeof trainingMessage,"ALREADY RESTED TODAY");
+            return;
+        }
+        if(stamina>=100) {
+            snprintf(trainingMessage,sizeof trainingMessage,"ALREADY FULLY RESTED");
+            return;
+        }
+        ExpPid_RecordTraining(trainingDay,0,playerBit);
+        stamina+=(int)(11u+fitness);
+    } else if(drill==DRILL_TALK || drill==DRILL_FANS) {
+        morale+=(drill==DRILL_TALK ? 4 : 7)+(int)(training-1u)/2;
+        cost=drill==DRILL_TALK ? 1 : 2;
+    } else if(drill>=DRILL_SKILL && drill<DRILL_SKILL+7) {
+        static const uint8_t offset[]={0,1,1,2,2,3,3};
+        static const uint8_t shift[]={0,4,0,4,0,4,0};
+        static const uint8_t required[]={10,20,30,50,80,110,160};
+        const unsigned stat=(unsigned)(drill-DRILL_SKILL);
+        uint8_t *field=(uint8_t *)&p->passing+offset[stat];
+        const unsigned level=(*field>>shift[stat])&7u;
+        if(level==7) {
+            snprintf(trainingMessage,sizeof trainingMessage,"SKILL ALREADY MAX");
+            return;
+        }
+        const unsigned previous=ExpPid_TrainingValue(pid,0,stat);
+        before[TRAIN_DRILL_VALUE]=(level*100+3)/7;
+        before[TRAIN_PROGRESS]=previous*100/required[level];
+        unsigned progress=previous+4u+training;
+        unsigned nextLevel=level;
+        if(progress>=required[level]) {
+            progress-=required[level];
+            nextLevel=level+1;
+            *field=(uint8_t)((*field&~(7u<<shift[stat]))|((level+1u)<<shift[stat]));
+            _careerTeam.team.playerValuesDirty=TEAM_VALUES_DIRTY;
+            snprintf(trainingMessage,sizeof trainingMessage,"SKILL %u / 7",level+1);
+        } else {
+            snprintf(trainingMessage,sizeof trainingMessage,"SKILL XP %u / %u",progress,required[level]);
+        }
+        ExpPid_SetTrainingValue(pid,0,stat,(uint8_t)progress);
+        after[TRAIN_DRILL_VALUE]=(nextLevel*100+3)/7;
+        after[TRAIN_PROGRESS]=nextLevel==7 ? 100u : progress*100/required[nextLevel];
+        cost=4;
+    } else if(tacticalDrill(drill)) {
+        const unsigned role=(unsigned)(drill-DRILL_ROLE);
+        const unsigned base=ExpandedPlayerValue_RoleKnowledge(p,(uint8_t)role);
+        const unsigned old=trainingRoleKnowledge(p,role,pid);
+        if(old>=100) {
+            snprintf(trainingMessage,sizeof trainingMessage,"ROLE ALREADY 100%%");
+            return;
+        }
+        /* Adjacent roles start faster; both curves slow as mastery rises. */
+        const unsigned gain=trainingRoleGain(base,old)+(training-1u)*(100u-old)/100u;
+        const unsigned next=trainingClamp((int)(old+gain));
+        ExpPid_SetTrainingValue(pid,1,role,(uint8_t)(next-base));
+        before[TRAIN_DRILL_VALUE]=old;
+        after[TRAIN_DRILL_VALUE]=next;
+        snprintf(trainingMessage,sizeof trainingMessage,"ROLE %u%%  +%u",next,next-old);
+        cost=4;
+    }
+    if(trainingCalendarDay==1 && drill!=DRILL_REST)cost+=3;
+    const unsigned finalMorale=trainingClamp(morale), finalStamina=trainingClamp(stamina-cost);
+    int32_t day;
+    extern int ExpandedUniversalLive_TodayIndex(int32_t *);
+    if(ExpPid_GetLastDay(pid)==INT32_MIN && ExpandedUniversalLive_TodayIndex(&day))
+        ExpPid_SetConditionDay(pid,(uint8_t)finalMorale,(uint8_t)finalStamina,day);
+    else ExpPid_SetCondition(pid,(uint8_t)finalMorale,(uint8_t)finalStamina);
+    after[TRAIN_FORM]=trainingForm(p);
+    after[TRAIN_MORALE]=finalMorale;
+    after[TRAIN_FATIGUE]=100-finalStamina;
+    ++trainingResult.count;
+    for(unsigned i=0;i<TRAIN_METRICS;++i) {
+        trainingResult.before[i]+=before[i];
+        trainingResult.after[i]+=after[i];
+    }
+}
+
+static int teamDrill(int drill)
+{
+    return drill==DRILL_FITNESS || drill==DRILL_TALK;
+}
+
+static int chooseTrainingPlayer(unsigned row)
+{
+    if(!trainingDrill)return 0;
+    if(teamDrill(trainingDrill))return 1;
+    uint16_t file;
+    const PlayerFile *p=trainingRecord(row,&file);
+    if(!p)return 1;
+    trainingPlayer=(int)row;
+    snprintf(trainingTarget,sizeof trainingTarget,"TRAIN %.14s?",(const char *)p->playerName);
+    extern void SetCurrentEntry(uint16_t), DrawMenu(void);
+    SetCurrentEntry(trainingDrill==DRILL_ROLE ? DRILL_CANCEL : DRILL_ACCEPT);
+    DrawMenu();
+    return 1;
+}
+
+static void selectTrainingDrill(MenuEntry *entry)
+{
+    extern void SetCurrentEntry(uint16_t), DrawMenu(void);
+    const int action=entry->ordinal;
+    trainingMessage[0]=0;
+    if(action==DRILL_RECOVERY) {
+        ExpPid_ToggleTrainAfterMatch();
+    } else if((action==DRILL_ACCEPT && trainingDrill && trainingBlocked(trainingDrill)) ||
+              (!trainingDrill && action>=DRILL_FITNESS && action<=DRILL_FANS && trainingBlocked(action))) {
+        return;
+    } else if(trainingResult.count) {
+        trainingResult.count=0;
+        SetCurrentEntry((uint16_t)(tacticalDrill(trainingResult.drill) ? DRILL_ROLE : trainingResult.drill));
+    } else if(action>DRILL_ROLE && tacticalDrill(action) && trainingDrill==DRILL_ROLE && trainingPlayer>=0) {
+        trainingRole=action;
+        SetCurrentEntry(DRILL_ACCEPT);
+    } else if(action==DRILL_ACCEPT || action==DRILL_CANCEL) {
+        const int lastDrill=trainingDrill;
+        memset(&trainingResult,0,sizeof trainingResult);
+        trainingResult.drill=trainingRole ? trainingRole : lastDrill;
+        if(action==DRILL_ACCEPT && teamDrill(trainingDrill)) {
+            for(unsigned row=0;row<s_trainingRosterCount;++row)trainPlayer(row,trainingDrill);
+        } else if(action==DRILL_ACCEPT && trainingPlayer>=0) {
+            trainPlayer((unsigned)trainingPlayer,trainingResult.drill);
+        }
+        if(action==DRILL_ACCEPT && trainingResult.count && lastDrill!=DRILL_REST)
+            ExpPid_RecordTraining(trainingDay,trainingSlotCost(lastDrill),0);
+        if(action==DRILL_CANCEL && trainingRole) {
+            SetCurrentEntry((uint16_t)trainingRole);
+            trainingRole=0;
+        } else {
+            trainingDrill=0;
+            trainingPlayer=-1;
+            trainingRole=0;
+            SetCurrentEntry(trainingResult.count ? DRILL_ACCEPT : (uint16_t)lastDrill);
+        }
+    } else {
+        trainingDrill=action;
+        trainingPlayer=-1;
+        if(teamDrill(action)) {
+            snprintf(trainingTarget,sizeof trainingTarget,"%s",action==DRILL_FITNESS ?
+                     "TRAIN WHOLE TEAM?" : "GIVE TEAM TALK?");
+            SetCurrentEntry(DRILL_ACCEPT);
+        } else SetCurrentEntry(13);
+    }
+    DrawMenu();
+}
+
+static void trainingPanel(void)
+{
+    static const char *const metricNames[]={"FORM","MORALE","FATIGUE","VALUE","XP"};
+    const int results=trainingResult.count>0;
+    const int roleMenu=trainingDrill==DRILL_ROLE && trainingPlayer>=0 && !trainingRole;
+    uint16_t file;
+    PlayerFile *player=roleMenu ? trainingRecord((unsigned)trainingPlayer,&file) : NULL;
+    uint32_t pid=0;
+    if(player) {
+        const uint16_t team=(_careerTeam.team.countryNumber<<8)|_careerTeam.team.teamOrdinal;
+        pid=ExpPid_ConditionPerson(team,(uint8_t)file,(const char *)player->playerName,player->nationality);
+        for(unsigned r=0;r<8;++r)
+            snprintf(trainingRoles[r],sizeof trainingRoles[r],"%s %u%%",trainingLabels[DRILL_ROLE+r-38],
+                     trainingRoleKnowledge(player,r,pid));
+    }
+    if(results) {
+        for(unsigned i=0;i<TRAIN_METRICS;++i) {
+            unsigned before=(trainingResult.before[i]+trainingResult.count/2)/trainingResult.count;
+            unsigned after=(trainingResult.after[i]+trainingResult.count/2)/trainingResult.count;
+            const char *name=i==TRAIN_DRILL_VALUE ?
+                (tacticalDrill(trainingResult.drill) ? "ROLE" : "SKILL") : metricNames[i];
+            if(i==TRAIN_PROGRESS && trainingResult.after[TRAIN_DRILL_VALUE]>trainingResult.before[TRAIN_DRILL_VALUE])
+                snprintf(trainingValues[i],sizeof trainingValues[i],"XP NEXT LEVEL %u%%",after);
+            else
+                snprintf(trainingValues[i],sizeof trainingValues[i],"%s %u%%>%u%% %+dPP",name,before,after,
+                         (int)after-(int)before);
+        }
+    }
+    const MenuEntry template=_menuEntries[8];
+    const unsigned first=38, last=DRILL_SLOTS;
+    trainingSlotsAvailable();
+    int previous=-1;
+    const int confirm=teamDrill(trainingDrill) ||
+        (trainingPlayer>=0 && (trainingDrill!=DRILL_ROLE || trainingRole));
+    for(unsigned i=first;i<=last;++i) {
+        MenuEntry *e=&_menuEntries[i];
+        int heading=i==38 || (!trainingDrill && !results && (i==41 || i==49 || i==58));
+        const char *label=NULL;
+        int y=42+(int)(i-first)*8;
+        if(results) {
+            if(i==38) label=teamDrill(trainingResult.drill) ? "TEAM AVERAGE" : "TRAINING RESULT";
+            if(i>=42 && i<42+TRAIN_METRICS) {
+                unsigned metric=i-42;
+                const int skill=trainingResult.drill>=DRILL_SKILL && trainingResult.drill<DRILL_SKILL+7;
+                if(metric<TRAIN_DRILL_VALUE || (metric==TRAIN_DRILL_VALUE && (skill || tacticalDrill(trainingResult.drill))) ||
+                   (metric==TRAIN_PROGRESS && skill)) {
+                    label=trainingValues[metric]; heading=1; y=57+(int)metric*11;
+                }
+            }
+            if(i==DRILL_ACCEPT) {label="OK";y=121;}
+        } else if(trainingDrill) {
+            if(i==38) label=roleMenu ? "SELECT ROLE" : confirm ? trainingTarget : "SELECT PLAYER";
+            if(i==39 && !teamDrill(trainingDrill) && !roleMenu) {
+                label=trainingRole ? trainingLabels[trainingRole-38] :
+                      trainingDrill==DRILL_ROLE ? "ROLE TRAINING" : trainingLabels[trainingDrill-38];
+                heading=1;y=51;
+            }
+            if(player && i>DRILL_ROLE && i<DRILL_ROLE+8) {
+                label=trainingRoles[i-DRILL_ROLE];
+                y=62+(int)(i-DRILL_ROLE)*9;
+                heading=trainingRoleKnowledge(player,i-DRILL_ROLE,pid)>=100;
+            }
+            if(i==DRILL_ACCEPT && confirm) {label="CONFIRM";y=roleMenu ? 142 : 64;}
+            if(i==DRILL_CANCEL) {label="CANCEL";y=roleMenu ? 154 : 76;}
+        } else if(i==DRILL_SLOTS) {
+            label=trainingSlotsText;y=198;heading=1;
+        } else if(i==DRILL_RECOVERY) {
+            label=ExpPid_TrainAfterMatch() ? "POST-MATCH REST OFF" : "POST-MATCH REST ON";
+            y=211;
+        } else if(i==DRILL_MESSAGE) {
+            label=trainingMessage[0] ? trainingMessage :
+                  trainingCalendarDay==2 ? "MATCH DAY" :
+                  trainingCalendarDay==1 ? (ExpPid_TrainAfterMatch() ? "EXTRA FATIGUE +3" : "RECOVERY DAY") : NULL;
+            y=230;
+        }
+        else if(i==DRILL_ROLE) label="ROLE TRAINING";
+        else if(i<=DRILL_FANS && !(i>DRILL_ROLE && i<DRILL_ROLE+8)) {
+            label=trainingLabels[i-first];
+            if(i>=58)y-=7*8;
+        }
+        if(!label) {e->isInvisible=1;e->isDisabled=1;continue;}
+        *e=template;
+        e->ordinal=(uint16_t)i;
+        e->x=193;e->y=y;e->dwWidth=130;e->dwHeight=8;
+        e->fg=(uintptr_t)label;
+        e->bgColor=heading ? BRIGHT_BLUE_TO_BLUE_13 : BLUE_TO_PURPLE_11;
+        e->isInvisible=0;
+        e->isDisabled=heading || i==DRILL_MESSAGE ||
+            (!results && !trainingDrill && i>=DRILL_FITNESS && i<=DRILL_FANS && trainingBlocked(i));
+        e->onSelect=e->isDisabled ? NULL : selectTrainingDrill;
+        e->leftEntry=13;e->rightEntry=-1;
+        e->upEntry=previous<0 ? 8 : previous;e->downEntry=8;
+        e->skipLeftEntry=e->skipRightEntry=e->skipUpEntry=e->skipDownEntry=-1;
+        if(!e->isDisabled) {
+            if(previous>=0)_menuEntries[previous].downEntry=(int8_t)i;
+            previous=(int)i;
+        }
+    }
+    if(roleMenu) {
+        for(int i=DRILL_ROLE+1;i<DRILL_ROLE+8;++i)
+            if(!_menuEntries[i].isDisabled) {
+                _menuEntries[DRILL_CANCEL].downEntry=(int8_t)i;
+                break;
+            }
+    }
+    const int right=results ? DRILL_ACCEPT : trainingDrill ?
+        (confirm ? DRILL_ACCEPT : DRILL_CANCEL) : trainingCalendarDay==2 ? DRILL_RECOVERY :
+        trainingBlocked(DRILL_FITNESS) ? (trainingBlocked(DRILL_REST) ? DRILL_RECOVERY : DRILL_REST) : DRILL_FITNESS;
+    for(unsigned row=0;row<s_trainingRosterCount;++row)
+        _menuEntries[row<16 ? 13+row : kCareerExtraFirst+row-16].rightEntry=(int8_t)right;
+    _menuEntries[8].rightEntry=(int8_t)right;
+}
+
 static void PreMatchTraining(MenuEntry *entry)
 {
     (void)entry;
-    extern void PlayTrainingGame(void), Expanded_TrainingComplete(void), DrawMenu(void);
-    TeamFileEx savedOpponent = _currentTeam;
-    TeamFileEx *first = _playMatchTeam1Ptr, *second = _playMatchTeam2Ptr;
-    uint16_t opponentNumber = _currentTeamNumber, count = _numPlayers;
-    uint16_t bench = _maxSubstitutesEntries, realBench = g_pmRealBench;
-    uint16_t controls = _playMatchControlFlags, changes = _squadChangesAllowed;
-    uint16_t firstChoosing = _isFirstPlayerChoosingTeam, started = _playerNumThatStarted;
-    uint16_t exitGame = _exitGameFlag, isCareer = _isCareer;
-    uint16_t playerOne = _player1ClearFlag, playerTwo = _player2ClearFlag;
-    int16_t exclude = _playMatchExcludeFlags;
-    int calendar = s_calendarSquad, goals = s_showGoals, top = s_rosterTop;
-
-    unsigned previewCount = s_previewReserveCount;
-    s_previewReserveCount = 0;
-    s_calendarSquad = 0;
-    PlayTrainingGame();
-    s_previewReserveCount = previewCount;
-    Expanded_TrainingComplete();
-    _currentTeam = savedOpponent;
-    _currentTeamNumber = opponentNumber;
-    _numPlayers = count;
-    _playMatchTeam1Ptr = first;
-    _playMatchTeam2Ptr = second;
-    _maxSubstitutesEntries = bench;
-    g_pmRealBench = realBench;
-    _playMatchControlFlags = controls;
-    _squadChangesAllowed = changes;
-    _isFirstPlayerChoosingTeam = firstChoosing;
-    _playerNumThatStarted = started;
-    _exitGameFlag = exitGame;
-    _isCareer = isCareer;
-    _player1ClearFlag = playerOne;
-    _player2ClearFlag = playerTwo;
-    _playMatchExcludeFlags = exclude;
-    s_calendarSquad = calendar;
-    s_showGoals = goals;
-    s_rosterTop = top;
-    _viewingOpponentTeam = 0;
-    _is_A_team = 0;
+    extern void Expanded_OpenTrainingMenu(void), DrawMenu(void);
+    extern uint16_t _inEditTactics;
+    TeamFileEx opponent=_currentTeam;
+    TeamFileEx *first=_playMatchTeam1Ptr, *second=_playMatchTeam2Ptr;
+    const uint16_t opponentNumber=_currentTeamNumber, count=_numPlayers;
+    const uint16_t bench=_maxSubstitutesEntries, realBench=g_pmRealBench;
+    const uint16_t controls=_playMatchControlFlags, changes=_squadChangesAllowed;
+    const uint16_t choosing=_isFirstPlayerChoosingTeam, started=_playerNumThatStarted;
+    const uint16_t exitGame=_exitGameFlag, career=_isCareer, editor=_inEditTactics;
+    const int16_t exclude=_playMatchExcludeFlags;
+    const unsigned reserveCount=s_previewReserveCount;
+    const int calendar=s_calendarSquad, goals=s_showGoals, top=s_rosterTop;
+    s_calendarSquad=0;
+    Expanded_OpenTrainingMenu();
+    _currentTeam=opponent;
+    _currentTeamNumber=opponentNumber;
+    _numPlayers=count;
+    _playMatchTeam1Ptr=first;
+    _playMatchTeam2Ptr=second;
+    _maxSubstitutesEntries=bench;
+    g_pmRealBench=realBench;
+    _playMatchControlFlags=controls;
+    _squadChangesAllowed=changes;
+    _isFirstPlayerChoosingTeam=choosing;
+    _playerNumThatStarted=started;
+    _exitGameFlag=exitGame;
+    _isCareer=career;
+    _inEditTactics=editor;
+    _playMatchExcludeFlags=exclude;
+    s_previewReserveCount=reserveCount;
+    s_calendarSquad=calendar;
+    s_showGoals=goals;
+    s_rosterTop=top;
     SetCurrentSelectedPlayerIndexPointer();
     SetVariableButtons();
     SetPlayerSurnamesOnSidePitch();
@@ -514,23 +879,31 @@ void Expanded_PreMatchLayout(void)
         goals->fg = (uintptr_t)(s_showGoals ? "RATINGS" : "GOALS");
         goals->onSelect = PreMatchToggleGoals;
         goals->leftEntry = -1;
-        goals->rightEntry = 5;
         MenuEntry *training = &_menuEntries[5];
-        training->isInvisible = 0;
-        training->isDisabled = 0;
-        training->x = goals->x + goals->dwWidth + 2;
-        training->y = goals->y;
-        training->dwWidth = 44;
-        training->dwHeight = goals->dwHeight;
-        training->fg = (uintptr_t)"TRAINING";
-        training->onSelect = PreMatchTraining;
-        training->leftEntry = 68;
-        training->rightEntry = 8;
-        training->upEntry = 13;
-        training->downEntry = 8;
+        if (s_calendarSquad) {
+            /* TRAINING remains in the SQUAD screen only. */
+            training->isInvisible = 0;
+            training->isDisabled = 0;
+            training->x = goals->x + goals->dwWidth + 2;
+            training->y = goals->y;
+            training->dwWidth = 44;
+            training->dwHeight = goals->dwHeight;
+            training->fg = (uintptr_t)"TRAINING";
+            training->onSelect = PreMatchTraining;
+            training->leftEntry = 68;
+            training->rightEntry = 8;
+            training->upEntry = 13;
+            training->downEntry = 8;
+            goals->rightEntry = 5;
+            _menuEntries[8].leftEntry = 5;
+        } else {
+            /* Pre-match has no TRAINING button; skip it in navigation. */
+            training->isInvisible = 1;
+            goals->rightEntry = 8;
+            _menuEntries[8].leftEntry = 68;
+        }
         goals->upEntry = 13;
         goals->downEntry = 8;
-        _menuEntries[8].leftEntry = 5;
     }
     if (s_calendarSquad) {
         _menuEntries[7].isInvisible = 1;
@@ -557,12 +930,10 @@ void Expanded_PreMatchLayout(void)
     if ((s_startClubSquad || Expanded_ManagedCareerTeam(_playMatchTeam1Ptr)) && !_viewingOpponentTeam) {
         extern void ExpandedTeam_ForzaRosa(const TeamFileEx *, unsigned *, unsigned *);
         unsigned squad, reserves;
-        char trainingName[24];
-        snprintf(trainingName, sizeof trainingName, "%.16s A", _playMatchTeam1Ptr->team.teamName);
         ExpandedTeam_ForzaRosa(_playMatchTeam1Ptr, &squad, &reserves);
-        snprintf(s_rosterTitle, sizeof s_rosterTitle, "%.16s  %u/%u",
-                 _trainingGame ? trainingName : (const char *)_playMatchTeam1Ptr->team.teamName,
-                 squad, reserves);
+        snprintf(s_rosterTitle, sizeof s_rosterTitle, "%.16s%s  %u/%u",
+                 (const char *)_playMatchTeam1Ptr->team.teamName,
+                 _trainingGame ? " TRAINING" : "", squad, reserves);
         _menuEntries[1].fg = (uintptr_t)s_rosterTitle;
     }
     if (!Expanded_CareerExtraVisible()) {
@@ -675,8 +1046,10 @@ void Expanded_PreMatchLayout(void)
     _menuEntries[3].isInvisible = 1;
     _menuEntries[4].isInvisible = 1;
     _menuEntries[37].isInvisible = 1;
-    if (_trainingGame && _gameType == GAME_TYPE_CAREER)
+    if (_trainingGame && _gameType == GAME_TYPE_CAREER) {
         RemoveTrainingMatchControls();
+        if (Expanded_TrainingRosterVisible() && ExpPid_Ready()) trainingPanel();
+    }
 }
 static int s_trainingCrossSwapRunning; /* suppress the automatic B rebuild for X */
 static uint16_t s_trainingCrossSide; /* 0 none; 1 A; 2 B */
@@ -780,7 +1153,7 @@ static int Expanded_CareerPrematchLegalSelection(const TeamFileEx *team)
         seen|=1u<<id;
         const PlayerFile *pf=(const PlayerFile *)
             (GetPlayer(_selTeamNumber,(uint16_t)id)+76);
-        if(i<11u && Career_IsSelectionUnavailable(pf,_playMatchExcludeFlags))return 0;
+        if(Career_IsSelectionUnavailable(pf,_playMatchExcludeFlags))return 0;
         const unsigned pos=((unsigned)pf->positionAndFace&PF_POSITION_MASK)
                             >>PF_POSITION_SHIFT;
         if((i==0u && pos!=0u) || (i>0u && i<11u && pos==0u))
@@ -824,7 +1197,7 @@ static int Expanded_CareerPrematchHasUnavailable(const TeamFileEx *team)
         seen|=1u<<id;
         const PlayerFile *pf=(const PlayerFile *)
             (GetPlayer(_selTeamNumber,(uint16_t)id)+76);
-        if(i<11u && Career_IsSelectionUnavailable(pf,_playMatchExcludeFlags))
+        if(Career_IsSelectionUnavailable(pf,_playMatchExcludeFlags))
             unavailable=1;
     }
     return unavailable;
@@ -1666,6 +2039,11 @@ void PlayMatchMenuInit(void) {
     s_rosterTop = 0;
     s_showGoals = 0;
     s_playerStatsOpen = 0;
+    trainingDay=-1;
+    if(_trainingGame)ExpandedUniversalLive_TodayIndex(&trainingDay);
+    trainingCalendarDay=_trainingGame ? Expanded_TrainingCalendarDay(
+        (uint16_t)((_careerTeam.team.countryNumber<<8)|_careerTeam.team.teamOrdinal)) : 0;
+    trainingDrill=0;trainingPlayer=-1;trainingRole=0;trainingMessage[0]=0;trainingResult.count=0;
     s_trainingCrossSide=0; /* no cross-swap pending in a fresh menu */
     s_extraNavReady=0;
     s_extraLastVisible=-1;
@@ -1751,6 +2129,7 @@ void OnSwapPlayer(MenuEntry *a5) {
             int row = s_extraReserveSlot >= 0 ? s_extraReserveSlot : d6;
             if (row < 0 || (unsigned)row >= Expanded_PreMatchRosterCount())
                 return;
+            if (chooseTrainingPlayer((unsigned)row)) return;
             d6 = s_trainingSlots[row];
         } else if(s_extraReserveSlot>=0) d6=s_extraReserveSlot;
         else
@@ -1983,6 +2362,7 @@ void ExitPlayMatch(void) {
 /* ================================================================ */
 __attribute__((used, externally_visible))
 void PlayMatchSelected(void) {
+    if(_trainingGame)return;
     if (_careerTeam.team.teamControls == TEAM_COMPUTER)
         _careerTeamCoachOnly = 1;
     if (_pl1Fire) {
@@ -2502,12 +2882,17 @@ void DrawPlayerEntries(MenuEntry *a5) {
     if (_gameType == GAME_TYPE_CAREER) {
         uint8_t role = (playerPf->positionAndFace & PF_POSITION_MASK) >> PF_POSITION_SHIFT;
         int slotRole = ExpandedPlayerValue_SlotRole(team, (unsigned)rosterSlot);
-        if (slotRole >= 0)
+        if (slotRole >= 0 && !Expanded_TrainingRosterVisible())
             role = (uint8_t)slotRole;
+        const uint16_t club=(team->team.countryNumber<<8)|team->team.teamOrdinal;
+        const uint32_t pid=!preview && playerPf->playerName[0] &&
+            (uint8_t)playerPf->playerName[0]!=0xffu ?
+            ExpPid_ConditionPerson(club,(uint8_t)fIdx,(const char *)playerPf->playerName,
+                                   playerPf->nationality) : 0;
         if (playerPf->playerName[0] && (uint8_t)playerPf->playerName[0] != 0xffu)
             snprintf(rating, sizeof rating, "%u/%u",
-                     (unsigned)ExpandedPlayerValue_Actual(playerPf, role, (int8_t)playerPf->form,
-                         EXPANDED_PLAYER_MORALE_NEUTRAL, EXPANDED_PLAYER_STAMINA_NEUTRAL),
+                     (unsigned)ExpandedPlayerValue_ActualForPerson(playerPf, role, (int8_t)playerPf->form,
+                         ExpPid_GetMorale(pid), ExpPid_GetStamina(pid), pid),
                      (unsigned)ExpandedPlayerValue_Base(playerPf));
         if (s_showGoals)
             snprintf(rating, sizeof rating, "%u",
@@ -2746,32 +3131,33 @@ void Expanded_PreMatchDrawStats(void)
         return;
 
     extern void ExpandedTeam_ForzaRosa(const TeamFileEx *, unsigned *, unsigned *);
-    extern uint8_t _expandedCurrentForm, _expandedTeamMorale, _expandedTravelFatigue;
     unsigned actual, base;
     char line[64];
 
     actual = base = 0;
+    const uint16_t teamNum=(uint16_t)(((uint16_t)_playMatchTeam1Ptr->team.countryNumber<<8)|
+                                     _playMatchTeam1Ptr->team.teamOrdinal);
     for (unsigned i = 0; i < 11; ++i) {
         uint16_t slot, file;
         uint8_t *record = GetPlayerInfoBreakPosition(_playMatchTeam1Ptr, i, &slot, &file);
         const PlayerFile *player = (const PlayerFile *)(record + 76);
+        uint8_t morale=EXPANDED_PLAYER_MORALE_NEUTRAL, stamina=EXPANDED_PLAYER_STAMINA_NEUTRAL;
+        const uint32_t pid=ExpPid_ConditionPerson(teamNum,(uint8_t)file,
+            (const char *)player->playerName,player->nationality);
+        if(pid) {
+            morale=ExpPid_GetMorale(pid);
+            stamina=ExpPid_GetStamina(pid);
+        }
         int role = ExpandedPlayerValue_SlotRole(_playMatchTeam1Ptr, i);
         if (role < 0)
             role = (player->positionAndFace & PF_POSITION_MASK) >> PF_POSITION_SHIFT;
         actual += ExpandedPlayerValue_Actual(player, (uint8_t)role, (int8_t)player->form,
-                                            EXPANDED_PLAYER_MORALE_NEUTRAL,
-                                            EXPANDED_PLAYER_STAMINA_NEUTRAL);
+                                            morale, stamina);
         base += ExpandedPlayerValue_Base(player);
     }
     actual = (actual + 5) / 11;
     base = (base + 5) / 11;
     snprintf(line, sizeof line, "%u/%u", base, actual);
     DrawMenuText(276, 17, 15, (uint8_t *)line, _charTables[0]);
-    snprintf(line, sizeof line, "FORM %u  MORALE %u  FATIGUE %u",
-             (unsigned)_expandedCurrentForm, (unsigned)_expandedTeamMorale,
-             (unsigned)_expandedTravelFatigue);
-    DrawMenuText(24, 3, 15, (uint8_t *)line, _charTables[0]);
-    if (s_calendarSquad && s_calendarBench < 0)
-        DrawMenuText(24, 223, 15, (uint8_t *)"BENCH RULE UNAVAILABLE", _charTables[0]);
 }
 #endif

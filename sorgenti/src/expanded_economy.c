@@ -33,13 +33,19 @@
 #include "expanded_squad_rating.h"
 #include "teams.h"
 #include "expanded_facility_rules.h"
-#include "expanded_team_mood.h"
 #include "match_sim.h"
 #include "squad_extras.h"
 #include "expanded_squad_layout.h"
 #include "expanded_career_job_offer_flash.h" /* native OG new-offer blink */
 #include "expanded_business_rules.h"
 #include "expanded_national_2627.h" /* v00.13.359 national coach calendar: nation -> domestic league */
+
+/* Small face-tier helper formerly shared with the removed team-mood header. */
+static unsigned Expanded_FaceTier(unsigned value) {
+    if (value > 100u) value=100u;
+    return value >= 80u ? 4u : value >= 60u ? 3u :
+           value >= 40u ? 2u : value >= 20u ? 1u : 0u;
+}
 
 extern int32_t _newBalance, _gateReceipts, _competitionBonuses;
 extern uint16_t _selTeamNumber, _currentSeasonShowing;
@@ -89,19 +95,6 @@ uint8_t _expandedBusinessStaffPopupMode=2;  /* WAGES: existing STAFF / WEEK */
 uint8_t _expandedBusinessMaintenancePopupMode=2; /* MAINTENANCE */
 uint8_t _expandedBusinessTravelPopupMode=2; /* TRAVEL */
 uint8_t _expandedResults[5]={0},_expandedResultCount=0,_expandedResultHead=0;
-uint8_t _expandedTravelFatigue=0;
-uint8_t _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
-uint8_t _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
-/* No Expanded player-specific condition: only team form and morale.
- * The original SWOS PlayerFile.form and trialist/reserve semantics remain. */
-unsigned Expanded_TeamRecentForm(void) {
-    /* Team physical form is not derived from recent wins/losses.
-     * Keep the result ring for other readers, but freeze this metric. */
-    return EXPANDED_TEAM_MOOD_NEUTRAL;
-}
-unsigned Expanded_TeamCurrentPerformancePct(void) {
-    return Expanded_TeamPerformancePct(_expandedCurrentForm,_expandedTeamMorale);
-}
 /* The admin scale by club stature is deliberately postponed. */
 unsigned Expanded_AdministrationAnnualCost(void) {return 45000u;}
 /* Distribute the remainder so 52 charged weeks total exactly 45,000. */
@@ -199,29 +192,7 @@ void Expanded_BusinessWeeklyStep(void) {
     _expandedTvPaidSeason=sat_add(_expandedTvPaidSeason,tv);
     int64_t balance=(int64_t)_newBalance-(int64_t)staff+sponsor+tv;
     _newBalance=balance>INT32_MAX?INT32_MAX:balance<INT32_MIN?INT32_MIN:(int32_t)balance;
-    unsigned recover=Expanded_FitnessRecovery(_expandedFacilityLevels[4]);
-    _expandedTravelFatigue=_expandedTravelFatigue>recover?
-         (uint8_t)(_expandedTravelFatigue-recover):0;
-    _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
-    _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
     if(_newBalance<0) _expandedBoardMood=(uint8_t)clamp100((int)_expandedBoardMood-1);
-}
-void Expanded_TrainingComplete(void) {
-    unsigned gain=Expanded_TrainingGain(_expandedFacilityLevels[1],_expandedFacilityLevels[4]);
-    _expandedTravelFatigue=_expandedTravelFatigue>gain?
-         (uint8_t)(_expandedTravelFatigue-gain):0;
-    _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
-    _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
-    /* Training retains SWOS's existing built-in player form mechanics;
-     * it does not create a new player-specific condition stat. */
-    /* Preserve SWOS's existing form and trialist handling. */
-    for(unsigned i=0;i<_careerNumPlayers && i<32;i++) {
-        int v=(int8_t)_playerFormModifiers[i];
-        if(v>=-16 && v<16) {
-            int next=v+(int)(gain/4u);
-            _playerFormModifiers[i]=(uint8_t)(int8_t)(next>16?16:next);
-        }
-    }
 }
 void Expanded_ToggleFinanceView(void) {
     _expandedFinanceSeasonView^=1;
@@ -370,7 +341,6 @@ void Expanded_SentimentMatchResult(int result,int away) {
     _expandedResults[_expandedResultHead]=(uint8_t)(result>0?3:result<0?0:1);
     _expandedResultHead=(uint8_t)((_expandedResultHead+1u)%5u);
     if(_expandedResultCount<5) _expandedResultCount++;
-    _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
     /* Travel is charged per AWAY match, not every week.  Home = zero.
      * Original weeklyRunningCosts is club overhead, never mislabeled as travel.
      * All charges enter the same SWOS finance ledger and are saved. */
@@ -386,10 +356,7 @@ void Expanded_SentimentMatchResult(int result,int away) {
             INT32_MAX:_seasonRunningCostsAccum+(int32_t)cost;
         _seasonRunningCostsAccum2=_seasonRunningCostsAccum2>INT32_MAX-(int32_t)cost?
             INT32_MAX:_seasonRunningCostsAccum2+(int32_t)cost;
-        unsigned fatigue=_expandedTravelFatigue+Expanded_AwayFatigue(_expandedFacilityLevels[2]);
-        _expandedTravelFatigue=(uint8_t)(fatigue>60?60:fatigue);
     }
-    _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
     /* Dismissal is requested only here. The actual modal is opened from
      * PlayMatchMenu / NextMatch, never during the result callback. */
     if((unsigned)_expandedBoardMood+(unsigned)_expandedFanMood<40u)
@@ -452,10 +419,8 @@ static void ensure_club(void)
     _expandedStaffLastWeek=_expandedSponsorLastWeek=_expandedTvLastWeek=0;
     _expandedTravelLastWeek=_expandedTravelSeason=0;
     _expandedBusinessStaffHover=0;
-    _expandedResultCount=_expandedResultHead=_expandedTravelFatigue=0;
+    _expandedResultCount=_expandedResultHead=0;
     memset(_expandedResults,0,sizeof _expandedResults);
-    _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
-    _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
     _expandedFinanceSeasonView=0;
     _expandedBoardMood=(uint8_t)Expanded_InitialBoardLiking(
         _expandedManagerFame,_expandedContractPremiumPct,
@@ -479,10 +444,8 @@ void Expanded_EconomyReset(void)
     _expandedStaffLastWeek=_expandedSponsorLastWeek=_expandedTvLastWeek=0;
     _expandedTravelLastWeek=_expandedTravelSeason=0;
     _expandedBusinessStaffHover=0;
-    _expandedResultCount=_expandedResultHead=_expandedTravelFatigue=0;
+    _expandedResultCount=_expandedResultHead=0;
     memset(_expandedResults,0,sizeof _expandedResults);
-    _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
-    _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
     _expandedLowConfidenceMatches=0;
     _expandedContractPremiumPct=0;_expandedSuccessfulRaises=0;
     s_expandedDismissalPending=0;
@@ -537,10 +500,10 @@ void Expanded_FacilityDetailInit(void) {
     unsigned char c = Expanded_CurrencyGlyph();
     snprintf(_expandedFacilityDetailLines[0],72,"%s  LEVEL %u/5",s_facilityNames[idx],lv);
     if (idx==0) snprintf(_expandedFacilityDetailLines[1],72,"CAPACITY %lu",(unsigned long)s_capacity[lv-1]);
-    else if (idx==1) snprintf(_expandedFacilityDetailLines[1],72,"TRAINING EFFECT +%u",Expanded_TrainingGain(lv,_expandedFacilityLevels[4]));
+    else if (idx==1) snprintf(_expandedFacilityDetailLines[1],72,"SLOTS %u/DAY %u/WEEK",Expanded_TrainingDailySlots(lv),Expanded_TrainingWeeklySlots(lv));
     else if (idx==2) snprintf(_expandedFacilityDetailLines[1],72,"AWAY TRAVEL: %c%u / MATCH",c,Expanded_TravelMatchCost(lv));
     else if (idx==3) snprintf(_expandedFacilityDetailLines[1],72,"SPONSOR APPEAL %u%%",Expanded_OfficeSponsorPct(lv));
-    else if (idx==4) snprintf(_expandedFacilityDetailLines[1],72,"WEEKLY RECOVERY +%u",Expanded_FitnessRecovery(lv));
+    else if (idx==4) snprintf(_expandedFacilityDetailLines[1],72,"DAILY RECOVERY +%u   REST +%u",lv,11u+lv);
     else if (idx==5) snprintf(_expandedFacilityDetailLines[1],72,"SCOUT REACH: %s",
              lv==1?"HOME":lv==2?"5 NEIGHBOURS":lv==3?"REGIONAL":lv==4?"MOST COUNTRIES":"WORLDWIDE");
     else if (idx==6) snprintf(_expandedFacilityDetailLines[1],72,"INJURY RECOVERY +%u%%",Expanded_MedicalPct(lv));
@@ -2783,6 +2746,39 @@ static void ui_ce_round_text(const ExpandedUniversalRegistry *reg,const Expanded
         if(legs==2u)snprintf(out+strlen(out),n-strlen(out)," L%u",(unsigned)f->key.leg+1u);
     }
 }
+/* Shared with Training. Return 2 for a fixture today, 1 for recovery day. */
+int Expanded_TrainingCalendarDay(uint16_t team)
+{
+    const ExpandedUniversalRegistry *reg=ExpandedUniversal_CarRegistry();
+    int32_t today;
+    if(!ExpandedUniversalLive_Active() || !ExpandedUniversalLive_TodayIndex(&today) ||
+       !reg || reg->recovery_required || !reg->fixtures || !reg->ledger.entries ||
+       reg->fixture_count!=reg->ledger.count)return 0;
+    const uint8_t file=(uint8_t)(team>>8);
+    ExpandedClubKey manager;
+    if(file>=80u && file<=85u) {
+        manager=ExpandedNationalKey((uint16_t)WORLD_2627,team);
+    } else {
+        const uint8_t country=World_FileCountry(file);
+        const uint16_t slot=World_Slot(file,(uint8_t)team);
+        if(slot>=WORLD_SLOTS || World_SlotTeam(country,slot)!=team)return 0;
+        manager=(ExpandedClubKey){(uint16_t)WORLD_2627,
+            ((uint32_t)country<<16)|((uint32_t)slot+1u),EXP_PARTICIPANT_CLUB};
+    }
+    int recovery=0;
+    for(uint32_t i=0;i<reg->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&reg->fixtures[i];
+        if(f->day_index!=today && f->day_index!=today-1)continue;
+        if(!ExpandedClubKey_Equal(f->home,manager) && !ExpandedClubKey_Equal(f->away,manager))continue;
+        const ExpandedFixtureLedgerEntry *entry=&reg->ledger.entries[i];
+        if(!ExpandedFixtureKey_Equal(f->key,entry->key))continue;
+        if(f->day_index==today &&
+           (entry->state==EXP_FIXTURE_SCHEDULED || entry->state==EXP_FIXTURE_PLAYED))return 2;
+        if(f->day_index==today-1 && entry->state==EXP_FIXTURE_PLAYED)recovery=1;
+    }
+    return recovery;
+}
+
 static void ui_render_ce_calendar(void)
 {
     extern void *_competitionsTable[];
@@ -3409,8 +3405,15 @@ void Expanded_DrawRosterStatsPopup(const PlayerFile *p,const TeamFileEx *team,un
     ExpandedSquadSkills s=ui_player_skills(p);
     static const char *const names[7]={"PASSING","VELOCITY","HEADING","TACKLING",
                                       "CONTROL","SPEED","FINISHING"};
-    unsigned values[7]={s.passing,s.velocity,s.heading,s.tackling,
-                        s.control,s.speed,s.finishing};
+    unsigned raw[7]={s.passing,s.velocity,s.heading,s.tackling,
+                     s.control,s.speed,s.finishing};
+    unsigned values[7];
+    for(unsigned i=0;i<7u;++i) {
+        /* The match engine uses the low 3 bits (0..7) of each nibble.
+         * Show that real ability on the same 0..100 scale as player value. */
+        const unsigned effective=raw[i]&7u;
+        values[i]=(effective*100u+3u)/7u;
+    }
     /* Two close columns (4+4), fully opaque right up to the outline.
      * Both keyboard/joypad focus and mouse hover use this same geometry. */
     const int x=EXP_SQUAD_TOOLTIP_X,w=EXP_SQUAD_TOOLTIP_W,
@@ -3420,11 +3423,18 @@ void Expanded_DrawRosterStatsPopup(const PlayerFile *p,const TeamFileEx *team,un
     rect(x+1,y+1,w-2,11,46);
     ui_native_ellipsis(x+4,y+4,w-72,15,(const char*)p->playerName,-1);
     char line[32];
+    int formRaw=(int)(int8_t)p->form;
+    unsigned formPct=50u;
+    if((uint8_t)p->form!=PLAYER_FORM_TRIALIST && (uint8_t)p->form!=PLAYER_FORM_RESERVE) {
+        int x2=(formRaw+100)*99/200+1;
+        if(x2<1)x2=1;
+        if(x2>100)x2=100;
+        formPct=(unsigned)x2;
+    }
     {
-        int f=(int)(int8_t)p->form;
-        if(f==(int8_t)PLAYER_FORM_TRIALIST)snprintf(line,sizeof line,"TRIAL");
-        else if(f==(int8_t)PLAYER_FORM_RESERVE)snprintf(line,sizeof line,"RESERVE");
-        else snprintf(line,sizeof line,"FORM %+d",f);
+        if((uint8_t)p->form==PLAYER_FORM_TRIALIST)snprintf(line,sizeof line,"TRIAL");
+        else if((uint8_t)p->form==PLAYER_FORM_RESERVE)snprintf(line,sizeof line,"RESERVE");
+        else snprintf(line,sizeof line,"FORM %u",formPct);
         ui_native_text(x+w-4,y+4,66,15,line,1);
     }
     for(unsigned i=0;i<7;i++) {
@@ -3433,12 +3443,7 @@ void Expanded_DrawRosterStatsPopup(const PlayerFile *p,const TeamFileEx *team,un
         if(i%4u & 1u) rect(xx-1,yy,w/2-2,9,42);
         ui_native_text(xx,yy,53,2,names[i],-1);
         snprintf(line,sizeof line,"%u",values[i]);
-        ui_native_text(xx+57,yy,12,15,line,1);
-        int perf=(int)Expanded_TeamPerformancePct(_expandedCurrentForm,_expandedTeamMorale)-100;
-        int delta=(int)((values[i]*(unsigned)(perf<0?-perf:perf)+50u)/100u);
-        if(perf<0) delta=-delta;
-        snprintf(line,sizeof line,"%+d",delta);
-        ui_native_text(xx+61,yy,21,delta>0?3:(delta<0?10:2),line,-1);
+        ui_native_text(xx+80,yy,18,15,line,1);
     }
     {
         uint8_t mor=65u,sta=65u;
@@ -3447,14 +3452,8 @@ void Expanded_DrawRosterStatsPopup(const PlayerFile *p,const TeamFileEx *team,un
             (void)ExpPid_ConditionForSlot(tn,(uint8_t)file,(const char *)p->playerName,
                                           p->nationality,&mor,&sta);
         }
-        int f=(int)(int8_t)p->form;
-        unsigned forma=50u;
-        if((uint8_t)p->form!=PLAYER_FORM_TRIALIST && (uint8_t)p->form!=PLAYER_FORM_RESERVE) {
-            int x2=(f+100)*99/200+1;
-            if(x2<1)x2=1;if(x2>100)x2=100;forma=(unsigned)x2;
-        }
         const char *nm2[3]={"FORMA","MORALE","STANCHEZZA"};
-        unsigned val2[3]={forma,mor,sta};
+        unsigned val2[3]={formPct,mor,sta};
         for(unsigned j=0;j<3;++j) {
             int col=(int)(j&1u), yy=y+52+(int)(j/2u)*9;
             int xx=x+4+col*82;
@@ -3778,17 +3777,6 @@ static void ui_squad_render(void) {
         FormatPlayerValueOrStatusText((uint8_t*)p-sizeof(TeamFile),value);
         ui_native_text(311,y,48,2,(const char*)value,1);
     }
-    /* Team-wide form and morale, both percentage + shared five-face scale. */
-    rect(5,49,84,19,40);cb_box_outline(5,49,84,19,204);
-    if(nominal||startPreview)snprintf(line,sizeof line,"FORM NO DATA");
-    else snprintf(line,sizeof line,"FORM %u%%",(unsigned)_expandedCurrentForm);
-    ui_native_text(37,55,65,15,line,0);
-    if(!nominal&&!startPreview)cb_mood_face(80,58,_expandedCurrentForm);
-    rect(231,49,85,19,40);cb_box_outline(231,49,85,19,204);
-    if(nominal||startPreview)snprintf(line,sizeof line,"MORALE NO DATA");
-    else snprintf(line,sizeof line,"MORALE %u%%",(unsigned)_expandedTeamMorale);
-    ui_native_text(265,55,72,15,line,0);
-    if(!nominal&&!startPreview)cb_mood_face(307,58,_expandedTeamMorale);
     if(nominal){
         unsigned total=Expanded_NominalSquadCount(),first=Expanded_NominalSquadOffset()+1u;
         unsigned last=first+16u;if(last>total)last=total;

@@ -403,15 +403,18 @@ int ExpBenchNameSprites_Build(void)
     s_extraNameReady=1;
     return 1;
 }
-/* v00.13.323 LONG BENCH ART (RG-MATCH-BENCH-EXT): the approved data/expanded/bench_long.png (21x112,
- * 15 seats + coach slot, 7 px per slot) turned into game sprites: for each bench of N=6..15 seats
- * two variants of height 7*(N+1): "upper" = the BOTTOM rows of the art (the player's bench grows
- * upwards and keeps its lower end), "lower" = the TOP rows (the CPU bench grows downwards and keeps
- * its upper end). Table slots 1704..1723. Colours are mapped to the palette of the match
+/* v00.13.323 LONG BENCH ART (RG-MATCH-BENCH-EXT): the approved data/expanded/bench_long.png turned
+ * into game sprites. v465: the asset is 21x123: the 21x136 art with 13 FLAT interior rows removed
+ * in the middle (foot art intact, 11 rows); the coach sits at art row 0 (inside the art) and the
+ * 15 seats follow at the OG 7 px pitch (last seat origin 105, last sprite 105..122 = the art's
+ * last row, over the foot art rows 112..122). Art + the 5-row drop shadow fit the 272-line
+ * centred bench view at native scale. Both variants ("upper"/"lower") use the whole art: the
+ * upper bench keeps its lower end and grows upward, the lower bench keeps its upper end and
+ * grows downward. Table slots 1704..1723. Colours are mapped to the palette of the match
  * (Platform_NearestColour), alpha<128 is transparent (index 0). Built lazily, once per match. */
 #define EXP_BENCHART_FIRST 1704
 #define EXP_BENCHART_W 21
-#define EXP_BENCHART_H 112
+#define EXP_BENCHART_H 123
 static SpriteGraphics s_benchArtHdr[20];
 /* v342 (user 26/11/2026): every bench carries the OG bench drop shadow below its end: 5 rows, columns
  * 3..20, colour of the original shell shadow (0,34,0 measured on the OG tile bench), so both benches
@@ -486,13 +489,13 @@ int ExpBenchLongSprite(unsigned count,int upper)
                         indexed[y][x] = BenchColour(rgb, colours, p[0], p[1], p[2]);
                 }
             for(n=6;n<=15;++n) {
-                const unsigned H=7u*(n+1u);
+                const unsigned H=EXP_BENCHART_H;
                 int v;
-                for(v=0;v<2;++v) {        /* v0 = upper (bottom rows), v1 = lower (top rows) */
-                    const unsigned k=(n-6u)*2u+(unsigned)v, y0=v==0?EXP_BENCHART_H-H:0u;
+                for(v=0;v<2;++v) {        /* v0 = upper, v1 = lower: the whole 21x136 asset */
+                    const unsigned k=(n-6u)*2u+(unsigned)v;
                     SpriteGraphics *hd=&s_benchArtHdr[k];
                     memset(s_benchArtPix[k],0,sizeof s_benchArtPix[k]);
-                    memcpy(s_benchArtPix[k], indexed[y0], H * sizeof indexed[0]);
+                    memcpy(s_benchArtPix[k], indexed[0], H * sizeof indexed[0]);
                     *hd=*t[0x8D];
                     hd->sprData=s_benchArtPix[k];hd->maskPtr=0;hd->type=0;
                     for (y = H; y < H + EXP_BENCHART_SHADOW_H; ++y)

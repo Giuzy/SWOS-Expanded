@@ -612,6 +612,8 @@ extern int32_t _sim_draw_width;
  * at before the first highlight (`move.w #313,d2`, SWOS2.s:20826, against
  * `mov word ptr D2, 349`, swos.asm:9090). */
 #define SIM_CAMERA_BENCH_Y    ((int16_t)(0x1C1 - SIM_CAMERA_CENTRE_Y))
+/* v465: the bench view is centred again (no focus shift; see move_camera.c), so the original
+ * +/-10 tolerance for "the camera has reached the bench" is sufficient. */
 #define SIM_CAMERA_BENCH_Y_LO ((int16_t)(SIM_CAMERA_BENCH_Y - 10))
 #define SIM_CAMERA_BENCH_Y_HI ((int16_t)(SIM_CAMERA_BENCH_Y + 10))
 

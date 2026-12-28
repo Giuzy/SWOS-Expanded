@@ -1,3 +1,4 @@
+#include "expanded_player_identity.h"
 /*
  * Amiga SWOS RE Project
  * SWOS Amiga C/68000 Reversed by Ben Baker (https://github.com/benbaker76)
@@ -28,7 +29,6 @@
 #include "diy_competition.h"
 #include "deterministic.h"
 #include "auto_skip_debug.h"
-#include "expanded_team_mood.h"
 #include <string.h> /* memcpy: aligned snapshot of packed competition fields */
 #include "squad_extras.h"
 #include "expanded_matchday.h"
@@ -1216,20 +1216,11 @@ void CalculateViewResult(DIYCompetition *ctx, uint16_t modeFlag,
             (uint16_t)team2ViewBaseIndex, team2);
     }
 
+    /* Diagnostic-only neutral factors: team form/morale are no longer gameplay inputs. */
     unsigned mood1=100u,mood2=100u;
     int economic1=team1ViewBaseIndex-initial1,economic2=team2ViewBaseIndex-initial2;
 #ifdef SWOS_SDL_BUILD
     if(_gameType==4) {
-        extern uint16_t _isCareer,_selTeamNumber,_expandedEconomyClubId;
-        extern volatile uint16_t _youreSacked;
-        extern uint8_t _expandedCurrentForm,_expandedTeamMorale;
-        if(_isCareer && !_youreSacked && _expandedEconomyClubId==_selTeamNumber) {
-            const unsigned pct=Expanded_TeamPerformancePct(_expandedCurrentForm,_expandedTeamMorale);
-            if(team1==&_careerTeam)mood1=pct;
-            if(team2==&_careerTeam)mood2=pct;
-        }
-        team1ViewBaseIndex=(int16_t)((team1ViewBaseIndex*mood1+50u)/100u);
-        team2ViewBaseIndex=(int16_t)((team2ViewBaseIndex*mood2+50u)/100u);
         if(team1ViewBaseIndex>31)team1ViewBaseIndex=31;
         if(team2ViewBaseIndex>31)team2ViewBaseIndex=31;
     }
@@ -1788,29 +1779,35 @@ void AdjustPlayerSkills(uint16_t playerIdx, TeamFile *teamFile,
         s_skillFactor[teamGame == &_topTeamInGame ? 0 : 1][playerIdx] = d4;
 #endif
 
-    /* Expanded: adjust only the current managed club at match setup,
-     * never PlayerFile stats or unrelated friendly games. */
-    unsigned expandedPct=100u;
+    /* Expanded: per-player form/morale/stamina and learned-role efficiency.
+     * Apply to every club (CPU included), without changing PlayerFile stats. */
     double expandedBoost=1.0;
     double expandedCond=1.0;
 #ifdef SWOS_SDL_BUILD
-    { extern uint16_t _isCareer,_selTeamNumber;
-      extern volatile uint16_t _youreSacked;
-      extern uint16_t _expandedEconomyClubId;
-      extern uint8_t _expandedCurrentForm,_expandedTeamMorale;
-      extern double ExpandedQuickCE_50HzBoostFactor(unsigned side);
+    { extern double ExpandedQuickCE_50HzBoostFactor(unsigned side);
       unsigned clubId=((unsigned)tf->countryNumber<<8)|tf->teamOrdinal;
-      if(_isCareer && !_youreSacked && _expandedEconomyClubId==_selTeamNumber &&
-         clubId==_selTeamNumber)
-          expandedPct=Expanded_TeamPerformancePct(_expandedCurrentForm,_expandedTeamMorale);
       expandedBoost=ExpandedQuickCE_50HzBoostFactor(teamGame==&_topTeamInGame?0u:1u);
-      { uint8_t cm=65u,cs=65u;
-        if(ExpPid_ConditionForSlot((uint16_t)(((uint16_t)tf->countryNumber<<8)|tf->teamOrdinal),
-              (uint8_t)playerIdx,(const char*)pf->playerName,pf->nationality,&cm,&cs)) {
-            int mf=100+((int)cm-65)/3,sf=100+((int)cs-65)/3;
-            if(mf<75)mf=75;if(mf>125)mf=125;if(sf<75)sf=75;if(sf>125)sf=125;
-            expandedCond=(double)mf*(double)sf/10000.0;
-        }
+      {   int ff=100+((int)(int8_t)pf->form)/4;
+          if(ff<75){ff=75;}
+          if(ff>125){ff=125;}
+          expandedCond=(double)ff/100.0;
+      }
+      const uint32_t pid=ExpPid_ConditionPerson((uint16_t)clubId,
+          (uint8_t)pi->playerIndex,(const char *)pf->playerName,pf->nationality);
+      if(pid) {
+          int mf=100+((int)ExpPid_GetMorale(pid)-65)/3;
+          int sf=100+((int)ExpPid_GetStamina(pid)-65)/3;
+          if(mf<75)mf=75;
+          if(mf>125)mf=125;
+          if(sf<75)sf=75;
+          if(sf>125)sf=125;
+          expandedCond*=(double)mf*(double)sf/10000.0;
+          const int role=ExpandedPlayerValue_SlotRole((const TeamFileEx *)tf,playerIdx);
+          if(role>=0 && ExpPid_TrainingValue(pid,1,(unsigned)role)) {
+              unsigned before=ExpandedPlayerValue_ActualForPerson(pf,(uint8_t)role,0,65,65,0);
+              unsigned after=ExpandedPlayerValue_ActualForPerson(pf,(uint8_t)role,0,65,65,pid);
+              if(before)expandedCond*= (double)after/before;
+          }
       }
     }
 #endif
@@ -1837,7 +1834,6 @@ void AdjustPlayerSkills(uint16_t playerIdx, TeamFile *teamFile,
         uint16_t rawSkill = (uint16_t)(skills & 0xF);
 
         uint16_t scaled = ScaleSkill(rawSkill, d4, teamGame);
-        if(expandedPct!=100u) scaled=(uint16_t)((scaled*expandedPct+50u)/100u);
         if(expandedCond!=1.0) scaled=(uint16_t)((double)scaled*expandedCond+0.5);
         if(expandedBoost!=1.0 || expandedCond!=1.0) {
             if(expandedBoost!=1.0) scaled=(uint16_t)((double)scaled*expandedBoost+0.5);
@@ -1889,7 +1885,7 @@ void AdjustPlayerSkills(uint16_t playerIdx, TeamFile *teamFile,
                 gkSkill = 0;
         }
 
-        if(expandedPct!=100u) gkSkill=(int16_t)((gkSkill*(int)expandedPct+50)/100);
+        if(expandedCond!=1.0) gkSkill=(int16_t)((double)gkSkill*expandedCond+0.5);
         if(gkSkill>7) gkSkill=7;
         if(gkSkill<0) gkSkill=0;
         if(expandedBoost!=1.0) {
@@ -2773,8 +2769,8 @@ uint8_t ExpandedPlayerValue_RoleEffect(uint8_t knowledge_pct)
     if(f>100u)f=100u;
     return (uint8_t)f;
 }
-uint8_t ExpandedPlayerValue_Actual(const PlayerFile *pf,uint8_t role,int8_t form,
-                                   uint8_t morale,uint8_t stamina)
+uint8_t ExpandedPlayerValue_ActualForPerson(const PlayerFile *pf,uint8_t role,int8_t form,
+                                            uint8_t morale,uint8_t stamina,uint32_t pid)
 {
     unsigned base=ExpandedPlayerValue_Base(pf);
     unsigned natural,eff;
@@ -2788,18 +2784,26 @@ uint8_t ExpandedPlayerValue_Actual(const PlayerFile *pf,uint8_t role,int8_t form
     natural=((uint8_t)pf->positionAndFace&PF_POSITION_MASK)>>PF_POSITION_SHIFT;
     if(factor<75)factor=75;
     if(factor>125)factor=125;
+    const unsigned learned=pid ? ExpPid_TrainingValue(pid,1,role) : 0u;
     if(role==0u && natural!=0u) {
         /* OG special goalkeeper rule: non-GK in goal ~25% strength; the
          * role-knowledge curve is not applied a second time. */
-        v=(base*(unsigned)factor*25u+5000u)/10000u;
+        eff=25u+75u*(learned>100u?100u:learned)/100u;
+        v=(base*(unsigned)factor*eff+5000u)/10000u;
     } else {
-        eff=ExpandedPlayerValue_RoleEffect(ExpandedPlayerValue_RoleKnowledge(pf,role));
+        unsigned knowledge=ExpandedPlayerValue_RoleKnowledge(pf,role)+learned;
+        eff=ExpandedPlayerValue_RoleEffect((uint8_t)(knowledge>100 ? 100 : knowledge));
         v=(base*eff*(unsigned)factor+5000u)/10000u;
     }
     v=(v*(unsigned)mf+50u)/100u;
     v=(v*(unsigned)sf+50u)/100u;
     if(v>125u)v=125u;
     return (uint8_t)v;
+}
+uint8_t ExpandedPlayerValue_Actual(const PlayerFile *pf,uint8_t role,int8_t form,
+                                   uint8_t morale,uint8_t stamina)
+{
+    return ExpandedPlayerValue_ActualForPerson(pf,role,form,morale,stamina,0);
 }
 uint8_t ExpandedPlayerValue_Match(const PlayerFile *pf,uint8_t role,int8_t form)
 {

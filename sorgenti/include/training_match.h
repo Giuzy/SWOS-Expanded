@@ -21,6 +21,6 @@ void TrainingMatch_ApplyUseMatchTeamAndSwapSubs(void);
 void TrainingMatch_TryAddTrialPlayerAtPosition(uint16_t position);
 void TrainingMatch_AddTrialPlayersForNewSeason(void);
 
-/* --- Chunk 200: PlayTrainingGame + BuildCurrentTeam --- */
+/* --- Chunk 200: Expanded_OpenTrainingMenu + BuildCurrentTeam --- */
 void TrainingMatch_BuildCurrentTeamFromCareerTeam(void);
-void PlayTrainingGame(void);
+void Expanded_OpenTrainingMenu(void);

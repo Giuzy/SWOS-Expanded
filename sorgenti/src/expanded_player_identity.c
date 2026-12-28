@@ -22,9 +22,33 @@ typedef struct PidState {
 } PidState;
 static PidState s;
 static uint8_t *s_cmorale,*s_cstam;
+typedef struct { uint64_t skill, role; } TrainingProgress;
+static TrainingProgress *s_training;
 static int32_t *s_clast;
 static uint32_t s_ccap;
 static int32_t s_cond_recover_day=INT32_MIN;
+static int s_trainAfterMatch;
+static int32_t s_trainingDay=-1;
+static unsigned s_trainingDaily, s_trainingWeekly;
+static uint32_t s_restUsed;
+
+void ExpPid_TrainingUsage(int32_t day,unsigned *daily,unsigned *weekly,uint32_t *rest)
+{
+    *daily=day==s_trainingDay ? s_trainingDaily : 0;
+    *weekly=s_trainingDay>=0 && day/7==s_trainingDay/7 ? s_trainingWeekly : 0;
+    *rest=day==s_trainingDay ? s_restUsed : 0;
+}
+void ExpPid_RecordTraining(int32_t day,unsigned cost,uint32_t rest)
+{
+    ExpPid_TrainingUsage(day,&s_trainingDaily,&s_trainingWeekly,&s_restUsed);
+    s_trainingDay=day;
+    s_trainingDaily+=cost;
+    s_trainingWeekly+=cost;
+    s_restUsed|=rest;
+}
+
+int ExpPid_TrainAfterMatch(void) { return s_trainAfterMatch; }
+void ExpPid_ToggleTrainAfterMatch(void) { s_trainAfterMatch=!s_trainAfterMatch; }
 /* journal of the latest events (undo, idempotence); not persisted: a played
  * fixture never runs again after CONTINUE */
 #define PID_JOURNAL 4096u
@@ -38,7 +62,10 @@ static void natkey_free(void);
 void ExpPid_Reset(void)
 {
     natkey_free();
-    free(s.p);free(s.rows);free(s.rh);free(s.fh);free(s_cmorale);free(s_cstam);free(s_clast);s_cmorale=s_cstam=NULL;s_clast=NULL;s_ccap=0u;s_cond_recover_day=INT32_MIN;
+    s_trainAfterMatch=0;
+    s_trainingDay=-1;
+    s_trainingDaily=s_trainingWeekly=s_restUsed=0;
+    free(s.p);free(s.rows);free(s.rh);free(s.fh);free(s_cmorale);free(s_cstam);free(s_clast);free(s_training);s_training=NULL;s_cmorale=s_cstam=NULL;s_clast=NULL;s_ccap=0u;s_cond_recover_day=INT32_MIN;
     memset(&s,0,sizeof s);s_jn=0u;s_jhead=0u;rs_reset(&s_done);
 }
 uint32_t ExpPid_Count(void){return s.n;}
@@ -548,13 +575,17 @@ int ExpPid_Decode(const char *t)
 static void cond_ensure(void)
 {
     uint8_t *m,*st;int32_t *ld;uint32_t i;
+    TrainingProgress *tp;
     if(s_ccap>=s.n)return;
     m=(uint8_t *)realloc(s_cmorale,s.n);
     st=(uint8_t *)realloc(s_cstam,s.n);
     ld=(int32_t *)realloc(s_clast,(size_t)s.n*sizeof *ld);
-    if(!m || !st || !ld){ if(m)s_cmorale=m; if(st)s_cstam=st; if(ld)s_clast=ld; return; }
+    tp=realloc(s_training,(size_t)s.n*sizeof *tp);
+    if(tp)s_training=tp;
+    if(!m || !st || !ld || !tp){ if(m)s_cmorale=m; if(st)s_cstam=st; if(ld)s_clast=ld; return; }
     s_cmorale=m;s_cstam=st;s_clast=ld;
     if(s_ccap<s.n){
+        memset(s_training+s_ccap,0,(s.n-s_ccap)*sizeof *s_training);
         memset(s_cmorale+s_ccap,65,s.n-s_ccap);
         memset(s_cstam+s_ccap,65,s.n-s_ccap);
         for(i=s_ccap;i<s.n;++i)s_clast[i]=INT32_MIN;
@@ -592,7 +623,7 @@ static int cond_day_delta(int32_t offset)
     default:return 0;                     /* normal training */
     }
 }
-void ExpPid_ConditionDailyRecover(int32_t today)
+void ExpPid_ConditionDailyRecover(int32_t today,uint16_t club,unsigned fitness)
 {
     uint32_t i;
     if(!s.n)return;
@@ -601,12 +632,12 @@ void ExpPid_ConditionDailyRecover(int32_t today)
     if(today<=s_cond_recover_day)return;
     {
         int32_t d;
-        for(i=0;i<s_ccap;++i) {
+        for(i=0;i<s.n;++i) {
             int32_t ld=s_clast[i];
             if(ld==INT32_MIN)continue;
             { int v=(int)s_cstam[i];
               for(d=s_cond_recover_day+1;d<=today;++d) {
-                  if(d>ld)v+=cond_day_delta(d-ld);
+                  if(d>ld)v+=cond_day_delta(d-ld)+(s.p[i].club_team==club ? (int)fitness : 0);
               }
               if(v<1)v=1;
               if(v>100)v=100;
@@ -616,10 +647,40 @@ void ExpPid_ConditionDailyRecover(int32_t today)
     }
     s_cond_recover_day=today;
 }
+uint32_t ExpPid_ConditionPerson(uint16_t team,uint8_t idx,const char *name,int8_t nat)
+{
+    uint32_t pid=ExpPid_ForClub(team,idx,name,nat);
+    if(pid || !name || !s.fhcap)return pid;
+    uint32_t h=(uint32_t)fp_hash(name,nat)&(s.fhcap-1u);
+    while(s.fh[h]) {
+        const ExpPidPerson *p=&s.p[s.fh[h]-1u];
+        if(p->status==EXP_PID_CLUB_ONLY && p->club_team==team && p->club_idx==idx &&
+           fp_eq(p,name,nat))return p->pid;
+        h=(h+1u)&(s.fhcap-1u);
+    }
+    /* Not every club player appears in a national squad: give that exact club
+     * slot its own stable condition record, so CPU clubs evolve too. Never do
+     * this for national-team records, which synchronize from the club person. */
+    if(((team>>8)>=80u) && ((team>>8)<=85u))return 0u;
+    return ExpPid_ForClubScorer(team,idx,name,nat);
+}
+uint8_t ExpPid_TrainingValue(uint32_t pid,int role,unsigned index)
+{
+    if(!pid || pid>s_ccap || index>=8)return 0;
+    const TrainingProgress *p=&s_training[pid-1];
+    return (uint8_t)((role?p->role:p->skill)>>(8*index));
+}
+void ExpPid_SetTrainingValue(uint32_t pid,int role,unsigned index,uint8_t value)
+{
+    cond_ensure();
+    if(!pid || pid>s_ccap || index>=8)return;
+    uint64_t *field=role?&s_training[pid-1].role:&s_training[pid-1].skill;
+    *field=(*field&~(UINT64_C(255)<<(8*index)))|((uint64_t)value<<(8*index));
+}
 int ExpPid_ConditionForSlot(uint16_t team,uint8_t idx,const char *name,int8_t nat,
                             uint8_t *morale,uint8_t *stamina)
 {
-    uint32_t pid=ExpPid_ForClub(team,idx,name,nat);
+    uint32_t pid=ExpPid_ConditionPerson(team,idx,name,nat);
     if(!pid)return 0;
     if(morale)*morale=ExpPid_GetMorale(pid);
     if(stamina)*stamina=ExpPid_GetStamina(pid);
@@ -628,15 +689,18 @@ int ExpPid_ConditionForSlot(uint16_t team,uint8_t idx,const char *name,int8_t na
 char *ExpPid_ConditionEncode(void)
 {
     cond_ensure();
-    size_t cap=32u+(size_t)s.n*36u;
+    if(s_ccap<s.n)return NULL;
+    size_t cap=128u+(size_t)s.n*72u;
     char *t=(char *)malloc(cap);
     size_t o=0;uint32_t i,n=0u;
     if(!t)return NULL;
-    for(i=0;i<s.n;++i)if(s_cmorale[i]!=65u || s_cstam[i]!=65u || s_clast[i]!=INT32_MIN)++n;
-    o=(size_t)snprintf(t,cap,"PC01;%lu;",(unsigned long)n);
-    for(i=0;i<s.n && o<cap;++i)if(s_cmorale[i]!=65u || s_cstam[i]!=65u || s_clast[i]!=INT32_MIN)
-        o+=(size_t)snprintf(t+o,cap-o,"%lu,%u,%u,%ld;",(unsigned long)(i+1u),
-            (unsigned)s_cmorale[i],(unsigned)s_cstam[i],(long)s_clast[i]);
+    for(i=0;i<s.n;++i)if(s_cmorale[i]!=65u || s_cstam[i]!=65u || s_clast[i]!=INT32_MIN || s_training[i].skill || s_training[i].role)++n;
+    o=(size_t)snprintf(t,cap,"PC01;%lu,%d,%ld,%u,%u,%lu;",(unsigned long)n,
+        s_trainAfterMatch,(long)s_trainingDay,s_trainingDaily,s_trainingWeekly,(unsigned long)s_restUsed);
+    for(i=0;i<s.n && o<cap;++i)if(s_cmorale[i]!=65u || s_cstam[i]!=65u || s_clast[i]!=INT32_MIN || s_training[i].skill || s_training[i].role)
+        o+=(size_t)snprintf(t+o,cap-o,"%lu,%u,%u,%ld,%llx,%llx;",(unsigned long)(i+1u),
+            (unsigned)s_cmorale[i],(unsigned)s_cstam[i],(long)s_clast[i],(unsigned long long)s_training[i].skill,
+            (unsigned long long)s_training[i].role);
     if(o>=cap){free(t);return NULL;}
     return t;
 }
@@ -645,8 +709,10 @@ int ExpPid_ConditionValidate(const char *t)
     unsigned long n=0,i;const char *p;
     if(!t || strncmp(t,"PC01;",5) || sscanf(t+5,"%lu;",&n)!=1 || n>2000000ul)return 0;
     p=strchr(t+5,';');if(!p)return 0;++p;
-    for(i=0;i<n;++i){unsigned long pid;unsigned m,st;long ld;int used=0;
-        if(sscanf(p,"%lu,%u,%u,%ld;%n",&pid,&m,&st,&ld,&used)!=4 || !used || !pid || m>100u || st>100u || ld<INT32_MIN || ld>INT32_MAX)return 0;
+    for(i=0;i<n;++i){unsigned long pid;unsigned m,st;long ld;unsigned long long skill=0,role=0;int used=0;
+        if(sscanf(p,"%lu,%u,%u,%ld,%16llx,%16llx;%n",&pid,&m,&st,&ld,&skill,&role,&used)!=6 || !used)
+            sscanf(p,"%lu,%u,%u,%ld;%n",&pid,&m,&st,&ld,&used);
+        if(!used || !pid || m>100u || st>100u || ld<INT32_MIN || ld>INT32_MAX)return 0;
         p+=used;}
     return *p==0;
 }
@@ -655,11 +721,28 @@ int ExpPid_ConditionDecode(const char *t)
     unsigned long n=0,i;const char *p;
     if(!ExpPid_ConditionValidate(t))return 0;
     cond_ensure();
-    for(i=0;i<s.n;++i){s_cmorale[i]=65u;s_cstam[i]=65u;s_clast[i]=INT32_MIN;}
-    p=strchr(t+5,';');++p;
+    if(s_ccap<s.n)return 0;
+    for(i=0;i<s.n;++i){s_training[i]=(TrainingProgress){0};s_cmorale[i]=65u;s_cstam[i]=65u;s_clast[i]=INT32_MIN;}
+    sscanf(t+5,"%lu",&n);
+    p=strchr(t+5,';');
+    int afterMatch=0;
+    long savedDay=-1;
+    unsigned daily=0,weekly=0;
+    unsigned long rest=0;
+    sscanf(t+5,"%lu,%d,%ld,%u,%u,%lu",&n,&afterMatch,&savedDay,&daily,&weekly,&rest);
+    s_trainAfterMatch=afterMatch==1;
+    s_trainingDay=savedDay>=0 && savedDay<=INT32_MAX ? (int32_t)savedDay : -1;
+    s_trainingDaily=daily<=4 ? daily : 0;
+    s_trainingWeekly=weekly<=8 ? weekly : 0;
+    s_restUsed=(uint32_t)rest;
+    ++p;
     s_cond_recover_day=INT32_MIN;
-    for(i=0;i<n;++i){unsigned long pid;unsigned m,st;long ld;int used=0;
-        sscanf(p,"%lu,%u,%u,%ld;%n",&pid,&m,&st,&ld,&used);
+    for(i=0;i<n;++i){unsigned long pid;unsigned m,st;long ld;unsigned long long skill=0,role=0;int used=0;
+        if(sscanf(p,"%lu,%u,%u,%ld,%16llx,%16llx;%n",&pid,&m,&st,&ld,&skill,&role,&used)!=6 || !used) {
+            skill=role=0;
+            sscanf(p,"%lu,%u,%u,%ld;%n",&pid,&m,&st,&ld,&used);
+        }
+        if(pid<=s.n)s_training[pid-1]=(TrainingProgress){skill,role};
         if(pid<=s.n){s_cmorale[pid-1u]=(uint8_t)m;s_cstam[pid-1u]=(uint8_t)st;s_clast[pid-1u]=(int32_t)ld;}
         p+=used;}
     return 1;

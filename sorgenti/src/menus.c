@@ -949,7 +949,7 @@ void StadiumBeforeDrawRightTeam(void *entryPtr)
  * ================================================================ */
 
 /* ---- External asm functions (not yet ported) ---- */
-extern void PlayTrainingGame(void);
+extern void Expanded_OpenTrainingMenu(void);
 
 /* ---- External asm data ---- */
 extern uint8_t _squadMenu[];
@@ -992,7 +992,7 @@ extern uintptr_t _squadTeamFilePtr;
 /* ================================================================
  * SelectTraining  (SWOS2.s line 56661)
  *
- * Starts training match, then re-activates squad menu at entry 9.
+ * Opens career training, then re-activates the squad menu at entry 9.
  * ================================================================ */
 __attribute__((used, externally_visible))
 void SelectTraining(void)
@@ -1000,12 +1000,7 @@ void SelectTraining(void)
 #ifdef SWOS_SDL_BUILD
     if(s_expandedOfferSquadReadOnly)return;
 #endif
-    PlayTrainingGame();
-    { extern uint16_t _gameType;
-      extern TeamFileEx _careerTeam;
-      extern void Expanded_TrainingComplete(void);
-      if(_gameType==4 && _squadTeamFilePtr==(uintptr_t)&_careerTeam)
-          Expanded_TrainingComplete(); }
+    Expanded_OpenTrainingMenu();
     ActivateMenu(_squadMenu);
     SetCurrentEntry(9);
 }

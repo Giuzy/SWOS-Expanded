@@ -192,6 +192,13 @@ static inline int xbSideOf(const TeamGame *tg){ return (uintptr_t)tg==(uintptr_t
  * InitInGamePlayer, sidecar seats not nominated do not exist), so they are neither drawn nor selectable.
  * Training keeps the OG 5. */
 static inline unsigned xbCount(void){ return _trainingGame ? EXP_BENCH_OG : EXP_BENCH_MAX; }
+/* v465: the LONG bench (coach + 15 players) uses the OG 7 px seat pitch. Its asset
+ * data/expanded/bench_long.png is 21x123: the 21x136 art with 13 FLAT interior rows removed in
+ * the middle (foot art intact). The coach sits at art row 0 (inside the art) and the 15 seats
+ * follow every 7 px; the last sprite ends exactly at the art's last row (over the foot, inside
+ * the art) and the 5-row drop shadow follows. Camera CENTRED (view 313..584), no shift: both
+ * benches sit symmetrically 8 px from the halfway line (upper art rows 319..441 + shadow
+ * 442..446, lower art rows 457..579 + shadow 580..584). Training keeps the OG 5-seat bench. */
 /* a match slot (0..15 native, 16.. sidecar) -> its record; NULL when the slot does not exist */
 static inline PlayerInfo *slotPI(TeamGame *tg,unsigned slot)
 {
@@ -1674,8 +1681,11 @@ static void draw_bench_occupants_only(void)
 }
 #endif
 
+/* v465: the bench world part (benches, coach, sitters, arrow) and the screen-space menu overlay
+ * (title box, entries) are separate entry points so the caller can pick the order; DrawBenchAnd-
+ * SubsMenu() below draws both in the original order. Everything is native scale (no zoom). */
 void __attribute__((used, externally_visible))
-DrawBenchAndSubsMenu(void)
+DrawBenchAndSubsMenuWorld(void)
 {
     uint16_t d0, d1, d2;
 
@@ -1813,8 +1823,9 @@ skip_opponent_1:
     d1 -= 12;
     if (_trainingGame == 0)
         /* v336: the arrow follows the same anchoring as coach and seats (drawBenchPlayersAndCoach):
-         * upper bench coach = legacy - 54, lower = legacy - 5, seat i = coach + 7 i */
-        d0 = (uint16_t)((_benchY < _opponentBenchY ? -54 + 10 : -5) + 7 * (int)d0);   /* v342: upper bench 10 px lower */
+         * v465 upper coach = legacy - 55 (123-row art, art top 319), lower = legacy - 13 (art top 457),
+         * OG 7 px seat pitch; the coach is at art row 0 (inside the art). */
+        d0 = (uint16_t)((_benchY < _opponentBenchY ? -55 : -13) + 7 * (int)d0);
     else
         d0 *= 7;
 
@@ -1846,7 +1857,14 @@ skip_opponent_1:
         if (_subsTrainingTopTeam != 0)
             drawOpponentsBench();
     }
+}
 
+/* The screen-space menu overlay of the bench view (title box + entries / formation menu). */
+void __attribute__((used, externally_visible))
+DrawBenchAndSubsMenuOverlay(void)
+{
+    if (_inSubstitutesMenu == 0)
+        return;
     if (_subsState == 1)
         drawSubstitutesMenu();
     else if (_subsState == 3)
@@ -1855,6 +1873,13 @@ skip_opponent_1:
         drawFormationMenu();
     else if (_subsState == 4)
         drawSubstitutesMenu();
+}
+
+void __attribute__((used, externally_visible))
+DrawBenchAndSubsMenu(void)
+{
+    DrawBenchAndSubsMenuWorld();
+    DrawBenchAndSubsMenuOverlay();
 }
 
 /* ================================================================
@@ -1906,6 +1931,35 @@ static void drawBenchPlayersAndCoach(TeamGame *teamGame, TeamGeneralInfo *team, 
         d6 = 12;
     }
 
+    /* v465 (user): bench life. Purely visual and deterministic from _currentGameTick, consuming no
+     * RNG state (match determinism / replays untouched); it is computed only when the bench is
+     * drawn anyway (the visibility gate in DrawBenchAndSubsMenuWorld returns before this).
+     * Every so often 1-2 random sitters
+     * of each bench get up and do the coach's gesture animation (the standing coach frames of the
+     * same team). The two benches own opposite halves of a 512-tick window, so they never animate
+     * at the same moment; each animating sitter uses its own frame period/phase, so the sitters,
+     * the two coaches and each other never switch frame on the same tick. */
+    const unsigned benchId = (teamGame == &_topTeamInGame) ? 1u : 2u;
+    unsigned animSeat0 = 0u, animSeat1 = 0u, animCount = 0u;
+    if (_trainingGame == 0) {
+        const unsigned benchIdx = (benchId == 1u) ? 0u : 1u;
+        const unsigned slot = (unsigned)_currentGameTick / 512u;
+        const unsigned inSlot = (unsigned)_currentGameTick % 512u;
+        uint32_t h = (slot * 2654435761u) ^ ((benchIdx + 1u) * 0x9E3779B1u);
+        h ^= h >> 15; h *= 0x2C1B3C6Du; h ^= h >> 12; h *= 0x297A2D39u; h ^= h >> 15;
+        if ((h & 3u) != 0u) {                       /* event in 3 slots out of 4 */
+            const unsigned start = benchIdx * 256u + (unsigned)((h >> 8) % 168u);  /* own half only */
+            const unsigned dur = 40u + (unsigned)((h >> 16) & 47u);                 /* 40..87 ticks */
+            if (inSlot >= start && inSlot < start + dur) {
+                animCount = 1u + (unsigned)((h >> 24) & 1u);       /* 1 or 2 sitters */
+                animSeat0 = 1u + (unsigned)((h >> 3) % 15u);
+                animSeat1 = 1u + (unsigned)((h >> 11) % 15u);
+                if (animSeat1 == animSeat0)
+                    animSeat1 = 1u + (animSeat0 % 15u);
+            }
+        }
+    }
+
     d2 -= 0x13;
     d2 += 4;
     if (_trainingGame == 0) {
@@ -1916,15 +1970,17 @@ static void drawBenchPlayersAndCoach(TeamGame *teamGame, TeamGeneralInfo *team, 
          * the old shell (21 px incl. its shadow), so it simply overlays and hides it (user: no fake grass). */
         const int upper = (uint16_t)(d2 + 0x13 - 4) == (_benchY < _opponentBenchY ? _benchY : _opponentBenchY);
         const int legacyCoachY = (int)(int16_t)d2;
-        /* v342 (user 26/11/2026): the upper bench moves 10 px down so that both benches are at the SAME
-         * distance (11 px) from the halfway line (measured on the Windows screenshot: upper art end 21 px
-         * above the line, lower art start 11 px below); its new drop shadow covers the old one. */
-        const int newCoachY = upper ? legacyCoachY - 54 + 10 : legacyCoachY - 5;
+        /* v465: the 21x123 art (7 px seats, coach at art row 0 inside the art) with the bench-view
+         * camera CENTRED (view 313..584) and both benches symmetric 8 px from the halfway line:
+         * upper art rows 319..441 (coach 319 = legacyCoachY-55, shadow 442..446);
+         * lower art rows 457..579 (coach 457 = legacyCoachY-13, shadow 580..584).
+         * Art + full 5-row shadow of both benches fit the centred view. */
+        const int newCoachY = upper ? legacyCoachY - 55 : legacyCoachY - 13;
         d2 = (uint16_t)newCoachY;
         {
             const int art = ExpBenchLongSprite(EXP_BENCH_MAX, upper);
             if (art >= 0)
-                DrawSpriteHotspotInCameraView((uint16_t)art, (uint16_t)(d1 - 16), (uint16_t)(d2 - 4));   /* v338: x so that the art covers the old shell exactly (21 px incl. shadow) */
+                DrawSpriteHotspotInCameraView((uint16_t)art, (uint16_t)(d1 - 16), (uint16_t)d2);   /* v465: coach at art row 0 (art top = coach y); v338: x so that the art covers the old shell exactly (21 px incl. shadow) */
         }
     }
 
@@ -1935,13 +1991,16 @@ static void drawBenchPlayersAndCoach(TeamGame *teamGame, TeamGeneralInfo *team, 
             d3 = 0x4A1;
     }
 
-    /* animate coach from frame table */
-    d0 = _currentGameTick;
+    /* animate coach from frame table (v465: the opponent bench's coach runs half a frame step
+     * later -- +16 ticks -- so the two coaches never change frame at the same moment).
+     * drawOpponentsBench marks its call with _subsState=0xFFFF; _initialSubsState is the
+     * menu state before that and is the same for both benches, so it cannot tell them apart. */
+    d0 = (uint16_t)(_currentGameTick + ((int16_t)_subsState < 0 ? 16u : 0u));
     d0 &= 0x1E0;
     d0 >>= 4;
     {
         uint16_t *coachFrames = (uint16_t *)_ourCoachFrames;
-        if ((int16_t)_initialSubsState < 0)
+        if ((int16_t)_subsState < 0)
             coachFrames = (uint16_t *)_opponentCoachFrames;
         d0 = coachFrames[d0 >> 1];
     }
@@ -1967,6 +2026,7 @@ static void drawBenchPlayersAndCoach(TeamGame *teamGame, TeamGeneralInfo *team, 
     }
 
 skip_coach:
+    /* Seat pitch: OG 7 px for both the training bench and the long match bench (v465). */
     d2 += 7;
     if (_trainingGame != 0)
         d2 += 7;
@@ -2024,6 +2084,19 @@ skip_coach:
         goto sprite_chosen;
 
     draw_normal:
+        if (animCount != 0u && (d7 == animSeat0 || (animCount > 1u && d7 == animSeat1))) {
+            /* v465: this sitter does the coach's gesture animation (standing coach frames of its
+             * team, no face offset): own frame period 24..31 and phase, out of step with the
+             * coaches (32-tick period) and with the other bench (opposite window half). */
+            uint16_t *frames = ((int16_t)_subsState < 0)
+                                   ? (uint16_t *)_opponentCoachFrames
+                                   : (uint16_t *)_ourCoachFrames;
+            const unsigned period = 24u + ((d7 * 3u + benchId * 5u) & 7u);
+            const unsigned phase = (d7 * 7u + benchId * 11u) & 31u;
+            const unsigned idx = (((unsigned)_currentGameTick + phase) / period) & 15u;
+            d0 = (uint16_t)(frames[idx] + 0x49E + d5);
+            goto draw_bench_sprite;
+        }
         d0 = 0x4AF;
         if (_gameMaxSubstitutes > 5) {
             if (d7 != 1)
@@ -2047,6 +2120,7 @@ skip_coach:
         }
         d0 += d3;
         d0 += d6;
+    draw_bench_sprite:                 /* v465: also the target of the sitter gesture animation */
         DrawSpriteHotspotInCameraView(d0, d1, d2);
 
     next_player:

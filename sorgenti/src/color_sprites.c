@@ -275,6 +275,44 @@ static void dos_prepare_sprites(int kit1, int kit2)
 }
 #endif /* SWOS_SDL_BUILD */
 
+#ifdef SWOS_SDL_BUILD
+/* v465: the long bench's seated figures (coach normal frames and the 8x18 sitter sprites, both
+ * teams) are drawn at world x=27 and overlap the bench art (x 11..31): sprite columns 0..4 fall
+ * onto the bench's right edge / foot, and their own drop-shadow block (palette index 8, the last
+ * rows of the sprite) would be painted there. Clear the shadow pixels in those columns so the
+ * shadow only shows on the grass in front of the bench (columns 5..); the 9x15 selected sprites
+ * (drawn at x=35, entirely on grass) and the OG 5-seat bench stay untouched. Called after the
+ * per-match kit recolour (the shadow colour index 8 is not remapped). */
+__attribute__((used, externally_visible))
+void ExpBench_ClipFigureShadow(void)
+{
+    static const uint16_t ids[] = {
+        0x49E, 0x49F, 0x4A0, 0x4A5, 0x4A6, 0x4A7,   /* coach frames, normal (team 1 / team 2) */
+        0x4AC, 0x4AD, 0x4AE, 0x4AF, 0x4B0, 0x4B1,   /* sitters, normal team 1 */
+        0x4B8, 0x4B9, 0x4BA, 0x4BB, 0x4BC, 0x4BD    /* sitters, normal team 2 */
+    };
+    SpriteGraphics *const *tbl = (SpriteGraphics *const *)(void *)_spriteGraphicsPtr;
+    unsigned i;
+    if (!tbl) return;
+    for (i = 0; i < sizeof ids / sizeof ids[0]; ++i) {
+        SpriteGraphics *sg = tbl[ids[i]];
+        uint8_t *p;
+        uint8_t sh;
+        int stride, x, y;
+        if (!sg || !sg->sprData || sg->nlines != 18 || sg->centerX != 0) continue;
+        stride = sg->wquads * 16;
+        if (stride < 8 || sg->pixWidth < 8) continue;
+        p = sg->sprData;
+        sh = p[17 * stride];              /* bottom-left pixel of the sprite = the shadow colour */
+        if (sh == 0) continue;
+        for (y = 0; y < 18; ++y)
+            for (x = 0; x < 5; ++x)
+                if (p[y * stride + x] == sh)
+                    p[y * stride + x] = 0;   /* transparent: nothing drawn over the bench */
+    }
+}
+#endif /* SWOS_SDL_BUILD */
+
 /* ---- Helper: convert a range of sprites with a color table ---- */
 static void convertSpriteRange(uint16_t start, uint16_t end, uint16_t *colorTable)
 {
@@ -432,6 +470,12 @@ void ConvertColorsAndTextSprites(TeamGame *team1, TeamGame *team2)
         _colorTableReserves[11] = stripesCol;
     }
     convertSpriteRange(1208, 1220, _colorTableReserves);
+
+#ifdef SWOS_SDL_BUILD
+    /* v465: after both teams' reserve ranges are recoloured, clip the seated figures' shadow off
+     * the bench art (keeps only the shadow on the grass in front of the bench). */
+    ExpBench_ClipFigureShadow();
+#endif
 
     /* --- Determine goalkeeper faces for both teams --- */
     DetermineGoalieFaces(team1, _goalieFaces.team1FaceToPosition, _goalieFaces.team1Faces);

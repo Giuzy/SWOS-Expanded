@@ -730,18 +730,6 @@ extern uint16_t _showingUserStats;
 extern uint16_t _statsTeam1Goals,_statsTeam2Goals;
 extern TeamGeneralInfo _topTeamData,_bottomTeamData;
 extern TeamGame _topTeamInGame,_bottomTeamInGame;
-extern uint8_t _expandedCurrentForm,_expandedTeamMorale;
-static void match_mood_face(int cx,int cy,int value) {
-    SDL_Rect r={cx-4,cy-4,9,9};
-    SDL_SetRenderDrawColor(s_renderer,value>=60?241:255,value>=40?210:110,44,255);
-    SDL_RenderFillRect(s_renderer,&r);
-    SDL_SetRenderDrawColor(s_renderer,14,28,64,255);
-    SDL_Rect eye1={cx-2,cy-1,1,1},eye2={cx+2,cy-1,1,1};
-    SDL_RenderFillRect(s_renderer,&eye1);SDL_RenderFillRect(s_renderer,&eye2);
-    SDL_Rect mouth={cx-2,cy+2,5,1};
-    SDL_RenderFillRect(s_renderer,&mouth);
-    if(value<40){SDL_Rect frown={cx,cy+1,1,1};SDL_RenderFillRect(s_renderer,&frown);}
-}
 static void draw_approved_match_stats(void) {
     if(!_showingUserStats || InputSDL_ExitConfirmOpen()) return;
     SDL_Texture *tex=match_ui_texture(&s_match_stats_art,"data/expanded/match_stats_ui.bmp");
@@ -796,23 +784,6 @@ static void draw_approved_match_stats(void) {
             match_ui_text(x+223,yy+1,"%",1,1);
         }
     }
-    /* Align FORM/MORALE numbers with the statistic columns above.
-     * Managed team values are shared with VIEW SQUAD. The opponent values
-     * are temporary display placeholders until opponent mood is simulated. */
-    /* FORM interior y+138..150 and MORALE y+152..164: vertical centres
-     * are y+144 and y+158, shared by labels, figures and 9px faces. */
-    const int formY=y+141, moraleY=y+155;
-    const unsigned opponentForm=58, opponentMorale=72;
-    match_ui_text(x+120,formY,"FORM",1,8);
-    match_ui_text(x+120,moraleY,"MORALE",1,8);
-    match_ui_number(x+31,formY,(int)_expandedCurrentForm,1);
-    match_ui_number(x+31,moraleY,(int)_expandedTeamMorale,1);
-    match_mood_face(x+69,formY+3,_expandedCurrentForm);
-    match_mood_face(x+69,moraleY+3,_expandedTeamMorale);
-    match_ui_number(x+209,formY,(int)opponentForm,1);
-    match_ui_number(x+209,moraleY,(int)opponentMorale,1);
-    match_mood_face(x+171,formY+3,opponentForm);
-    match_mood_face(x+171,moraleY+3,opponentMorale);
     /* Missing details vs quick result: names/types of cards, injuries and
      * substitutions from the 50 Hz capture (goals are already in the score). */
     {

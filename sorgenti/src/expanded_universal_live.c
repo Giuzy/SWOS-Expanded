@@ -363,6 +363,7 @@ static int exp_live_engine_start(ExpandedUniversalRegistry *r)
         exp_live_quiet_match()?"OFF_CLEAN_FORWARD":"ON",exp_live_diagnostic()?"ON":"OFF");
     fprintf(stderr,"[start-phase] ENTER player_identity\n");
     ExpandedPlayerIdentity_EnsureBuilt();   /* v00.13.360 shared identity club/national */
+    ExpandedPlayerIdentity_InitializeConditions(r->scheduler.clock.day_index);
     ExpStartPerf_Mark("player_identity");
     fprintf(stderr,"[start-phase] ENTER ce_first_tick\n");
     (void)ExpCe_Tick(r,&s_ce_host,r->scheduler.clock.day_index);
@@ -952,7 +953,9 @@ static int exp_forward_tick(ExpandedUniversalRegistry *r,int32_t day,
     exp_forward_service(p);
     started=Platform_NowMs();
     result=ExpCe_Tick(r,&s_ce_host,day);
-    ExpPid_ConditionDailyRecover(day);
+    extern uint8_t _expandedFacilityLevels[8];
+    ExpPid_ConditionDailyRecover(day,_selTeamNumber,
+        _selTeamNumber==0xffffu ? 0u : _expandedFacilityLevels[4]);
     elapsed=Platform_NowMs()-started;
     ++p->lifecycle_calls;
     p->lifecycle_ms+=elapsed;

@@ -601,6 +601,85 @@ void ExpandedPlayerIdentity_EnsureBuilt(void)
     }
     ExpPid_BuildEnd();
 }
+
+static void pid_initial_track_slot(uint16_t team,uint8_t idx,PlayerFile *pf,
+                                   unsigned *players)
+{
+    uint32_t pid;
+    if(!pf || !pf->playerName[0] || (uint8_t)pf->playerName[0]==0xFFu)return;
+    /* Trialist/reserve markers are original SWOS selection states, not form. */
+    if((uint8_t)pf->form!=PLAYER_FORM_TRIALIST && (uint8_t)pf->form!=PLAYER_FORM_RESERVE)
+        pf->form=0;
+    ++*players;
+    pid=ExpPid_ConditionPerson(team,idx,(const char *)pf->playerName,pf->nationality);
+    (void)pid;
+}
+/* NEW career only. Every club player, including CPU clubs and the extended
+ * bench, starts with the same neutral values; from this point the existing
+ * match and daily-recovery code evolves form, morale and stamina per person.
+ * Existing CARs are not reinitialised: their saved condition values win. */
+void ExpandedPlayerIdentity_InitializeConditions(int32_t start_day)
+{
+    uint32_t i;
+    unsigned clubs=0u,players=0u,tracked=0u;
+    if(World_Current()!=WORLD_2627 || !ExpPid_Ready())return;
+    /* Pass 1: create every stable club-slot identity. Pass 2 allocates the
+     * condition arrays once and writes the initial value. */
+    for(i=0u;i<ExpandedUniversalCatalog_RosterCount();++i) {
+        TeamFileEx *r;
+        uint16_t team;
+        unsigned k;
+        r=(TeamFileEx *)ExpandedUniversalCatalog_RosterAt(i);
+        if(!r || pid_is_national(r))continue;
+        ++clubs;
+        team=pid_team_no(r);
+        for(k=0u;k<16u;++k)
+            pid_initial_track_slot(team,(uint8_t)k,&r->players[k],&players);
+        {
+            const PlayerFile *extra[SQX_MAX];
+            uint16_t ids[SQX_MAX];
+            const unsigned n=SquadExtras_PeekBenchRoster(team,extra,ids);
+            for(k=0u;k<n;++k)if(ids[k]<32u && extra[k]) {
+                const uint32_t pid=ExpPid_ConditionPerson(team,ids[k],
+                    (const char *)extra[k]->playerName,extra[k]->nationality);
+                if(!pid)continue;
+                ++players;
+            }
+        }
+    }
+    for(i=0u;i<ExpandedUniversalCatalog_RosterCount();++i) {
+        TeamFileEx *r;
+        uint16_t team;
+        unsigned k;
+        r=(TeamFileEx *)ExpandedUniversalCatalog_RosterAt(i);
+        if(!r || pid_is_national(r))continue;
+        team=pid_team_no(r);
+        for(k=0u;k<16u;++k) {
+            PlayerFile *pf=&r->players[k];
+            uint32_t pid;
+            if(!pf->playerName[0] || (uint8_t)pf->playerName[0]==0xFFu)continue;
+            pid=ExpPid_ConditionPerson(team,(uint8_t)k,(const char *)pf->playerName,pf->nationality);
+            if(!pid)continue;
+            ExpPid_SetConditionDay(pid,65u,65u,start_day);
+            ++tracked;
+        }
+        {
+            const PlayerFile *extra[SQX_MAX];
+            uint16_t ids[SQX_MAX];
+            const unsigned n=SquadExtras_PeekBenchRoster(team,extra,ids);
+            for(k=0u;k<n;++k)if(ids[k]<32u && extra[k]) {
+                const uint32_t pid=ExpPid_ConditionPerson(team,ids[k],
+                    (const char *)extra[k]->playerName,extra[k]->nationality);
+                if(!pid)continue;
+                ExpPid_SetConditionDay(pid,65u,65u,start_day);
+                ++tracked;
+            }
+        }
+    }
+    fprintf(stderr,"[player-condition] INITIALIZED clubs=%lu players=%u tracked=%u "
+            "form=0 morale=65 stamina=65\n",
+            (unsigned long)clubs,players,tracked);
+}
 static PlayerFile *pd_player(TeamFileEx *t,uint16_t idx);
 /* the club record of a linked person (cached location, re-found after a transfer) */
 static PlayerFile *pid_club_record(uint32_t pid)
@@ -677,7 +756,7 @@ static uint32_t pid_of_slot(TeamFileEx *t,unsigned idx)
     pf=pd_player(t,(uint16_t)idx);
     if(!pf || !pf->playerName[0] || (uint8_t)pf->playerName[0]==0xffu)return 0u;
     if(pid_is_national(t))return ExpPid_ForNational(pid_team_no(t),(uint8_t)idx);
-    return ExpPid_ForClub(pid_team_no(t),(uint8_t)idx,(const char *)pf->playerName,pf->nationality);
+    return ExpPid_ConditionPerson(pid_team_no(t),(uint8_t)idx,(const char *)pf->playerName,pf->nationality);
 }
 /* Compact per-person condition update after a played match (all clubs). */
 static void cond_update_team(TeamFileEx *t,int side,uint64_t event_id,int32_t day,int gf,int ga)
@@ -735,7 +814,7 @@ static void cond_update_team(TeamFileEx *t,int side,uint64_t event_id,int32_t da
             double p,e,frac;
             int delta,fv;
             if(role<0)role=natural>=0?natural:0;
-            p=(double)ExpandedPlayerValue_Actual(pf,(uint8_t)role,(int8_t)pf->form,m,st);
+            p=(double)ExpandedPlayerValue_ActualForPerson(pf,(uint8_t)role,(int8_t)pf->form,m,st,pid);
             p+=3.0*(double)goal_b[i]-4.0*(double)red_b[i];
             if(natural==0) {
                 p+=(ga==0)?3.0:-3.0*(double)ga;
@@ -1097,6 +1176,7 @@ typedef struct QP {
     TeamFileEx *team;PlayerFile *pf;uint16_t idx;uint8_t nat_role,role;
     uint8_t on,starter,yellow,sent_off,inj;uint16_t enter_min;
     uint8_t cond_mor,cond_sta;
+    uint32_t condition_pid;
     uint16_t base_val[8];uint8_t base_mask;
 } QP;
 typedef struct QS {
@@ -1121,9 +1201,8 @@ static double qm_base_value(QP *q,uint8_t role)
 {
     uint8_t r=role<8u?role:0u;
     if(!(q->base_mask&(1u<<r))) {
-        q->base_val[r]=(uint16_t)ExpandedPlayerValue_Actual(q->pf,r,q->pf->form,
-            q->cond_mor?q->cond_mor:(uint8_t)EXPANDED_PLAYER_MORALE_NEUTRAL,
-            q->cond_sta?q->cond_sta:(uint8_t)EXPANDED_PLAYER_STAMINA_NEUTRAL);
+        q->base_val[r]=(uint16_t)ExpandedPlayerValue_ActualForPerson(q->pf,r,q->pf->form,
+            q->cond_mor,q->cond_sta,q->condition_pid);
         q->base_mask|=(uint8_t)(1u<<r);
     }
     return (double)q->base_val[r];
@@ -1298,7 +1377,9 @@ static void qm_init_side(QS *s,TeamFileEx *team,unsigned bench)
         q->role=(uint8_t)(role>=0&&role<=7?role:q->nat_role);
         q->cond_mor=65u;q->cond_sta=65u;
         { uint8_t cm=65u,cs=65u;
-          if(ExpPid_ConditionForSlot(pid_team_no(team),(uint8_t)id,(const char*)pf->playerName,pf->nationality,&cm,&cs)){q->cond_mor=cm;q->cond_sta=cs;}
+          q->condition_pid=ExpPid_ConditionPerson(pid_team_no(team),(uint8_t)id,
+              (const char*)pf->playerName,pf->nationality);
+          if(q->condition_pid){cm=ExpPid_GetMorale(q->condition_pid);cs=ExpPid_GetStamina(q->condition_pid);q->cond_mor=cm;q->cond_sta=cs;}
         }
         q->on=1u;q->starter=1u;q->enter_min=0u;
     }

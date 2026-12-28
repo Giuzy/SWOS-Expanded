@@ -31,6 +31,8 @@ extern Sprite   _goal1TopSprite;
 extern Sprite   _goal2BottomSprite;
 extern uint16_t _substituteInProgress;
 extern uint16_t _benchXLimit;
+extern uint16_t _benchY;          /* human team's bench base Y (v465 focus shift) */
+extern uint16_t _opponentBenchY;  /* opponent bench base Y */
 extern uint16_t _gameStatePl;
 extern uint16_t _gameState;
 extern TeamGeneralInfo *_lastTeamPlayedBeforeBreak;
@@ -289,7 +291,11 @@ bench_camera_mode:
 
 bench_camera_target_and_zero_vel:
     targetX = (int16_t)_benchXLimit;
-    targetY = 0x1C1;   /* v329: the v324 extended-bench pan is removed (the view lost both benches, report 15:07) */
+    /* v465: the 21x123 bench art at the OG 7 px seat pitch, benches 8 px from the halfway line
+     * (upper art 319..441 + shadow to 446, lower art 457..579 + shadow to 584), fits the 272-line
+     * view CENTRED on the halfway line (449 -> rows 313..584): both benches and their full drop
+     * shadows visible, no focus shift toward either bench anymore. */
+    targetY = (int16_t)0x1C1;   /* centred bench view: rows 313..584 */
     _cameraXVelocity = 0;
     _cameraYVelocity = 0;
     /* fall through to offset_and_clamp_to_view */

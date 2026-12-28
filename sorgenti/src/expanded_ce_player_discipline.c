@@ -358,8 +358,13 @@ int ExpPd_Decode(const char *t)
                 if(tmp){memcpy(tmp,pi,len);tmp[len]=0;(void)ExpPid_Decode(tmp);free(tmp);}
             } else (void)ExpPid_Decode(pi);
         }
-        if(pc)(void)ExpPid_ConditionDecode(pc);
-        { const char *pe=strstr(t,"PE01;"); if(pe)(void)ExpandedQuickCE_EventsDecode(pe); }
+        const char *pe=strstr(t,"PE01;");
+        if(pc && pe && pe>pc) {
+            size_t len=(size_t)(pe-pc);
+            char *tmp=(char *)malloc(len+1u);
+            if(tmp){memcpy(tmp,pc,len);tmp[len]=0;(void)ExpPid_ConditionDecode(tmp);free(tmp);}
+        } else if(pc)(void)ExpPid_ConditionDecode(pc);
+        if(pe)(void)ExpandedQuickCE_EventsDecode(pe);
     }
     return 1;
 }

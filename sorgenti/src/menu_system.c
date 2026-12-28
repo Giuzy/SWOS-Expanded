@@ -1,3 +1,4 @@
+extern unsigned char _playMatchMenu[];
 /*
  * Amiga SWOS RE Project
  * SWOS Amiga C/68000 Reversed by Ben Baker (https://github.com/benbaker76)
@@ -1464,6 +1465,10 @@ void DrawMenu(void)
     int16_t i, count;
     MenuVoidFn onDrawPtr;
 
+#ifdef SWOS_SDL_BUILD
+    extern void Expanded_PreMatchLayout(void);
+    Expanded_PreMatchLayout();
+#endif
     _menuStatus = 0;
     _menuTextBlinkCounter = 0;
     /* Widescreen: center all menu drawing. Set once here; every partial redraw
@@ -1533,9 +1538,19 @@ void DrawMenu(void)
     entry = (MenuEntry *)_menuEntries;
     count = (int16_t)menu->numEntries;
     for (i = 0; i < count; i++) {
-        DrawMenuItem(entry);
+#ifdef SWOS_SDL_BUILD
+        extern int Expanded_PreMatchRowClipped(const MenuEntry *);
+        if (!Expanded_PreMatchRowClipped(entry))
+#endif
+            DrawMenuItem(entry);
         entry = (MenuEntry *)((uint8_t *)entry + MENUENTRY_STRIDE);
     }
+#ifdef SWOS_SDL_BUILD
+    extern void Expanded_PreMatchDrawStats(void);
+    Expanded_PreMatchDrawStats();
+    extern void Expanded_PreMatchPlayerStatsDraw(void);
+    Expanded_PreMatchPlayerStatsDraw();
+#endif
     /* Offer previews use the native menu's background and controls.
      * Render their custom text AFTER the menu entry backgrounds; an onDraw
      * callback runs too early and the title/return entry erase its text. */
@@ -1657,6 +1672,10 @@ void DrawMenu(void)
 
     WaitForVSync();
     BlitterCopyOverlayToScreen();
+#ifdef SWOS_SDL_BUILD
+    extern void Platform_StrengthMenuFrameDrawn(void);
+    Platform_StrengthMenuFrameDrawn();
+#endif
 }
 
 /* ================================================================
@@ -2123,10 +2142,13 @@ void MenuProc(void)
         if(Expanded_OfferSquadReadOnly() &&
            (back || InputSDL_MappedBackHeld() ||
             _currentKey==27 || _currentKey==127 || _currentKey==8)) {
-            fprintf(stderr,"[og-offer-squad] BACK to OFFER key=%u pad=%d unwind=1\n",
-                    (unsigned)_currentKey,back);
-            InputSDL_LatchOfferSquadExit();
-            SetExitMenuFlag();
+            extern int Expanded_StartClubSquadBack(void);
+            if(!Expanded_StartClubSquadBack()) {
+                fprintf(stderr,"[og-offer-squad] BACK to OFFER key=%u pad=%d unwind=1\n",
+                        (unsigned)_currentKey,back);
+                InputSDL_LatchOfferSquadExit();
+                SetExitMenuFlag();
+            }
             _fire=_shortFire=_pl1Fire=0;
             return;
         }
@@ -2271,13 +2293,12 @@ void MenuProc(void)
             return;
         }
     }
-    /* SDL latches X; the only OG roster mutation runs on the menu thread.
-     * Native A/FIRE within-team selections are unaffected. */
+    /* SDL latches X so the roster tooltip is redrawn on the menu thread. */
     {
-        extern int InputSDL_ConsumeTrainingCrossSwapX(void);
-        if(InputSDL_ConsumeTrainingCrossSwapX()) {
-            extern void Expanded_TrainingCrossSwapX(void);
-            Expanded_TrainingCrossSwapX();
+        extern int InputSDL_ConsumePreMatchStatsX(void);
+        extern int Expanded_PreMatchPlayerStatsToggle(void);
+        if (InputSDL_ConsumePreMatchStatsX() && Expanded_PreMatchPlayerStatsToggle()) {
+            DrawMenu();
             return;
         }
     }
@@ -2527,7 +2548,7 @@ no_event_or_done:
                 if (s_navLog)
                     fprintf(stderr, "[menu-nav]   moved to #%u\n", (unsigned)cand->ordinal);
 #endif
-                if (selectedEntry->background == NO_BACKGROUND)
+                if (selectedEntry->background == NO_BACKGROUND || _currentMenuPtr == (uintptr_t)_playMatchMenu)
                     DrawMenu();
                 else
                     CallDrawMenuItem(selectedEntry);

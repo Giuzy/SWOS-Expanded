@@ -1109,6 +1109,11 @@ void InitializeInGameTeamsAndStartGame(int16_t randomizePitch, int16_t minSubs,
     int16_t allowedInjuries;
     uint32_t avail;
 
+#ifdef SWOS_SDL_BUILD
+    /* Clear the preview before the loader can present its first frame. */
+    extern void Platform_DebugStrengthPublish(unsigned, int, int, int, int, int, int);
+    Platform_DebugStrengthPublish(0u, 0, 0, -1, 0, 0, -1);
+#endif
     _hilStarted = 0;
     /* The Rand2 save stack starts empty for every match.
      *
@@ -1285,29 +1290,13 @@ void InitializeInGameTeamsAndStartGame(int16_t randomizePitch, int16_t minSubs,
      * ShowMatchSequence -> GameLoop_Frame 50 Hz gameplay. They must not
      * open an interactive stadium menu or wait 150 PRESENTED frames. */
 #ifdef SWOS_SDL_BUILD
+    extern void Platform_SetStadiumIntroVisible(int);
+    /* Keep competition diagnostics out of the line-up and its fade. */
+    Platform_SetStadiumIntroVisible(1);
     if(!ExpandedUniversal_NativeCpuSilent()) {
 #endif
-        /* Show stadium menu */
-    #ifdef SWOS_SDL_BUILD
-        fprintf(stderr, "[match-diag05] before ShowMenu(_stadiumMenu)\n"); fflush(stderr);
-    #endif
-        ShowMenu(_stadiumMenu);
-    #ifdef SWOS_SDL_BUILD
-        fprintf(stderr, "[match-diag05] after ShowMenu(_stadiumMenu)\n"); fflush(stderr);
-    #endif
-    
-        /* Wait 150 frames (~3 seconds at 50Hz). Original was a busy spin on
-         * currentGameTick; on SDL that starves the timer thread on WSL2 and
-         * the wait can hang indefinitely (caught by user with SIGINT). Use
-         * WaitForVSync so the main thread yields each frame and pumps
-         * events / audio. */
-        {
-            int16_t i;
-            for (i = 0x95; i >= 0; i--) {
-                WaitForVSync();
-            }
-        }
-    
+        extern void ShowMatchStadiumIntro(void);
+        ShowMatchStadiumIntro();
 #ifdef SWOS_SDL_BUILD
     } else {
         fprintf(stderr,"[universal-native] CPU_STADIUM_SKIPPED "
@@ -1329,6 +1318,7 @@ void InitializeInGameTeamsAndStartGame(int16_t randomizePitch, int16_t minSubs,
 #endif
     ShowMatchSequence();
 #ifdef SWOS_SDL_BUILD
+    Platform_SetStadiumIntroVisible(0);
     fprintf(stderr, "[match-diag05] after ShowMatchSequence\n"); fflush(stderr);
 #endif
 

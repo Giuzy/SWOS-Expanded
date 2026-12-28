@@ -70,12 +70,12 @@ extern int Expanded_SquadPopupOpen(void);
 extern void Expanded_SquadPopupToggle(void);
 extern void Expanded_SquadPopupClose(void);
 extern void DrawMenu(void); /* force immediate redraw when squad popup changes */
-extern int Expanded_TrainingCrossSwapAvailable(void);
-static int s_trainingCrossXPending;
-int InputSDL_ConsumeTrainingCrossSwapX(void)
+extern int Expanded_PreMatchPlayerStatsAvailable(void);
+static int s_preMatchStatsXPending;
+int InputSDL_ConsumePreMatchStatsX(void)
 {
-    const int pending=s_trainingCrossXPending;
-    s_trainingCrossXPending=0;
+    const int pending=s_preMatchStatsXPending;
+    s_preMatchStatsXPending=0;
     return pending;
 }
 static int s_exit_confirm_open=0, s_exit_confirm_choice=0; /* 0=BACK, 1=EXIT */
@@ -930,8 +930,13 @@ void InputSDL_HandleEvent(const SDL_Event *e)
     case SDL_KEYDOWN: {
         if(e->key.keysym.sym==SDLK_x && Expanded_NominalMenuMode()==2)break;
         if (!e->key.repeat && e->key.keysym.sym==SDLK_x &&
-            !_playGame && Expanded_TrainingCrossSwapAvailable()) {
-            s_trainingCrossXPending=1; /* OG changes only on the menu thread */
+            !_playGame && Expanded_PreMatchPlayerStatsAvailable()) {
+            s_preMatchStatsXPending=1; /* toggle and redraw on the menu thread */
+            break;
+        }
+        if (!e->key.repeat && e->key.keysym.sym==SDLK_x && Expanded_UI_IsSquadScreen()) {
+            Expanded_SquadPopupToggle();
+            DrawMenu();
             break;
         }
         if (!e->key.repeat && e->key.keysym.sym==SDLK_x &&
@@ -955,9 +960,17 @@ void InputSDL_HandleEvent(const SDL_Event *e)
             break;
         }
 
-        /* ESC is no longer a direct match-abort shortcut. The only way to
-         * leave a live match is START -> EXIT confirmation. */
-        if (_playGame && e->key.keysym.sym==SDLK_ESCAPE) break;
+        if (_playGame && e->key.keysym.sym == SDLK_ESCAPE) {
+            if (!e->key.repeat) {
+                extern int32_t NetplayMatch_Enabled(void);
+                extern void NetplayMatch_RequestLeave(void);
+                if (NetplayMatch_Enabled())
+                    NetplayMatch_RequestLeave();
+                else
+                    exit_confirm_start();
+            }
+            break;
+        }
         /* Provisional board match-event strip: Up/Down and PageUp/PageDown
          * scroll all events when they exceed the visible rows. */
         if (!e->key.repeat && (e->key.keysym.sym==SDLK_UP || e->key.keysym.sym==SDLK_DOWN ||
@@ -1186,8 +1199,8 @@ void InputSDL_HandleEvent(const SDL_Event *e)
             break;
         }
         if (e->cbutton.button==SDL_CONTROLLER_BUTTON_X &&
-            !_playGame && Expanded_TrainingCrossSwapAvailable()) {
-            s_trainingCrossXPending=1;
+            !_playGame && Expanded_PreMatchPlayerStatsAvailable()) {
+            s_preMatchStatsXPending=1;
             break;
         }
         if (Expanded_UI_IsSquadScreen() && e->cbutton.button==SDL_CONTROLLER_BUTTON_X) {

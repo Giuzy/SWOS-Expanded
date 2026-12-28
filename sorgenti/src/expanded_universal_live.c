@@ -1264,6 +1264,30 @@ int ExpandedUniversalLive_ManagerNext(ExpandedWorldDate *due)
             exp_live_same_round(world_due,f))?2:1;
 }
 
+/* Read the same pending fixture as the career calendar. */
+static const ExpandedUniversalFixture *exp_live_next_manager_fixture(ExpandedClubKey *manager)
+{
+    ExpandedUniversalRegistry *registry = ExpandedUniversal_CarRegistry();
+    const ExpandedUniversalFixture *fixture = NULL;
+    if (!ExpandedUniversalLive_Active() || !registry || registry->recovery_required ||
+        !registry->scheduler.count || !manager_key(manager))
+        return NULL;
+    int32_t limit = registry->scheduler.events[registry->scheduler.count - 1].day_index;
+    if (ExpandedUniversal_NextForClub(registry, *manager, limit, &fixture) != EXP_UNIVERSAL_DUE)
+        return NULL;
+    return fixture;
+}
+
+int ExpandedUniversalLive_NextBenchSize(void)
+{
+    ExpandedClubKey manager = {0};
+    const ExpandedUniversalFixture *fixture = exp_live_next_manager_fixture(&manager);
+    ExpCeMatchRules rules;
+    ExpCeTableRules table;
+    if (!fixture || !ExpCe_RulesForFixture(fixture, &rules, &table))
+        return -1;
+    return rules.bench;
+}
 /* Fase 1: a contract/club change in WORLD2627 only rebinds the manager;
  * the CE world (fixtures, ledger, clock) is never rebuilt. 1 = the bound
  * club is a CE club with a catalog roster (replaces the OG resident

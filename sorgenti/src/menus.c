@@ -706,6 +706,17 @@ void AbortSelected(void)
     SetExitMenuFlag();
 }
 
+/* A live match holds the stadium menu until the line-up presentation ends. */
+static unsigned s_stadiumIntroFrames;
+
+void ShowMatchStadiumIntro(void)
+{
+    extern uint8_t _stadiumMenu[];
+    s_stadiumIntroFrames = 150;
+    ShowMenu(_stadiumMenu);
+    s_stadiumIntroFrames = 0;
+}
+
 /* ---- Stadium Menu externs (Chunk 89) ---- */
 extern TeamGame _topTeamInGame;
 extern TeamGame _bottomTeamInGame;
@@ -851,6 +862,11 @@ void ShowStadiumInit(void)
 #ifdef SWOS_SDL_BUILD
     fprintf(stderr, "[match-diag05] stadium: draw complete\n"); fflush(stderr);
 #endif
+    if (s_stadiumIntroFrames) {
+        extern void WaitForVSync(void);
+        for (unsigned frame = 0; frame < s_stadiumIntroFrames; ++frame)
+            WaitForVSync();
+    }
     SetExitMenuFlag();
 }
 
@@ -8053,9 +8069,28 @@ const char *Expanded_NominalPlayerName(unsigned row)
        s_nominalOffset+row>=Expanded_NominalSquadCount())return NULL;
     return s_nominalSquadClub->players[s_nominalOffset+row].name;
 }
+static int PreviewRosterWrap(unsigned count, unsigned *offset, unsigned row, unsigned direction)
+{
+    if (count < 2)
+        return 0;
+    const unsigned last = count - 1;
+    if (direction == 0 && *offset + row == 0) {
+        *offset = count > 17 ? count - 17 : 0;
+        SetCurrentEntry((uint16_t)(28 + last - *offset));
+        return 1;
+    }
+    if (direction == 4 && *offset + row == last) {
+        *offset = 0;
+        SetCurrentEntry(28);
+        return 1;
+    }
+    return 0;
+}
+
 int Expanded_NominalSquadScroll(unsigned ordinal,unsigned direction)
 {
     if(Expanded_NominalMenuMode()!=2 || ordinal<28u || ordinal>44u)return 0;
+    if (PreviewRosterWrap(Expanded_NominalSquadCount(), &s_nominalOffset, ordinal - 28, direction)) return 1;
     const unsigned next=ExpNominalSquad_Offset(Expanded_NominalSquadCount(),
         s_nominalOffset,ordinal-28u,direction);
     if(next==s_nominalOffset)return 0;
@@ -8113,6 +8148,7 @@ static void nominal_nav(MenuEntry *e,int left,int right,int up,int down)
 int Expanded_StartSquadScroll(unsigned ordinal,unsigned direction)
 {
     if(s_startSquadPreview!=1 || ordinal<28u || ordinal>44u)return 0;
+    if (PreviewRosterWrap(s_startRosterCount, &s_startRosterOffset, ordinal - 28, direction)) return 1;
     const unsigned next=ExpNominalSquad_Offset(s_startRosterCount,s_startRosterOffset,
         ordinal-28u,direction);
     if(next==s_startRosterOffset)return 0;
@@ -9264,8 +9300,24 @@ void Expanded_ShowOfferSquadReadOnly(TeamFileEx *snapshot)
 }
 int Expanded_StartTeamPreview(TeamFileEx *snapshot)
 {
-    if(!snapshot || !s_startTeamPicker || s_startSquadPreview ||
-       !Expanded_UI_EnsureArt())return 0;
+    if(!snapshot || !s_startTeamPicker || s_startSquadPreview)return 0;
+    if(!s_startNationalPicker) {
+        extern void Expanded_OpenStartClubSquad(const TeamFileEx *);
+        s_startSquadPreview=1;
+        s_startSquadAccepted=0;
+        _fireResetFlag=1;
+        extern void InputSDL_ClearOfferSquadExit(void);
+        InputSDL_ClearOfferSquadExit();
+        s_expandedOfferSquadReadOnly=1;
+        Expanded_OpenStartClubSquad(snapshot);
+        s_expandedOfferSquadReadOnly=0;
+        InputSDL_ClearOfferSquadExit();
+        const int accepted=s_startSquadAccepted;
+        s_startSquadPreview=s_startSquadAccepted=0;
+        _fireResetFlag=1;
+        return accepted;
+    }
+    if(!Expanded_UI_EnsureArt())return 0;
     const uint16_t savedNational=_isNationalSquad,savedCount=_squadDisplayCount;
     const uint16_t savedBreak=_squadPrevSelectedBreakPos;
     s_startRoster.header=snapshot->team;
@@ -9375,6 +9427,13 @@ void StatsViewSquads(void)
 __attribute__((used, externally_visible))
 void SquadMenu(void)
 {
+#ifdef SWOS_SDL_BUILD
+    if (_gameType == GAME_TYPE_CAREER && _selTeamNumber != 0xFFFFu) {
+        extern void Expanded_OpenCalendarSquad(void);
+        Expanded_OpenCalendarSquad();
+        return;
+    }
+#endif
     uint16_t rowMode = _primaryCompetitionBuf.tourn.header.squadViewParam;
 
     if (_gameType != GAME_TYPE_SEASON) {

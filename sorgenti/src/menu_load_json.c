@@ -549,7 +549,7 @@ extern uint8_t _viewCompetitionsMenu[];      extern uint8_t _viewSquadMenu[];
 static const struct { const char *name; uint8_t *menu; } s_staticMenus[] = {
     { "buyOtherPlayersMenu", _buyOtherPlayersMenu },
     { "buyPlayerMenu", _buyPlayerMenu },
-    { "careerMenu", _careerMenu },
+    /* Expanded career fields and their ordinals are defined in menu_data.c. */
     { "careerOverMenu", _careerOverMenu },
     { "chairmanMemosMenu", _chairmanMemosMenu },
     { "chooseTacticsMenu", _chooseTacticsMenu },

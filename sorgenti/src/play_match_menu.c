@@ -23,6 +23,7 @@
 #include "text_render.h"
 #include "game_types.h"
 #ifdef SWOS_SDL_BUILD
+#include "squad_extras.h"
 #include "uniform.h"            /* the UNIFORM button (entry 68) */
 #include <stdio.h>
 #include <stdlib.h>
@@ -104,7 +105,7 @@ uint16_t g_pmRealBench;
  * No synthetic TEAM B, no opponent editing, no second match controller. */
 /* Reserve row footprint: name x=140+S width82, position x=223+S width14.
  * In OG 320px logical width S<=82 to leave a border; choose S=80. */
-enum { kCareerExtraFirst=69, kCareerExtraCount=16, kCareerExtraShiftX=80 };
+enum { kCareerExtraFirst=69, kCareerExtraCount=16 };
 static int16_t s_extraReserveSlot=-1, s_extraDrawSlot=-1;
 /* Original OG packed navigation and pitch visibility saved at every menu
  * unpack; never leak extra-list links into opponent/other match menus. */
@@ -120,6 +121,7 @@ extern int Expanded_OGWorld_IsSimulating(void);
 /* Set only around a real user-facing OG league RESULT action-0 SetupPlayers.
  * Never a new UI simulator, scoring callback or second clock. */
 static int s_nativeOGManagerResultPrompt;
+static int s_startClubSquad;
 void Expanded_CareerNativeOGResultPromptSet(int enabled)
 {
     s_nativeOGManagerResultPrompt=enabled!=0;
@@ -144,6 +146,7 @@ static int Expanded_ManagedCareerTeam(const TeamFileEx *team)
  * Do not restore the removed career SIMULATE MATCH contest button. */
 static int Expanded_CareerLineupEditsAllowed(void)
 {
+    if (s_startClubSquad) return 0;
     if (_squadChangesAllowed) return 1;
     if (_gameType!=GAME_TYPE_CAREER || _trainingGame ||
         _showingCpuTeams || _viewingOpponentTeam ||
@@ -163,8 +166,64 @@ static int Expanded_CareerLineupEditsAllowed(void)
     return s_nativeOGManagerResultPrompt &&
         !Expanded_OGWorld_IsSimulating();
 }
+static int Expanded_TrainingRosterVisible(void)
+{
+    return _gameType == GAME_TYPE_CAREER && _trainingGame &&
+           _playMatchTeam1Ptr == &_careerTeam && !_viewingOpponentTeam;
+}
+
+static PlayerFile s_previewReserves[SQX_MAX];
+static unsigned s_previewReserveCount;
+/* Fill any missing display slots from the same club archive used by roster
+ * previews. Keep already loaded career records first, including their edits. */
+static void PreMatchLoadReservePreview(TeamFileEx *team)
+{
+    if (_trainingGame) return;
+    s_previewReserveCount = 0;
+    if (s_startClubSquad) {
+        PlayerFile archive[SQX_MAX];
+        const uint16_t mask = SquadExtras_CopyCallupRoster(BE_READ_U16(team), archive);
+        for (unsigned i = 0; i < SQX_MAX; ++i)
+            if (mask & (1u << i))
+                s_previewReserves[s_previewReserveCount++] = archive[i];
+        return;
+    }
+    if (!Expanded_ManagedCareerTeam(team) ||
+        _selTeamNumber == 0xffffu || _careerNumPlayers < 16 || _careerNumPlayers >= 32)
+        return;
+
+    PlayerFile archive[SQX_MAX];
+    const uint16_t mask = SquadExtras_CopyCallupRoster(_selTeamNumber, archive);
+    for (unsigned i = 0; i < SQX_MAX && _careerNumPlayers + s_previewReserveCount < 32; ++i) {
+        if (!(mask & (1u << i)))
+            continue;
+        unsigned slot = 0;
+        for (; slot < _careerNumPlayers; ++slot) {
+            const PlayerFile *loaded = (const PlayerFile *)(
+                (const uint8_t *)&_careerTeam + sizeof(TeamFile) + slot * sizeof(PlayerFile));
+            unsigned width = sizeof loaded->playerName;
+            unsigned j = 0;
+            while (j < width && loaded->playerName[j] == archive[i].playerName[j] &&
+                   loaded->playerName[j] != 0)
+                ++j;
+            if (j == width || (loaded->playerName[j] == 0 && archive[i].playerName[j] == 0))
+                break;
+        }
+        if (slot == _careerNumPlayers)
+            s_previewReserves[s_previewReserveCount++] = archive[i];
+    }
+}
+
+static unsigned s_trainingRosterCount;
+static unsigned Expanded_PreMatchRosterCount(void)
+{
+    if (s_startClubSquad) return 16u + s_previewReserveCount;
+    return Expanded_TrainingRosterVisible() ? s_trainingRosterCount : (_careerNumPlayers + s_previewReserveCount);
+}
+
 static int Expanded_CareerExtraVisible(void)
 {
+    if (s_startClubSquad || Expanded_TrainingRosterVisible()) return 1;
     /* Display is independent of permission: a readonly manager result/CPU
      * preview still has real native reserve records. Editing is guarded
      * separately by _squadChangesAllowed in OnSwapPlayer and menu focus. */
@@ -175,19 +234,28 @@ static int Expanded_CareerExtraVisible(void)
     /* One shared club/CT path: a long real competition bench also owns
      * the reserve area. Only actually called-up players get selectable rows. */
     return Expanded_ManagedCareerTeam(_playMatchTeam1Ptr) &&
-        (_careerNumPlayers>16 || g_pmRealBench>5);
+        _careerNumPlayers >= 16;
 }
+/* The scrollable list can exist with any career roster. Matchday validation
+ * still follows the original rules for a roster or bench beyond 16 slots. */
+static int Expanded_UsesExtendedMatchdayBench(void)
+{
+    return !_trainingGame && Expanded_CareerExtraVisible() &&
+           (_careerNumPlayers > 16 || g_pmRealBench > 5);
+}
+
 static void Expanded_CareerExtraUpdate(void)
 {
     const int visible=Expanded_CareerExtraVisible();
     const int canEdit=Expanded_CareerLineupEditsAllowed();
-    const unsigned extras=visible?(unsigned)_careerNumPlayers-16u:0u;
+    const unsigned count = visible ? Expanded_PreMatchRosterCount() : 0u;
+    const unsigned extras = count > 16u ? count - 16u : 0u;
     for(unsigned i=0;i<kCareerExtraCount;++i) {
         MenuEntry *reserve=&_menuEntries[kCareerExtraFirst+i];
         /* Native hitbox/focus moves together with OG row contents;
          * recompute from unpacked original x, never accumulate shifts. */
         if(s_extraNavReady)
-            reserve->x=(int16_t)(s_extraNativeX[i]+(visible?kCareerExtraShiftX:0));
+            reserve->x=(int16_t)(visible ? _menuEntries[13].x : s_extraNativeX[i]);
         reserve->isInvisible=!visible || i>=extras;
         /* A true CPU/result viewer remains visually available, not editable. */
         reserve->isDisabled=visible && !canEdit ?
@@ -205,7 +273,7 @@ static void Expanded_CareerExtraUpdate(void)
         /* Native side-pitch art + surnames, not tactic buttons.
          * Their original visibility is restored for all other contexts. */
         for(unsigned i=0;i<12u;++i)
-            _menuEntries[56u+i].isInvisible=visible?1:
+            _menuEntries[56u+i].isInvisible=(_trainingGame && _gameType == GAME_TYPE_CAREER)?1:
                 s_extraNativePitchInvisible[i];
     }
 #ifndef NDEBUG
@@ -232,6 +300,383 @@ static void Expanded_CareerExtraUpdate(void)
     }
 #endif
     s_extraLastVisible=visible;
+}
+/* Move the viewport with focus, keeping the native player ordinals intact. */
+enum { kRosterFirstY = 42, kRosterRowHeight = 8, kRosterRowPitch = 9 };
+static int s_rosterTop;
+static int s_rosterEnd;
+static int s_calendarSquad;
+static int s_calendarBench = -1;
+static int s_showGoals;
+static int s_playerStatsOpen;
+static const PlayerFile *s_statsPlayer;
+static const TeamFileEx *s_statsTeam;
+static uint16_t s_statsFile, s_statsY;
+
+int Expanded_PreMatchPlayerStatsAvailable(void)
+{
+    if (_currentMenuPtr != (uintptr_t)_playMatchMenu)
+        return 0;
+    const Menu *menu = (const Menu *)_currentMenu;
+    const MenuEntry *entry = menu->selectedEntry;
+    if (!entry || entry->isInvisible || entry->isDisabled)
+        return 0;
+    const unsigned ordinal = entry->ordinal;
+    if ((ordinal < 13 || ordinal > 29) &&
+        (ordinal < kCareerExtraFirst || ordinal >= kCareerExtraFirst + kCareerExtraCount))
+        return 0;
+    return 1;
+}
+
+int Expanded_PreMatchPlayerStatsToggle(void)
+{
+    if (!Expanded_PreMatchPlayerStatsAvailable())
+        return 0;
+    s_playerStatsOpen = !s_playerStatsOpen;
+    return 1;
+}
+
+void Expanded_PreMatchPlayerStatsDraw(void)
+{
+    if (_currentMenuPtr != (uintptr_t)_playMatchMenu || !s_playerStatsOpen || !s_statsPlayer)
+        return;
+    extern void Expanded_DrawRosterStatsPopup(const PlayerFile *, const TeamFileEx *, unsigned, int);
+    const int y = s_statsY + 82 < 235 ? s_statsY + 11 : s_statsY - 73;
+    Expanded_DrawRosterStatsPopup(s_statsPlayer, s_statsTeam, s_statsFile, y);
+}
+int Expanded_StartClubSquadBack(void)
+{
+    if (!s_startClubSquad || _currentMenuPtr != (uintptr_t)_playMatchMenu)
+        return 0;
+    if (s_playerStatsOpen) {
+        s_playerStatsOpen = 0;
+        extern void DrawMenu(void);
+        DrawMenu();
+    } else {
+        extern void InputSDL_LatchOfferSquadExit(void);
+        InputSDL_LatchOfferSquadExit();
+        extern void SetExitMenuFlag(void);
+        SetExitMenuFlag();
+    }
+    return 1;
+}
+
+static char s_rosterTitle[48];
+static uint8_t s_trainingSlots[32];
+static uint8_t s_trainingRoles[32];
+
+static void PreMatchOrderTrainingRoster(void)
+{
+    extern uint8_t *GetPlayerInfoBreakPosition(TeamFileEx *, uint16_t, uint16_t *, uint16_t *);
+    const unsigned count = _careerNumPlayers < 32 ? _careerNumPlayers : 32;
+    uint32_t seen = 0;
+    s_trainingRosterCount = 0;
+    /* Team B holds temporary copies from the same career roster. Use
+     * only the original records to populate the visible rows. */
+    for (unsigned source = 0; source < count; ++source) {
+        uint16_t slot, file;
+        const uint8_t *record = GetPlayerInfoBreakPosition(
+            &_careerTeam, (uint16_t)source, &slot, &file);
+        if (!record || file >= 32 || (seen & (UINT32_C(1) << file)))
+            continue;
+        const PlayerFile *p = (const PlayerFile *)(record + 76);
+        if (!p->playerName[0] || (uint8_t)p->playerName[0] == 0xffu)
+            continue;
+        seen |= UINT32_C(1) << file;
+        const uint8_t role = (p->positionAndFace & PF_POSITION_MASK) >> PF_POSITION_SHIFT;
+        unsigned dest = s_trainingRosterCount++;
+        while (dest > 0 && s_trainingRoles[dest - 1] > role) {
+            s_trainingRoles[dest] = s_trainingRoles[dest - 1];
+            s_trainingSlots[dest] = s_trainingSlots[dest - 1];
+            --dest;
+        }
+        s_trainingRoles[dest] = role;
+        s_trainingSlots[dest] = (uint8_t)source;
+    }
+}
+
+static void PreMatchTraining(MenuEntry *entry)
+{
+    (void)entry;
+    extern void PlayTrainingGame(void), Expanded_TrainingComplete(void), DrawMenu(void);
+    TeamFileEx savedOpponent = _currentTeam;
+    TeamFileEx *first = _playMatchTeam1Ptr, *second = _playMatchTeam2Ptr;
+    uint16_t opponentNumber = _currentTeamNumber, count = _numPlayers;
+    uint16_t bench = _maxSubstitutesEntries, realBench = g_pmRealBench;
+    uint16_t controls = _playMatchControlFlags, changes = _squadChangesAllowed;
+    uint16_t firstChoosing = _isFirstPlayerChoosingTeam, started = _playerNumThatStarted;
+    uint16_t exitGame = _exitGameFlag, isCareer = _isCareer;
+    uint16_t playerOne = _player1ClearFlag, playerTwo = _player2ClearFlag;
+    int16_t exclude = _playMatchExcludeFlags;
+    int calendar = s_calendarSquad, goals = s_showGoals, top = s_rosterTop;
+
+    unsigned previewCount = s_previewReserveCount;
+    s_previewReserveCount = 0;
+    s_calendarSquad = 0;
+    PlayTrainingGame();
+    s_previewReserveCount = previewCount;
+    Expanded_TrainingComplete();
+    _currentTeam = savedOpponent;
+    _currentTeamNumber = opponentNumber;
+    _numPlayers = count;
+    _playMatchTeam1Ptr = first;
+    _playMatchTeam2Ptr = second;
+    _maxSubstitutesEntries = bench;
+    g_pmRealBench = realBench;
+    _playMatchControlFlags = controls;
+    _squadChangesAllowed = changes;
+    _isFirstPlayerChoosingTeam = firstChoosing;
+    _playerNumThatStarted = started;
+    _exitGameFlag = exitGame;
+    _isCareer = isCareer;
+    _player1ClearFlag = playerOne;
+    _player2ClearFlag = playerTwo;
+    _playMatchExcludeFlags = exclude;
+    s_calendarSquad = calendar;
+    s_showGoals = goals;
+    s_rosterTop = top;
+    _viewingOpponentTeam = 0;
+    _is_A_team = 0;
+    SetCurrentSelectedPlayerIndexPointer();
+    SetVariableButtons();
+    SetPlayerSurnamesOnSidePitch();
+    ShowOrHidePlayMatchButton();
+    DrawMenu();
+}
+static void PreMatchToggleGoals(MenuEntry *entry)
+{
+    (void)entry;
+    s_showGoals = !s_showGoals;
+    extern void DrawMenu(void);
+    DrawMenu();
+}
+
+int Expanded_PreMatchRowClipped(const MenuEntry *entry)
+{
+    if (_currentMenuPtr != (uintptr_t)_playMatchMenu || !Expanded_CareerExtraVisible())
+        return 0;
+    int ordinal = entry->ordinal;
+    int row = ordinal >= 13 && ordinal <= 28 ? ordinal - 13 :
+        ordinal >= kCareerExtraFirst && ordinal < kCareerExtraFirst + kCareerExtraCount
+        ? 16 + ordinal - kCareerExtraFirst : -1;
+    return row >= 0 && (row < s_rosterTop || row >= s_rosterEnd);
+}
+static void RemoveTrainingMatchControls(void)
+{
+    Menu *menu = (Menu *)_currentMenu;
+    for (unsigned i = 0; i < menu->numEntries; ++i) {
+        MenuEntry *entry = &_menuEntries[i];
+        if (i == 5 || i == 6 || i == 7 || i == 9) {
+            /* Keep the native ordinal reserved. Other menus reuse these
+             * indices, but Training has no button or action there. */
+            *entry = (MenuEntry){ .ordinal = (uint16_t)i, .isInvisible = 1,
+                                 .isDisabled = 1 };
+        }
+        int8_t *links[] = {
+            &entry->leftEntry, &entry->rightEntry, &entry->upEntry, &entry->downEntry,
+            &entry->directionLeft, &entry->directionRight, &entry->directionUp, &entry->directionDown,
+            &entry->skipLeftEntry, &entry->skipRightEntry, &entry->skipUpEntry, &entry->skipDownEntry
+        };
+        for (unsigned j = 0; j < sizeof links / sizeof links[0]; ++j)
+            if (*links[j] == 5 || *links[j] == 6 || *links[j] == 7 || *links[j] == 9)
+                *links[j] = i == 8 ? 13 : 8;
+    }
+    if (menu->selectedEntry == &_menuEntries[5] ||
+        menu->selectedEntry == &_menuEntries[6] ||
+        menu->selectedEntry == &_menuEntries[7] ||
+        menu->selectedEntry == &_menuEntries[9])
+        menu->selectedEntry = &_menuEntries[8];
+}
+
+void Expanded_PreMatchLayout(void)
+{
+    if (_currentMenuPtr != (uintptr_t)_playMatchMenu)
+        return;
+    s_statsPlayer = NULL;
+    if (_trainingGame && _gameType == GAME_TYPE_CAREER) {
+        for (int i = 38; i <= 67; ++i)
+            _menuEntries[i].isInvisible = 1;
+        _menuEntries[10].isInvisible = 1;
+        _menuEntries[6].isInvisible = 1;
+        _menuEntries[9].isInvisible = 1;
+        _menuEntries[29].isInvisible = 1;
+        _menuEntries[30].isInvisible = 1;
+    }
+    if (_gameType == GAME_TYPE_CAREER && !_viewingOpponentTeam &&
+        !_trainingGame && Expanded_ManagedCareerTeam(_playMatchTeam1Ptr)) {
+        MenuEntry *goals = &_menuEntries[68];
+        goals->isInvisible = 0;
+        goals->isDisabled = 0;
+        goals->x = _menuEntries[8].x - 29;
+        goals->y = _menuEntries[8].y - 12;
+        goals->dwWidth = 38;
+        goals->dwHeight = 11;
+        goals->fg = (uintptr_t)(s_showGoals ? "RATINGS" : "GOALS");
+        goals->onSelect = PreMatchToggleGoals;
+        goals->leftEntry = -1;
+        goals->rightEntry = 5;
+        MenuEntry *training = &_menuEntries[5];
+        training->isInvisible = 0;
+        training->isDisabled = 0;
+        training->x = goals->x + goals->dwWidth + 2;
+        training->y = goals->y;
+        training->dwWidth = 44;
+        training->dwHeight = goals->dwHeight;
+        training->fg = (uintptr_t)"TRAINING";
+        training->onSelect = PreMatchTraining;
+        training->leftEntry = 68;
+        training->rightEntry = 8;
+        training->upEntry = 13;
+        training->downEntry = 8;
+        goals->upEntry = 13;
+        goals->downEntry = 8;
+        _menuEntries[8].leftEntry = 5;
+    }
+    if (s_calendarSquad) {
+        _menuEntries[7].isInvisible = 1;
+        _menuEntries[9].isInvisible = 1;
+        _menuEntries[6].isInvisible = 1;
+        _menuEntries[8].upEntry = 13;
+        _menuEntries[37].isInvisible = 1;
+    }
+    if (s_startClubSquad) {
+        extern void Expanded_StartSquadAccept(MenuEntry *);
+        MenuEntry *accept = &_menuEntries[9];
+        accept->fg = (uintptr_t)"ACCEPT";
+        accept->onSelect = Expanded_StartSquadAccept;
+        accept->controlMask = 0x21u;
+        accept->isInvisible = accept->isDisabled = 0;
+        accept->upEntry = 13;
+        accept->leftEntry = 8;
+        accept->rightEntry = -1;
+        _menuEntries[8].rightEntry = 9;
+        _menuEntries[10].isInvisible = 1;
+        for (int i = 38; i <= 55; ++i)
+            _menuEntries[i].isInvisible = 1;
+    }
+    if ((s_startClubSquad || Expanded_ManagedCareerTeam(_playMatchTeam1Ptr)) && !_viewingOpponentTeam) {
+        extern void ExpandedTeam_ForzaRosa(const TeamFileEx *, unsigned *, unsigned *);
+        unsigned squad, reserves;
+        char trainingName[24];
+        snprintf(trainingName, sizeof trainingName, "%.16s A", _playMatchTeam1Ptr->team.teamName);
+        ExpandedTeam_ForzaRosa(_playMatchTeam1Ptr, &squad, &reserves);
+        snprintf(s_rosterTitle, sizeof s_rosterTitle, "%.16s  %u/%u",
+                 _trainingGame ? trainingName : (const char *)_playMatchTeam1Ptr->team.teamName,
+                 squad, reserves);
+        _menuEntries[1].fg = (uintptr_t)s_rosterTitle;
+    }
+    if (!Expanded_CareerExtraVisible()) {
+        int first = -1, last = -1;
+        for (int i = 13; i <= 29; ++i) {
+            MenuEntry *player = &_menuEntries[i];
+            if (player->isInvisible || player->isDisabled)
+                continue;
+            if (first < 0)
+                first = i;
+            last = i;
+        }
+        if (first >= 0) {
+            _menuEntries[first].upEntry = (int8_t)last;
+            _menuEntries[first].skipUpEntry = -1;
+            _menuEntries[last].downEntry = (int8_t)first;
+            _menuEntries[last].skipDownEntry = -1;
+        }
+        if (_trainingGame && _gameType == GAME_TYPE_CAREER)
+            RemoveTrainingMatchControls();
+        return;
+    }
+    if (!_menuEntries[9].isInvisible) {
+        _menuEntries[9].x = _menuEntries[8].x - 26;
+        _menuEntries[9].y = _menuEntries[8].y - 38;
+        _menuEntries[9].dwHeight = 12;
+    }
+    _menuEntries[6].x = _menuEntries[8].x;
+    _menuEntries[6].y = _menuEntries[8].y - 26;
+    _menuEntries[6].dwHeight = 14;
+
+    Menu *menu = (Menu *)_currentMenu;
+    int ordinal = menu->selectedEntry ? menu->selectedEntry->ordinal : 9;
+    int row = ordinal >= kCareerExtraFirst && ordinal < kCareerExtraFirst + kCareerExtraCount
+        ? 16 + ordinal - kCareerExtraFirst
+        : ordinal >= 13 && ordinal <= 28 ? ordinal - 13 : -1;
+    const int trainingOrder = Expanded_TrainingRosterVisible();
+    if (trainingOrder) PreMatchOrderTrainingRoster();
+
+    const int count = (int)Expanded_PreMatchRosterCount();
+    const int bench = s_calendarSquad ? s_calendarBench :
+        (g_pmRealBench ? (int)g_pmRealBench : (int)_maxSubstitutesEntries);
+    int offsets[32];
+    int offset = 0;
+    for (int i = 0; i < count; ++i) {
+        if (i > 0) {
+            offset += kRosterRowPitch;
+            if (trainingOrder) {
+                if (s_trainingRoles[i] != s_trainingRoles[i - 1])
+                    ++offset;
+            } else if (i == 11 || (bench > 0 && i == 11 + bench)) {
+                offset += 2 - (kRosterRowPitch - kRosterRowHeight);
+            }
+        }
+        offsets[i] = offset;
+    }
+
+    /* Fit rows above the first button that shares the list's space. */
+    int bottom = _menuEntries[8].y;
+    const unsigned controls[] = {5, 6, 9, 68};
+    for (unsigned i = 0; i < sizeof controls / sizeof controls[0]; ++i) {
+        const unsigned ordinal = controls[i];
+        const MenuEntry *button = &_menuEntries[ordinal];
+        if (!_trainingGame && !button->isInvisible &&
+            button->y > kRosterFirstY && button->y < bottom)
+            bottom = button->y;
+    }
+    const int available = bottom - kRosterFirstY;
+    if (s_rosterTop >= count)
+        s_rosterTop = 0;
+    if (row >= 0 && row < s_rosterTop)
+        s_rosterTop = row;
+    while (row >= 0 && row < count && s_rosterTop < row &&
+           offsets[row] - offsets[s_rosterTop] + kRosterRowHeight > available)
+        ++s_rosterTop;
+    s_rosterEnd = s_rosterTop;
+    while (s_rosterEnd < count &&
+           offsets[s_rosterEnd] - offsets[s_rosterTop] + kRosterRowHeight <= available)
+        ++s_rosterEnd;
+
+    const int lastEntry = count <= 16 ? 12 + count : kCareerExtraFirst + count - 17;
+    for (int i = 0; i < count; ++i) {
+        int entry = i < 16 ? 13 + i : kCareerExtraFirst + i - 16;
+        int previous = i == 16 ? 28 : entry - 1;
+        int next = i == 15 ? kCareerExtraFirst : entry + 1;
+        _menuEntries[entry].y = kRosterFirstY + offsets[i] - offsets[s_rosterTop];
+        _menuEntries[entry].upEntry = i ? previous : lastEntry;
+        _menuEntries[entry].skipUpEntry = -1;
+        _menuEntries[entry].downEntry = i + 1 < count ? next : 13;
+        _menuEntries[entry].skipDownEntry = -1;
+        _menuEntries[entry].isDisabled = 0;
+        _menuEntries[entry].isInvisible = 0;
+        if (i >= 16) {
+            extern void DrawCareerReserveEntries(MenuEntry *);
+            extern void OnCareerReserveSelected(MenuEntry *);
+            _menuEntries[entry].afterDrawCb = DrawCareerReserveEntries;
+            _menuEntries[entry].onSelect = OnCareerReserveSelected;
+        }
+        _menuEntries[entry].rightEntry = s_startClubSquad ? 9 :
+            (s_calendarSquad || _trainingGame) ? 8 : 7;
+        _menuEntries[entry].leftEntry = -1;
+    }
+    _menuEntries[8].upEntry = 5;
+    if (_trainingGame || s_startClubSquad) _menuEntries[8].upEntry = 13;
+    _menuEntries[6].upEntry = _menuEntries[9].isInvisible ? 13 : 9;
+    _menuEntries[6].downEntry = 8;
+    _menuEntries[9].upEntry = 13;
+    _menuEntries[9].downEntry = s_startClubSquad ? 8 : 6;
+    _menuEntries[7].leftEntry = 8;
+    _menuEntries[3].isInvisible = 1;
+    _menuEntries[4].isInvisible = 1;
+    _menuEntries[37].isInvisible = 1;
+    if (_trainingGame && _gameType == GAME_TYPE_CAREER)
+        RemoveTrainingMatchControls();
 }
 static int s_trainingCrossSwapRunning; /* suppress the automatic B rebuild for X */
 static uint16_t s_trainingCrossSide; /* 0 none; 1 A; 2 B */
@@ -501,6 +946,9 @@ void SetGameStartButtonText(void) {
 __attribute__((used, externally_visible))
 void ShowUseMatchTeamIfTraining(void) {
     _menuEntries[5].isInvisible = 1;
+#ifdef SWOS_SDL_BUILD
+    if (_gameType == GAME_TYPE_CAREER) return;
+#endif
     if (!_trainingGame) return;
     if (_is_A_team) return;
     if (!CheckIfTeamIsChanged()) return;
@@ -674,16 +1122,6 @@ hidePlayBtn:
 /* ================================================================ */
 __attribute__((used, externally_visible))
 void UpdateTeamCheckmark(void) {
-#ifdef SWOS_SDL_BUILD
-    if(_gameType==4 && !_trainingGame) {
-        extern void Platform_DebugStrengthPublish(unsigned,int,int,int,int,int,int);
-        TeamFileEx *shown=_viewingOpponentTeam?_playMatchTeam2Ptr:_playMatchTeam1Ptr;
-        uint16_t val;
-        unsigned bench=g_pmRealBench?g_pmRealBench:_maxSubstitutesEntries;
-        int ok=MatchSim_DebugPreviewStrength(shown,(uint16_t)bench,(uint16_t)_playMatchExcludeFlags,shown!=&_careerTeam,&val);
-        Platform_DebugStrengthPublish(3u,300,3,ok?(int)val:-1,0,0,-1);
-    }
-#endif
     _menuEntries[37].isInvisible = 1;
 #ifdef SWOS_SDL_BUILD
     if (!Expanded_CareerLineupEditsAllowed()) return;
@@ -716,7 +1154,7 @@ void UpdateTeamCheckmark(void) {
         d1 = GetPlayerPosition(team1, d1);
         uint16_t allowed=_pmMenuNumPlayers;
 #ifdef SWOS_SDL_BUILD
-        if(managed && Expanded_CareerExtraVisible())
+        if(managed && Expanded_UsesExtendedMatchdayBench())
             allowed=_careerNumPlayers;
 #endif
         if ((uint16_t)d1 >= allowed) {
@@ -731,7 +1169,7 @@ void UpdateTeamCheckmark(void) {
         ck->stringFlags |= (1u << 13);
         MenuEntry *pe = CalcMenuEntryAddress(13 + d1);
 #ifdef SWOS_SDL_BUILD
-        if(managed && Expanded_CareerExtraVisible() && d1>=16) {
+        if(managed && Expanded_UsesExtendedMatchdayBench() && d1>=16) {
             pe=CalcMenuEntryAddress(kCareerExtraFirst+(uint16_t)(d1-16));
             ck->x=(int16_t)(pe->x-12);
         } else if(s_extraNavReady)
@@ -817,12 +1255,8 @@ static void UpdateUniformButton(void) {
     MenuEntry *tactics = &_menuEntries[10];
     MenuEntry *viewOpp = &_menuEntries[7];
     MenuEntry *uniform = &_menuEntries[kUniformEntry];
-#ifdef SWOS_SDL_BUILD
-    int16_t shown = _squadChangesAllowed && !_viewingOpponentTeam && !_trainingGame &&
-                    !g_playMatchNoUniform;
-#else
-    int16_t shown = 0;          /* the screen behind it is a JSON menu, which the Amiga does not run */
-#endif
+    /* Uniform has been removed from the shared squad screen. */
+    int16_t shown = 0;
 
     uniform->isInvisible = !shown;
     tactics->y = exitBtn->y;
@@ -1228,6 +1662,10 @@ static void Expanded_RepairCareerMatchdaySquad(void)
 __attribute__((used, externally_visible))
 void PlayMatchMenuInit(void) {
 #ifdef SWOS_SDL_BUILD
+    PreMatchLoadReservePreview(_playMatchTeam1Ptr);
+    s_rosterTop = 0;
+    s_showGoals = 0;
+    s_playerStatsOpen = 0;
     s_trainingCrossSide=0; /* no cross-swap pending in a fresh menu */
     s_extraNavReady=0;
     s_extraLastVisible=-1;
@@ -1266,16 +1704,24 @@ void PlayMatchMenuInit(void) {
     _viewingOpponentTeam = 0;
     SetCurrentSelectedPlayerIndexPointer();
     CheckIsTeamNational();
-    SetBenchPlayersNumbers((TeamFileEx *)_playMatchTeam1Ptr);
+#ifdef SWOS_SDL_BUILD
+    if (!s_startClubSquad)
+#endif
+        SetBenchPlayersNumbers((TeamFileEx *)_playMatchTeam1Ptr);
     _is_A_team = 0;
 #ifdef SWOS_SDL_BUILD
-    Expanded_RepairCareerMatchdaySquad();
+    if (!s_calendarSquad) Expanded_RepairCareerMatchdaySquad();
 #endif
     PlayMatchMenuReinit();
 
     /* If entry 9 (PLAY/VIEW RESULT button) is invisible, default to entry 7 (VIEW OPPO).
      * Original asm: lea ($2A26).w,a0; tst.w 4(a0) — $2A26 = menuEntries[9] in original binary,
      * offset 4 = isInvisible (coincidentally same as TEAMFILE_TEAMCONTROLS EQU). */
+#ifdef SWOS_SDL_BUILD
+    if (s_calendarSquad)
+        SetCurrentEntry(s_startClubSquad ? 9 : 8);
+    else
+#endif
     if (_menuEntries[9].isInvisible != 0)
         SetCurrentEntry(7);
 }
@@ -1301,7 +1747,12 @@ void OnSwapPlayer(MenuEntry *a5) {
     {
         int16_t d6 = a5->ordinal - _menuEntries[13].ordinal;
 #ifdef SWOS_SDL_BUILD
-        if(s_extraReserveSlot>=0) d6=s_extraReserveSlot;
+        if (Expanded_TrainingRosterVisible()) {
+            int row = s_extraReserveSlot >= 0 ? s_extraReserveSlot : d6;
+            if (row < 0 || (unsigned)row >= Expanded_PreMatchRosterCount())
+                return;
+            d6 = s_trainingSlots[row];
+        } else if(s_extraReserveSlot>=0) d6=s_extraReserveSlot;
         else
 #endif
         if (d6 == 16) d6 = d6 - 5 + _maxSubstitutesEntries;
@@ -1472,7 +1923,7 @@ int16_t HandleSquadSwapSelectionToggle(int16_t d6) {
 #endif
     if ((uint16_t)d6 >= _pmMenuNumPlayers) {
 #ifdef SWOS_SDL_BUILD
-        if(!(Expanded_CareerExtraVisible() &&
+        if(!(Expanded_UsesExtendedMatchdayBench() &&
              (uint16_t)d6<_careerNumPlayers))return 0;
 #else
         return 0;
@@ -1606,14 +2057,29 @@ void Expanded_TrainingCrossSwapX(void)
     }
     const Menu *menu=(const Menu *)_currentMenu;
     const MenuEntry *entry=menu->selectedEntry;
-    if(!entry || entry->isInvisible || entry->isDisabled ||
-       entry->ordinal<13u || entry->ordinal>29u) {
-        fprintf(stderr,"[training-cross] IGNORE reason=NOT_PLAYER_ROW\n");
+    if (!entry || entry->isInvisible || entry->isDisabled)
         return;
+
+    const int unified = Expanded_TrainingRosterVisible();
+    const unsigned ordinal = entry->ordinal;
+    unsigned row, side;
+    if (unified) {
+        if (ordinal >= 13u && ordinal <= 28u) {
+            row = s_trainingSlots[ordinal - 13u];
+        } else if (ordinal >= kCareerExtraFirst &&
+                   ordinal - kCareerExtraFirst + 16u < Expanded_PreMatchRosterCount()) {
+            row = s_trainingSlots[ordinal - kCareerExtraFirst + 16u];
+        } else {
+            return;
+        }
+        side = 1u;
+    } else {
+        if (ordinal < 13u || ordinal > 29u)
+            return;
+        row = ordinal - 13u;
+        if (row == 16u) row = 11u + (unsigned)_maxSubstitutesEntries;
+        side = _playMatchTeam1Ptr == &_careerTeam ? 1u : 2u;
     }
-    unsigned row=(unsigned)entry->ordinal-13u;
-    if(row==16u) row=11u+(unsigned)_maxSubstitutesEntries;
-    const unsigned side=_playMatchTeam1Ptr==&_careerTeam ? 1u : 2u;
     const unsigned visible=side==1u ? _careerNumPlayers : _numPlayers;
     if(row>=visible) {
         fprintf(stderr,"[training-cross] IGNORE reason=ROW_OUT_OF_RANGE row=%u visible=%u\n",
@@ -1624,6 +2090,14 @@ void Expanded_TrainingCrossSwapX(void)
     GetPlayerInfoBreakPosition(_playMatchTeam1Ptr,(uint16_t)row,&slot,&fileIdx);
     const uint16_t careerSlot=side==1u ? slot :
         TrainingMatch_BSourceCareerSlot(fileIdx);
+    if (unified) {
+        for (uint16_t b = 0; b < _numPlayers; ++b) {
+            if (TrainingMatch_BSourceCareerSlot(b) == careerSlot) {
+                side = 2u;
+                break;
+            }
+        }
+    }
     if(careerSlot>=_careerNumPlayers || careerSlot>=32u) {
         fprintf(stderr,"[training-cross] IGNORE reason=UNKNOWN_CAREER_SLOT "
                        "side=%c row=%u file=%u slot=%u\n",
@@ -1636,8 +2110,12 @@ void Expanded_TrainingCrossSwapX(void)
         fprintf(stderr,"[training-cross] SOURCE side=%c slot=%u "
                        "next=%c status=WAITING_TARGET\n",
                 side==1u?'A':'B',(unsigned)careerSlot,side==1u?'B':'A');
-        SetCurrentEntry(13);
-        ViewOpponentsSelect();
+        if (unified) {
+            DrawMenu();
+        } else {
+            SetCurrentEntry(13);
+            ViewOpponentsSelect();
+        }
         return;
     }
     const uint16_t aSlot=side==1u ? careerSlot : s_trainingCrossSlot;
@@ -1803,7 +2281,7 @@ void OnCareerReserveSelected(MenuEntry *e)
     if(!Expanded_CareerLineupEditsAllowed() || !Expanded_CareerExtraVisible())return;
     const int row=(int)e->ordinal-kCareerExtraFirst;
     if(row<0 || row>=kCareerExtraCount ||
-       16u+(unsigned)row>=(unsigned)_careerNumPlayers)return;
+       16u+(unsigned)row>=Expanded_PreMatchRosterCount())return;
     s_extraReserveSlot=(int16_t)(16+row);
     OnSwapPlayer(e);
     s_extraReserveSlot=-1;
@@ -1816,9 +2294,9 @@ __attribute__((used, externally_visible))
 void DrawPlayerEntries(MenuEntry *a5) {
     int16_t d7 = a5->ordinal - 13;
     int16_t d5 = 0;
-    char nb[16]="";
 #ifdef SWOS_SDL_BUILD
     if(s_extraDrawSlot>=0)d7=s_extraDrawSlot;
+    if (Expanded_CareerExtraVisible() && (d7 < s_rosterTop || d7 >= s_rosterEnd)) return;
 #endif
 
     MenuEntry *bgE = &_menuEntries[31];  /* entry 31 */
@@ -1858,8 +2336,11 @@ void DrawPlayerEntries(MenuEntry *a5) {
                  * with a bench of 7 the first two extras are bench seats 6 and 7 (bench colour), the rest
                  * of that column is excluded. */
                 {
-                    const int16_t bench = g_pmRealBench ? (int16_t)g_pmRealBench : (int16_t)_maxSubstitutesEntries;
-                    if (s_extraDrawSlot >= 0) {
+                    const int16_t bench = s_calendarSquad ? (int16_t)s_calendarBench :
+                        (g_pmRealBench ? (int16_t)g_pmRealBench : (int16_t)_maxSubstitutesEntries);
+                    if (bench < 0) {
+                        col = BLUE_TO_BLACK_8;
+                    } else if (s_extraDrawSlot >= 0) {
                         if ((int16_t)(5 + (s_extraDrawSlot - 16)) >= bench)
                             col = BLUE_TO_BLACK_8;
                     } else if ((d7 - 11) >= bench)
@@ -1882,10 +2363,38 @@ void DrawPlayerEntries(MenuEntry *a5) {
     if (_viewingOpponentTeam) team = _playMatchTeam2Ptr;
 
     uint16_t slot, fIdx;
-    uint8_t *player = GetPlayerInfoBreakPosition((TeamFileEx *)team, (uint16_t)d7, &slot, &fIdx);
+    int rosterSlot = d7;
+#ifdef SWOS_SDL_BUILD
+    if (Expanded_TrainingRosterVisible()) rosterSlot = s_trainingSlots[d7];
+#endif
+    const PlayerFile *preview = NULL;
+#ifdef SWOS_SDL_BUILD
+    const unsigned nativeCount = s_startClubSquad ? 16u : _careerNumPlayers;
+    if (!Expanded_TrainingRosterVisible() && (unsigned)rosterSlot >= nativeCount &&
+        (unsigned)rosterSlot - nativeCount < s_previewReserveCount)
+        preview = &s_previewReserves[(unsigned)rosterSlot - nativeCount];
+#endif
+    uint8_t *player = GetPlayerInfoBreakPosition(team, preview ? 0 : (uint16_t)rosterSlot, &slot, &fIdx);
+    if (preview) {
+        slot = (uint16_t)rosterSlot;
+        fIdx = (uint16_t)rosterSlot;
+    }
     int16_t d4 = (int16_t)slot;
     int16_t d1 = (int16_t)fIdx;
 
+#ifdef SWOS_SDL_BUILD
+    if (Expanded_TrainingRosterVisible()) {
+        static const uint8_t colours[] = {
+            YELLOW_GREEN_BLACK_14, BRIGHT_BLUE_TO_BLUE_13,
+            BLUE_TO_PURPLE_11, BLUE_TO_BLACK_8,
+            ORANGE_TO_BROWN_4, PINK_TO_BROWN_7,
+            ORANGE_TO_BROWN_12, PINK_TO_BROWN_9
+        };
+        const uint8_t colour = colours[s_trainingRoles[d7]];
+        bgE->bgColor = (bgE->bgColor & 0xFFF0) | colour;
+        numE->bgColor = (numE->bgColor & 0xFFF0) | colour;
+    }
+#endif
     /* Injured check — DISPLAY decision, so it must use the honest status.
      * IsPlayerInjured carries the testers'-rule (test_rules.h) override
      * (returns 0 for everyone), which is a GAMEPLAY-availability override; using
@@ -1894,7 +2403,7 @@ void DrawPlayerEntries(MenuEntry *a5) {
      * directly and is unaffected by the flag — still drew the "3" indicator.
      * Same split already applied to the edit-tactics squad screen
      * (edit_tactics.c EditTacticsAfterDrawPlayerNames). */
-    if (!_viewingOpponentTeam) {
+    if (!preview && !_viewingOpponentTeam) {
         if (IsPlayerInjuredForDisplay((PlayerFile *)player, _playMatchExcludeFlags)) {
             bgE->bgColor = (bgE->bgColor & 0xFFF0) | RED_10;
             numE->bgColor = (numE->bgColor & 0xFFF0) | RED_10;
@@ -1951,7 +2460,17 @@ void DrawPlayerEntries(MenuEntry *a5) {
 
     /* Shirt number entry (entry 32) */
     MenuEntry *shE = bgE + 1;
-    PlayerFile *playerPf = (PlayerFile *)(player + 76);
+    const PlayerFile *playerPf = preview ? preview : (const PlayerFile *)(player + 76);
+#ifdef SWOS_SDL_BUILD
+    const Menu *menu = (const Menu *)_currentMenu;
+    if (s_playerStatsOpen && menu->selectedEntry == a5 &&
+        playerPf->playerName[0] && (uint8_t)playerPf->playerName[0] != 0xffu) {
+        s_statsPlayer = playerPf;
+        s_statsTeam = team;
+        s_statsFile = preview ? 0xffffu : fIdx;
+        s_statsY = a5->y;
+    }
+#endif
     shE->isInvisible = 1;
     if (!d5) {
         shE->fgWord = (uint16_t)(uint8_t)playerPf->shirtNumber;
@@ -1976,71 +2495,42 @@ void DrawPlayerEntries(MenuEntry *a5) {
 
     /* Skills string (entry 35) */
     MenuEntry *skE = posE + 1;
-    FormTopSkillsString((uint8_t *)skE->fg, (PlayerFile *)player);
+#ifdef SWOS_SDL_BUILD
+    char rating[16] = "";
+    uintptr_t savedSkills = skE->fg;
+    uint16_t savedSkillsX = skE->x;
+    if (_gameType == GAME_TYPE_CAREER) {
+        uint8_t role = (playerPf->positionAndFace & PF_POSITION_MASK) >> PF_POSITION_SHIFT;
+        int slotRole = ExpandedPlayerValue_SlotRole(team, (unsigned)rosterSlot);
+        if (slotRole >= 0)
+            role = (uint8_t)slotRole;
+        if (playerPf->playerName[0] && (uint8_t)playerPf->playerName[0] != 0xffu)
+            snprintf(rating, sizeof rating, "%u/%u",
+                     (unsigned)ExpandedPlayerValue_Actual(playerPf, role, (int8_t)playerPf->form,
+                         EXPANDED_PLAYER_MORALE_NEUTRAL, EXPANDED_PLAYER_STAMINA_NEUTRAL),
+                     (unsigned)ExpandedPlayerValue_Base(playerPf));
+        if (s_showGoals)
+            snprintf(rating, sizeof rating, "%u",
+                     (unsigned)playerPf->goalStats[0] + playerPf->goalStats[1] +
+                     playerPf->goalStats[2] + playerPf->goalStats[3]);
+        skE->fg = (uintptr_t)rating;
+        skE->x = 166;
+    } else
+#endif
+        FormTopSkillsString((uint8_t *)skE->fg, (PlayerFile *)player);
     skE->y = a5->y;
 
-    /* Value/status (entry 36) */
+    /* Value/status (entry 36) used to show Expanded actual/base values.
+     * Hide the duplicated figures on the unified squad screen. */
     MenuEntry *valE = skE + 1;
     valE->isInvisible = 1;
     valE->y = a5->y;
 
-    /* Pre-match lineup: replace the money price (overflowed) with the two
-     * debug values actual/base, same as the SQUAD screen. */
-    if (playerPf->playerName[0] && (uint8_t)playerPf->playerName[0] != 0xffu) {
-        unsigned natRole=((unsigned)playerPf->positionAndFace & PF_POSITION_MASK)>>PF_POSITION_SHIFT;
-        unsigned role=natRole;
-        int sr=ExpandedPlayerValue_SlotRole(team,(unsigned)d7);
-        if(sr>=0)role=(unsigned)sr;
-        snprintf(nb,sizeof nb,"%u/%u",
-            (unsigned)ExpandedPlayerValue_Actual(playerPf,(uint8_t)role,(int8_t)playerPf->form,
-                (uint8_t)EXPANDED_PLAYER_MORALE_NEUTRAL,(uint8_t)EXPANDED_PLAYER_STAMINA_NEUTRAL),
-            (unsigned)ExpandedPlayerValue_Base(playerPf));
-        valE->content=ENTRY_STRING;
-        valE->fg=(uintptr_t)nb;
-    } else {
-        nb[0]=0;
-        valE->content=ENTRY_STRING;
-        valE->fg=(uintptr_t)nb;
-    }
 
-    {
-        uint16_t cb = 0x0D;
-        uint8_t sf = (uint8_t)playerPf->form;
-        if (sf == 0x9B)      cb = 0x0D;
-        else if (sf == 0x9A) cb = 0x01;
-        else {
-            cb = 0x0F;
-            if (!(playerPf->positionAndFace & PF_LOAN)) cb = PF_LOAN;
-        }
-        valE->stringFlags = (valE->stringFlags & 0xFFF0) | cb;
-        valE->isInvisible = 0;
-    }
-
+    DrawMultipleItems(5, &_menuEntries[31]);
 #ifdef SWOS_SDL_BUILD
-    int16_t savedX[6];
-    if(s_extraDrawSlot>=0)
-        for(unsigned i=0;i<6;++i) {
-            savedX[i]=_menuEntries[31+i].x;
-            _menuEntries[31+i].x=(int16_t)(savedX[i]+93+kCareerExtraShiftX);
-        }
-#endif
-    /* Extended reserves use real OG player/status/name/position only.
-     * Drop solely their yellow skill column (entry35) and value (36):
-     * never hide the shared scratch entries used by the starters. */
-#ifdef SWOS_SDL_BUILD
-    if(s_extraDrawSlot>=0) {
-        DrawMultipleItems(4, &_menuEntries[31]);
-        /* Right-hand extra column: its value column lies past the screen
-         * edge; draw the two numbers in the free gap between the panels. */
-        if(nb[0] && _charTables[0])
-            DrawMenuText(170u,(uint16_t)a5->y,15u,(uint8_t *)nb,(uint8_t *)_charTables[0]);
-    } else DrawMultipleItems(6, &_menuEntries[31]);
-#else
-    DrawMultipleItems(6, &_menuEntries[31]);
-#endif
-#ifdef SWOS_SDL_BUILD
-    if(s_extraDrawSlot>=0)
-        for(unsigned i=0;i<6;++i)_menuEntries[31+i].x=savedX[i];
+    skE->fg = savedSkills;
+    skE->x = savedSkillsX;
 #endif
 }
 
@@ -2052,7 +2542,7 @@ void DrawCareerReserveEntries(MenuEntry *e)
     if(!Expanded_CareerExtraVisible())return;
     const int row=(int)e->ordinal-kCareerExtraFirst;
     if(row<0 || row>=kCareerExtraCount ||
-       16u+(unsigned)row>=(unsigned)_careerNumPlayers)return;
+       16u+(unsigned)row>=Expanded_PreMatchRosterCount())return;
     s_extraDrawSlot=(int16_t)(16+row);
     DrawPlayerEntries(e);
     s_extraDrawSlot=-1;
@@ -2184,7 +2674,11 @@ int16_t ShowPlayMatchMenu(int16_t controlFlags, int16_t _maxSubstitutes,
     _playMatchExcludeFlags = (int16_t)excludeFlags;
     _inEditTactics = (uint16_t)excludeFlags;
 
-    if (_gameType == GAME_TYPE_CAREER) {
+    if (_gameType == GAME_TYPE_CAREER
+#ifdef SWOS_SDL_BUILD
+        && !s_calendarSquad
+#endif
+       ) {
         TrainingMatch_AdjustSelectedTeamRosterForTrialists(
             (uint16_t)_playMatchExcludeFlags,
             _maxSubstitutesEntries,
@@ -2193,3 +2687,91 @@ int16_t ShowPlayMatchMenu(int16_t controlFlags, int16_t _maxSubstitutes,
     ShowMenu(_playMatchMenu);
     return (int16_t)_playerNumThatStarted;
 }
+
+#ifdef SWOS_SDL_BUILD
+static void OpenCareerSquadMenu(TeamFileEx *team, int bench)
+{
+    uint16_t savedExit = _exitGameFlag, savedCareer = _isCareer;
+    TeamFileEx *savedFirst = _playMatchTeam1Ptr;
+    TeamFileEx *savedSecond = _playMatchTeam2Ptr;
+    uint16_t savedBench = _maxSubstitutesEntries;
+    uint16_t savedChanges = _squadChangesAllowed;
+    uint16_t savedControl = _playMatchControlFlags;
+    uint16_t savedChoosing = _isFirstPlayerChoosingTeam;
+    int16_t savedExclude = _playMatchExcludeFlags;
+    uint16_t savedEditor = _inEditTactics;
+    s_calendarBench = bench;
+    const int nativeRows = bench < 0 ? 0 : (bench > 5 ? 5 : bench);
+    s_calendarSquad = 1;
+    ShowPlayMatchMenu(1, nativeRows, 0, 1, !s_startClubSquad, team, team);
+    s_calendarSquad = 0;
+    s_calendarBench = -1;
+    s_previewReserveCount = 0;
+    _playMatchTeam1Ptr = savedFirst;
+    _playMatchTeam2Ptr = savedSecond;
+    _maxSubstitutesEntries = savedBench;
+    _squadChangesAllowed = savedChanges;
+    _playMatchControlFlags = savedControl;
+    _isFirstPlayerChoosingTeam = savedChoosing;
+    _playMatchExcludeFlags = savedExclude;
+    _inEditTactics = savedEditor;
+    _exitGameFlag = savedExit;
+    _isCareer = savedCareer;
+}
+
+void Expanded_OpenCalendarSquad(void)
+{
+    extern int ExpandedUniversalLive_NextBenchSize(void);
+    OpenCareerSquadMenu(&_careerTeam, ExpandedUniversalLive_NextBenchSize());
+}
+
+void Expanded_OpenStartClubSquad(const TeamFileEx *snapshot)
+{
+    TeamFileEx team = *snapshot;
+    team.team.teamControls = TEAM_COACH;
+    s_startClubSquad = 1;
+    OpenCareerSquadMenu(&team, -1);
+    s_startClubSquad = 0;
+    s_statsPlayer = NULL;
+    s_statsTeam = NULL;
+}
+#endif
+#ifdef SWOS_SDL_BUILD
+void Expanded_PreMatchDrawStats(void)
+{
+    extern volatile uint16_t _playGame, _playHighlightFlag;
+    if (_playGame || _playHighlightFlag || _currentMenuPtr != (uintptr_t)_playMatchMenu ||
+        _gameType != GAME_TYPE_CAREER || _viewingOpponentTeam ||
+        !Expanded_ManagedCareerTeam(_playMatchTeam1Ptr) || !_charTables[0])
+        return;
+
+    extern void ExpandedTeam_ForzaRosa(const TeamFileEx *, unsigned *, unsigned *);
+    extern uint8_t _expandedCurrentForm, _expandedTeamMorale, _expandedTravelFatigue;
+    unsigned actual, base;
+    char line[64];
+
+    actual = base = 0;
+    for (unsigned i = 0; i < 11; ++i) {
+        uint16_t slot, file;
+        uint8_t *record = GetPlayerInfoBreakPosition(_playMatchTeam1Ptr, i, &slot, &file);
+        const PlayerFile *player = (const PlayerFile *)(record + 76);
+        int role = ExpandedPlayerValue_SlotRole(_playMatchTeam1Ptr, i);
+        if (role < 0)
+            role = (player->positionAndFace & PF_POSITION_MASK) >> PF_POSITION_SHIFT;
+        actual += ExpandedPlayerValue_Actual(player, (uint8_t)role, (int8_t)player->form,
+                                            EXPANDED_PLAYER_MORALE_NEUTRAL,
+                                            EXPANDED_PLAYER_STAMINA_NEUTRAL);
+        base += ExpandedPlayerValue_Base(player);
+    }
+    actual = (actual + 5) / 11;
+    base = (base + 5) / 11;
+    snprintf(line, sizeof line, "%u/%u", base, actual);
+    DrawMenuText(276, 17, 15, (uint8_t *)line, _charTables[0]);
+    snprintf(line, sizeof line, "FORM %u  MORALE %u  FATIGUE %u",
+             (unsigned)_expandedCurrentForm, (unsigned)_expandedTeamMorale,
+             (unsigned)_expandedTravelFatigue);
+    DrawMenuText(24, 3, 15, (uint8_t *)line, _charTables[0]);
+    if (s_calendarSquad && s_calendarBench < 0)
+        DrawMenuText(24, 223, 15, (uint8_t *)"BENCH RULE UNAVAILABLE", _charTables[0]);
+}
+#endif

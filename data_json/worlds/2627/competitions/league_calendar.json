@@ -21,14 +21,14 @@
       "id": "_italianLeague",
       "team_number": 20,
       "match_override": {
-        "bench": 12,
+        "bench": 15,
         "subs": 5,
         "windows": 3,
         "halftime_free": 1,
         "et_extra_subs": 1,
         "et_extra_windows": 1,
         "provenance": "VERIFIED",
-        "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"
+        "source": "Lega Serie A 2026/27, Regolamento Generale Competizioni, section 8.1(b), p. 39 (11 starters + 15 substitutes): https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf#page=39; FIGC CU299/A for substitutions and windows."
       },
       "comp_id": 61,
       "table_override": {

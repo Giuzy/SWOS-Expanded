@@ -1915,8 +1915,8 @@ static void ui_squad_prepare(void) {
         e->content=NO_FOREGROUND;
         e->leftEntry=-1;
         e->rightEntry=(int8_t)(_isSquadViewMode?11:8);
-        e->upEntry=(int8_t)(i==28?(_isSquadViewMode?11:9):i-1);
-        e->downEntry=(int8_t)(i==44?(_isSquadViewMode?11:9):i+1);
+        e->upEntry=(int8_t)(i==28?44:i-1);
+        e->downEntry=(int8_t)(i==44?28:i+1);
         e->directionLeft=e->directionRight=e->directionUp=e->directionDown=0;
         e->skipLeftEntry=e->skipRightEntry=e->skipUpEntry=e->skipDownEntry=-1;
     }
@@ -3404,7 +3404,7 @@ static void ui_player_cond(const PlayerFile *p,unsigned idx,uint8_t *morale,uint
         (void)ExpPid_ConditionForSlot(tn,(uint8_t)idx,(const char *)p->playerName,p->nationality,morale,stamina);
     }
 }
-static void ui_squad_tooltip(unsigned row,const PlayerFile *p) {
+void Expanded_DrawRosterStatsPopup(const PlayerFile *p,const TeamFileEx *team,unsigned file,int y) {
     if(!p) return;
     ExpandedSquadSkills s=ui_player_skills(p);
     static const char *const names[7]={"PASSING","VELOCITY","HEADING","TACKLING",
@@ -3415,7 +3415,6 @@ static void ui_squad_tooltip(unsigned row,const PlayerFile *p) {
      * Both keyboard/joypad focus and mouse hover use this same geometry. */
     const int x=EXP_SQUAD_TOOLTIP_X,w=EXP_SQUAD_TOOLTIP_W,
               h=EXP_SQUAD_TOOLTIP_H;
-    const int y=Expanded_SquadTooltipY(row);
     rect(x,y,w,h,40); /* opaque border: no background visible through edges */
     cb_box_outline(x,y,w,h,204);
     rect(x+1,y+1,w-2,11,46);
@@ -3442,8 +3441,12 @@ static void ui_squad_tooltip(unsigned row,const PlayerFile *p) {
         ui_native_text(xx+61,yy,21,delta>0?3:(delta<0?10:2),line,-1);
     }
     {
-        uint8_t mor=65u,sta=65u;unsigned idx=Expanded_SquadRowFileIndex(row);
-        ui_player_cond(p,idx,&mor,&sta);
+        uint8_t mor=65u,sta=65u;
+        if (team && file < 32u) {
+            uint16_t tn=(uint16_t)(((uint16_t)team->team.countryNumber<<8)|team->team.teamOrdinal);
+            (void)ExpPid_ConditionForSlot(tn,(uint8_t)file,(const char *)p->playerName,
+                                          p->nationality,&mor,&sta);
+        }
         int f=(int)(int8_t)p->form;
         unsigned forma=50u;
         if((uint8_t)p->form!=PLAYER_FORM_TRIALIST && (uint8_t)p->form!=PLAYER_FORM_RESERVE) {
@@ -3539,7 +3542,7 @@ void ExpandedTeam_ForzaRosa(const TeamFileEx *team,unsigned *best11_out,unsigned
         if(others_out && rem)*others_out=(unsigned)((rest*2u+rem)/(2u*rem));
     }
 }
-static void ui_team_xi_force(const TeamFileEx *team,unsigned *actual_out,unsigned *base_out)
+void Expanded_PreMatchXiForce(const TeamFileEx *team,unsigned *actual_out,unsigned *base_out)
 {
     double asum=0.0,bsum=0.0; unsigned i,n=0u;
     for(i=0;i<11u;++i) {
@@ -3646,7 +3649,7 @@ static void ui_squad_render(void) {
     char line[96];
     if(!nominal && !startPreview && team) {
         unsigned xa=0u,xb=0u,fr=0u,fo=0u;
-        ui_team_xi_force(team,&xa,&xb);
+        Expanded_PreMatchXiForce(team,&xa,&xb);
         ExpandedTeam_ForzaRosa(team,&fr,&fo);
         rect(92,69,136,10,40);
         snprintf(line,sizeof line,"ROSA %u/%u  XI %u/%u",fr,fo,xa,xb);
@@ -3814,7 +3817,7 @@ static void ui_squad_render(void) {
           if(!_menuEntries[10].isInvisible) ui_button(10,"EXIT");
       }
     }
-    if(selectedPlayer && !_isSquadViewMode && s_squadStatsPopupOpen) ui_squad_tooltip(selected,selectedPlayer);
+    if(selectedPlayer && !_isSquadViewMode && s_squadStatsPopupOpen) Expanded_DrawRosterStatsPopup(selectedPlayer,team,Expanded_SquadRowFileIndex(selected),Expanded_SquadTooltipY(selected));
 }
 void Expanded_UI_After(void) {
     if(!ui_load()) return;

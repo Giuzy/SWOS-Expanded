@@ -1738,3 +1738,32 @@ Anche **morale e stanchezza** (oltre alla forma) sono proprieta' del giocatore e
 - Gate importatore PASS, 72 controlli mensili, 12 ripristini, zero duplicati. Copa AUF, Libertadores, Sudamericana, Recopa, Copa Pacena, Australia Cup, Copa do Brasil, Copa Sul-Sudeste, Copa Ecuador e Superliga Colombia completano le edizioni previste fino al 2031. Sul-Sudeste 12, Australia Cup 32, Copa do Brasil 128 dal 2027. Rapporto collaudo_finale_importatore_20261225_121139.json.
 - Carriera Windows PASS dal 01/07/2026 al 01/07/2031, zero EDITION_BLOCKED. Concluse Sul-Sudeste, Recopa e Superliga anche nel 2031. Rapporto collaudo_finale_windows_20261225_121139.log.
 - Suite mirate Copa AUF, Copa Pacena, Ecuador 4, universal_live e offerte F12+O CHI/ECU PASS. Calibrazione CPU e verifica delle licenze CONMEBOL restano fuori dal collaudo.
+
+### 26/12/2026 - NEW CAREER, selettore eta
+
+- Il menu JSON legacy, importato in fbc46bd5 (05/11), termina dopo 12 voci. Il loader SDL lo installava sopra il menu compilato Expanded, mentre l'overlay del 09/11 (089ee967) legge la voce eta all'indice 15: rimaneva il testo CREDITS del menu precedente. Il log precedente conferma la sostituzione JSON di careerMenu.
+- Il loader e il generatore preservano la definizione compilata della carriera e l'overlay legge il valore dal buffer eta. Build Windows PASS. Test new_career_age_20261226_124231.log: destra, sinistra, destra sul campo e avvio a 36 anni dal valore iniziale 35.
+
+## 28/12/2026 — Anteprima del club e panchina lunga
+
+La scelta iniziale di un club con rosa nativa usa il menu formazione condiviso con Accept e ritorno al selettore. Il menu riceve una copia della rosa, legge gli extra dall'archivio e non esegue preparazione o riparazione della distinta. La selezione di una nazionale continua a seguire la propria anteprima.
+
+RG-MATCH-BENCH-EXT. In partita con visuale larga la conversione di bench_long.png poteva memorizzare i colori del fotogramma precedente, inclusa la dissolvenza. La conversione usa ora la palette di gara a luminosita piena e viene ricostruita per la partita. Immagine 21x112, passo 7, conteggio CE e posizioni della freccia invariati.
+
+Verifica Windows su salvataggi temporanei. In Serie A con l'Inter, Forward si ferma il 23/08/2026 su Inter-Monza. View Result registra una gara e Forward si ferma il 30/08 su Inter-Torino. Un percorso separato 50 Hz completa Inter-Monza con match bench=15. Nell'ultima build sono stati verificati Accept, Esc e il ritorno al selettore, il primo salvataggio, la partita 50 Hz e il ripristino del marrone in visuale larga. Un giocatore sul fondo sporge ancora a panchina piena. Verifica visiva sostituzioni in partita ancora aperta. AUTO2627.CAR dell'utente non modificato.
+
+### Verifica della build precedente ai menu
+
+Ricompilato 652aefe9 dal Git archive su Windows, in isolamento. Inter–Monza il 23/08/2026 carica 12 riserve con la regola del commit e 15 nella prova a parita di dati con la build attuale. Su entrambe le build con quota 15 una riserva sporge dal bordo inferiore della panchina, con uno scarto visibile di circa 11 pixel nelle catture alla stessa scala. Il difetto geometrico e quindi riprodotto nella build precedente ai menu, indipendentemente dal diverso colore del guscio. Prova circoscritta a Inter–Monza, non al risultato storico di Lazio–Palermo. Nessun ripristino del dato a 12.
+
+### Allineamento delle riserve nella panchina da 15
+
+La grafica lunga resta 21x112, con passo di 7 pixel. Con piu di 13 riserve il renderer fa rientrare il gruppo intero, fa seguire alle frecce la stessa posizione e sposta il mister a sinistra. Il passo, i posti disponibili, le regole CE e l'allenamento conservano il comportamento precedente. Verifica Windows Inter–Monza a 50 Hz con 15 riserve, partita completata e fotogramma con il fondo del guscio sotto l'ultima divisa. Lo stesso fotogramma storico della prova 652aefe9 mostra il guscio grigio fino alla riga 260 e pixel blu dell'ultima riserva ancora alla riga 270.
+
+### Mister e riserve in fila con il guscio originale
+
+Sostituito lo spostamento laterale del mister. Nella panchina da 14 o 15, mister, riserve e freccia traslano della stessa quantita. Il renderer SDL ritaglia solo i pixel dei personaggi che oltrepassano le estremita del guscio da 112 pixel; i centri dei posti rimangono a 7 pixel. Verifica visiva Inter–Monza con 15 posti, in partita a 50 Hz. Il menu delle sostituzioni non e stato verificato visivamente.
+
+### Posa seduta compatta su panchina piena
+
+Sostituito il ritaglio delle estremita con una posa compatta SDL. Il renderer ricampiona l'intera altezza dello sprite seduto nella cella da 7 pixel, inclusi il mister, la riserva e le varianti selezionate. La fila, la spaziatura, gli ancoraggi della freccia e il guscio 21x112 restano quelli originali. Verifica prima di aggiornare l'eseguibile Desktop su Inter–Monza, concluso a 50 Hz con quota 15. La cattura al 20º minuto mostra una panchina piena con pixel del personaggio in tutte le 16 celle. Nessuna prova del cursore nel menu sostituzioni.

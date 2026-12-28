@@ -392,10 +392,25 @@ static volatile int s_screenshot_request;
 static volatile int s_world_debug_visible;
 static SDL_atomic_t s_debug_strength_visible={1},s_debug_strength_board;
 static SDL_atomic_t s_debug_strength_xy[2],s_debug_strength_value[2];
+enum { STRENGTH_ON_MENU, STRENGTH_DURING_MATCH, STRENGTH_WAITING_FOR_MENU };
+static SDL_atomic_t s_strength_transition;
+
+void Platform_SetStadiumIntroVisible(int visible)
+{
+    SDL_AtomicSet(&s_debug_strength_board, 0);
+    SDL_AtomicSet(&s_strength_transition,
+                  visible ? STRENGTH_DURING_MATCH : STRENGTH_WAITING_FOR_MENU);
+}
+
+void Platform_StrengthMenuFrameDrawn(void)
+{
+    /* Restoring a menu pointer does not replace the last pitch frame. */
+    SDL_AtomicCAS(&s_strength_transition, STRENGTH_WAITING_FOR_MENU, STRENGTH_ON_MENU);
+}
 void Platform_DebugStrengthPublish(unsigned board,int x1,int y1,int v1,int x2,int y2,int v2)
 {
     SDL_AtomicSet(&s_debug_strength_board,0);
-    if(board<1u || board>4u)return;
+    if (board < 1u || board > 4u || SDL_AtomicGet(&s_strength_transition)) return;
     const int x[2]={x1,x2},y[2]={y1,y2},v[2]={v1,v2};
     for(unsigned i=0;i<2u;++i){
         const int ok=x[i]>0 && x[i]<512 && y[i]>0 && y[i]<512;
@@ -2824,6 +2839,9 @@ static void draw_og_strength_overlay(void)
 {
     extern volatile uintptr_t _currentMenuPtr;
     extern uint8_t _diyLeagueTournamentMenu[],_diyCupMenu[],_playMatchMenu[],_editTacticsMenu[];
+    extern volatile uint16_t _playGame, _playHighlightFlag;
+    if (_playGame || _playHighlightFlag || s_expandedSplashActive ||
+        SDL_AtomicGet(&s_strength_transition)) return;
     const int board=SDL_AtomicGet(&s_debug_strength_board);
     if(!SDL_AtomicGet(&s_debug_strength_visible) || s_world_debug_visible ||
        !s_renderer || (board<1 || board>4) ||

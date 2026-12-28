@@ -417,6 +417,7 @@ static const char* value(int row){
  static const char *fallback[]={"MR","","","---","COACH","",""};
  if(row==3 && _plNationality==255)return "OTH";
  if(row==4)return _coachOrPlayer?"COACH":"PLAYER - COACH";
+ if(row==5)return _expandedAgeText;
  if(row==6)return _expandedManagerFameText;
  uintptr_t p=_menuEntries[ord[row]].fg;
  return p>4096 && p!=(uintptr_t)0xffffffffu?(const char*)p:fallback[row];

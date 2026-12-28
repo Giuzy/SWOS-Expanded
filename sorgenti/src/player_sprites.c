@@ -13,6 +13,9 @@
 #include "menu_system.h"
 #include "display.h"
 #include "blitter.h"
+#ifdef SWOS_SDL_BUILD
+#include "dos_graphics.h"
+#endif
 
 /* ---- Constants ---- */
 #define SPR_TEAM1_PLAYER_NAMES_START    0x8D
@@ -416,10 +419,49 @@ static SpriteGraphics s_benchArtHdr[20];
 #define EXP_BENCHART_SHADOW_H 5u
 static uint8_t s_benchArtPix[20][(EXP_BENCHART_H+EXP_BENCHART_SHADOW_H)*32];
 static int s_benchArtState;   /* 0 not built, 1 built, -1 failed */
-extern uint8_t Platform_NearestColour(uint8_t r,uint8_t g,uint8_t b);
 extern unsigned char *Expanded_PNG_LoadRGBA(const char *path,unsigned *width,unsigned *height);
 extern const char *swos_data_path(const char *rel,char *buf,uint32_t buf_sz);
-void ExpBenchLong_Reset(void){ if(s_benchArtState<0)s_benchArtState=0; }
+
+static unsigned BenchPalette(uint8_t rgb[768])
+{
+    extern uint8_t _gDosGraphics;
+    extern uint16_t _pitchNumberAndType, _gamePalette[];
+    if (_gDosGraphics) {
+        DosGfx_BuildPalette(_pitchNumberAndType & 0xff, rgb);
+        return 256;
+    }
+#ifdef AGA
+    const unsigned count = 256;
+#else
+    const unsigned count = 16;
+#endif
+    for (unsigned i = 0; i < count; ++i) {
+        const uint16_t value = _gamePalette[i];
+        rgb[3*i]     = (uint8_t)(((value >> 8) & 15u) * 17u);
+        rgb[3*i + 1] = (uint8_t)(((value >> 4) & 15u) * 17u);
+        rgb[3*i + 2] = (uint8_t)((value & 15u) * 17u);
+    }
+    return count;
+}
+
+static uint8_t BenchColour(const uint8_t *rgb, unsigned count, int r, int g, int b)
+{
+    unsigned best = 1;
+    int minDistance = 3 * 256 * 256;
+    for (unsigned i = 1; i < count; ++i) {
+        const int dr = rgb[3*i] - r;
+        const int dg = rgb[3*i + 1] - g;
+        const int db = rgb[3*i + 2] - b;
+        const int distance = dr*dr + dg*dg + db*db;
+        if (distance < minDistance) {
+            minDistance = distance;
+            best = i;
+        }
+    }
+    return (uint8_t)best;
+}
+
+void ExpBenchLong_Reset(void) { s_benchArtState = 0; }
 int ExpBenchLongSprite(unsigned count,int upper)
 {
     extern uint8_t *_spriteGraphicsPtr;
@@ -431,6 +473,18 @@ int ExpBenchLongSprite(unsigned count,int upper)
         SpriteGraphics **t=(SpriteGraphics **)_spriteGraphicsPtr;
         s_benchArtState=-1;
         if(px && w==EXP_BENCHART_W && h==EXP_BENCHART_H && t[0x8D]) {
+            /* The last presented frame can still be a menu or a pitch fade.
+             * Index the approved art against the full-bright match palette. */
+            uint8_t rgb[768];
+            const unsigned colours = BenchPalette(rgb);
+            const uint8_t shadow = BenchColour(rgb, colours, 0, 0x22, 0);
+            uint8_t indexed[EXP_BENCHART_H][32] = {{0}};
+            for (y = 0; y < h; ++y)
+                for (x = 0; x < w; ++x) {
+                    const uint8_t *p = px + (y*w + x)*4u;
+                    if (p[3] >= 128)
+                        indexed[y][x] = BenchColour(rgb, colours, p[0], p[1], p[2]);
+                }
             for(n=6;n<=15;++n) {
                 const unsigned H=7u*(n+1u);
                 int v;
@@ -438,15 +492,11 @@ int ExpBenchLongSprite(unsigned count,int upper)
                     const unsigned k=(n-6u)*2u+(unsigned)v, y0=v==0?EXP_BENCHART_H-H:0u;
                     SpriteGraphics *hd=&s_benchArtHdr[k];
                     memset(s_benchArtPix[k],0,sizeof s_benchArtPix[k]);
-                    for(y=0;y<H;++y)for(x=0;x<w;++x) {
-                        const unsigned char *p=px+((y0+y)*w+x)*4u;
-                        if(p[3]>=128)s_benchArtPix[k][y*32u+x]=Platform_NearestColour(p[0],p[1],p[2]);
-                    }
+                    memcpy(s_benchArtPix[k], indexed[y0], H * sizeof indexed[0]);
                     *hd=*t[0x8D];
                     hd->sprData=s_benchArtPix[k];hd->maskPtr=0;hd->type=0;
-                    {   const uint8_t sh=Platform_NearestColour(0x00,0x22,0x00);
-                        for(y=H;y<H+EXP_BENCHART_SHADOW_H;++y)for(x=3u;x<w;++x)s_benchArtPix[k][y*32u+x]=sh;
-                    }
+                    for (y = H; y < H + EXP_BENCHART_SHADOW_H; ++y)
+                        memset(s_benchArtPix[k] + y*32u + 3u, shadow, w - 3u);
                     hd->pixWidth=EXP_BENCHART_W;hd->nlines=(int16_t)(H+EXP_BENCHART_SHADOW_H);hd->wquads=2;
                     hd->centerX=0;hd->centerY=0;hd->ordinal=(int16_t)(EXP_BENCHART_FIRST+k);
                     t[EXP_BENCHART_FIRST+k]=hd;

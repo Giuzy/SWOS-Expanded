@@ -197,7 +197,8 @@ def main():
     menus = []
     for f in sorted(glob.glob(os.path.join(MENU_DIR, "*.json"))):
         d = json.load(open(f))
-        if "items" in d:                        # skip the manifest
+        # The legacy JSON career menu lacks the Expanded age and fame entries.
+        if "items" in d and d.get("name") != "_careerMenu":
             menus.append(d)
 
     text = open(exp.SRC, encoding="utf-8", errors="replace").read()

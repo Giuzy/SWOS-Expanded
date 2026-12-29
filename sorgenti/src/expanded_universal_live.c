@@ -1,3 +1,4 @@
+#include "expanded_transfer_agreements.h"
 /* JSON-first 2026/27 live path, experimental. Only original OG
  * scoring produces scores: fast view result or actual 50Hz PLAY.
  * This scheduler never ticks OG contests.
@@ -21,6 +22,7 @@
 #include "expanded_world_live.h"
 #include "platform_sdl.h" /* CPU batch progress + monotonic diagnostics only */
 #include "play_match_menu.h"
+#include "squad_extras.h"
 #include "match_sim.h" /* exact OG economic rank arithmetic */
 #include "world.h"
 extern uint16_t _quitToDos; /* SDL close: do not durably claim another match */
@@ -1206,6 +1208,64 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
 /* Measure the COMPLETE civil FORWARD call, including zero-event windows,
  * OG CPU batches, all durable CAR checkpoints, and fail-closed exits. No
  * new clock or result writer: the old return paths remain inside _impl. */
+static void updateCpuTransferListings(int32_t firstWeek, int32_t lastWeek,
+                                      uint16_t managed)
+{
+    const uint32_t count = ExpandedUniversalCatalog_RosterCount();
+    for (uint32_t i = 0; i < count; i++) {
+        const TeamFileEx *team = ExpandedUniversalCatalog_RosterAt(i);
+        if (!team)
+            continue;
+        const uint16_t club = (uint16_t)((team->team.countryNumber << 8) | team->team.teamOrdinal);
+        const unsigned slot = ((uint32_t)club ^ (club >> 8)) & 3u;
+        const unsigned elapsed = (slot - (unsigned)firstWeek) & 3u;
+        if (club == managed || firstWeek + (int32_t)elapsed > lastWeek)
+            continue;
+
+        const PlayerFile *reserves[SQX_MAX];
+        uint16_t indices[SQX_MAX];
+        const unsigned size = SquadExtras_PeekBenchRoster(club, reserves, indices);
+        if (size < SQX_MAX) {
+            ExpTransfer_SetListedPlayer(club, 0);
+            continue;
+        }
+        unsigned regular = 0;
+        for (unsigned k = 0; k < 16; k++)
+            regular += team->players[k].playerName[0] != 0;
+        if (regular < 16) {
+            ExpTransfer_SetListedPlayer(club, 0);
+            continue;
+        }
+
+        const uint32_t listed = ExpTransfer_ListedPlayer(club);
+        const ExpPidPerson *current = ExpPid_Get(listed);
+        const PlayerFile *candidate = NULL;
+        uint16_t candidateSlot = 0;
+        for (unsigned k = 0; k < size; k++) {
+            const PlayerFile *player = reserves[k];
+            if (current && current->club_team == club && current->club_idx == indices[k] &&
+                current->nationality == player->nationality &&
+                !strncmp(current->name, (const char *)player->playerName, EXP_PID_NAME)) {
+                candidate = NULL;
+                break;
+            }
+            if ((player->positionAndFace & (PF_POSITION_MASK | PF_LOAN)) == 0 ||
+                (player->positionAndFace & PF_LOAN))
+                continue;
+            if (!candidate || (uint8_t)player->price < (uint8_t)candidate->price) {
+                candidate = player;
+                candidateSlot = indices[k];
+            }
+        }
+        if (candidate) {
+            const uint32_t player = ExpPid_ConditionPerson(club, (uint8_t)candidateSlot,
+                (const char *)candidate->playerName, candidate->nationality);
+            if (player)
+                ExpTransfer_SetListedPlayer(club, player);
+        }
+    }
+}
+
 int ExpandedUniversalLive_Advance(ExpandedWorldDate target)
 {
     const Uint64 started_ms=Platform_NowMs();
@@ -1215,7 +1275,37 @@ int ExpandedUniversalLive_Advance(ExpandedWorldDate target)
     s_forward_busy=1;
     Platform_ResourceSample(PLATFORM_RESOURCE_FORWARD_BEGIN);
     perf.last_pump_ms=started_ms;
+    int32_t marketFrom, marketTo;
+    ExpandedClubKey marketClub={0};
+    const int updateMarket=manager_key(&marketClub) && marketClub.kind==EXP_PARTICIPANT_CLUB &&
+        ExpandedUniversalLive_TodayIndex(&marketFrom);
     ok=exp_universal_live_advance_impl(target,0,&perf);
+    if(ok && World_Current()==WORLD_2627 &&
+       ExpandedUniversalLive_TodayIndex(&marketTo)) {
+        ExpandedWorldDate date;
+        int32_t seasonStart;
+        if (ExpandedWorld_IndexToDate(marketTo, &date)) {
+            if (date.month < 7)
+                date.year--;
+            date.month = 7;
+            date.day = 1;
+            if (ExpandedWorld_DateToIndex(date, &seasonStart))
+                ExpTransfer_PruneHistory(seasonStart);
+        }
+    }
+    if(ok && updateMarket && ExpandedUniversalLive_TodayIndex(&marketTo)) {
+        const int32_t weeks=(marketTo+1)/7-(marketFrom+1)/7; /* Sunday boundary */
+        if(weeks>0) {
+            extern void Expanded_TransferMarketAdvanceWeeks(unsigned);
+            Expanded_TransferMarketAdvanceWeeks((unsigned)weeks);
+            extern uint16_t _selTeamNumber;
+            if (World_Current() == WORLD_2627)
+                updateCpuTransferListings((marketFrom + 1) / 7 + 1, (marketTo + 1) / 7,
+                                          _selTeamNumber);
+            fprintf(stderr,"[ce-transfer-market] from=%ld to=%ld weeks=%ld\n",
+                    (long)marketFrom,(long)marketTo,(long)weeks);
+        }
+    }
     exp_forward_service(&perf);
     if(perf.title_updates)Platform_UniversalCpuProgress(0);
     perf.total_ms=Platform_NowMs()-started_ms;

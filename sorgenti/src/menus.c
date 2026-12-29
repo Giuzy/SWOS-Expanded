@@ -3595,7 +3595,7 @@ void CheckTransfers(void)
         MenuEntry *entry = &_menuEntries[4];
         entry->bgColor = (entry->bgColor & 0xFFF0) | COLOR_BLUE_TO_BLACK_8;
         entry->isDisabled = 0;
-        if (_timeToNegotiate != 0) {
+        if (World_Current() == WORLD_2627 || _timeToNegotiate != 0) {
             if (CheckForTransferOffers() == 0) {
                 /* Has pending offers — set blinking */
                 uint16_t flags = entry->stringFlags;
@@ -4597,7 +4597,7 @@ void TransfersMenu(void)
         return;
     }
 
-    if (_timeToNegotiate == 0) {
+    if (World_Current() != WORLD_2627 && _timeToNegotiate == 0) {
         _currentMessage = NO_MORE_TIME_TO_NEGOTIATE;
         ShowChairmanMessage();
         return;

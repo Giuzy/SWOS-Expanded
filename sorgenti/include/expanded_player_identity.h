@@ -100,6 +100,10 @@ int ExpPid_ConditionForSlot(uint16_t team,uint8_t idx,const char *name,int8_t na
 uint32_t ExpPid_ConditionPerson(uint16_t team,uint8_t idx,const char *name,int8_t nat);
 uint8_t ExpPid_TrainingValue(uint32_t pid,int role,unsigned index);
 void ExpPid_SetTrainingValue(uint32_t pid,int role,unsigned index,uint8_t value);
+struct ExpandedCpuTraining;
+struct ExpandedCpuTraining *ExpPid_CpuTraining(uint16_t club);
+int ExpPid_CpuFacilitiesNeedSeed(void);
+unsigned ExpPid_CpuFacilityLevel(uint16_t club,unsigned facility);
 int ExpPid_TrainAfterMatch(void);
 void ExpPid_ToggleTrainAfterMatch(void);
 char *ExpPid_ConditionEncode(void);

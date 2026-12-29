@@ -36,6 +36,7 @@
 #include "expanded_world_map.h"
 #include "expanded_title_overlay.h" /* independent PNG title and button sprites */
 #include "expanded_title_layout.h"
+#include "match_weather.h"
 
 #include <SDL.h>
 #include <stdio.h>
@@ -1862,7 +1863,19 @@ static void refresh_palette_from_copper(void)
  * we walk SCREEN_WIDTH x SCREEN_HEIGHT bytes and look each one up in
  * the current palette to write an ARGB8888 pixel into the streaming
  * SDL texture. Same shape as swos-port-c's `updateScreen`. */
-static void chunky_to_rgba(uint32_t *dst, int dst_pitch_pixels)
+/* Which 8-bit buffer the presenter is about to read. MatchWeather compares
+ * that same buffer with its pre-menu copy, so menu pixels stay above the
+ * weather overlay. */
+static const uint8_t *displayed_chunky_frontbuffer(void)
+{
+    if (_usePlaneOffsetFlag != 0)
+        return _frontbufferMaskBuffer;
+    if (_useAltBaseFlag != 0)
+        return (const uint8_t *)(uintptr_t)_frontbufferBasePtr;
+    return (const uint8_t *)(uintptr_t)_frontbufferBaseAltPtr;
+}
+
+static void chunky_to_rgba(uint32_t *dst, int dst_pitch_pixels, const uint8_t *fb)
 {
     /* Double-buffer semantics — read the *completed* frame, not the
      * one the game is currently drawing into.
@@ -1879,13 +1892,6 @@ static void chunky_to_rgba(uint32_t *dst, int dst_pitch_pixels)
      * pointer aliasing hid. `useAltBaseFlag` inverts this when the
      * game code wants to display the drawing target directly (used by
      * transient overlay paths). */
-    const uint8_t *fb;
-    if (_usePlaneOffsetFlag != 0)
-        fb = _frontbufferMaskBuffer;
-    else if (_useAltBaseFlag != 0)
-        fb = (const uint8_t *)(uintptr_t)_frontbufferBasePtr;
-    else
-        fb = (const uint8_t *)(uintptr_t)_frontbufferBaseAltPtr;
     if (!fb) return;
 
     /* Originally applied the Amiga copper Y offset:
@@ -3817,7 +3823,12 @@ static void render_frame_impl(int pump_full)
       if (_gArcadeMode)
           arcade_full = Arcade_RenderFullScreen(fb, fbpx, _screen_width, _screen_height); }
     if (!arcade_full) {
-        chunky_to_rgba(fb, fbpx);
+        /* Read the displayed buffer ONCE. The same pointer feeds both the
+         * palette conversion and MatchWeather's pre-menu mask: asking twice
+         * could cross a VBlank buffer swap and mask weather on the wrong
+         * frame for a few presents (rain/snow appeared to stall and resume). */
+        const uint8_t *source8 = displayed_chunky_frontbuffer();
+        chunky_to_rgba(fb, fbpx, source8);
         { extern int _gArcadeMode;
           extern void Arcade_CompositeOverlay(uint32_t *, int, int, int);
           if (_gArcadeMode)
@@ -3899,6 +3910,10 @@ shots_done:
     } else {
         present_frame_copy(tex);
     }
+    /* Reference-mod integration: one GPU geometry batch straight into the
+     * current SDL render target, after the game frame and HUD, before present.
+     * No per-pixel CPU compositing, no shadow buffer, no extra frame copy. */
+    MatchWeather_DrawFrame(s_renderer, _screen_width, _screen_height);
     /* CRT effects go on LAST, over the finished frame and its HUD, so the
      * grille and the glass edge sit on the picture rather than under it. */
     if (s_expandedSplashActive && s_expandedSplashBg)

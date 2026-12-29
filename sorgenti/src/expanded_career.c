@@ -1,3 +1,4 @@
+#include "expanded_transfer_agreements.h"
 /* SWOS Expanded 0.3 — optional career profile, deliberately isolated from
  * gameplay, Amiga audio and SWOS physics. Windows/Linux native builds only.
  * OpenSWOS remains copyright Ben Baker and contributors (GPL).
@@ -1651,6 +1652,14 @@ int Expanded_HandleSackingAfterMatch(void) {
     if (_gameType == 4 && ExpandedDebug_ConsumeSack())
         Expanded_DebugForceDismissalPending();
     if(!Expanded_DismissalPending()) return 0;
+#ifdef SWOS_SDL_BUILD
+    if (World_Current() == WORLD_2627) {
+        extern uint16_t _selTeamNumber, _isNationalSelector;
+        extern int32_t _newBalance;
+        if (!_isNationalSelector && _selTeamNumber != UINT16_MAX)
+            ExpTransfer_SetClubBalance(_selTeamNumber, _newBalance);
+    }
+#endif
     Expanded_DismissalAcknowledged();
     ShowMenu(_expandedSackedMenu);
     uint16_t newTeam=0;

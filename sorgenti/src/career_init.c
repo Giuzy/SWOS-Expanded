@@ -1,3 +1,4 @@
+#include "expanded_transfer_agreements.h"
 #include "expanded_new_career.h"
 #include "expanded_start_perf.h" /* v00.13.376 START phase timing */
 /*
@@ -3015,8 +3016,12 @@ void InitCareerManager(void)
 __attribute__((used, externally_visible))
 void InitCareerClub(uint16_t teamNo)
 {
-    uint32_t balance = CalculateStartingBalance(teamNo);
-    Career_InitializeSelectedTeamAndStartingBalance(teamNo, (int32_t)balance);
+    int32_t balance;
+#ifdef SWOS_SDL_BUILD
+    if (World_Current() != WORLD_2627 || !ExpTransfer_GetClubBalance(teamNo, &balance))
+#endif
+        balance = (int32_t)CalculateStartingBalance(teamNo);
+    Career_InitializeSelectedTeamAndStartingBalance(teamNo, balance);
     _careerFileBuffer = 0;
 #ifdef SWOS_SDL_BUILD
     /* OG-only no longer has an LWE season roster to replay. Native
@@ -3091,6 +3096,11 @@ void InitCareerClub(uint16_t teamNo)
 __attribute__((used, externally_visible))
 void Career_AttachManagerToClub(uint16_t teamNo)
 {
+#ifdef SWOS_SDL_BUILD
+    if (World_Current() == WORLD_2627 && !_isNationalSelector &&
+        _selTeamNumber != UINT16_MAX && _selTeamNumber != teamNo)
+        ExpTransfer_SetClubBalance(_selTeamNumber, _newBalance);
+#endif
     const uint16_t season = _currentSeasonShowing;
     /* The original compatibility path decremented the year just so
      * InitializeNewSeason() could increment it again. A contract is NOT a

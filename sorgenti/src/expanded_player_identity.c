@@ -1,3 +1,4 @@
+#include "expanded_cpu_training.h"
 /* v00.13.360 shared player identity club/national: see header. */
 #include "expanded_player_identity.h"
 #include "expanded_recent_set.h"
@@ -28,6 +29,28 @@ static int32_t *s_clast;
 static uint32_t s_ccap;
 static int32_t s_cond_recover_day=INT32_MIN;
 static int s_trainAfterMatch;
+static ExpandedCpuTraining s_cpuTraining[UINT16_MAX+1u];
+static int s_cpuFacilitiesSeeded;
+
+int ExpPid_CpuFacilitiesNeedSeed(void)
+{
+    if(s_cpuFacilitiesSeeded)return 0;
+    s_cpuFacilitiesSeeded=1;
+    return 1;
+}
+
+unsigned ExpPid_CpuFacilityLevel(uint16_t club,unsigned facility)
+{
+    const ExpandedCpuTraining *c=&s_cpuTraining[club];
+    /* Every facility starts at the same provisional band. Fitness has its
+     * own persisted level because the training model already consumes it. */
+    return Expanded_FacilityLevel(facility==4 ? c->fitness : c->training);
+}
+
+struct ExpandedCpuTraining *ExpPid_CpuTraining(uint16_t club)
+{
+    return &s_cpuTraining[club];
+}
 static int32_t s_trainingDay=-1;
 static unsigned s_trainingDaily, s_trainingWeekly;
 static uint32_t s_restUsed;
@@ -63,6 +86,8 @@ void ExpPid_Reset(void)
 {
     natkey_free();
     s_trainAfterMatch=0;
+    s_cpuFacilitiesSeeded=0;
+    memset(s_cpuTraining,0,sizeof s_cpuTraining);
     s_trainingDay=-1;
     s_trainingDaily=s_trainingWeekly=s_restUsed=0;
     free(s.p);free(s.rows);free(s.rh);free(s.fh);free(s_cmorale);free(s_cstam);free(s_clast);free(s_training);s_training=NULL;s_cmorale=s_cstam=NULL;s_clast=NULL;s_ccap=0u;s_cond_recover_day=INT32_MIN;
@@ -691,6 +716,9 @@ char *ExpPid_ConditionEncode(void)
     cond_ensure();
     if(s_ccap<s.n)return NULL;
     size_t cap=128u+(size_t)s.n*72u;
+    unsigned clubs=0;
+    for(unsigned id=0;id<=UINT16_MAX;++id)clubs+=s_cpuTraining[id].active!=0;
+    cap+=(size_t)clubs*112u;
     char *t=(char *)malloc(cap);
     size_t o=0;uint32_t i,n=0u;
     if(!t)return NULL;
@@ -701,8 +729,47 @@ char *ExpPid_ConditionEncode(void)
         o+=(size_t)snprintf(t+o,cap-o,"%lu,%u,%u,%ld,%llx,%llx;",(unsigned long)(i+1u),
             (unsigned)s_cmorale[i],(unsigned)s_cstam[i],(long)s_clast[i],(unsigned long long)s_training[i].skill,
             (unsigned long long)s_training[i].role);
+    if(clubs && o<cap) {
+        o+=(size_t)snprintf(t+o,cap-o,"CT01;%u;",clubs);
+        for(unsigned id=0;id<=UINT16_MAX && o<cap;++id) {
+            const ExpandedCpuTraining *c=&s_cpuTraining[id];
+            if(!c->active)continue;
+            o+=(size_t)snprintf(t+o,cap-o,"%u,%ld,%ld,%ld,%d,%d,%d,%u,%u,%u;",id,
+                (long)c->day,(long)c->lastMatch,(long)c->lastSession,
+                (int)(c->form*100+0.5f),(int)(c->morale*100+0.5f),(int)(c->fatigue*100+0.5f),
+                c->slots,c->training,c->fitness);
+        }
+    }
     if(o>=cap){free(t);return NULL;}
     return t;
+}
+
+static int cpuTrainingDecode(const char *p,int apply)
+{
+    unsigned count=0;
+    int header=0;
+    if(!*p)return 1;
+    if(sscanf(p,"CT01;%u;%n",&count,&header)!=1 || !header || count>UINT16_MAX+1u)
+        return 0;
+    p+=header;
+    unsigned previous=0;
+    for(unsigned i=0;i<count;++i) {
+        unsigned id,slots,training,fitness;
+        long day,match,session;
+        int form,morale,fatigue,used=0;
+        if(sscanf(p,"%u,%ld,%ld,%ld,%d,%d,%d,%u,%u,%u;%n",&id,&day,&match,&session,
+            &form,&morale,&fatigue,&slots,&training,&fitness,&used)!=10 || !used ||
+            id>UINT16_MAX || (i && id<=previous) || day<0 || day>INT32_MAX ||
+            match< -10 || match>day || session< -10 || session>day ||
+            form<0 || form>10000 || morale<0 || morale>10000 || fatigue<0 || fatigue>10000 ||
+            slots>8 || training<1 || training>5 || fitness<1 || fitness>5)return 0;
+        if(apply)s_cpuTraining[id]=(ExpandedCpuTraining){form/100.0f,morale/100.0f,
+            fatigue/100.0f,(int32_t)day,(int32_t)match,(int32_t)session,
+            (uint8_t)slots,(uint8_t)training,(uint8_t)fitness,1};
+        previous=id;
+        p+=used;
+    }
+    return *p==0;
 }
 int ExpPid_ConditionValidate(const char *t)
 {
@@ -714,7 +781,7 @@ int ExpPid_ConditionValidate(const char *t)
             sscanf(p,"%lu,%u,%u,%ld;%n",&pid,&m,&st,&ld,&used);
         if(!used || !pid || m>100u || st>100u || ld<INT32_MIN || ld>INT32_MAX)return 0;
         p+=used;}
-    return *p==0;
+    return cpuTrainingDecode(p,0);
 }
 int ExpPid_ConditionDecode(const char *t)
 {
@@ -745,5 +812,7 @@ int ExpPid_ConditionDecode(const char *t)
         if(pid<=s.n)s_training[pid-1]=(TrainingProgress){skill,role};
         if(pid<=s.n){s_cmorale[pid-1u]=(uint8_t)m;s_cstam[pid-1u]=(uint8_t)st;s_clast[pid-1u]=(int32_t)ld;}
         p+=used;}
-    return 1;
+    s_cpuFacilitiesSeeded=0;
+    memset(s_cpuTraining,0,sizeof s_cpuTraining);
+    return cpuTrainingDecode(p,1);
 }

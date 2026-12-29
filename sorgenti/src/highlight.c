@@ -483,6 +483,23 @@ void SetPitchTypeAndNumber(void)
 #endif
 }
 
+static uint8_t s_pitchSelectedForPreMatch;
+
+void PreparePitchTypeAndNumberForPreMatch(void)
+{
+    SetPitchTypeAndNumber();
+    s_pitchSelectedForPreMatch = 1;
+}
+
+void SetPitchTypeAndNumberForMatch(void)
+{
+    if (s_pitchSelectedForPreMatch) {
+        s_pitchSelectedForPreMatch = 0;
+        return;
+    }
+    SetPitchTypeAndNumber();
+}
+
 /* ============================================================
  * CopyTeamsAndHeader
  * ============================================================ */

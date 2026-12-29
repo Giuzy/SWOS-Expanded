@@ -14,6 +14,12 @@
 #include "teams.h"
 #include "auto_skip_debug.h"
 #include "world.h"
+#include "expanded_world_live.h"
+#ifdef SWOS_SDL_BUILD
+#include "expanded_player_identity.h"
+#include "expanded_transfer_agreements.h"
+#endif
+#include <stdio.h>
 #include "squad_extras.h"
 
 /* Offset from GetPlayer() return value to actual PlayerFile data */
@@ -45,7 +51,9 @@ extern uint8_t  _foreignMarketPlayers[];
 extern uint16_t _selTeamNumber;
 extern uint16_t _gameType;
 extern uint16_t _numForeignMarketPlayers2;
-extern MarketPlayer _careerForeignMarketPlayers[];
+/* The legacy career save serializes exactly this many entries. */
+extern MarketPlayer _careerForeignMarketPlayers[432];
+extern uint16_t _careerSeasonsCompleted;
 extern PoolPlayer   _poolplyrDatBuffer[];
 extern uint16_t _poolplyrLoaded;
 extern uint8_t  _aDataPoolplyrDa[];
@@ -120,6 +128,17 @@ extern uint8_t *GetPlayerAtIndex(uint16_t teamNumber, uint16_t ordinal);
 /* File index output from _CGetPlayerAtIndex — written by asm bridge, read by C */
 uint16_t _cGetPlayerAtIndexFileIdx __attribute__((used, externally_visible));
 
+static uint16_t remainingModernMarketSlots(void)
+{
+    const unsigned capacity = sizeof(_careerForeignMarketPlayers) /
+                              sizeof(_careerForeignMarketPlayers[0]);
+    /* Preserve the legacy reserve for snapshots taken on club changes. */
+    const unsigned reserve = _careerSeasonsCompleted < 7
+        ? (7u - _careerSeasonsCompleted) * 16u : 16u;
+    const unsigned occupied = _numForeignMarketPlayers2 + reserve;
+    return occupied < capacity ? (uint16_t)(capacity - occupied) : 0;
+}
+
 /* ================================================================
  * GetRemainingTransferPoolSlots  (SWOS2.s line 72720)
  *
@@ -131,6 +150,8 @@ uint16_t _cGetPlayerAtIndexFileIdx __attribute__((used, externally_visible));
 __attribute__((used, externally_visible))
 uint16_t GetRemainingTransferPoolSlots(void)
 {
+    if (World_Current() == WORLD_2627)
+        return remainingModernMarketSlots();
     return _transferPoolSlotLimit - _transferPoolSlotsUsed;
 }
 
@@ -145,6 +166,8 @@ uint16_t GetRemainingTransferPoolSlots(void)
 __attribute__((used, externally_visible))
 uint16_t GetRemainingOfferSwapSlots(void)
 {
+    if (World_Current() == WORLD_2627)
+        return remainingModernMarketSlots();
     return _offerSwapSlotLimit - _offerSwapSlotsUsed;
 }
 
@@ -1886,10 +1909,68 @@ void UpdatePlayerOfferMenuIndicators(void)
 /* ---- Chunk 145: PlayerOffersInit ---- */
 /* SWOS2.s line 68219 — initialize player offers menu: amount text, bank balance,
  * team names in formatted strings, update indicators */
+typedef struct {
+    uint8_t country;
+    ExpandedWorldDate first, last;
+} TransferWindow;
+
+static const TransferWindow transferWindows[] = {
+#include "expanded_transfer_windows.inc"
+};
+
+static int windowDateIndex(ExpandedWorldDate date, unsigned offset, int32_t *index)
+{
+    date.year += offset;
+    if (date.month == 2 && date.day == 29 &&
+        !ExpandedWorld_DateToIndex(date, index))
+        date.day = 28;
+    return ExpandedWorld_DateToIndex(date, index);
+}
+
+static void showBuyerWindow(uint16_t buyer, const char *heading)
+{
+    static char label[64];
+    ExpandedLiveCalendarState calendar;
+    ExpandedWorldDate arrival;
+    int32_t today, next = -1;
+    if (World_Current() != WORLD_2627 ||
+        !ExpandedWorldLive_CalendarState(&calendar) ||
+        !ExpandedWorld_DateToIndex(calendar.today, &today))
+        return;
+
+    const uint8_t country = World_FileCountry((uint8_t)(buyer >> 8));
+    for (size_t i = 0; i < sizeof(transferWindows) / sizeof(transferWindows[0]); i++) {
+        const TransferWindow *window = &transferWindows[i];
+        if (window->country != country)
+            continue;
+        const int offset = (int)calendar.today.year - window->first.year;
+        for (int year = offset > 0 ? offset - 1 : 0; year <= offset + 1; year++) {
+            int32_t first, last;
+            if (!windowDateIndex(window->first, (unsigned)year, &first) ||
+                !windowDateIndex(window->last, (unsigned)year, &last) || last < today)
+                continue;
+            const int32_t candidate = first < today ? today : first;
+            if (next < 0 || candidate < next)
+                next = candidate;
+        }
+    }
+
+    if (next < 0 || !ExpandedWorld_IndexToDate(next, &arrival))
+        return;
+
+    MenuEntry *title = &_menuEntries[0];
+    snprintf(label, sizeof(label), "%s - WINDOW %02u/%02u/%04u",
+             heading, (unsigned)arrival.day, (unsigned)arrival.month, (unsigned)arrival.year);
+    title->fg = (uintptr_t)label;
+    title->x = 16;
+    title->dwWidth = 272;
+}
+
 __attribute__((used, externally_visible))
 void PlayerOffersInit(void)
 {
     PlayerOffersUpdateOfferAmountText();
+    showBuyerWindow(_selTeamNumber, "MAKE OFFER");
 
     /* Entry 1 (0x38/56): bank balance text */
     MenuEntry *entry1 = &_menuEntries[1];
@@ -2004,7 +2085,7 @@ void GenerateRandomTransferOffers(void)
 __attribute__((used, externally_visible))
 void UpdateAndExpireTransferOffers(void)
 {
-    if (GetRemainingOfferSwapSlots() == 0)
+    if (World_Current() != WORLD_2627 && GetRemainingOfferSwapSlots() == 0)
         return;
 
     if (_numOffers != 0) {
@@ -2023,13 +2104,23 @@ void UpdateAndExpireTransferOffers(void)
         }
     }
 
-    GenerateRandomTransferOffers();
+    if (GetRemainingOfferSwapSlots() != 0)
+        GenerateRandomTransferOffers();
 }
 
 /* ---- Chunk 146: ProcessOfferExpiryCountdown ---- */
 /* SWOS2.s line 71716 — iterative loop: while offerExpiryIterationsRemaining > 0,
  * decrement and call UpdateAndExpireTransferOffers. Skip if national selector. */
 __attribute__((used, externally_visible))
+void Expanded_TransferMarketAdvanceWeeks(unsigned weeks)
+{
+    while(weeks--) {
+        if(_homeMarketUpdateBacklog<UINT16_MAX)++_homeMarketUpdateBacklog;
+        if(_foreignMarketUpdateBacklog<UINT16_MAX)++_foreignMarketUpdateBacklog;
+        UpdateAndExpireTransferOffers();
+    }
+}
+
 void ProcessOfferExpiryCountdown(void)
 {
     if (_isNationalSelector != 0)
@@ -2231,6 +2322,14 @@ void EnableDisableOffers(void)
 __attribute__((used, externally_visible))
 void TransferMarketInit(void)
 {
+    const int modern = World_Current() == WORLD_2627;
+    _menuEntries[26].isInvisible = !modern;
+    _menuEntries[27].isInvisible = !modern;
+    if (modern) {
+        _menuEntries[3].leftEntry = 26;
+        _menuEntries[3].rightEntry = 27;
+    }
+
     _transferCompleted = 0;
     _playerSelected = 0xFFFF;
     checkNumPlayersOnTransferMarket();
@@ -2238,6 +2337,102 @@ void TransferMarketInit(void)
         SetCurrentEntry(3);
     }
     TransferMarketFinish();
+}
+
+#ifdef SWOS_SDL_BUILD
+char transferLogTitle[32];
+char transferLogRows[5][48];
+char transferLogPrev[] = "PREVIOUS";
+char transferLogNext[] = "NEXT";
+char transferLogExit[] = "EXIT";
+static size_t transferLogIndex;
+static int transferLogPending;
+static int transferLogDirection;
+
+void transferLogBack(void)
+{
+    transferLogDirection = -1;
+    SetExitMenuFlag();
+}
+
+void transferLogForward(void)
+{
+    transferLogDirection = 1;
+    SetExitMenuFlag();
+}
+
+extern uint8_t transferLogMenu[];
+
+static size_t transferLogFind(size_t boundary, int direction)
+{
+    size_t i = boundary;
+    const size_t count = ExpTransfer_Count();
+    while (direction < 0 ? i > 0 : i < count) {
+        if (direction < 0)
+            i--;
+        const ExpandedTransferAgreement *entry = ExpTransfer_At(i);
+        if ((entry->completed_day < 0) == transferLogPending)
+            return i;
+        if (direction > 0)
+            i++;
+    }
+    return count;
+}
+
+static void showTransferLog(int pending)
+{
+    transferLogPending = pending;
+    snprintf(transferLogTitle, sizeof transferLogTitle, "%s",
+             pending ? "PENDING TRANSFERS" : "TRANSFER HISTORY");
+    const size_t count = ExpTransfer_Count();
+    transferLogIndex = transferLogFind(count, -1);
+    do {
+        memset(transferLogRows, 0, sizeof transferLogRows);
+        const ExpandedTransferAgreement *entry = ExpTransfer_At(transferLogIndex);
+        if (entry) {
+            const ExpPidPerson *player = ExpPid_Get(entry->player);
+            ExpandedWorldDate date;
+            TeamFileEx *team;
+            snprintf(transferLogRows[0], sizeof transferLogRows[0], "%.*s",
+                     (int)EXP_PID_NAME, player ? player->name : "");
+            team = GetTeamPointer(entry->seller);
+            snprintf(transferLogRows[1], sizeof transferLogRows[1], "FROM %.*s",
+                     (int)sizeof team->team.teamName, (const char *)team->team.teamName);
+            team = GetTeamPointer(entry->buyer);
+            snprintf(transferLogRows[2], sizeof transferLogRows[2], "TO %.*s",
+                     (int)sizeof team->team.teamName, (const char *)team->team.teamName);
+            snprintf(transferLogRows[3], sizeof transferLogRows[3], "FEE %lu",
+                     (unsigned long)entry->fee);
+            if (ExpandedWorld_IndexToDate(pending ? entry->arrival_day : entry->completed_day, &date))
+                snprintf(transferLogRows[4], sizeof transferLogRows[4], "%02u/%02u/%04u",
+                         (unsigned)date.day, (unsigned)date.month, (unsigned)date.year);
+        } else {
+            snprintf(transferLogRows[0], sizeof transferLogRows[0], "NO TRANSFERS");
+        }
+        transferLogDirection = 0;
+        ShowMenu(transferLogMenu);
+        if (transferLogDirection && entry) {
+            size_t next = transferLogFind(transferLogIndex + (transferLogDirection > 0),
+                                          transferLogDirection);
+            if (next != count)
+                transferLogIndex = next;
+        }
+    } while (transferLogDirection);
+}
+#endif
+
+void Expanded_ShowPendingTransfers(void)
+{
+#ifdef SWOS_SDL_BUILD
+    showTransferLog(1);
+#endif
+}
+
+void Expanded_ShowTransferHistory(void)
+{
+#ifdef SWOS_SDL_BUILD
+    showTransferLog(0);
+#endif
 }
 
 /* ================================================================
@@ -3103,7 +3298,8 @@ restart:;
     if (result == 1) {
         /* Accept */
         Career_AcceptOffer_SellPlayer();
-        _timeToNegotiate--;
+        if (World_Current() != WORLD_2627)
+            _timeToNegotiate--;
         _transferCompleted = 1;
         SetExitMenuFlag();
         return;
@@ -3298,14 +3494,16 @@ void PlayerOffersOnSelect12(void)
         (uint16_t)_offerOrdinals.offerExtraPlayerOrdinal != _lastOfferExtraPlayerOrdinal) {
 
         _offerNegotiationAttemptCount = 0;
-        _timeToNegotiate--;
+        if (World_Current() != WORLD_2627)
+            _timeToNegotiate--;
         _lastOfferPrimaryPlayerOrdinal = _offerOrdinals.offerPrimaryPlayerOrdinal;
         _lastOfferExtraPlayersWanted = (uint16_t)_offerOrdinals.numExtraPlayersWanted;
         _lastOfferSwapPlayerOrdinal = (uint16_t)_offerOrdinals.offerSwapPlayerOrdinal;
         _lastOfferExtraPlayerOrdinal = (uint16_t)_offerOrdinals.offerExtraPlayerOrdinal;
     }
 
-    _offerNegotiationAttemptCount++;
+    if (World_Current() != WORLD_2627)
+        _offerNegotiationAttemptCount++;
     int16_t result = EvaluateTransferOfferNegotiation();
     if (result < 0) {
         /* Rejected: set current entry to 9 */
@@ -3520,6 +3718,7 @@ void TransferPlayerInit(void *entryPtr)
 __attribute__((used, externally_visible))
 void ThirdPartyOfferMenuInit(void *entryPtr)
 {
+    showBuyerWindow(_offerOrdinals.teamOffering, "THIRD PARTY OFFER");
     (void)entryPtr;
 
     /* Format offer amount into entry 8's fg string buffer */
@@ -4020,6 +4219,11 @@ void Career_TransferPlayerAndAddReplacedToMarketPool(uint16_t sourceTeam, uint16
     /* Get the player being transferred (from selected team) */
     uint8_t *transferredBase = GetPlayer(_selTeamNumber, playerOrd);
     PlayerFile *transferredPf = (PlayerFile *)(transferredBase + PF_OFF);
+#ifdef SWOS_SDL_BUILD
+    const uint32_t movedPerson = World_Current() == WORLD_2627 ?
+        ExpPid_ConditionPerson(_selTeamNumber, (uint8_t)playerOrd,
+            (const char *)transferredPf->playerName, transferredPf->nationality) : 0;
+#endif
 
     /* Get position group (bits 7-5 of positionAndFace) */
     uint16_t posGroup = ((uint16_t)transferredPf->positionAndFace & PF_POSITION_MASK) >> 3;
@@ -4089,6 +4293,9 @@ void Career_TransferPlayerAndAddReplacedToMarketPool(uint16_t sourceTeam, uint16
         /* Restore shirt numbers */
         transferredPf->shirtNumber = (int8_t)srcShirt;
         bestReplacePf->shirtNumber = (int8_t)dstShirt;
+#ifdef SWOS_SDL_BUILD
+        ExpPid_SetClubLocation(movedPerson, d6, (uint8_t)bestOrdinal);
+#endif
 
         /* Mark replacement as trialist and clear flags */
         PlayerFile *bestPf = (PlayerFile *)(bestPlayer + PF_OFF);
@@ -4111,6 +4318,49 @@ void Career_TransferPlayerAndAddReplacedToMarketPool(uint16_t sourceTeam, uint16
     }
 }
 
+/* Record the payment independently of changes to the teams' rosters. */
+static void recordTransferPayment(int32_t balanceChange, int32_t *transferTotal)
+{
+    Career_CommitNewBalanceAndResetFinanceTotals();
+    _newBalance += balanceChange;
+    *transferTotal += balanceChange < 0 ? -balanceChange : balanceChange;
+    ClampNewBalanceAndUpdateClubStatus();
+    ClearOverdraftStateIfRecovered();
+}
+
+#ifdef SWOS_SDL_BUILD
+static ExpandedTransferAgreement captureCompletedTransfer(uint16_t seller, uint16_t buyer)
+{
+    ExpandedTransferAgreement entry = {0};
+    ExpandedLiveCalendarState calendar;
+    int32_t today;
+    if (World_Current() != WORLD_2627 ||
+        !ExpandedWorldLive_CalendarState(&calendar) ||
+        !ExpandedWorld_DateToIndex(calendar.today, &today))
+        return entry;
+
+    const uint16_t ordinal = _offerOrdinals.offerPrimaryPlayerOrdinal;
+    if (ordinal >= 30)
+        return entry;
+    const uint8_t *base = seller != _selTeamNumber && ordinal >= 16
+        ? SquadExtras_GetPlayer(seller, ordinal) : GetPlayer(seller, ordinal);
+    if (!base)
+        return entry;
+
+    const PlayerFile *player = (const PlayerFile *)(base + PF_OFF);
+    if (!player->playerName[0])
+        return entry;
+
+    entry.player = ExpPid_ConditionPerson(seller, (uint8_t)ordinal,
+        (const char *)player->playerName, player->nationality);
+    entry.seller = seller;
+    entry.buyer = buyer;
+    entry.fee = (uint32_t)_offerOrdinals.offerAmount * 1000;
+    entry.signed_day = entry.arrival_day = entry.completed_day = today;
+    return entry;
+}
+#endif
+
 /* ================================================================
  * Career_AcceptOffer_SellPlayer  (SWOS2.s line 63408)
  *
@@ -4120,14 +4370,10 @@ void Career_TransferPlayerAndAddReplacedToMarketPool(uint16_t sourceTeam, uint16
 __attribute__((used, externally_visible))
 void Career_AcceptOffer_SellPlayer(void)
 {
-    Career_CommitNewBalanceAndResetFinanceTotals();
-
-    uint32_t saleAmount = (uint32_t)_offerOrdinals.offerAmount * 1000;
-    _newBalance += (int32_t)saleAmount;
-    _playerSales += (int32_t)saleAmount;
-
-    ClampNewBalanceAndUpdateClubStatus();
-    ClearOverdraftStateIfRecovered();
+#ifdef SWOS_SDL_BUILD
+    const ExpandedTransferAgreement history = captureCompletedTransfer(_selTeamNumber, _offerOrdinals.teamOffering);
+#endif
+    recordTransferPayment((int32_t)_offerOrdinals.offerAmount * 1000, &_playerSales);
 
     if ((int16_t)_offerOrdinals.offerSwapPlayerOrdinal >= 0) {
         /* Swap player: remove from offering team as trialist, transfer primary */
@@ -4159,6 +4405,11 @@ void Career_AcceptOffer_SellPlayer(void)
     tp->team.playerValuesDirty = TEAM_VALUES_DIRTY;
     _careerTeam.team.playerValuesDirty = TEAM_VALUES_DIRTY;
 
+#ifdef SWOS_SDL_BUILD
+    if (history.player && !ExpTransfer_Add(history))
+        SWOS_AUTOSKIP_LOG("[transfer] failed to record completed deal for player %lu",
+                          (unsigned long)history.player);
+#endif
     PrunePlayerOffersAgainstRosterLimits();
 
     if (GetRemainingOfferSwapSlots() == 0) {
@@ -4177,14 +4428,10 @@ void Career_AcceptOffer_SellPlayer(void)
 __attribute__((used, externally_visible))
 void Career_AcceptOffer_BuyPlayer(void)
 {
-    Career_CommitNewBalanceAndResetFinanceTotals();
-
-    uint32_t purchaseAmount = (uint32_t)_offerOrdinals.offerAmount * 1000;
-    _newBalance -= (int32_t)purchaseAmount;
-    _playerPurchases += (int32_t)purchaseAmount;
-
-    ClampNewBalanceAndUpdateClubStatus();
-    ClearOverdraftStateIfRecovered();
+#ifdef SWOS_SDL_BUILD
+    const ExpandedTransferAgreement history = captureCompletedTransfer(_offerOrdinals.teamOffering, _selTeamNumber);
+#endif
+    recordTransferPayment(-(int32_t)_offerOrdinals.offerAmount * 1000, &_playerPurchases);
 
     if ((int16_t)_offerOrdinals.offerSwapPlayerOrdinal >= 0) {
         /* Swap: remove primary as trialist, transfer swap player */
@@ -4216,6 +4463,11 @@ void Career_AcceptOffer_BuyPlayer(void)
     tp->team.playerValuesDirty = TEAM_VALUES_DIRTY;
     _careerTeam.team.playerValuesDirty = TEAM_VALUES_DIRTY;
 
+#ifdef SWOS_SDL_BUILD
+    if (history.player && !ExpTransfer_Add(history))
+        SWOS_AUTOSKIP_LOG("[transfer] failed to record completed deal for player %lu",
+                          (unsigned long)history.player);
+#endif
     PrunePlayerOffersAgainstRosterLimits();
 }
 
@@ -4240,6 +4492,11 @@ void Career_RemovePlayerAndAddAsTrialist(uint16_t sourceTeam, uint16_t playerOrd
     /* Get the source player data */
     uint8_t *srcBase = GetPlayer(sourceTeam, playerOrd);
     PlayerFile *srcPf = (PlayerFile *)(srcBase + PF_OFF);
+#ifdef SWOS_SDL_BUILD
+    const uint32_t movedPerson = World_Current() == WORLD_2627 ?
+        ExpPid_ConditionPerson(sourceTeam, (uint8_t)playerOrd,
+            (const char *)srcPf->playerName, srcPf->nationality) : 0;
+#endif
 
     /* Find a free slot index not used in currentMatchPlayers */
     uint16_t freeSlot = 0;
@@ -4320,6 +4577,9 @@ void Career_RemovePlayerAndAddAsTrialist(uint16_t sourceTeam, uint16_t playerOrd
     _careerNumPlayers++;
     SquadNumbers_Free(freeSlot);        /* (real squad numbers: his own, or a free one; teams.c) */
     Career_UpdatePlayerWeeklyWageCache(freeSlot);
+#ifdef SWOS_SDL_BUILD
+    ExpPid_SetClubLocation(movedPerson, _selTeamNumber, (uint8_t)freeSlot);
+#endif
 
     /* An extra 17..30 sold to us is gone from its old club permanently.
      * No OG-generated replacement in the old extra slot. */
@@ -5043,8 +5303,10 @@ void BuyOtherDomesticPlayer(void)
 __attribute__((used, externally_visible))
 void BuyOtherForeignPlayer(void)
 {
+    extern unsigned Expanded_ScoutCountryVisible(unsigned);
     ChooseTeamsDialog(1, 0, 0, _aBuyOtherForeig, (void *)0);
-    if ((int16_t)_selectedTeamCountryNumber == -1)
+    if (_selectedTeamCountryNumber==0xffffu ||
+        !Expanded_ScoutCountryVisible(_selectedTeamCountryNumber>>8))
         return;
     _offerOrdinals.teamOffering = _selectedTeamCountryNumber;
     _buyOtherPlayersTitlePtr = (uint8_t *)_aBuyOtherForeig;
@@ -5809,7 +6071,7 @@ compareOffer:
         _teamWillingToSellOrExchange = 0;
     } else {
         /* Check if close enough (within 20%) and negotiation attempts <= 3 */
-        if (_offerNegotiationAttemptCount > 3)
+        if (World_Current() != WORLD_2627 && _offerNegotiationAttemptCount > 3)
             goto reject;
 
         uint16_t diff = askingPrice - totalOffer;

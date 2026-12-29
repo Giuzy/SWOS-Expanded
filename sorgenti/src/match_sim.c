@@ -1,3 +1,4 @@
+#include "expanded_cpu_training.h"
 #include "expanded_player_identity.h"
 /*
  * Amiga SWOS RE Project
@@ -1784,19 +1785,33 @@ void AdjustPlayerSkills(uint16_t playerIdx, TeamFile *teamFile,
     double expandedBoost=1.0;
     double expandedCond=1.0;
 #ifdef SWOS_SDL_BUILD
+    int logCpuSkills=0;
+    unsigned logCpuClub=0;
+#endif
+#ifdef SWOS_SDL_BUILD
     { extern double ExpandedQuickCE_50HzBoostFactor(unsigned side);
       unsigned clubId=((unsigned)tf->countryNumber<<8)|tf->teamOrdinal;
       expandedBoost=ExpandedQuickCE_50HzBoostFactor(teamGame==&_topTeamInGame?0u:1u);
-      {   int ff=100+((int)(int8_t)pf->form)/4;
+      const uint32_t pid=ExpPid_ConditionPerson((uint16_t)clubId,
+          (uint8_t)pi->playerIndex,(const char *)pf->playerName,pf->nationality);
+      int8_t conditionForm=(int8_t)pf->form;
+      uint8_t morale=pid ? ExpPid_GetMorale(pid) : 65;
+      uint8_t stamina=pid ? ExpPid_GetStamina(pid) : 65;
+      const int cpu=ExpandedCpuTraining_MatchInputs((uint16_t)clubId,&conditionForm,&morale,&stamina);
+      if(cpu) {
+          static int log=-1;
+          if(log<0)log=getenv("SWOS_CPU_TRAINING_SKILLS")!=NULL;
+          logCpuSkills=log;
+          logCpuClub=clubId;
+      }
+      {   int ff=100+(int)conditionForm/4;
           if(ff<75){ff=75;}
           if(ff>125){ff=125;}
           expandedCond=(double)ff/100.0;
       }
-      const uint32_t pid=ExpPid_ConditionPerson((uint16_t)clubId,
-          (uint8_t)pi->playerIndex,(const char *)pf->playerName,pf->nationality);
-      if(pid) {
-          int mf=100+((int)ExpPid_GetMorale(pid)-65)/3;
-          int sf=100+((int)ExpPid_GetStamina(pid)-65)/3;
+      if(pid || cpu) {
+          int mf=100+((int)morale-65)/3;
+          int sf=100+((int)stamina-65)/3;
           if(mf<75)mf=75;
           if(mf>125)mf=125;
           if(sf<75)sf=75;
@@ -1834,6 +1849,9 @@ void AdjustPlayerSkills(uint16_t playerIdx, TeamFile *teamFile,
         uint16_t rawSkill = (uint16_t)(skills & 0xF);
 
         uint16_t scaled = ScaleSkill(rawSkill, d4, teamGame);
+#ifdef SWOS_SDL_BUILD
+        uint16_t withoutCondition=scaled;
+#endif
         if(expandedCond!=1.0) scaled=(uint16_t)((double)scaled*expandedCond+0.5);
         if(expandedBoost!=1.0 || expandedCond!=1.0) {
             if(expandedBoost!=1.0) scaled=(uint16_t)((double)scaled*expandedBoost+0.5);
@@ -1842,6 +1860,16 @@ void AdjustPlayerSkills(uint16_t playerIdx, TeamFile *teamFile,
             scaled=7;
         }
         piSkills[i] = (int8_t)scaled;
+#ifdef SWOS_SDL_BUILD
+        if(logCpuSkills) {
+            withoutCondition=(uint16_t)((double)withoutCondition*expandedBoost+0.5);
+            const unsigned cap=expandedBoost!=1.0 ? 15u : 7u;
+            if(withoutCondition>cap)withoutCondition=(uint16_t)cap;
+            if(withoutCondition!=scaled)
+                fprintf(stderr,"[cpu-skills-50hz] club=%u player=%.22s skill=%d neutral=%u live=%u condition=%.4f season=%.4f\n",
+                    logCpuClub,(const char*)pf->playerName,(int)i,withoutCondition,scaled,expandedCond,expandedBoost);
+        }
+#endif
     }
 
     /* Goalie skill calculation (only for goalkeepers — position 0) */

@@ -25,6 +25,7 @@
 #ifdef SWOS_SDL_BUILD
 #include "uniform.h"        /* a kit chosen for this match (UNIFORM screen) */
 #endif
+#include "highlight.h"
 
 /* ---- External globals (in SWOS2.s code/BSS sections) ---- */
 extern uintptr_t _currentScorer;
@@ -1289,6 +1290,12 @@ void InitializeInGameTeamsAndStartGame(int16_t randomizePitch, int16_t minSubs,
     /* Computer-only fixtures still execute the unmodified original
      * ShowMatchSequence -> GameLoop_Frame 50 Hz gameplay. They must not
      * open an interactive stadium menu or wait 150 PRESENTED frames. */
+    /* Pick the pitch before the presentation, so its WEATHER/PITCH line is
+     * the real condition. The original SetPitchTypeAndNumber used in this
+     * position of the kickoff sequence is consumed by StartMatchSequence;
+     * there are no Rand() calls in the stadium presentation/wait between
+     * them, so the original draw sequence and probabilities are unchanged. */
+    PreparePitchTypeAndNumberForPreMatch();
 #ifdef SWOS_SDL_BUILD
     extern void Platform_SetStadiumIntroVisible(int);
     /* Keep competition diagnostics out of the line-up and its fade. */

@@ -543,13 +543,11 @@ static void trainPlayer(unsigned row,int drill)
             nextLevel=level+1;
             *field=(uint8_t)((*field&~(7u<<shift[stat]))|((level+1u)<<shift[stat]));
             _careerTeam.team.playerValuesDirty=TEAM_VALUES_DIRTY;
-            snprintf(trainingMessage,sizeof trainingMessage,"SKILL %u / 7",level+1);
-        } else {
-            snprintf(trainingMessage,sizeof trainingMessage,"SKILL XP %u / %u",progress,required[level]);
+            snprintf(trainingMessage,sizeof trainingMessage,"SKILL %u / 7",nextLevel);
         }
         ExpPid_SetTrainingValue(pid,0,stat,(uint8_t)progress);
         after[TRAIN_DRILL_VALUE]=(nextLevel*100+3)/7;
-        after[TRAIN_PROGRESS]=nextLevel==7 ? 100u : progress*100/required[nextLevel];
+        after[TRAIN_PROGRESS]=nextLevel!=level ? 100u : progress*100/required[level];
         cost=4;
     } else if(tacticalDrill(drill)) {
         const unsigned role=(unsigned)(drill-DRILL_ROLE);
@@ -655,7 +653,7 @@ static void selectTrainingDrill(MenuEntry *entry)
 
 static void trainingPanel(void)
 {
-    static const char *const metricNames[]={"FORM","MORALE","FATIGUE","VALUE","XP"};
+    static const char *const metricNames[]={"FORM","MORALE","FATIGUE","VALUE","PROGRESS"};
     const int results=trainingResult.count>0;
     const int roleMenu=trainingDrill==DRILL_ROLE && trainingPlayer>=0 && !trainingRole;
     uint16_t file;
@@ -675,7 +673,7 @@ static void trainingPanel(void)
             const char *name=i==TRAIN_DRILL_VALUE ?
                 (tacticalDrill(trainingResult.drill) ? "ROLE" : "SKILL") : metricNames[i];
             if(i==TRAIN_PROGRESS && trainingResult.after[TRAIN_DRILL_VALUE]>trainingResult.before[TRAIN_DRILL_VALUE])
-                snprintf(trainingValues[i],sizeof trainingValues[i],"XP NEXT LEVEL %u%%",after);
+                snprintf(trainingValues[i],sizeof trainingValues[i],"PROGRESS %u%%  SKILL +1",after);
             else
                 snprintf(trainingValues[i],sizeof trainingValues[i],"%s %u%%>%u%% %+dPP",name,before,after,
                          (int)after-(int)before);

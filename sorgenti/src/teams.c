@@ -3578,6 +3578,10 @@ void SelectTeamsFinalMenu(uint16_t mode)
     int16_t off16;
     uint8_t *cPtr;
     uint8_t cByte;
+    union { void *alignment; uint8_t ids[256]; } scoutingCountries;
+    extern uint8_t _aBuyOtherForeig[];
+    extern unsigned Expanded_ScoutCountryVisible(unsigned);
+    const int scoutingPicker=_chooseTeamsHeader1stPart==(uintptr_t)_aBuyOtherForeig;
     uint16_t cidx;
     uint16_t countryByte;
 #ifdef SWOS_SDL_BUILD
@@ -4045,6 +4049,24 @@ loc_E2D0:
         }
 #endif
         cPtr = (uint8_t *)a5;
+        if(scoutingPicker) {
+            unsigned visible=0;
+            while(*cPtr!=255) {
+                const unsigned country=*cPtr;
+                int show;
+                if(country>=CN_EUROPE && country<=CN_OCEANIA) {
+                    const uint8_t *members=World_ContinentCountries((uint8_t)country);
+                    show=members==NULL;
+                    for(;members && *members!=255 && !show;++members)
+                        show=Expanded_ScoutCountryVisible(*members);
+                } else show=Expanded_ScoutCountryVisible(country);
+                if(show)scoutingCountries.ids[visible++]=(uint8_t)country;
+                ++cPtr;
+            }
+            scoutingCountries.ids[visible]=255;
+            a5=(void **)scoutingCountries.ids;
+            cPtr=scoutingCountries.ids;
+        }
         for (;;) {
             cByte = *cPtr++;
             if (cByte == 255)

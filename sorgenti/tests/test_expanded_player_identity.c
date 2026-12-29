@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "expanded_player_identity.h"
+#include "expanded_cpu_training.h"
 #include "expanded_ce_player_discipline.h"
 #include "expanded_recent_set.h"
 int main(void)
@@ -47,6 +48,28 @@ int main(void)
     ExpPid_ToggleTrainAfterMatch();
     ExpPid_RecordTraining(48000,2,0);
     ExpPid_RecordTraining(48000,0,UINT32_C(1)<<11);
+    ExpandedCpuTraining *cpu=ExpPid_CpuTraining(0x2201);
+    *cpu=ExpandedCpuTraining_Start(48000);
+    cpu->training=3;
+    cpu->fitness=3;
+    ExpandedCpuTraining_Advance(cpu,48000,0x2201,3,3);
+    ExpandedCpuTraining_Result(cpu,48000,0,0.5f);
+    ExpandedCpuTraining_Advance(cpu,48003,0x2201,3,3);
+    ExpandedCpuTraining_Result(cpu,48003,0,0.5f);
+    ExpandedCpuTraining_Advance(cpu,48006,0x2201,3,3);
+    assert(cpu->fatigue>8 && ExpandedCpuTraining_Effect(cpu)<0);
+    ExpandedCpuTraining_Result(cpu,48006,0.5f,0.5f);
+    ExpandedCpuTraining_Advance(cpu,48017,0x2201,3,3);
+    assert(cpu->fatigue<10);
+    ExpandedCpuTraining extreme=*cpu;
+    extreme.form=77;
+    extreme.morale=70;
+    extreme.fatigue=100;
+    int8_t matchForm;
+    uint8_t matchMorale,matchStamina;
+    ExpandedCpuTraining_Inputs(&extreme,&matchForm,&matchMorale,&matchStamina);
+    int mapped=(100+matchForm/4)*(100+((int)matchMorale-65)/3)*(100+((int)matchStamina-65)/3);
+    assert(mapped>690000 && mapped<710000);
     t=ExpPid_ConditionEncode();
     assert(t && ExpPid_ConditionValidate(t));
     assert(!ExpPid_ConditionValidate("PC01;1;1,62,54,48000,1;"));
@@ -55,6 +78,7 @@ int main(void)
     assert(!ExpPid_TrainAfterMatch());
     assert(ExpPid_ConditionDecode(t));
     assert(ExpPid_TrainAfterMatch());
+    assert(cpu->active && cpu->day==48017 && cpu->training==3 && cpu->fitness==3);
     unsigned daily,weekly;
     uint32_t rest;
     ExpPid_TrainingUsage(48000,&daily,&weekly,&rest);

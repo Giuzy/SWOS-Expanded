@@ -265,6 +265,267 @@ void ExpPd_Totals(uint32_t c,int32_t s,uint16_t q,uint32_t *y,uint32_t *sy,uint3
     if(sy)*sy=b;
     if(sr)*sr=d;
 }
+/* Transfer agreements share the atomic CAR transaction, with their own version. */
+#include "expanded_transfer_agreements.h"
+
+static ExpandedTransferAgreement *agreements;
+static size_t agreementCount, agreementCapacity;
+static int32_t clubBalances[UINT16_MAX];
+static uint8_t clubBalancePresent[UINT16_MAX];
+static unsigned clubBalanceCount;
+static uint32_t listedPlayers[UINT16_MAX];
+static unsigned listingCount;
+
+uint32_t ExpTransfer_ListedPlayer(uint16_t club)
+{
+    return club < UINT16_MAX ? listedPlayers[club] : 0;
+}
+
+void ExpTransfer_SetListedPlayer(uint16_t club, uint32_t player)
+{
+    if (club == UINT16_MAX)
+        return;
+    if (player && !listedPlayers[club])
+        listingCount++;
+    else if (!player && listedPlayers[club])
+        listingCount--;
+    listedPlayers[club] = player;
+}
+
+int ExpTransfer_HasSaveData(void)
+{
+    return agreementCount != 0 || clubBalanceCount != 0 || listingCount != 0;
+}
+
+int ExpTransfer_GetClubBalance(uint16_t club, int32_t *balance)
+{
+    if (club == UINT16_MAX || !balance || !clubBalancePresent[club])
+        return 0;
+    *balance = clubBalances[club];
+    return 1;
+}
+
+void ExpTransfer_SetClubBalance(uint16_t club, int32_t balance)
+{
+    if (club == UINT16_MAX)
+        return;
+    if (!clubBalancePresent[club]) {
+        clubBalancePresent[club] = 1;
+        clubBalanceCount++;
+    }
+    clubBalances[club] = balance;
+}
+
+size_t ExpTransfer_Count(void) { return agreementCount; }
+
+const ExpandedTransferAgreement *ExpTransfer_At(size_t index)
+{
+    return index < agreementCount ? &agreements[index] : NULL;
+}
+
+static int validAgreement(ExpandedTransferAgreement a)
+{
+    return a.player && a.seller != a.buyer && a.seller != UINT16_MAX &&
+           a.buyer != UINT16_MAX && a.signed_day >= 0 &&
+           a.arrival_day >= a.signed_day &&
+           (a.completed_day == -1 || a.completed_day >= a.arrival_day);
+}
+
+int ExpTransfer_Add(ExpandedTransferAgreement agreement)
+{
+    if (!validAgreement(agreement))
+        return 0;
+    for (size_t i = 0; i < agreementCount; i++)
+        if (agreements[i].player == agreement.player && agreements[i].completed_day == -1)
+            return 0;
+    if (agreementCount == agreementCapacity) {
+        if (agreementCapacity > SIZE_MAX / 2 / sizeof *agreements)
+            return 0;
+        size_t capacity = agreementCapacity ? agreementCapacity * 2 : 16;
+        ExpandedTransferAgreement *next = realloc(agreements, capacity * sizeof *next);
+        if (!next)
+            return 0;
+        agreements = next;
+        agreementCapacity = capacity;
+    }
+    agreements[agreementCount++] = agreement;
+    return 1;
+}
+
+void ExpTransfer_PruneHistory(int32_t first_day)
+{
+    size_t kept = 0;
+    for (size_t i = 0; i < agreementCount; i++) {
+        const int32_t completed = agreements[i].completed_day;
+        if (completed == -1 || completed >= first_day)
+            agreements[kept++] = agreements[i];
+    }
+    agreementCount = kept;
+}
+
+void ExpTransfer_Reset(void)
+{
+    free(agreements);
+    agreements = NULL;
+    agreementCount = agreementCapacity = 0;
+    memset(clubBalancePresent, 0, sizeof clubBalancePresent);
+    clubBalanceCount = 0;
+    memset(listedPlayers, 0, sizeof listedPlayers);
+    listingCount = 0;
+}
+
+int ExpTransfer_AppendSave(char **text)
+{
+    if (!ExpTransfer_HasSaveData())
+        return 1;
+    const size_t length = strlen(*text);
+    if (length > SIZE_MAX - 32 || agreementCount > (SIZE_MAX - length - 32) / 80)
+        return 0;
+    size_t capacity = length + 32 + agreementCount * 80;
+    const size_t extra = 48 + ((size_t)clubBalanceCount + listingCount) * 20;
+    if (capacity > SIZE_MAX - extra)
+        return 0;
+    capacity += extra;
+    char *next = realloc(*text, capacity);
+    if (!next)
+        return 0;
+    *text = next;
+    size_t used = length + (size_t)snprintf(next + length, capacity - length,
+                                           "TM01;%zu;", agreementCount);
+    for (size_t i = 0; i < agreementCount; i++) {
+        const ExpandedTransferAgreement *a = &agreements[i];
+        used += (size_t)snprintf(next + used, capacity - used,
+            "%lu,%u,%u,%lu,%ld,%ld,%ld;",
+            (unsigned long)a->player, (unsigned)a->seller, (unsigned)a->buyer,
+            (unsigned long)a->fee, (long)a->signed_day,
+            (long)a->arrival_day, (long)a->completed_day);
+    }
+    if (clubBalanceCount) {
+        used += (size_t)snprintf(next + used, capacity - used, "B%u;", clubBalanceCount);
+        for (unsigned club = 0; club < UINT16_MAX; club++) {
+            if (clubBalancePresent[club])
+                used += (size_t)snprintf(next + used, capacity - used, "%u,%ld;",
+                                         club, (long)clubBalances[club]);
+        }
+    }
+    if (listingCount) {
+        used += (size_t)snprintf(next + used, capacity - used, "L%u;", listingCount);
+        for (unsigned club = 0; club < UINT16_MAX; club++) {
+            if (listedPlayers[club])
+                used += (size_t)snprintf(next + used, capacity - used, "%u,%lu;",
+                                         club, (unsigned long)listedPlayers[club]);
+        }
+    }
+    return 1;
+}
+
+static int readListings(const char *text, int restore)
+{
+    if (!*text)
+        return 1;
+    unsigned count;
+    int used = 0;
+    if (sscanf(text, "L%u;%n", &count, &used) != 1 || !used || count > UINT16_MAX)
+        return 0;
+    text += used;
+    unsigned previous = 0;
+    for (unsigned i = 0; i < count; i++) {
+        unsigned club;
+        unsigned long player;
+        used = 0;
+        if (sscanf(text, "%u,%lu;%n", &club, &player, &used) != 2 || !used ||
+            club >= UINT16_MAX || (i && club <= previous) || !player || player > UINT32_MAX)
+            return 0;
+        if (restore)
+            ExpTransfer_SetListedPlayer((uint16_t)club, (uint32_t)player);
+        previous = club;
+        text += used;
+    }
+    return !*text;
+}
+
+static int readClubBalances(const char *text, int restore)
+{
+    if (*text != 'B')
+        return readListings(text, restore);
+    unsigned count;
+    int used = 0;
+    if (sscanf(text, "B%u;%n", &count, &used) != 1 || !used || count > UINT16_MAX)
+        return 0;
+    text += used;
+    unsigned previous = 0;
+    for (unsigned i = 0; i < count; i++) {
+        unsigned club;
+        long balance;
+        used = 0;
+        if (sscanf(text, "%u,%ld;%n", &club, &balance, &used) != 2 || !used ||
+            club >= UINT16_MAX || (i && club <= previous) ||
+            balance < INT32_MIN || balance > INT32_MAX)
+            return 0;
+        if (restore)
+            ExpTransfer_SetClubBalance((uint16_t)club, (int32_t)balance);
+        previous = club;
+        text += used;
+    }
+    return readListings(text, restore);
+}
+
+int ExpTransfer_ReadSave(const char *tail, int restore)
+{
+    unsigned count;
+    int used = 0;
+    if (!tail) {
+        if (restore)
+            ExpTransfer_Reset();
+        return 1;
+    }
+    if (sscanf(tail, "TM01;%u;%n", &count, &used) != 1 || !used ||
+        count > strlen(tail + used) / 14)
+        return 0;
+    tail += used;
+    ExpandedTransferAgreement *rows = count ? calloc(count, sizeof *rows) : NULL;
+    if (count && !rows)
+        return 0;
+    for (unsigned i = 0; i < count; i++) {
+        unsigned long player, fee;
+        unsigned seller, buyer;
+        long signedDay, arrivalDay, completedDay;
+        used = 0;
+        if (sscanf(tail, "%lu,%u,%u,%lu,%ld,%ld,%ld;%n",
+                   &player, &seller, &buyer, &fee, &signedDay, &arrivalDay,
+                   &completedDay, &used) != 7 || !used ||
+            player > UINT32_MAX || fee > UINT32_MAX || seller >= UINT16_MAX ||
+            buyer >= UINT16_MAX || signedDay < 0 || signedDay > INT32_MAX ||
+            arrivalDay < 0 || arrivalDay > INT32_MAX ||
+            completedDay < -1 || completedDay > INT32_MAX) {
+            free(rows);
+            return 0;
+        }
+        rows[i] = (ExpandedTransferAgreement){
+            (uint32_t)player, (uint16_t)seller, (uint16_t)buyer, (uint32_t)fee,
+            (int32_t)signedDay, (int32_t)arrivalDay, (int32_t)completedDay
+        };
+        if (!validAgreement(rows[i])) {
+            free(rows);
+            return 0;
+        }
+        tail += used;
+    }
+    if (!readClubBalances(tail, 0)) {
+        free(rows);
+        return 0;
+    }
+    if (restore) {
+        ExpTransfer_Reset();
+        agreements = rows;
+        agreementCount = agreementCapacity = count;
+        (void)readClubBalances(tail, 1);
+    } else {
+        free(rows);
+    }
+    return 1;
+}
+
 char *ExpPd_Encode(void)
 {
     const size_t cap=16u+(size_t)s_n*64u;
@@ -290,6 +551,7 @@ char *ExpPd_Encode(void)
         memcpy(t+o,pc,strlen(pc));o+=strlen(pc);
         memcpy(t+o,pe,strlen(pe)+1u);free(pi);free(pc);free(pe);
     }
+    if (!ExpTransfer_AppendSave(&t)) { free(t); return NULL; }
     return t;
 }
 static int parse(const char *t,PdRec **out,uint32_t *n)
@@ -339,12 +601,48 @@ static int parse(const char *t,PdRec **out,uint32_t *n)
     *out=r;*n=cnt;
     return 1;
 }
-int ExpPd_Validate(const char *t){PdRec *r=NULL;uint32_t n=0;int ok=parse(t,&r,&n);free(r);return ok;}
-int ExpPd_Decode(const char *t)
+static int parseWithTransfers(const char *text, PdRec **rows, uint32_t *count,
+                              char **base, const char **tail)
 {
-    PdRec *r=NULL;uint32_t n=0;
-    const char *pi;
-    if(!parse(t,&r,&n))return 0;
+    *base = NULL;
+    *tail = text ? strstr(text, "TM01;") : NULL;
+    if (!*tail)
+        return parse(text, rows, count);
+    size_t size = (size_t)(*tail - text);
+    *base = malloc(size + 1);
+    if (!*base)
+        return 0;
+    memcpy(*base, text, size);
+    (*base)[size] = 0;
+    return parse(*base, rows, count);
+}
+
+int ExpPd_Validate(const char *text)
+{
+    PdRec *rows = NULL;
+    uint32_t count = 0;
+    char *base;
+    const char *tail;
+    int ok = parseWithTransfers(text, &rows, &count, &base, &tail) &&
+             ExpTransfer_ReadSave(tail, 0);
+    free(base);
+    free(rows);
+    return ok;
+}
+
+int ExpPd_Decode(const char *text)
+{
+    PdRec *r = NULL;
+    uint32_t n = 0;
+    const char *pi, *tail;
+    char *base;
+    if (!parseWithTransfers(text, &r, &n, &base, &tail) ||
+        !ExpTransfer_ReadSave(tail, 1)) {
+        free(base);
+        free(r);
+        return 0;
+    }
+    const char *t = base ? base : text;
     ExpPd_Reset();
     s_rec=r;s_n=s_cap=n;   /* the index is rebuilt on the next read */
     {
@@ -366,6 +664,7 @@ int ExpPd_Decode(const char *t)
         } else if(pc)(void)ExpPid_ConditionDecode(pc);
         if(pe)(void)ExpandedQuickCE_EventsDecode(pe);
     }
+    free(base);
     return 1;
 }
 /* The gate's isolated CE cycle does not link the full native match module;

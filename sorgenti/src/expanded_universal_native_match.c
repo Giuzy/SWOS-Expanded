@@ -1,3 +1,4 @@
+#include "expanded_cpu_training.h"
 /* SWOS Expanded universal career: ORIGINAL OG score functions only.
  * CPU/VIEW RESULT uses OG CalculateViewResult; actual PLAY uses OG 50 Hz.
  * No old TSKC, no DIY league/cup writer, no standings or CAR writes here.
@@ -891,6 +892,142 @@ static void pid_sync(TeamFileEx *home,TeamFileEx *away,int after)
     if(n)fprintf(stderr,"[player-identity] %s linked=%u\n",after?"PHYSICAL_BACK_TO_CLUB":"PHYSICAL_FROM_CLUB",n);
 }
 static TeamFileEx *s_pid_home,*s_pid_away;
+
+static struct {
+    ExpandedCpuTraining next;
+    ExpandedCpuTrainingWork work;
+    TeamFileEx *team;
+    uint16_t club;
+    unsigned strength;
+    int32_t gap;
+} s_cpuMatch[2];
+
+static unsigned cpuTeamStrength(TeamFileEx *team)
+{
+    unsigned total=0,count=0;
+    for(unsigned i=0;i<11;++i) {
+        uint16_t file;
+        const PlayerFile *p=MatchSim_RosterSlot(team,i,&file);
+        if(p){total+=ExpandedPlayerValue_Base(p);++count;}
+    }
+    return count ? total/count : 45;
+}
+
+static uint8_t cpuFacilityBand(unsigned strength)
+{
+    return (uint8_t)(1+(strength>=45)+(strength>=55)+(strength>=65)+(strength>=75));
+}
+
+static void cpuSeedFacilities(void)
+{
+    const uint32_t count=ExpandedUniversalCatalog_RosterCount();
+    if(!count || !ExpPid_CpuFacilitiesNeedSeed())return;
+    unsigned seeded=0;
+    for(uint32_t i=0;i<count;++i) {
+        const TeamFileEx *team=ExpandedUniversalCatalog_RosterAt(i);
+        if(!team || pid_is_national(team))continue;
+        ExpandedCpuTraining *entry=ExpPid_CpuTraining(pid_team_no(team));
+        if(entry->active)continue;
+        *entry=ExpandedCpuTraining_Start(1);
+        entry->training=entry->fitness=cpuFacilityBand(cpuTeamStrength((TeamFileEx *)team));
+        ++seeded;
+    }
+    if(getenv("SWOS_CPU_TRAINING_LOG"))
+        fprintf(stderr,"[cpu-training] facilities_catalog=%lu seeded=%u\n",(unsigned long)count,seeded);
+}
+
+static void cpuTrainingPrepare(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileEx *away)
+{
+    if(World_Current()!=WORLD_2627 || !ExpPid_Ready())return;
+    cpuSeedFacilities();
+    TeamFileEx *teams[]={home,away};
+    for(unsigned side=0;side<2;++side) {
+        TeamFileEx *team=teams[side];
+        if(!team || pid_is_national(team))continue;
+        const unsigned strength=cpuTeamStrength(team);
+        s_cpuMatch[side].strength=strength;
+        if(team==&_careerTeam)continue;
+        const uint16_t club=pid_team_no(team);
+        const ExpandedCpuTraining *saved=ExpPid_CpuTraining(club);
+        ExpandedCpuTraining next=*saved;
+        if(!next.active || !next.day) {
+            next=ExpandedCpuTraining_Start(f->day_index);
+            next.training=saved->active ? (uint8_t)ExpPid_CpuFacilityLevel(club,1) : cpuFacilityBand(strength);
+            next.fitness=saved->active ? (uint8_t)ExpPid_CpuFacilityLevel(club,4) : next.training;
+        }
+        if(f->day_index<next.day)continue;
+        s_cpuMatch[side].gap=f->day_index-next.lastMatch;
+        s_cpuMatch[side].team=team;
+        s_cpuMatch[side].club=club;
+        s_cpuMatch[side].work=ExpandedCpuTraining_Advance(&next,f->day_index,club,next.training,next.fitness);
+        s_cpuMatch[side].next=next;
+    }
+}
+
+int ExpandedCpuTraining_MatchInputs(uint16_t club,int8_t *form,uint8_t *morale,uint8_t *stamina)
+{
+    for(unsigned side=0;side<2;++side) {
+        if(!s_cpuMatch[side].team || s_cpuMatch[side].club!=club)continue;
+        ExpandedCpuTraining_Inputs(&s_cpuMatch[side].next,form,morale,stamina);
+        return 1;
+    }
+    return 0;
+}
+
+static void cpuTrainingTechnique(TeamFileEx *team,uint16_t club,const ExpandedCpuTraining *c,
+                                 unsigned sessions,uint64_t event)
+{
+    static const uint8_t offset[]={0,1,1,2,2,3,3},shift[]={0,4,0,4,0,4,0};
+    static const uint8_t required[]={10,20,30,50,80,110,160};
+    for(unsigned i=0;i<sessions;++i) {
+        const uint32_t key=ExpandedCpuTraining_WeekKey((uint32_t)event^(club+i),c->day/7);
+        if((key&3u)==0)continue;
+        const unsigned focus=(key>>8)%5u;
+        uint16_t file;
+        PlayerFile *p=MatchSim_RosterSlot(team,1u+focus*2u,&file);
+        if(!p || file>=32)continue;
+        const unsigned skill=(club+focus)%7u;
+        uint8_t *value=(uint8_t *)&p->passing+offset[skill];
+        const unsigned level=(*value>>shift[skill])&7u;
+        if(level==7)continue;
+        const uint32_t pid=ExpPid_ConditionPerson(club,(uint8_t)file,(const char*)p->playerName,p->nationality);
+        if(!pid)continue;
+        unsigned progress=ExpPid_TrainingValue(pid,0,skill)+4u+c->training;
+        if(progress>=required[level]){
+            *value=(uint8_t)((*value&~(7u<<shift[skill]))|((level+1u)<<shift[skill]));
+            team->team.playerValuesDirty=TEAM_VALUES_DIRTY;
+            progress-=required[level];
+        }
+        ExpPid_SetTrainingValue(pid,0,skill,(uint8_t)progress);
+    }
+}
+
+static void cpuTrainingFinish(const ExpandedUniversalFixture *f,const ExpandedUniversalMatchWitness *w,unsigned path)
+{
+    static int log=-1;
+    if(log<0)log=getenv("SWOS_CPU_TRAINING_LOG")!=NULL;
+    for(unsigned side=0;side<2;++side) {
+        TeamFileEx *team=s_cpuMatch[side].team;
+        if(!team)continue;
+        ExpandedCpuTraining c=s_cpuMatch[side].next;
+        const int difference=(int)w->score.home-(int)w->score.away;
+        const float outcome=difference==0 ? 0.5f : ((difference>0)==(side==0) ? 1.0f : 0.0f);
+        const float strength=(float)s_cpuMatch[side].strength-(float)s_cpuMatch[1u-side].strength;
+        const float expected=1.0f/(1.0f+expf(-(strength/8.0f+(side==0 ? 0.25f : -0.25f))));
+        const float fatigue=c.fatigue;
+        const float effect=ExpandedCpuTraining_Effect(&c);
+        ExpandedCpuTraining_Result(&c,f->day_index,outcome,expected);
+        c.form=roundf(c.form*100)/100;
+        c.morale=roundf(c.morale*100)/100;
+        c.fatigue=roundf(c.fatigue*100)/100;
+        const uint16_t club=s_cpuMatch[side].club;
+        *ExpPid_CpuTraining(club)=c;
+        cpuTrainingTechnique(team,club,&c,s_cpuMatch[side].work.technicalSessions,f->event_id);
+        if(log)fprintf(stderr,"[cpu-training] event=%llu path=%u club=%u gap=%ld pre=%.2f post=%.2f form=%.2f morale=%.2f effect=%+.3f facilities=%u/%u sessions=%u\n",
+            (unsigned long long)f->event_id,path,club,(long)s_cpuMatch[side].gap,
+            fatigue,c.fatigue,c.form,c.morale,effect,c.training,c.fitness,s_cpuMatch[side].work.technicalSessions);
+    }
+}
 static struct { TeamFileEx *team; uint16_t idx; uint8_t saved; } s_pd_mark[64];
 static unsigned s_pd_nmark;
 /* Board-only scope: no real suspension marks or EXTRA promotions. */
@@ -953,6 +1090,7 @@ int ExpandedUniversal_YouthChangeAllows(const TeamGeneralInfo *team,unsigned out
 }
 static void pd_restore(void)
 {
+    memset(s_cpuMatch,0,sizeof s_cpuMatch);
     unsigned i;
     for(i=0;i<s_pd_nmark;++i) {
         PlayerFile *pf=pd_player(s_pd_mark[i].team,s_pd_mark[i].idx);
@@ -1013,6 +1151,7 @@ static void pd_mark(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileE
     s_pid_home=home;s_pid_away=away;
     pid_sync(home,away,0);
     if(!f)return;
+    cpuTrainingPrepare(f,home,away);
     for(unsigned side=0;side<2u;++side) {
         TeamFileEx *t=side?away:home;
         const uint32_t mask=pd_suspended_mask(f,t,side?f->away:f->home);
@@ -1176,6 +1315,7 @@ typedef struct QP {
     TeamFileEx *team;PlayerFile *pf;uint16_t idx;uint8_t nat_role,role;
     uint8_t on,starter,yellow,sent_off,inj;uint16_t enter_min;
     uint8_t cond_mor,cond_sta;
+    int8_t cond_form;
     uint32_t condition_pid;
     uint16_t base_val[8];uint8_t base_mask;
 } QP;
@@ -1201,7 +1341,7 @@ static double qm_base_value(QP *q,uint8_t role)
 {
     uint8_t r=role<8u?role:0u;
     if(!(q->base_mask&(1u<<r))) {
-        q->base_val[r]=(uint16_t)ExpandedPlayerValue_ActualForPerson(q->pf,r,q->pf->form,
+        q->base_val[r]=(uint16_t)ExpandedPlayerValue_ActualForPerson(q->pf,r,q->cond_form,
             q->cond_mor,q->cond_sta,q->condition_pid);
         q->base_mask|=(uint8_t)(1u<<r);
     }
@@ -1381,6 +1521,8 @@ static void qm_init_side(QS *s,TeamFileEx *team,unsigned bench)
               (const char*)pf->playerName,pf->nationality);
           if(q->condition_pid){cm=ExpPid_GetMorale(q->condition_pid);cs=ExpPid_GetStamina(q->condition_pid);q->cond_mor=cm;q->cond_sta=cs;}
         }
+        q->cond_form=(int8_t)pf->form;
+        ExpandedCpuTraining_MatchInputs(pid_team_no(team),&q->cond_form,&q->cond_mor,&q->cond_sta);
         q->on=1u;q->starter=1u;q->enter_min=0u;
     }
     n=bench>15u?15u:bench;
@@ -1395,6 +1537,8 @@ static void qm_init_side(QS *s,TeamFileEx *team,unsigned bench)
         q->team=team;q->pf=pf;q->idx=id;
         q->nat_role=(uint8_t)(((uint8_t)pf->positionAndFace&PF_POSITION_MASK)>>PF_POSITION_SHIFT);
         q->role=q->nat_role;
+        q->cond_form=(int8_t)pf->form;
+        ExpandedCpuTraining_MatchInputs(pid_team_no(team),&q->cond_form,&q->cond_mor,&q->cond_sta);
         q->on=0u;q->starter=0u;q->enter_min=0u;
     }
     s->bench_slots=s->np>11u?(unsigned)(s->np-11u):0u;
@@ -2340,6 +2484,7 @@ int ExpandedUniversal_NativeRunOriginal(
         if(s_pid_home && s_pid_away && witness->valid) {
             cond_update_team(s_pid_home,0,fixture->event_id,fixture->day_index,(int)witness->score.home,(int)witness->score.away);
             cond_update_team(s_pid_away,1,fixture->event_id,fixture->day_index,(int)witness->score.away,(int)witness->score.home);
+            cpuTrainingFinish(fixture,witness,s_pd_path);
             pid_sync(s_pid_home,s_pid_away,1);
         }
     }

@@ -14,6 +14,14 @@
  */
 void SetPitchTypeAndNumber(void);
 
+/* Select the match pitch before the pre-match stadium presentation, so the
+ * WEATHER/PITCH line describes the condition the match will really use.
+ * The following StartMatchSequence consumes this one pending selection
+ * without drawing a second random condition; direct callers of
+ * SetPitchTypeAndNumber keep the original behaviour. */
+void PreparePitchTypeAndNumberForPreMatch(void);
+void SetPitchTypeAndNumberForMatch(void);
+
 /* ---- CopyTeamsAndHeader ----
  * Copies left/right teams from hil file buffer to in-game team structs,
  * plus game name/round strings.

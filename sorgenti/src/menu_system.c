@@ -1550,6 +1550,8 @@ void DrawMenu(void)
     Expanded_PreMatchDrawStats();
     extern void Expanded_PreMatchPlayerStatsDraw(void);
     Expanded_PreMatchPlayerStatsDraw();
+    extern void Expanded_PreMatchWeatherDraw(void);
+    Expanded_PreMatchWeatherDraw();
 #endif
     /* Offer previews use the native menu's background and controls.
      * Render their custom text AFTER the menu entry backgrounds; an onDraw

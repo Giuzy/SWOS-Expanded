@@ -18,6 +18,7 @@
 #include "expanded_fifa_ranking.h"
 #include "expanded_ce_discipline.h"
 #include "expanded_ce_player_discipline.h"
+#include "expanded_transfer_agreements.h"
 #include "expanded_ce_engine.h"
 #include <limits.h>
 #include <stdint.h>
@@ -97,6 +98,7 @@ void ExpandedUniversal_CarResetCurrent(void)
     ExpFifa_Reset(); /* ranking state belongs to the career of this world */
     ExpCeDisc_Reset();
     ExpPd_Reset();
+    ExpTransfer_Reset();
     ExpPid_Reset();
     if(World_Current()==WORLD_2627)ExpandedUniversalLive_ResetCpuBatch();
 }
@@ -672,11 +674,11 @@ int ExpandedUniversal_CarEmit(mjson_print_fn_t output,void *user)
         int ok;
         char *fifa=ExpFifa_Active()?ExpFifa_Encode():NULL;
         char *disc=ExpCeDisc_Encode();
-        char *pdisc=(ExpPd_Count()||ExpPid_HasData())?ExpPd_Encode():NULL;
+        char *pdisc=(ExpPd_Count()||ExpPid_HasData()||ExpTransfer_HasSaveData())?ExpPd_Encode():NULL;
         if(ExpCe_EditionCount() && !hex){free(fifa);free(disc);free(pdisc);return 0;} /* never drop the lifecycle */
         if(ExpFifa_Active() && !fifa){free(hex);free(disc);free(pdisc);return 0;} /* never drop the ranking */
         if(ExpCeDisc_Count() && !disc){free(hex);free(fifa);free(pdisc);return 0;}
-        if((ExpPd_Count()||ExpPid_HasData()) && !pdisc){free(hex);free(fifa);free(disc);return 0;}
+        if((ExpPd_Count()||ExpPid_HasData()||ExpTransfer_HasSaveData()) && !pdisc){free(hex);free(fifa);free(disc);return 0;}
         ok=exp_car_emit_registry(r,(uint16_t)World_Current(),
             &s_worlds[World_Current()].archive,hex,fifa,disc,pdisc,output,user);
         free(hex);free(fifa);free(disc);free(pdisc);
@@ -727,7 +729,7 @@ int ExpandedUniversal_CarSnapshotCapture(ExpandedUniversalCarSnapshot **out)
         ExpArchive_Free(&s->archive);free(s);
         return 0;
     }
-    if((ExpPd_Count()||ExpPid_HasData()) && !(s->pdisc=ExpPd_Encode())) {
+    if((ExpPd_Count()||ExpPid_HasData()||ExpTransfer_HasSaveData()) && !(s->pdisc=ExpPd_Encode())) {
         free(s->fixtures);free(s->ledger);free(s->events);
         ExpArchive_Free(&s->archive);ExpCe_SnapshotRelease(s->lifecycle);free(s);
         return 0;

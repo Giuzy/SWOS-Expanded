@@ -112,6 +112,7 @@ extern int8_t _kAbortLossScorerWeightTable[12];
 extern void LoadSfxResources(void);
 extern void EnsureSfxLoadedAndStart(void);
 extern void SetPitchTypeAndNumber(void);
+extern void SetPitchTypeAndNumberForMatch(void);
 extern void InitGameSaveTeams(TeamGame *topTeam, TeamGame *bottomTeam);
 extern void InitGameRestoreTeams(void);
 extern void ApplyPitchPaletteAndFactors(void);
@@ -1113,7 +1114,7 @@ StartMatchSequence(TeamGame *topTeam, TeamGame *bottomTeam)
 #endif
     _playGame = 1;
     EnsureSfxLoadedAndStart();
-    SetPitchTypeAndNumber();
+    SetPitchTypeAndNumberForMatch();
 #ifdef SWOS_SDL_BUILD
     fprintf(stderr, "[match-diag05] StartMatchSequence: pitch selected; InitGameSaveTeams\n"); fflush(stderr);
 #endif

@@ -1705,6 +1705,22 @@ typedef struct Menu_PlayerTransfer
 
 /* 217 - Menu 34: transferMarketMenu (0x1FC = 508 bytes) */
 #pragma pack(push, 1)
+typedef struct {
+  MenuCoords16 rc;
+  MenuCmd_Nav nav;
+  MenuCmd_Colors colors;
+  MenuCmd_TextPtr text;
+  MenuCmd_OnSelect onSelect;
+  uint16_t end;
+} MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect;
+
+typedef struct {
+  MenuCoords16 rc;
+  MenuCmd_Colors colors;
+  MenuCmd_TextPtr text;
+  uint16_t end;
+} MenuEntry_Wide_Colors_TextPtr;
+
 typedef struct Menu_TransferMarket
 {
   MenuHeader hdr;
@@ -1745,6 +1761,8 @@ typedef struct Menu_TransferMarket
   MenuCoords16 entry25_rc;
   MenuCmd_TextPtr entry25_text;
   MenuCommand entry25_end;
+  MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect expandedPending;
+  MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect expandedHistory;
   MenuMark markEndMenu;
 } Menu_TransferMarket;
 #pragma pack(pop)

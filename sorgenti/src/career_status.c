@@ -2502,18 +2502,22 @@ extern TeamFileEx *GetTeamPointer(uint16_t teamId);
 extern uint16_t GetAveragePlayerPrice(TeamFileEx *team);
 
 __attribute__((used, externally_visible))
-uint32_t CalculateStartingBalance(uint16_t teamNumber)
+uint32_t Career_StartingBalanceForRoster(TeamFileEx *teamPtr, uint16_t r)
 {
-    TeamFileEx *teamPtr = GetTeamPointer(teamNumber);
     uint16_t avgPrice = GetAveragePlayerPrice(teamPtr);
     uint16_t baseValue = GetTeamValueBase(avgPrice);
     uint16_t base3 = (uint16_t)(baseValue * _careerParams.start_balance_value_mult);
-    uint16_t r = Rand2();
     uint16_t randFactor = (uint16_t)((uint16_t)(r * _careerParams.start_balance_pct_range) >> 8);
     uint16_t pct = (uint16_t)(randFactor + _careerParams.start_balance_pct_min);  /* default 80-119 */
     uint32_t product = (uint32_t)pct * (uint32_t)base3;
     uint16_t divided = (uint16_t)(product / 100);                /* divu.w quotient */
     return (uint32_t)divided * _careerParams.start_balance_scale;
+}
+
+uint32_t CalculateStartingBalance(uint16_t teamNumber)
+{
+    TeamFileEx *team = GetTeamPointer(teamNumber);
+    return Career_StartingBalanceForRoster(team, Rand2());
 }
 
 /* ================================================================

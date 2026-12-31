@@ -1763,6 +1763,7 @@ typedef struct Menu_TransferMarket
   MenuCommand entry25_end;
   MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect expandedPending;
   MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect expandedHistory;
+  MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect expandedLoans;
   MenuMark markEndMenu;
 } Menu_TransferMarket;
 #pragma pack(pop)
@@ -1910,6 +1911,7 @@ typedef struct Menu_BuyOtherPlayers
   MenuCoords16 entry30_rc;
   MenuCmd_TextPtr entry30_text;
   MenuCommand entry30_end;
+  MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect page;
   MenuMark markEndMenu;
 } Menu_BuyOtherPlayers;
 #pragma pack(pop)
@@ -2099,6 +2101,7 @@ typedef struct Menu_PlayerOffers
   MenuEntry_Byte_TextNoPtrOnly entry28;
   MenuMark markWideCoords3;
   MenuEntry_Wide_TextPtrOnly entry29;
+  MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect offerKind;
   MenuMark markEndMenu;
 } Menu_PlayerOffers;
 #pragma pack(pop)

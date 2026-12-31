@@ -8106,8 +8106,10 @@ int16_t SaveJson_WriteCareer(uint8_t *filename)
             const SqxMatchRecord *r=g_sqx_match.rows[i];
             char hex[SQX_MATCH_HEX_LEN+1];
             SqxMatch_Encode(&r->player,hex);
-            mjson_printf(json_out_emit,&out,"%s[%u,%u,%Q]",
+            mjson_printf(json_out_emit,&out,"%s[%u,%u,%Q",
                 i?",":"",(unsigned)r->team,(unsigned)r->index,hex);
+            if(r->arrival)mjson_printf(json_out_emit,&out,"%s",",1");
+            mjson_printf(json_out_emit,&out,"%s","]");
         }
         mjson_printf(json_out_emit, &out, "%s", "]}");
     }
@@ -9422,7 +9424,7 @@ static int sqx_match_records_read(const char *json,int len,int adopt)
     }
     if(tok!=MJSON_TOK_ARRAY || World_Current()!=WORLD_2627)goto fail;
     while((off=fast_array_next(arr,arr_len,off,&vo,&vl,&vt))!=0) {
-        double team=-1,index=-1;
+        double team=-1,index=-1,arrival=0;
         const char *unused=NULL;int unused_len=0;
         char hex[SQX_MATCH_HEX_LEN+1]={0};
         PlayerFile p;
@@ -9432,11 +9434,15 @@ static int sqx_match_records_read(const char *json,int len,int adopt)
            !(team>=0 && team<=65535 && index>=16 && index<30) ||
            team!=(uint16_t)team || index!=(uint16_t)index ||
            mjson_get_string(arr+vo,vl,"$[2]",hex,sizeof hex)!=(int)SQX_MATCH_HEX_LEN ||
-           mjson_find(arr+vo,vl,"$[3]",&unused,&unused_len)!=MJSON_TOK_INVALID ||
+           (mjson_find(arr+vo,vl,"$[3]",&unused,&unused_len)!=MJSON_TOK_INVALID &&
+            (!mjson_get_number(arr+vo,vl,"$[3]",&arrival) || arrival!=1)) ||
+           mjson_find(arr+vo,vl,"$[4]",&unused,&unused_len)!=MJSON_TOK_INVALID ||
            !SqxMatch_Decode(hex,strlen(hex),&p))goto fail;
         uint32_t key=SqxMatch_Key((uint16_t)team,(uint16_t)index);
-        if((have_previous && key<=previous) ||
-           !SqxMatch_Insert(&next,(uint16_t)team,(uint16_t)index,&p))goto fail;
+        if(have_previous && key<=previous)goto fail;
+        SqxMatchRecord *record=SqxMatch_Insert(&next,(uint16_t)team,(uint16_t)index,&p);
+        if(!record)goto fail;
+        record->arrival=(uint8_t)arrival;
         previous=key;have_previous=1;
     }
     if(adopt) {

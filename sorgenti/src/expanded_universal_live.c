@@ -1014,6 +1014,165 @@ static void exp_forward_report(const ExpForwardPerf *p)
     }
 }
 
+extern int32_t Expanded_TransferArrivalDay(uint16_t buyer, int32_t today);
+
+static int loanCompetitionResult(const ExpandedTransferAgreement *a, uint32_t *value)
+{
+    if (a->loan.condition != EXP_LOAN_TROPHIES && a->loan.condition != EXP_LOAN_POSITION)
+        return 0;
+
+    const TeamFileEx *team = ExpandedUniversalCatalog_RosterByRaw(a->buyer);
+    ExpandedClubKey club;
+    if (!team || !ExpandedUniversalCatalog_KeyOf(team, &club))
+        return 0;
+
+    const ExpCeEdition *season = NULL;
+    for (uint32_t i = 0; i < ExpCe_EditionCount(); i++) {
+        const ExpCeEdition *edition = ExpCe_EditionAt(i);
+        if (edition->key.competition.stable_competition != a->loan.competition ||
+            edition->key.competition.world != club.world ||
+            edition->participant_kind != EXP_PARTICIPANT_CLUB ||
+            edition->expiry_day < a->completed_day || edition->expiry_day > a->loan.end_day)
+            continue;
+        if (!season || edition->key.start_day > season->key.start_day)
+            season = edition;
+    }
+    if (!season || season->state < EXP_CE_ED_COMPLETED || !season->nfinal) {
+        /* A trophy must have been awarded by the end of the loan. */
+        *value = 0;
+        return a->loan.condition == EXP_LOAN_TROPHIES;
+    }
+
+    *value = 0;
+    for (uint32_t i = 0; i < season->nfinal; i++) {
+        if (season->final_order[i] == club.stable_club) {
+            *value = a->loan.condition == EXP_LOAN_TROPHIES ? i == 0 : i + 1;
+            break;
+        }
+    }
+    return 1;
+}
+
+static void applyDueCpuLoans(int32_t day)
+{
+    if (World_Current() != WORLD_2627 || ExpTransfer_NextLoanEnd() > day)
+        return;
+
+    extern int32_t Expanded_ReturnManagedLoan(uint16_t, uint16_t, const char *, uint8_t);
+    extern int32_t Expanded_ReceivePurchasedReserve(uint16_t, uint16_t, uint16_t, const PlayerFile *);
+    for (size_t i = 0; i < ExpTransfer_Count(); i++) {
+        const ExpandedTransferAgreement *a = ExpTransfer_At(i);
+        if (!a->loan.kind || a->completed_day < 0 || a->loan.resolution || day < a->loan.end_day)
+            continue;
+        uint32_t value = 0;
+        const int known = ExpTransfer_LoanStatAtExpiry(i, day, &value) || loanCompetitionResult(a, &value);
+        const ExpTransferLoanOutcome outcome = ExpTransfer_ResolveLoan(a, day, known, value);
+        if (outcome == EXP_LOAN_WAIT)
+            continue;
+        const ExpPidPerson *person = ExpPid_Get(a->player);
+        if (!person || person->club_team != a->buyer)
+            continue;
+
+        if (outcome == EXP_LOAN_RETURN) {
+            int32_t slot;
+            if (a->buyer == _selTeamNumber) {
+                slot = Expanded_ReturnManagedLoan(person->club_idx, a->seller,
+                                                 person->name, person->nationality);
+            } else {
+                if (person->club_idx < 16)
+                    continue;
+                const PlayerFile *p = SquadExtras_PeekCallupRecord(a->buyer, person->club_idx);
+                if (!p || p->nationality != person->nationality ||
+                    strncmp((const char *)p->playerName, person->name, EXP_PID_NAME))
+                    continue;
+                slot = a->seller == _selTeamNumber ?
+                    Expanded_ReceivePurchasedReserve(a->buyer, person->club_idx, a->seller, p) :
+                    SquadExtras_MoveCpuReserve(a->buyer, person->club_idx, a->seller, p);
+            }
+            if (slot < 0)
+                continue;
+            ExpPid_SetClubLocation(a->player, a->seller, (uint8_t)slot);
+        } else {
+            extern int Expanded_SettleLoanBuyout(uint16_t, uint16_t, uint32_t);
+            if (Expanded_TransferArrivalDay(a->buyer, day) != day ||
+                !Expanded_SettleLoanBuyout(a->buyer, a->seller, a->loan.buyout))
+                continue;
+        }
+        ExpTransfer_CompleteLoan(i, day, outcome);
+    }
+}
+
+void ExpandedUniversalLive_ApplyTransferArrivals(int32_t day)
+{
+    if (World_Current() != WORLD_2627 || ExpTransfer_NextArrival() > day)
+        return;
+
+    const Uint64 started = Platform_NowMs();
+    unsigned arrived = 0;
+    for (size_t i = 0; i < ExpTransfer_Count(); i++) {
+        const ExpandedTransferAgreement *agreement = ExpTransfer_At(i);
+        if (agreement->completed_day != -1 || agreement->arrival_day > day)
+            continue;
+        const ExpPidPerson *person = ExpPid_Get(agreement->player);
+        if (!person || person->club_team != agreement->seller)
+            continue;
+        const uint8_t sourceSlot = person->club_idx;
+        TeamFileEx *sellerTeam = sourceSlot < 16 ?
+            ExpandedUniversalCatalog_RosterByRaw(agreement->seller) : NULL;
+        const PlayerFile *record = sourceSlot < 16 ?
+            (sellerTeam ? &sellerTeam->players[sourceSlot] : NULL) :
+            SquadExtras_PeekCallupRecord(agreement->seller, sourceSlot);
+        if (!record || record->nationality != person->nationality ||
+            strncmp((const char *)record->playerName, person->name, EXP_PID_NAME))
+            continue;
+
+        extern uint16_t _selTeamNumber;
+        extern int32_t Expanded_ReceivePurchasedReserve(uint16_t,uint16_t,uint16_t,const PlayerFile *);
+        extern int32_t Expanded_AddPurchasedPlayerToManagedClub(uint16_t,const PlayerFile *);
+        extern int32_t SquadExtras_Bought(uint16_t,uint16_t,const int8_t *);
+        extern void Career_RemovePlayerFromTeamInternal(uint16_t,uint16_t);
+        int32_t slot;
+        if (sellerTeam) {
+            if (agreement->seller == _selTeamNumber)
+                continue;
+            const int32_t promotion = SquadExtras_PromotionSlot(agreement->seller, record);
+            if (promotion < 0)
+                continue;
+            const PlayerFile *reserve = SquadExtras_PeekCallupRecord(agreement->seller, (uint16_t)promotion);
+            if (!reserve)
+                continue;
+            const PlayerFile replacement = *reserve;
+            slot = agreement->buyer == _selTeamNumber ?
+                Expanded_AddPurchasedPlayerToManagedClub(agreement->buyer, record) :
+                SquadExtras_AddCpuArrival(agreement->buyer, record);
+            if (slot >= 0) {
+                const uint32_t replacementId = ExpPid_ConditionPerson(agreement->seller,
+                    (uint8_t)promotion, (const char *)replacement.playerName, replacement.nationality);
+                sellerTeam->players[sourceSlot] = replacement;
+                sellerTeam->team.playerValuesDirty = TEAM_VALUES_DIRTY;
+                ExpTransfer_MarkBaseRosterChanged(agreement->seller);
+                Career_RemovePlayerFromTeamInternal(agreement->seller, sourceSlot);
+                SquadExtras_Bought(agreement->seller, (uint16_t)promotion, replacement.playerName);
+                ExpPid_SetClubLocation(replacementId, agreement->seller, sourceSlot);
+            }
+        } else {
+            slot = agreement->buyer == _selTeamNumber ?
+                Expanded_ReceivePurchasedReserve(agreement->seller, sourceSlot,
+                                                 agreement->buyer, record) :
+                SquadExtras_MoveCpuReserve(agreement->seller, sourceSlot,
+                                           agreement->buyer, record);
+        }
+        if (slot < 0)
+            continue;
+        ExpPid_SetClubLocation(agreement->player, agreement->buyer, (uint8_t)slot);
+        if (ExpTransfer_CompletePurchase(i, agreement->arrival_day))
+            arrived++;
+    }
+    if (arrived || getenv("SWOS_HARNESS_MARKET_BENCH"))
+        fprintf(stderr, "[cpu-market-arrivals] day=%ld arrivals=%u elapsed_ms=%llu\n",
+                (long)day, arrived, (unsigned long long)(Platform_NowMs() - started));
+}
+
 static int exp_universal_live_advance_impl(ExpandedWorldDate target,
                                            int debug_autosim_manager,
                                            ExpForwardPerf *perf)
@@ -1060,6 +1219,8 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
     const ExpandedUniversalFixture *round_anchor=NULL;
     int day_has_results=0;
     int32_t ticked_day=r->scheduler.clock.day_index;
+    ExpandedUniversalLive_ApplyTransferArrivals(ticked_day);
+    applyDueCpuLoans(ticked_day);
     /* Fase 2 lifecycle (phases, closures, new editions) at each civil day
      * the FORWARD reaches; never plays a match. */
     (void)exp_forward_tick(r,ticked_day,perf);
@@ -1097,6 +1258,8 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
              * again so newly generated earlier events keep CE order */
             ticked_day=f->day_index;
             r->scheduler.clock.day_index=f->day_index;
+            ExpandedUniversalLive_ApplyTransferArrivals(ticked_day);
+            applyDueCpuLoans(ticked_day);
             if(exp_forward_tick(r,ticked_day,perf)>0) {
                 ExpandedClubKey rm={0};
                 const ExpandedUniversalFixture *mf=NULL;
@@ -1111,6 +1274,8 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
             r->scheduler.clock.day_index=to; /* CE clock only */
             if(ticked_day!=to) {
                 ticked_day=to;
+                ExpandedUniversalLive_ApplyTransferArrivals(ticked_day);
+                applyDueCpuLoans(ticked_day);
                 if(exp_forward_tick(r,to,perf)>0) {
                     ExpandedClubKey rm={0};
                     const ExpandedUniversalFixture *mf=NULL;
@@ -1225,14 +1390,10 @@ static void updateCpuTransferListings(int32_t firstWeek, int32_t lastWeek,
         const PlayerFile *reserves[SQX_MAX];
         uint16_t indices[SQX_MAX];
         const unsigned size = SquadExtras_PeekBenchRoster(club, reserves, indices);
-        if (size < SQX_MAX) {
-            ExpTransfer_SetListedPlayer(club, 0);
-            continue;
-        }
         unsigned regular = 0;
         for (unsigned k = 0; k < 16; k++)
             regular += team->players[k].playerName[0] != 0;
-        if (regular < 16) {
+        if (regular + size + ExpTransfer_PendingArrivals(club) < EXP_TRANSFER_ROSTER_LIMIT) {
             ExpTransfer_SetListedPlayer(club, 0);
             continue;
         }
@@ -1264,6 +1425,188 @@ static void updateCpuTransferListings(int32_t firstWeek, int32_t lastWeek,
                 ExpTransfer_SetListedPlayer(club, player);
         }
     }
+}
+
+typedef struct CpuTransferListing {
+    uint32_t player;
+    uint16_t club;
+    uint8_t slot, price, young;
+    uint32_t next;
+} CpuTransferListing;
+
+static int32_t cpuTransferBalance(uint16_t club)
+{
+    int32_t balance;
+    if (ExpTransfer_GetClubBalance(club, &balance))
+        return balance;
+    extern uint32_t Career_StartingBalanceForRoster(TeamFileEx *, uint16_t);
+    TeamFileEx *team = ExpandedUniversalCatalog_RosterByRaw(club);
+    if (!team)
+        return 0;
+    const uint16_t seed = (uint16_t)(((uint32_t)club * 40503u) >> 3);
+    const uint32_t starting = Career_StartingBalanceForRoster(team, seed & 255u);
+    return starting > INT32_MAX ? INT32_MAX : (int32_t)starting;
+}
+
+static unsigned cpuTransferRole(const PlayerFile *p)
+{
+    return (p->positionAndFace & PF_POSITION_MASK) >> 5;
+}
+
+static uint16_t cpuTransferClub(const TeamFileEx *team)
+{
+    return (uint16_t)((team->team.countryNumber << 8) | team->team.teamOrdinal);
+}
+
+static void reviewCpuTransferMarket(int32_t firstWeek, int32_t lastWeek, int32_t from,
+                                    int32_t today, uint16_t managed)
+{
+    const Uint64 started = Platform_NowMs();
+    extern unsigned Expanded_ScoutCountryVisibleFor(unsigned, unsigned, unsigned);
+    extern uint16_t GetTeamValueBase(uint16_t);
+    const uint32_t count = ExpandedUniversalCatalog_RosterCount();
+    CpuTransferListing *index = calloc(count + 1u, sizeof *index);
+    if (!index)
+        return;
+
+    extern unsigned ExpandedUniversal_NativeBirthYear(const PlayerFile *);
+    ExpandedWorldDate date;
+    if (!ExpandedWorld_IndexToDate(today, &date)) {
+        free(index);
+        return;
+    }
+    uint32_t buckets[256][8] = {{0}};
+    uint8_t recentSeller[UINT16_MAX / 8 + 1] = {0};
+    for (size_t i = 0; i < ExpTransfer_Count(); i++) {
+        const ExpandedTransferAgreement *a = ExpTransfer_At(i);
+        if (!a->loan.kind && a->completed_day > from && a->completed_day <= today)
+            recentSeller[a->seller / 8] |= (uint8_t)(1u << (a->seller % 8));
+    }
+    uint32_t listed = 0, reviewed = 0, reports = 0, signedCount = 0;
+    for (uint32_t i = 0; i < count; i++) {
+        const TeamFileEx *team = ExpandedUniversalCatalog_RosterAt(i);
+        if (!team)
+            continue;
+        const uint16_t seller = cpuTransferClub(team);
+        const uint32_t pid = ExpTransfer_ListedPlayer(seller);
+        const ExpPidPerson *person = ExpPid_Get(pid);
+        if (seller == managed || !person || person->club_team != seller || person->club_idx < 16)
+            continue;
+        const PlayerFile *p = SquadExtras_PeekCallupRecord(seller, person->club_idx);
+        if (!p || p->nationality != person->nationality ||
+            strncmp((const char *)p->playerName, person->name, EXP_PID_NAME))
+            continue;
+
+        uint32_t *head = &buckets[seller >> 8][cpuTransferRole(p)];
+        const unsigned birth = ExpandedUniversal_NativeBirthYear(p);
+        const int young = birth && birth <= date.year && date.year - birth <= 21;
+        index[++listed] = (CpuTransferListing){pid, seller, person->club_idx, (uint8_t)p->price,
+                                                (uint8_t)young, *head};
+        *head = listed;
+    }
+
+    for (uint32_t i = 0; i < count && listed; i++) {
+        const TeamFileEx *team = ExpandedUniversalCatalog_RosterAt(i);
+        if (!team)
+            continue;
+        const uint16_t buyer = cpuTransferClub(team);
+        const unsigned turn = ((uint32_t)buyer ^ (buyer >> 8)) & 3u;
+        const int replacing = recentSeller[buyer / 8] & (1u << (buyer % 8));
+        if (buyer == managed ||
+            (!replacing && firstWeek + (int32_t)((turn - (unsigned)firstWeek) & 3u) > lastWeek))
+            continue;
+        const PlayerFile *reserves[SQX_MAX];
+        uint16_t slots[SQX_MAX];
+        const unsigned reserveCount = SquadExtras_PeekBenchRoster(buyer, reserves, slots);
+        unsigned occupied = reserveCount, depth[8] = {0}, quality[8] = {0};
+        for (unsigned j = 0; j < 16; j++) {
+            const PlayerFile *p = &team->players[j];
+            if (p->playerName[0]) {
+                const unsigned role = cpuTransferRole(p);
+                occupied++;
+                depth[role]++;
+                quality[role] += (uint8_t)p->price;
+            }
+        }
+        if (occupied + ExpTransfer_PendingArrivals(buyer) >= EXP_TRANSFER_ROSTER_LIMIT)
+            continue;
+        for (unsigned j = 0; j < reserveCount; j++) {
+            const unsigned role = cpuTransferRole(reserves[j]);
+            depth[role]++;
+            quality[role] += (uint8_t)reserves[j]->price;
+        }
+        unsigned role = 0;
+        for (unsigned j = 1; j < 8; j++)
+            if (depth[j] < depth[role] ||
+                (depth[j] == depth[role] && quality[j] < quality[role]))
+                role = j;
+
+        const unsigned level = ExpPid_CpuFacilityLevel(buyer, 5);
+        const unsigned jitter = buyer * 37u + (unsigned)lastWeek * 17u;
+        const int seekingYouth = !replacing && level >= 2 && ((jitter >> 4) & 3u) == 0;
+        const CpuTransferListing *best = NULL;
+        int bestScore = -1;
+        reviewed++;
+        unsigned inspected = 0;
+        for (unsigned off = 0; off < 256 && inspected < 12; off++) {
+            const unsigned country = ((buyer >> 8) + off * 73u) & 255u;
+            if (!buckets[country][role] || !Expanded_ScoutCountryVisibleFor(buyer >> 8, country, level))
+                continue;
+            uint32_t candidate = buckets[country][role];
+            for (unsigned skip = (jitter >> 3) & 7u; skip && index[candidate].next; skip--)
+                candidate = index[candidate].next;
+            for (unsigned sample = 0; candidate && sample < 3 && inspected < 12; sample++) {
+                const CpuTransferListing *offer = &index[candidate];
+                candidate = offer->next;
+                if (offer->club == buyer || ExpTransfer_ListedPlayer(offer->club) != offer->player)
+                    continue;
+                inspected++;
+                reports++;
+                /* The same club and player keep the same estimate across reviews. */
+                const unsigned error = level < 5 ? (5u - level) * 2u : 0u;
+                const unsigned noise = (offer->player * UINT32_C(2654435761)) ^ (buyer * 97u);
+                const int score = offer->price + (int)(noise % (error * 2u + 1u)) - (int)error;
+                if (seekingYouth && !offer->young)
+                    continue;
+                if (score > bestScore) {
+                    best = offer;
+                    bestScore = score;
+                }
+            }
+        }
+        if (!best || (!seekingYouth && depth[role] >= 2 && bestScore <= (int)(quality[role] / depth[role])))
+            continue;
+
+        const int32_t arrival = Expanded_TransferArrivalDay(buyer, today);
+        if (arrival < today)
+            continue;
+        const uint32_t fee = best->price < 50 ? (uint32_t)GetTeamValueBase(best->price) * 1000u : 0;
+        const int32_t buyerBalance = cpuTransferBalance(buyer);
+        if (!fee || buyerBalance < 0 || fee > (uint32_t)buyerBalance / 3u)
+            continue;
+        const ExpandedTransferAgreement agreement = {
+            best->player, best->club, buyer, fee, today, arrival, -1, {0}
+        };
+        if (ExpTransfer_SignPurchase(agreement, occupied, buyerBalance, cpuTransferBalance(best->club))) {
+            ExpTransfer_SetListedPlayer(best->club, 0);
+            signedCount++;
+        }
+    }
+    free(index);
+    ExpandedUniversalLive_ApplyTransferArrivals(today);
+    fprintf(stderr, "[cpu-market] day=%ld listed=%lu reviewed=%lu reports=%lu signed=%lu elapsed_ms=%llu\n",
+            (long)today, (unsigned long)listed, (unsigned long)reviewed, (unsigned long)reports,
+            (unsigned long)signedCount, (unsigned long long)(Platform_NowMs() - started));
+}
+
+static void cpuMarketAfterAdvance(int32_t marketFrom, int32_t marketTo)
+{
+    const int32_t first = (marketFrom + 1) / 7 + 1, last = (marketTo + 1) / 7;
+    if (World_Current() != WORLD_2627 || first > last)
+        return;
+    updateCpuTransferListings(first, last, _selTeamNumber);
+    if (!(getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_MARKET_BASELINE")))
+        reviewCpuTransferMarket(first, last, marketFrom, marketTo, _selTeamNumber);
 }
 
 int ExpandedUniversalLive_Advance(ExpandedWorldDate target)
@@ -1298,10 +1641,7 @@ int ExpandedUniversalLive_Advance(ExpandedWorldDate target)
         if(weeks>0) {
             extern void Expanded_TransferMarketAdvanceWeeks(unsigned);
             Expanded_TransferMarketAdvanceWeeks((unsigned)weeks);
-            extern uint16_t _selTeamNumber;
-            if (World_Current() == WORLD_2627)
-                updateCpuTransferListings((marketFrom + 1) / 7 + 1, (marketTo + 1) / 7,
-                                          _selTeamNumber);
+            cpuMarketAfterAdvance(marketFrom, marketTo);
             fprintf(stderr,"[ce-transfer-market] from=%ld to=%ld weeks=%ld\n",
                     (long)marketFrom,(long)marketTo,(long)weeks);
         }
@@ -1462,7 +1802,13 @@ int ExpandedUniversalLive_DebugAdvance(ExpandedWorldDate target)
     s_forward_busy=1;
     Platform_ResourceSample(PLATFORM_RESOURCE_FORWARD_BEGIN);
     perf.last_pump_ms=started_ms;
+    int32_t marketFrom;
+    const int testMarket = getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_MARKET_BENCH") &&
+        ExpandedUniversalLive_TodayIndex(&marketFrom);
     ok=exp_universal_live_advance_impl(target,1,&perf);
+    int32_t marketTo;
+    if (ok && testMarket && ExpandedUniversalLive_TodayIndex(&marketTo))
+        cpuMarketAfterAdvance(marketFrom, marketTo);
     exp_forward_service(&perf);
     if(perf.title_updates)Platform_UniversalCpuProgress(0);
     perf.total_ms=Platform_NowMs()-started_ms;

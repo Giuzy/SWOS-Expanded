@@ -21,6 +21,9 @@
 #include "swos_io.h"
 #include "save_format_json.h"
 #include "expanded_universal_live.h"
+#include "expanded_universal_world_catalog.h"
+#include "expanded_transfer_agreements.h"
+#include "expanded_player_identity.h"
 #include "expanded_ce_viewer.h"
 #include "statistics.h"
 #include "expanded_world_live.h"
@@ -4866,6 +4869,175 @@ int Expanded_AutoCareer_SaveChecked(const char *reason) {
 void Expanded_AutoCareer_Save(const char *reason) {
     (void)Expanded_AutoCareer_SaveChecked(reason);
 }
+#if SWOS_TEST_RULES
+static int transferTestInClub(uint16_t team, const ExpPidPerson *person)
+{
+    if (!person)
+        return 0;
+    if (team == _selTeamNumber) {
+        extern uint16_t _careerNumPlayers;
+        extern uint8_t *GetPlayerAtIndex(uint16_t,uint16_t);
+        for (unsigned row = 0; row < _careerNumPlayers; row++) {
+            const uint8_t *base = GetPlayerAtIndex(team, (uint16_t)row);
+            const PlayerFile *p = (const PlayerFile *)(base + sizeof(TeamFile));
+            if (p->nationality == person->nationality &&
+                !strncmp((const char *)p->playerName, person->name, EXP_PID_NAME))
+                return 1;
+        }
+        return 0;
+    }
+    const TeamFileEx *roster = ExpandedUniversalCatalog_RosterByRaw(team);
+    for (unsigned slot = 0; slot < EXP_TRANSFER_ROSTER_LIMIT; slot++) {
+        const PlayerFile *p = slot < 16 ? (roster ? &roster->players[slot] : NULL) :
+            SquadExtras_PeekCallupRecord(team, (uint16_t)slot);
+        if (p && p->nationality == person->nationality &&
+            !strncmp((const char *)p->playerName, person->name, EXP_PID_NAME))
+            return 1;
+    }
+    return 0;
+}
+
+static void transferTestAfterReload(void)
+{
+    const char *target = getenv("SWOS_HARNESS_TRANSFER_CHANGE_CLUB");
+    if (!target || !getenv("SWOS_HARNESS_SEED") || World_Current() != WORLD_2627)
+        return;
+
+    char *end;
+    const int keep = !strcmp(target, "KEEP");
+    const unsigned long club = keep ? _selTeamNumber : strtoul(target, &end, 16);
+    if ((!keep && (!*target || *end)) || club >= UINT16_MAX)
+        return;
+
+    size_t index = 0;
+    const ExpandedTransferAgreement *found;
+    const int testLoan = getenv("SWOS_HARNESS_LOAN_EXPIRY") != NULL;
+    const int resumeLoan = testLoan && getenv("SWOS_HARNESS_LOAN_RESUME");
+    while ((found = ExpTransfer_At(index)) &&
+           ((resumeLoan ? found->completed_day < 0 : found->completed_day != -1) ||
+            (testLoan && (!found->loan.kind || found->loan.resolution))))
+        index++;
+    if (!found)
+        return;
+    const ExpandedTransferAgreement agreement = *found;
+    if (club == agreement.seller || (!keep && club == agreement.buyer) ||
+        (keep && club != agreement.buyer))
+        return;
+    const ExpPidPerson *person = ExpPid_Get(agreement.player);
+    int32_t balance = 0, sellerBalance = 0;
+    const int haveBuyer = ExpTransfer_GetClubBalance(agreement.buyer, &balance);
+    const int haveSeller = ExpTransfer_GetClubBalance(agreement.seller, &sellerBalance);
+    fprintf(stderr, "[transfer-test] RELOADED pid=%lu pending=%zu buyer_balance=%ld seller_balance=%ld balances=%d from=%d\n",
+            (unsigned long)agreement.player, ExpTransfer_PendingArrivals(agreement.buyer),
+            (long)balance, (long)sellerBalance, haveBuyer && haveSeller,
+            transferTestInClub(agreement.seller, person));
+
+    extern void Career_AttachManagerToClub(uint16_t);
+    if (!keep)
+        Career_AttachManagerToClub((uint16_t)club);
+    fprintf(stderr, "[transfer-test] %s club=%04x expected=%04lx\n",
+            keep ? "RETAINED" : "CHANGED", (unsigned)_selTeamNumber, club);
+    if (_selTeamNumber != club)
+        return;
+
+    ExpandedWorldDate date;
+    int32_t reached = -1;
+    if ((!resumeLoan && (!ExpandedWorld_IndexToDate(agreement.arrival_day, &date) ||
+                        !ExpandedUniversalLive_DebugAdvance(date))) ||
+        !ExpandedUniversalLive_TodayIndex(&reached)) {
+        fprintf(stderr, "[transfer-test] ADVANCE_FAILED\n");
+        return;
+    }
+    found = ExpTransfer_At(index);
+    person = ExpPid_Get(agreement.player);
+    const int from = transferTestInClub(agreement.seller, person);
+    const int to = transferTestInClub(agreement.buyer, person);
+    fprintf(stderr, "[transfer-test] ARRIVAL date=%ld expected=%ld from=%d to=%d history=%ld pending=%zu\n",
+            (long)reached, (long)agreement.arrival_day, from, to,
+            found ? (long)found->completed_day : -1L, ExpTransfer_PendingArrivals(agreement.buyer));
+    if (reached == agreement.arrival_day && !from && to && found &&
+        found->completed_day == agreement.arrival_day)
+        Expanded_AutoCareer_SaveChecked("deferred arrival diagnostic");
+
+    if (!agreement.loan.kind || !getenv("SWOS_HARNESS_LOAN_EXPIRY") || !found ||
+        found->completed_day != agreement.arrival_day)
+        return;
+
+    extern int32_t Expanded_TransferArrivalDay(uint16_t, int32_t);
+    const int32_t expiry = agreement.loan.end_day;
+    if (keep && getenv("SWOS_HARNESS_LOAN_PLAY") && person && person->club_team == agreement.buyer) {
+        extern uint16_t _careerNumPlayers;
+        unsigned row = 0;
+        while (row < _careerNumPlayers && _currentMatchPlayers[row] != person->club_idx)
+            row++;
+        if (row >= _careerNumPlayers) {
+            fprintf(stderr, "[loan-play] player unavailable in squad\n");
+            return;
+        }
+        if (row >= 11) {
+            const uint8_t starter = _currentMatchPlayers[2];
+            _currentMatchPlayers[2] = _currentMatchPlayers[row];
+            _currentMatchPlayers[row] = starter;
+            SetBenchPlayersNumbers(&_careerTeam);
+        }
+        uint32_t appearances = 0;
+        const int32_t limit = expiry - 1;
+        while (reached < limit) {
+            const int32_t next = reached + 14 < limit ? reached + 14 : limit;
+            if (!ExpandedWorld_IndexToDate(next, &date) ||
+                !ExpandedUniversalLive_DebugAdvance(date) ||
+                !ExpandedUniversalLive_TodayIndex(&reached) || reached != next)
+                return;
+            ExpPid_Stats(agreement.player, agreement.loan.competition, EXP_PID_KIND_CLUB,
+                         &appearances, NULL);
+            const uint32_t baseline = found->loan.stat_at_arrival;
+            fprintf(stderr, "[loan-play] day=%ld appearances=%lu baseline=%lu target=%lu\n",
+                    (long)reached, (unsigned long)appearances, (unsigned long)baseline,
+                    (unsigned long)agreement.loan.threshold);
+            if (appearances >= baseline && appearances - baseline >= agreement.loan.threshold) {
+                Expanded_AutoCareer_SaveChecked("loan appearances diagnostic");
+                return;
+            }
+        }
+        return;
+    }
+    const int32_t window = Expanded_TransferArrivalDay(agreement.buyer, expiry);
+    const int32_t checkpoints[] = {expiry, window};
+    const int32_t beforeBuyer = balance, beforeSeller = sellerBalance;
+    for (unsigned cp = 0; cp < 2; cp++) {
+        const int32_t until = checkpoints[cp];
+        if (until <= reached && cp > 0)
+            break;
+        if (!ExpandedWorld_IndexToDate(until, &date) ||
+            !ExpandedUniversalLive_DebugAdvance(date) ||
+            !ExpandedUniversalLive_TodayIndex(&reached) || reached != until) {
+            fprintf(stderr, "[loan-test] ADVANCE_FAILED target=%ld\n", (long)until);
+            return;
+        }
+        found = ExpTransfer_At(index);
+        person = ExpPid_Get(agreement.player);
+        fprintf(stderr, "[loan-test] pid=%lu date=%ld expiry=%ld window=%ld kind=%u condition=%u threshold=%lu start=%lu end=%lu outcome=%u owner_roster=%d borrower_roster=%d\n",
+            (unsigned long)agreement.player, (long)reached, (long)expiry, (long)window,
+            (unsigned)agreement.loan.kind, (unsigned)agreement.loan.condition,
+            (unsigned long)agreement.loan.threshold,
+            found ? (unsigned long)found->loan.stat_at_arrival : 0,
+            found ? (unsigned long)found->loan.stat_at_expiry : 0,
+            found ? (unsigned)found->loan.resolution : 0,
+            transferTestInClub(agreement.seller, person),
+            transferTestInClub(agreement.buyer, person));
+        if (found && found->loan.resolution) {
+            ExpTransfer_GetClubBalance(agreement.buyer, &balance);
+            ExpTransfer_GetClubBalance(agreement.seller, &sellerBalance);
+            fprintf(stderr, "[loan-test] SETTLED fee=%lu buyer_before=%ld buyer_after=%ld seller_before=%ld seller_after=%ld\n",
+                    (unsigned long)agreement.loan.buyout, (long)beforeBuyer, (long)balance,
+                    (long)beforeSeller, (long)sellerBalance);
+            Expanded_AutoCareer_SaveChecked("loan expiry diagnostic");
+            break;
+        }
+    }
+}
+#endif
+
 int Expanded_AutoCareer_Load(void) {
     if(!Expanded_AutoCareer_HasSave()) return 0;
     uint8_t *source=s_auto_career_source;
@@ -4899,6 +5071,27 @@ int Expanded_AutoCareer_Load(void) {
                     World_Tag(),(const char *)source);
         fflush(stderr);
     }
+#if SWOS_TEST_RULES
+    if (getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_MARKET_BENCH")) {
+        fprintf(stderr, "[cpu-market-bench] START\n");
+        ExpandedWorldDate date;
+        int32_t initial;
+        if (ExpandedUniversalLive_TodayIndex(&initial) &&
+            ExpandedWorld_IndexToDate(initial, &date)) {
+            const unsigned days[] = {12, 19, 20, 26};
+            for (unsigned j = 0; j < sizeof days / sizeof days[0]; j++) {
+                const ExpandedWorldDate target = {date.year, 7, (uint8_t)days[j]};
+                int32_t targetDay, reached;
+                if (!ExpandedWorld_DateToIndex(target, &targetDay) ||
+                    !ExpandedUniversalLive_TodayIndex(&reached) || targetDay <= reached)
+                    continue;
+                ExpandedUniversalLive_DebugAdvance(target);
+            }
+            fprintf(stderr, "[cpu-market-bench] COMPLETE\n");
+        }
+    }
+    transferTestAfterReload();
+#endif
     return 1;
 }
 void Expanded_AutoCareer_Delete(void) {

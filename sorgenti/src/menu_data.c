@@ -7517,6 +7517,8 @@ Menu_ThirdPartyOffer _thirdPartyOfferMenu = {
     },
     MENU_MARK_END_MENU
 };
+extern char expandedOfferKindText[20];
+extern void Expanded_ToggleOfferKind(void);
 Menu_PlayerOffers _playerOffersMenu = {
     { PlayerOffersInit, PlayerOffersInit, 0, 9 },
     MENU_MARK_BYTE_COORDS,
@@ -7704,6 +7706,9 @@ Menu_PlayerOffers _playerOffersMenu = {
         { MENU_CMD_TEXT_PTR, 0x8000, 0 },
         MENU_CMD_END
     },
+    { { 1, 149, 99, 15 }, { MENU_CMD_NAV, -1, 12, 9, 13 },
+      { MENU_CMD_COLORS, 0xE }, { MENU_CMD_TEXT_PTR, 0, expandedOfferKindText },
+      { MENU_CMD_ONSELECT_FIRE, Expanded_ToggleOfferKind }, MENU_CMD_END },
     MENU_MARK_END_MENU
 };
 Menu_ViewSquad _viewSquadMenu = {
@@ -7910,6 +7915,8 @@ Menu_ViewSquad _viewSquadMenu = {
     MENU_CMD_END,
     MENU_MARK_END_MENU
 };
+extern void BuyOtherPlayersTogglePage(void);
+static char s_buyOtherPage[] = "NEXT PAGE";
 Menu_BuyOtherPlayers _buyOtherPlayersMenu = {
     { BuyOtherPlayersInit, BuyOtherPlayersFinish, 0, 2 },
     MENU_MARK_BYTE_COORDS,
@@ -8085,6 +8092,9 @@ Menu_BuyOtherPlayers _buyOtherPlayersMenu = {
     { 272, 0, 32, 8 },
     { MENU_CMD_TEXT_PTR, 0x8000, 0 },
     MENU_CMD_END,
+    { { 202, 185, 92, 15 }, { MENU_CMD_NAV, 2, -1, 18, -1 },
+      { MENU_CMD_COLORS, 0xE }, { MENU_CMD_TEXT_PTR, 0, s_buyOtherPage },
+      { MENU_CMD_ONSELECT_FIRE, BuyOtherPlayersTogglePage }, MENU_CMD_END },
     MENU_MARK_END_MENU
 };
 Menu_ShowPlayerMarket _showPlayerMarketMenu = {
@@ -8347,6 +8357,8 @@ Menu_BuyPlayer _buyPlayerMenu = {
 };
 extern void Expanded_ShowPendingTransfers(void);
 extern void Expanded_ShowTransferHistory(void);
+extern void Expanded_ShowLoans(void);
+static char s_loans[] = "LOANS";
 static char s_pendingTransfers[] = "PENDING";
 static char s_transferHistory[] = "HISTORY";
 Menu_TransferMarket _transferMarketMenu = {
@@ -8513,12 +8525,15 @@ Menu_TransferMarket _transferMarketMenu = {
     { 272, 0, 32, 8 },
     { MENU_CMD_TEXT_PTR, 0x8000, 0 },
     MENU_CMD_END,
-    { { 1, 65, 98, 15 }, { MENU_CMD_NAV, -1, 3, 2, 4 },
+    { { 1, 65, 98, 15 }, { MENU_CMD_NAV, -1, 3, 28, 4 },
       { MENU_CMD_COLORS, 0xE }, { MENU_CMD_TEXT_PTR, 0, s_pendingTransfers },
       { MENU_CMD_ONSELECT_FIRE, Expanded_ShowPendingTransfers }, MENU_CMD_END },
     { { 205, 65, 98, 15 }, { MENU_CMD_NAV, 3, -1, 2, 4 },
       { MENU_CMD_COLORS, 0xE }, { MENU_CMD_TEXT_PTR, 0, s_transferHistory },
       { MENU_CMD_ONSELECT_FIRE, Expanded_ShowTransferHistory }, MENU_CMD_END },
+    { { 1, 40, 98, 15 }, { MENU_CMD_NAV, -1, 2, -1, 26 },
+      { MENU_CMD_COLORS, 0xE }, { MENU_CMD_TEXT_PTR, 0, s_loans },
+      { MENU_CMD_ONSELECT_FIRE, Expanded_ShowLoans }, MENU_CMD_END },
     MENU_MARK_END_MENU
 };
 Menu_SelectNationalTeam _selectNationalTeamMenu = {
@@ -11292,16 +11307,18 @@ struct {
 extern char transferLogTitle[32], transferLogRows[5][48];
 extern char transferLogPrev[], transferLogNext[], transferLogExit[];
 extern void transferLogBack(void), transferLogForward(void);
+extern void transferLogInit(void), transferLogExercise(void);
+extern char transferLogExerciseText[];
 #pragma pack(push,1)
 struct {
     MenuHeader header;
     MenuMark wide;
     MenuEntry_Wide_Colors_TextPtr title;
     MenuEntry_Wide_TextPtrOnly rows[5];
-    MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect buttons[3];
+    MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect buttons[4];
     MenuMark end;
 } transferLogMenu = {
-    { 0, GlobalRetn, 0, 7 }, MENU_MARK_WIDE_COORDS,
+    { transferLogInit, GlobalRetn, 0, 7 }, MENU_MARK_WIDE_COORDS,
     { { 44, 8, 216, 15 }, { MENU_CMD_COLORS, 0x17 },
       { MENU_CMD_TEXT_PTR, 0, transferLogTitle }, MENU_CMD_END },
     {
@@ -11321,6 +11338,9 @@ struct {
         { { 204, 179, 90, 15 }, { MENU_CMD_NAV, 7, -1, -1, -1 },
           { MENU_CMD_COLORS, 0xE }, { MENU_CMD_TEXT_PTR, 0, transferLogNext },
           { MENU_CMD_ONSELECT_FIRE, transferLogForward }, MENU_CMD_END },
+        { { 92, 152, 120, 15 }, { MENU_CMD_NAV, -1, -1, -1, 7 },
+          { MENU_CMD_COLORS, 0xE }, { MENU_CMD_TEXT_PTR, 0, transferLogExerciseText },
+          { MENU_CMD_ONSELECT_FIRE, transferLogExercise }, MENU_CMD_END },
     },
     MENU_MARK_END_MENU
 };

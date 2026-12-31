@@ -270,11 +270,52 @@ void ExpPd_Totals(uint32_t c,int32_t s,uint16_t q,uint32_t *y,uint32_t *sy,uint3
 
 static ExpandedTransferAgreement *agreements;
 static size_t agreementCount, agreementCapacity;
+static size_t pendingByBuyer[UINT16_MAX];
+static int32_t nextArrival = INT32_MAX;
+static int32_t nextLoanEnd = INT32_MAX;
+
+int32_t ExpTransfer_NextLoanEnd(void)
+{
+    return nextLoanEnd;
+}
+
+static int activeLoan(const ExpandedTransferAgreement *a)
+{
+    return a->loan.kind && a->completed_day >= 0 && !a->loan.resolution;
+}
+
+static void refreshLoanEnd(void)
+{
+    nextLoanEnd = INT32_MAX;
+    for (size_t i = 0; i < agreementCount; i++)
+        if (activeLoan(&agreements[i]) && agreements[i].loan.end_day < nextLoanEnd)
+            nextLoanEnd = agreements[i].loan.end_day;
+}
+
+int32_t ExpTransfer_NextArrival(void)
+{
+    return nextArrival;
+}
 static int32_t clubBalances[UINT16_MAX];
 static uint8_t clubBalancePresent[UINT16_MAX];
 static unsigned clubBalanceCount;
 static uint32_t listedPlayers[UINT16_MAX];
 static unsigned listingCount;
+static uint8_t baseRosterChanged[UINT16_MAX];
+static unsigned baseRosterCount;
+
+int ExpTransfer_BaseRosterChanged(uint16_t club)
+{
+    return club < UINT16_MAX && baseRosterChanged[club];
+}
+
+void ExpTransfer_MarkBaseRosterChanged(uint16_t club)
+{
+    if (club < UINT16_MAX && !baseRosterChanged[club]) {
+        baseRosterChanged[club] = 1;
+        baseRosterCount++;
+    }
+}
 
 uint32_t ExpTransfer_ListedPlayer(uint16_t club)
 {
@@ -294,7 +335,7 @@ void ExpTransfer_SetListedPlayer(uint16_t club, uint32_t player)
 
 int ExpTransfer_HasSaveData(void)
 {
-    return agreementCount != 0 || clubBalanceCount != 0 || listingCount != 0;
+    return agreementCount != 0 || clubBalanceCount != 0 || listingCount != 0 || baseRosterCount != 0;
 }
 
 int ExpTransfer_GetClubBalance(uint16_t club, int32_t *balance)
@@ -323,20 +364,66 @@ const ExpandedTransferAgreement *ExpTransfer_At(size_t index)
     return index < agreementCount ? &agreements[index] : NULL;
 }
 
+static int validLoanTerms(const ExpandedTransferAgreement *a)
+{
+    const ExpTransferLoanTerms *loan = &a->loan;
+    if (loan->kind == EXP_LOAN_NONE)
+        return !loan->condition && !loan->option_exercised && !loan->end_day &&
+               !loan->competition && !loan->threshold && !loan->buyout &&
+               !loan->resolution && !loan->resolved_day;
+    if (loan->kind > EXP_LOAN_OBLIGATION || loan->condition > EXP_LOAN_POSITION ||
+        loan->option_exercised > 1 || loan->end_day <= a->arrival_day)
+        return 0;
+    if (loan->resolution > EXP_LOAN_BUYOUT ||
+        (loan->resolution && (a->completed_day < 0 || loan->resolved_day < loan->end_day)) ||
+        (!loan->resolution && loan->resolved_day))
+        return 0;
+    if (loan->kind != EXP_LOAN_OPTION && loan->option_exercised)
+        return 0;
+    if (loan->kind == EXP_LOAN_STRAIGHT && loan->buyout)
+        return 0;
+    if (loan->condition == EXP_LOAN_ALWAYS)
+        return !loan->competition && !loan->threshold;
+    return loan->kind == EXP_LOAN_OBLIGATION && loan->threshold &&
+           ((loan->condition < EXP_LOAN_TROPHIES) || loan->competition);
+}
+
+ExpTransferLoanOutcome ExpTransfer_ResolveLoan(const ExpandedTransferAgreement *agreement,
+                                                int32_t today, int known, uint32_t value)
+{
+    if (!agreement || agreement->completed_day < 0 ||
+        agreement->loan.kind == EXP_LOAN_NONE || agreement->loan.resolution ||
+        today < agreement->loan.end_day)
+        return EXP_LOAN_WAIT;
+    const ExpTransferLoanTerms *loan = &agreement->loan;
+    if (loan->kind == EXP_LOAN_STRAIGHT)
+        return EXP_LOAN_RETURN;
+    if (loan->kind == EXP_LOAN_OPTION)
+        return loan->option_exercised ? EXP_LOAN_BUYOUT : EXP_LOAN_RETURN;
+    if (loan->condition == EXP_LOAN_ALWAYS)
+        return EXP_LOAN_BUYOUT;
+    if (!known)
+        return EXP_LOAN_WAIT;
+    if (loan->condition == EXP_LOAN_POSITION)
+        return value && value <= loan->threshold ? EXP_LOAN_BUYOUT : EXP_LOAN_RETURN;
+    return value >= loan->threshold ? EXP_LOAN_BUYOUT : EXP_LOAN_RETURN;
+}
+
 static int validAgreement(ExpandedTransferAgreement a)
 {
-    return a.player && a.seller != a.buyer && a.seller != UINT16_MAX &&
+    return validLoanTerms(&a) && a.player && a.seller != a.buyer && a.seller != UINT16_MAX &&
            a.buyer != UINT16_MAX && a.signed_day >= 0 &&
            a.arrival_day >= a.signed_day &&
            (a.completed_day == -1 || a.completed_day >= a.arrival_day);
 }
 
-int ExpTransfer_Add(ExpandedTransferAgreement agreement)
+static int addAgreement(ExpandedTransferAgreement agreement)
 {
     if (!validAgreement(agreement))
         return 0;
     for (size_t i = 0; i < agreementCount; i++)
-        if (agreements[i].player == agreement.player && agreements[i].completed_day == -1)
+        if (agreements[i].player == agreement.player &&
+            (agreements[i].completed_day == -1 || activeLoan(&agreements[i])))
             return 0;
     if (agreementCount == agreementCapacity) {
         if (agreementCapacity > SIZE_MAX / 2 / sizeof *agreements)
@@ -349,6 +436,124 @@ int ExpTransfer_Add(ExpandedTransferAgreement agreement)
         agreementCapacity = capacity;
     }
     agreements[agreementCount++] = agreement;
+    if (agreement.completed_day == -1) {
+        pendingByBuyer[agreement.buyer]++;
+        if (agreement.arrival_day < nextArrival)
+            nextArrival = agreement.arrival_day;
+    }
+    return 1;
+}
+
+size_t ExpTransfer_PendingArrivals(uint16_t buyer)
+{
+    return buyer < UINT16_MAX ? pendingByBuyer[buyer] : 0;
+}
+
+int ExpTransfer_Add(ExpandedTransferAgreement agreement)
+{
+    return agreement.completed_day >= 0 && addAgreement(agreement);
+}
+
+int ExpTransfer_AddPending(ExpandedTransferAgreement agreement, unsigned occupied)
+{
+    if (agreement.completed_day != -1 || occupied >= EXP_TRANSFER_ROSTER_LIMIT ||
+        ExpTransfer_PendingArrivals(agreement.buyer) >= EXP_TRANSFER_ROSTER_LIMIT - occupied)
+        return 0;
+    return addAgreement(agreement);
+}
+
+int ExpTransfer_SignPurchase(ExpandedTransferAgreement agreement, unsigned occupied,
+                             int32_t buyerBalance, int32_t sellerBalance)
+{
+    if (buyerBalance < 0 || agreement.fee > (uint32_t)buyerBalance ||
+        (int64_t)sellerBalance + agreement.fee > INT32_MAX ||
+        !ExpTransfer_AddPending(agreement, occupied))
+        return 0;
+
+    ExpTransfer_SetClubBalance(agreement.buyer, buyerBalance - (int32_t)agreement.fee);
+    ExpTransfer_SetClubBalance(agreement.seller, sellerBalance + (int32_t)agreement.fee);
+    return 1;
+}
+
+static int loanHasStatCondition(const ExpTransferLoanTerms *loan)
+{
+    return loan->condition == EXP_LOAN_APPEARANCES || loan->condition == EXP_LOAN_GOALS;
+}
+
+static uint32_t loanStat(const ExpandedTransferAgreement *a)
+{
+    uint32_t appearances, goals;
+    ExpPid_Stats(a->player, a->loan.competition, EXP_PID_KIND_CLUB, &appearances, &goals);
+    return a->loan.condition == EXP_LOAN_APPEARANCES ? appearances : goals;
+}
+
+int ExpTransfer_LoanStatAtExpiry(size_t index, int32_t day, uint32_t *value)
+{
+    if (index >= agreementCount || !value)
+        return 0;
+    ExpandedTransferAgreement *a = &agreements[index];
+    ExpTransferLoanTerms *loan = &a->loan;
+    if (!activeLoan(a) || !loanHasStatCondition(loan) || !loan->stat_snapshots || day < loan->end_day)
+        return 0;
+    if (loan->stat_snapshots == 1) {
+        loan->stat_at_expiry = loanStat(a);
+        loan->stat_snapshots = 2;
+    }
+    *value = loan->stat_at_expiry >= loan->stat_at_arrival ?
+        loan->stat_at_expiry - loan->stat_at_arrival : 0;
+    return 1;
+}
+
+int ExpTransfer_CompletePurchase(size_t index, int32_t day)
+{
+    if (index >= agreementCount || agreements[index].completed_day != -1 ||
+        day < agreements[index].arrival_day)
+        return 0;
+
+    agreements[index].completed_day = day;
+    if (loanHasStatCondition(&agreements[index].loan)) {
+        agreements[index].loan.stat_at_arrival = loanStat(&agreements[index]);
+        agreements[index].loan.stat_snapshots = 1;
+    }
+    pendingByBuyer[agreements[index].buyer]--;
+    if (activeLoan(&agreements[index])) {
+        pendingByBuyer[agreements[index].seller]++;
+        if (agreements[index].loan.end_day < nextLoanEnd)
+            nextLoanEnd = agreements[index].loan.end_day;
+    }
+    if (agreements[index].arrival_day == nextArrival) {
+        nextArrival = INT32_MAX;
+        for (size_t i = 0; i < agreementCount; i++)
+            if (agreements[i].completed_day == -1 && agreements[i].arrival_day < nextArrival)
+                nextArrival = agreements[i].arrival_day;
+    }
+    return 1;
+}
+
+int ExpTransfer_ExerciseOption(size_t index, uint16_t borrower, int32_t day)
+{
+    if (index >= agreementCount)
+        return 0;
+    ExpandedTransferAgreement *a = &agreements[index];
+    if (!activeLoan(a) || a->buyer != borrower || a->loan.kind != EXP_LOAN_OPTION ||
+        day < a->completed_day || day > a->loan.end_day)
+        return 0;
+    a->loan.option_exercised = 1;
+    return 1;
+}
+
+int ExpTransfer_CompleteLoan(size_t index, int32_t day, ExpTransferLoanOutcome outcome)
+{
+    if (index >= agreementCount)
+        return 0;
+    ExpandedTransferAgreement *a = &agreements[index];
+    if (!activeLoan(a) || day < a->loan.end_day ||
+        (outcome != EXP_LOAN_RETURN && outcome != EXP_LOAN_BUYOUT))
+        return 0;
+    a->loan.resolution = (uint8_t)outcome;
+    a->loan.resolved_day = day;
+    pendingByBuyer[a->seller]--;
+    refreshLoanEnd();
     return 1;
 }
 
@@ -357,7 +562,8 @@ void ExpTransfer_PruneHistory(int32_t first_day)
     size_t kept = 0;
     for (size_t i = 0; i < agreementCount; i++) {
         const int32_t completed = agreements[i].completed_day;
-        if (completed == -1 || completed >= first_day)
+        if (completed == -1 || completed >= first_day || activeLoan(&agreements[i]) ||
+            agreements[i].loan.resolved_day >= first_day)
             agreements[kept++] = agreements[i];
     }
     agreementCount = kept;
@@ -368,10 +574,15 @@ void ExpTransfer_Reset(void)
     free(agreements);
     agreements = NULL;
     agreementCount = agreementCapacity = 0;
+    memset(pendingByBuyer, 0, sizeof pendingByBuyer);
+    nextArrival = INT32_MAX;
+    nextLoanEnd = INT32_MAX;
     memset(clubBalancePresent, 0, sizeof clubBalancePresent);
     clubBalanceCount = 0;
     memset(listedPlayers, 0, sizeof listedPlayers);
     listingCount = 0;
+    memset(baseRosterChanged, 0, sizeof baseRosterChanged);
+    baseRosterCount = 0;
 }
 
 int ExpTransfer_AppendSave(char **text)
@@ -379,10 +590,10 @@ int ExpTransfer_AppendSave(char **text)
     if (!ExpTransfer_HasSaveData())
         return 1;
     const size_t length = strlen(*text);
-    if (length > SIZE_MAX - 32 || agreementCount > (SIZE_MAX - length - 32) / 80)
+    if (length > SIZE_MAX - 32 || agreementCount > (SIZE_MAX - length - 32) / 192)
         return 0;
-    size_t capacity = length + 32 + agreementCount * 80;
-    const size_t extra = 48 + ((size_t)clubBalanceCount + listingCount) * 20;
+    size_t capacity = length + 32 + agreementCount * 192;
+    const size_t extra = 72 + ((size_t)clubBalanceCount + listingCount) * 20 + (size_t)baseRosterCount * 8;
     if (capacity > SIZE_MAX - extra)
         return 0;
     capacity += extra;
@@ -399,6 +610,20 @@ int ExpTransfer_AppendSave(char **text)
             (unsigned long)a->player, (unsigned)a->seller, (unsigned)a->buyer,
             (unsigned long)a->fee, (long)a->signed_day,
             (long)a->arrival_day, (long)a->completed_day);
+        if (a->loan.kind) {
+            used += (size_t)snprintf(next + used, capacity - used, "T%u,%u,%u,%ld,%lu,%lu,%lu;",
+                (unsigned)a->loan.kind, (unsigned)a->loan.condition,
+                (unsigned)a->loan.option_exercised, (long)a->loan.end_day,
+                (unsigned long)a->loan.buyout, (unsigned long)a->loan.competition,
+                (unsigned long)a->loan.threshold);
+            if (a->loan.stat_snapshots)
+                used += (size_t)snprintf(next + used, capacity - used, "S%u,%lu,%lu;",
+                    (unsigned)a->loan.stat_snapshots, (unsigned long)a->loan.stat_at_arrival,
+                    (unsigned long)a->loan.stat_at_expiry);
+            if (a->loan.resolution)
+                used += (size_t)snprintf(next + used, capacity - used, "F%u,%ld;",
+                    (unsigned)a->loan.resolution, (long)a->loan.resolved_day);
+        }
     }
     if (clubBalanceCount) {
         used += (size_t)snprintf(next + used, capacity - used, "B%u;", clubBalanceCount);
@@ -416,13 +641,42 @@ int ExpTransfer_AppendSave(char **text)
                                          club, (unsigned long)listedPlayers[club]);
         }
     }
+    if (baseRosterCount) {
+        used += (size_t)snprintf(next + used, capacity - used, "R%u;", baseRosterCount);
+        for (unsigned club = 0; club < UINT16_MAX; club++)
+            if (baseRosterChanged[club])
+                used += (size_t)snprintf(next + used, capacity - used, "%u;", club);
+    }
     return 1;
+}
+
+static int readChangedRosters(const char *text, int restore)
+{
+    if (!*text)
+        return 1;
+    unsigned count, previous = 0;
+    int used = 0;
+    if (sscanf(text, "R%u;%n", &count, &used) != 1 || !used || count > UINT16_MAX)
+        return 0;
+    text += used;
+    for (unsigned i = 0; i < count; i++) {
+        unsigned club;
+        used = 0;
+        if (sscanf(text, "%u;%n", &club, &used) != 1 || !used ||
+            club >= UINT16_MAX || (i && club <= previous))
+            return 0;
+        if (restore)
+            ExpTransfer_MarkBaseRosterChanged((uint16_t)club);
+        previous = club;
+        text += used;
+    }
+    return !*text;
 }
 
 static int readListings(const char *text, int restore)
 {
-    if (!*text)
-        return 1;
+    if (*text != 'L')
+        return readChangedRosters(text, restore);
     unsigned count;
     int used = 0;
     if (sscanf(text, "L%u;%n", &count, &used) != 1 || !used || count > UINT16_MAX)
@@ -441,7 +695,7 @@ static int readListings(const char *text, int restore)
         previous = club;
         text += used;
     }
-    return !*text;
+    return readChangedRosters(text, restore);
 }
 
 static int readClubBalances(const char *text, int restore)
@@ -503,13 +757,61 @@ int ExpTransfer_ReadSave(const char *tail, int restore)
         }
         rows[i] = (ExpandedTransferAgreement){
             (uint32_t)player, (uint16_t)seller, (uint16_t)buyer, (uint32_t)fee,
-            (int32_t)signedDay, (int32_t)arrivalDay, (int32_t)completedDay
+            (int32_t)signedDay, (int32_t)arrivalDay, (int32_t)completedDay, {0}
         };
+        tail += used;
+        if (*tail == 'T') {
+            unsigned kind, condition, exercised;
+            unsigned long buyout, competition, threshold;
+            long endDay;
+            used = 0;
+            if (sscanf(tail,"T%u,%u,%u,%ld,%lu,%lu,%lu;%n",
+                       &kind,&condition,&exercised,&endDay,&buyout,&competition,&threshold,&used) != 7 ||
+                !used || !kind || kind > EXP_LOAN_OBLIGATION || condition > EXP_LOAN_POSITION ||
+                exercised > 1 || endDay < 0 || endDay > INT32_MAX ||
+                buyout > UINT32_MAX || competition > UINT32_MAX || threshold > UINT32_MAX) {
+                free(rows);
+                return 0;
+            }
+            rows[i].loan = (ExpTransferLoanTerms){(int32_t)endDay,(uint32_t)buyout,
+                (uint32_t)competition,(uint32_t)threshold,(uint8_t)kind,
+                (uint8_t)condition,(uint8_t)exercised,0,0,0,0,0};
+            tail += used;
+            if (*tail == 'S') {
+                unsigned snapshots;
+                unsigned long arrival, expiry;
+                used = 0;
+                if (sscanf(tail,"S%u,%lu,%lu;%n",&snapshots,&arrival,&expiry,&used)!=3 || !used ||
+                    !snapshots || snapshots > 2 || arrival > UINT32_MAX || expiry > UINT32_MAX ||
+                    (snapshots == 1 && expiry) || rows[i].completed_day < 0 ||
+                    !loanHasStatCondition(&rows[i].loan)) {
+                    free(rows);
+                    return 0;
+                }
+                rows[i].loan.stat_snapshots = (uint8_t)snapshots;
+                rows[i].loan.stat_at_arrival = (uint32_t)arrival;
+                rows[i].loan.stat_at_expiry = (uint32_t)expiry;
+                tail += used;
+            }
+            if (*tail == 'F') {
+                unsigned outcome;
+                long day;
+                used = 0;
+                if (sscanf(tail,"F%u,%ld;%n",&outcome,&day,&used)!=2 || !used ||
+                    outcome < EXP_LOAN_RETURN || outcome > EXP_LOAN_BUYOUT ||
+                    day < 0 || day > INT32_MAX) {
+                    free(rows);
+                    return 0;
+                }
+                rows[i].loan.resolution = (uint8_t)outcome;
+                rows[i].loan.resolved_day = (int32_t)day;
+                tail += used;
+            }
+        }
         if (!validAgreement(rows[i])) {
             free(rows);
             return 0;
         }
-        tail += used;
     }
     if (!readClubBalances(tail, 0)) {
         free(rows);
@@ -519,6 +821,16 @@ int ExpTransfer_ReadSave(const char *tail, int restore)
         ExpTransfer_Reset();
         agreements = rows;
         agreementCount = agreementCapacity = count;
+        for (size_t i = 0; i < agreementCount; i++) {
+            if (activeLoan(&agreements[i]))
+                pendingByBuyer[agreements[i].seller]++;
+            if (agreements[i].completed_day != -1)
+                continue;
+            pendingByBuyer[agreements[i].buyer]++;
+            if (agreements[i].arrival_day < nextArrival)
+                nextArrival = agreements[i].arrival_day;
+        }
+        refreshLoanEnd();
         (void)readClubBalances(tail, 1);
     } else {
         free(rows);

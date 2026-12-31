@@ -33,6 +33,7 @@
 #ifdef SWOS_SDL_BUILD
 #include "expanded_universal_live.h"
 #include "expanded_universal_world_catalog.h"
+#include "expanded_transfer_agreements.h"
 #endif
 
 /* ---- Constants ---- */
@@ -193,6 +194,14 @@ TeamFileEx *GetTeamPointer(uint16_t teamId)
     TeamFileEx *teamOut;
     uint16_t indexOut;
 
+#ifdef SWOS_SDL_BUILD
+    if (teamId != _selTeamNumber && ExpandedUniversalLive_Active() &&
+        ExpTransfer_BaseRosterChanged(teamId)) {
+        TeamFileEx *updated = ExpandedUniversalCatalog_RosterByRaw(teamId);
+        if (updated)
+            return updated;
+    }
+#endif
     /* Check cached teams (currentTeam, careerTeam, selTeamsPtr) */
     if (findTeamInCache(teamId, &teamOut, &indexOut) == 0)
         return teamOut;

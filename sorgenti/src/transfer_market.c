@@ -15,11 +15,16 @@
 #include "auto_skip_debug.h"
 #include "world.h"
 #include "expanded_world_live.h"
+#include "expanded_universal_live.h"
+#include "expanded_universal_car.h"
+#include "expanded_ce_engine.h"
 #ifdef SWOS_SDL_BUILD
 #include "expanded_player_identity.h"
 #include "expanded_transfer_agreements.h"
+#include "expanded_universal_world_catalog.h"
 #endif
 #include <stdio.h>
+#include <stdlib.h>
 #include "squad_extras.h"
 
 /* Offset from GetPlayer() return value to actual PlayerFile data */
@@ -1131,6 +1136,18 @@ int16_t IsTeamEligibleForOfferByRefSkill(TeamFileEx *team, uint16_t refSkill)
     if (Team_IsOutsideLeague(&tfx->team))
         return 1;
 
+#ifdef SWOS_SDL_BUILD
+    if (World_Current() == WORLD_2627) {
+        const PlayerFile *reserves[SQX_MAX];
+        uint16_t indices[SQX_MAX];
+        size_t occupied = SquadExtras_PeekBenchRoster(teamNum, reserves, indices);
+        for (unsigned slot = 0; slot < 16; slot++)
+            occupied += tfx->players[slot].playerName[0] != 0;
+        if (occupied + ExpTransfer_PendingArrivals(teamNum) >= EXP_TRANSFER_ROSTER_LIMIT)
+            return 1;
+    }
+#endif
+
     flags = 0;
     for (i = 15; i >= 0; i--) {
         uint8_t skill = (uint8_t)tfx->players[i].price;
@@ -1927,23 +1944,19 @@ static int windowDateIndex(ExpandedWorldDate date, unsigned offset, int32_t *ind
     return ExpandedWorld_DateToIndex(date, index);
 }
 
-static void showBuyerWindow(uint16_t buyer, const char *heading)
+int32_t Expanded_TransferArrivalDay(uint16_t buyer, int32_t today)
 {
-    static char label[64];
-    ExpandedLiveCalendarState calendar;
-    ExpandedWorldDate arrival;
-    int32_t today, next = -1;
-    if (World_Current() != WORLD_2627 ||
-        !ExpandedWorldLive_CalendarState(&calendar) ||
-        !ExpandedWorld_DateToIndex(calendar.today, &today))
-        return;
+    ExpandedWorldDate date;
+    int32_t next = -1;
+    if (World_Current() != WORLD_2627 || !ExpandedWorld_IndexToDate(today, &date))
+        return -1;
 
     const uint8_t country = World_FileCountry((uint8_t)(buyer >> 8));
     for (size_t i = 0; i < sizeof(transferWindows) / sizeof(transferWindows[0]); i++) {
         const TransferWindow *window = &transferWindows[i];
         if (window->country != country)
             continue;
-        const int offset = (int)calendar.today.year - window->first.year;
+        const int offset = (int)date.year - window->first.year;
         for (int year = offset > 0 ? offset - 1 : 0; year <= offset + 1; year++) {
             int32_t first, last;
             if (!windowDateIndex(window->first, (unsigned)year, &first) ||
@@ -1955,6 +1968,48 @@ static void showBuyerWindow(uint16_t buyer, const char *heading)
         }
     }
 
+    return next;
+}
+
+static int32_t buyerWindowDay(uint16_t buyer, int32_t *signedDay)
+{
+    ExpandedLiveCalendarState calendar;
+    int32_t today;
+    if (!ExpandedWorldLive_CalendarState(&calendar) ||
+        !ExpandedWorld_DateToIndex(calendar.today, &today))
+        return -1;
+    if (signedDay)
+        *signedDay = today;
+    return Expanded_TransferArrivalDay(buyer, today);
+}
+
+
+static int32_t loanSeasonEnd(uint16_t buyer, int32_t arrival)
+{
+    extern int Expanded_OGWorld_CountrySeasonDates(uint8_t, uint16_t,
+                                                    ExpandedWorldDate *, ExpandedWorldDate *);
+    ExpandedWorldDate date;
+    if (!ExpandedWorld_IndexToDate(arrival, &date))
+        return -1;
+
+    const uint8_t country = World_FileCountry((uint8_t)(buyer >> 8));
+    for (int year = (int)date.year - 1; year <= date.year; year++) {
+        ExpandedWorldDate start, expiry;
+        int32_t first, last;
+        if (Expanded_OGWorld_CountrySeasonDates(country, (uint16_t)year, &start, &expiry) &&
+            ExpandedWorld_DateToIndex(start, &first) &&
+            ExpandedWorld_DateToIndex(expiry, &last) &&
+            first <= arrival && arrival < last)
+            return last;
+    }
+    return -1;
+}
+
+static void showBuyerWindow(uint16_t buyer, const char *heading)
+{
+    static char label[64];
+    ExpandedWorldDate arrival;
+    const int32_t next = buyerWindowDay(buyer, NULL);
     if (next < 0 || !ExpandedWorld_IndexToDate(next, &arrival))
         return;
 
@@ -1966,11 +2021,152 @@ static void showBuyerWindow(uint16_t buyer, const char *heading)
     title->dwWidth = 272;
 }
 
+enum { OFFER_KIND_ENTRY = 30 };
+static int offerIsLoan;
+static ExpTransferLoanTerms ownerLoanTerms;
+char expandedOfferKindText[20] = "BUY";
+
+static void prepareOwnerLoanTerms(uint32_t buyout)
+{
+    ownerLoanTerms = (ExpTransferLoanTerms){.kind = EXP_LOAN_STRAIGHT};
+    const int32_t arrival = buyerWindowDay(_selTeamNumber, NULL);
+    const int32_t expiry = loanSeasonEnd(_selTeamNumber, arrival);
+    const TeamFileEx *team = ExpandedUniversalCatalog_RosterByRaw(_selTeamNumber);
+    ExpandedClubKey club;
+    if (expiry < 0 || !team || !ExpandedUniversalCatalog_KeyOf(team, &club))
+        return;
+
+    const ExpCeEdition *league = NULL, *cup = NULL;
+    for (uint32_t i = 0; i < ExpCe_EditionCount(); i++) {
+        const ExpCeEdition *edition = ExpCe_EditionAt(i);
+        if (edition->expiry_day <= arrival || edition->expiry_day > expiry ||
+            edition->key.competition.world != club.world ||
+            edition->participant_kind != EXP_PARTICIPANT_CLUB)
+            continue;
+        const ExpCeDef *def = ExpCe_Definition(edition->def_id);
+        if (!def)
+            continue;
+        for (uint32_t j = 0; j < edition->nentrants; j++) {
+            if (edition->entrants[j].club.stable_club != club.stable_club)
+                continue;
+            if (def->origin == EXP_CE_ORIGIN_LEAGUE) {
+                if (!league || edition->expiry_day > league->expiry_day)
+                    league = edition;
+            } else if (def->country == World_FileCountry((uint8_t)(_selTeamNumber >> 8))) {
+                if (!cup || edition->expiry_day > cup->expiry_day)
+                    cup = edition;
+            }
+            break;
+        }
+    }
+
+    const uint32_t seed = (uint32_t)_offerOrdinals.teamOffering * 31u +
+                          (uint32_t)_offerOrdinals.offerPrimaryPlayerOrdinal * 17u;
+    ExpTransferLoanTerms terms = {.kind = EXP_LOAN_OBLIGATION, .buyout = buyout};
+    switch (seed % 6) {
+    case 1:
+        if (league) {
+            unsigned matches = 0;
+            const ExpandedUniversalRegistry *registry = ExpandedUniversal_CarRegistry();
+            if (registry) {
+                for (uint32_t i = 0; i < registry->fixture_count; i++) {
+                    const ExpandedUniversalFixture *fixture = &registry->fixtures[i];
+                    if (fixture->key.edition.competition.stable_competition == league->def_id &&
+                        fixture->key.edition.start_day == league->key.start_day &&
+                        fixture->day_index >= arrival && fixture->day_index < expiry &&
+                        (fixture->home.stable_club == club.stable_club ||
+                         fixture->away.stable_club == club.stable_club))
+                        matches++;
+                }
+            }
+            if (matches >= 10) {
+                terms.condition = EXP_LOAN_APPEARANCES;
+                terms.competition = league->def_id;
+                terms.threshold = matches >= 30 ? 30 : matches >= 20 ? 20 : 10;
+            }
+        }
+        break;
+    case 2:
+        terms.condition = EXP_LOAN_GOALS;
+        terms.threshold = 5 * (1 + (seed / 5) % 4);
+        break;
+    case 3:
+        if (league && league->nentrants >= 3) {
+            const unsigned places[] = {3, 5, 10};
+            unsigned rank = (seed / 5) % 3;
+            while (places[rank] > league->nentrants)
+                rank--;
+            terms.condition = EXP_LOAN_POSITION;
+            terms.competition = league->def_id;
+            terms.threshold = places[rank];
+        }
+        break;
+    case 4:
+        if (cup) {
+            terms.condition = EXP_LOAN_TROPHIES;
+            terms.competition = cup->def_id;
+            terms.threshold = 1;
+        }
+        break;
+    }
+    if (seed % 6 == 5) {
+        terms.kind = EXP_LOAN_OPTION;
+        ownerLoanTerms = terms;
+    } else if (terms.threshold) {
+        ownerLoanTerms = terms;
+    }
+}
+
+static void showOfferKind(void)
+{
+    const ExpTransferLoanTerms *loan = &ownerLoanTerms;
+    char title[36];
+    if (!offerIsLoan) {
+        strcpy(expandedOfferKindText, "BUY");
+        showBuyerWindow(_selTeamNumber, "MAKE OFFER");
+        return;
+    }
+    switch (loan->condition) {
+    case EXP_LOAN_APPEARANCES:
+        snprintf(expandedOfferKindText, sizeof expandedOfferKindText, "LOAN %u APPS", (unsigned)loan->threshold);
+        break;
+    case EXP_LOAN_GOALS:
+        snprintf(expandedOfferKindText, sizeof expandedOfferKindText, "LOAN %u GOALS", (unsigned)loan->threshold);
+        break;
+    case EXP_LOAN_POSITION:
+        snprintf(expandedOfferKindText, sizeof expandedOfferKindText, "LOAN TOP %u", (unsigned)loan->threshold);
+        break;
+    case EXP_LOAN_TROPHIES:
+        strcpy(expandedOfferKindText, "LOAN WIN CUP");
+        break;
+    default:
+        strcpy(expandedOfferKindText, "LOAN");
+        break;
+    }
+    if (loan->kind == EXP_LOAN_OBLIGATION)
+        snprintf(title, sizeof title, "REQUIRED BUYOUT %lu", (unsigned long)loan->buyout);
+    else
+        snprintf(title, sizeof title, loan->kind == EXP_LOAN_OPTION ? "OPTION %lu" : "LOAN OFFER",
+                 (unsigned long)loan->buyout);
+    showBuyerWindow(_selTeamNumber, title);
+}
+
+void Expanded_ToggleOfferKind(void)
+{
+    if (World_Current() == WORLD_2627) {
+        offerIsLoan = !offerIsLoan;
+        showOfferKind();
+    }
+}
+
 __attribute__((used, externally_visible))
 void PlayerOffersInit(void)
 {
     PlayerOffersUpdateOfferAmountText();
-    showBuyerWindow(_selTeamNumber, "MAKE OFFER");
+    showOfferKind();
+    _menuEntries[OFFER_KIND_ENTRY].isInvisible = World_Current() != WORLD_2627;
+    if (World_Current() == WORLD_2627)
+        _menuEntries[12].leftEntry = OFFER_KIND_ENTRY;
 
     /* Entry 1 (0x38/56): bank balance text */
     MenuEntry *entry1 = &_menuEntries[1];
@@ -2137,6 +2333,33 @@ void ProcessOfferExpiryCountdown(void)
 extern TeamFileEx *_buyOtherPlayersTeamPtr;
 extern uint8_t *_buyOtherPlayersTitlePtr;
 
+static int buyOtherReservePage;
+static char buyOtherNextPage[] = "NEXT PAGE";
+static char buyOtherPreviousPage[] = "PREV PAGE";
+
+static void updateBuyOtherPage(void)
+{
+    const uint16_t team = _offerOrdinals.teamOffering;
+    const int hasReserves = World_Current() == WORLD_2627 && SquadExtras_Nth(team,0) >= 0;
+    _menuEntries[31].isInvisible = !hasReserves;
+    _menuEntries[31].isDisabled = !hasReserves;
+    _menuEntries[31].fg = (uintptr_t)(buyOtherReservePage ? buyOtherPreviousPage : buyOtherNextPage);
+    _menuEntries[2].rightEntry = hasReserves ? 31 : -1;
+    for (unsigned row = 0; row < 16; row++) {
+        const int hide = buyOtherReservePage && SquadExtras_Nth(team,(int32_t)row) < 0;
+        _menuEntries[3+row].isInvisible = hide;
+        _menuEntries[3+row].isDisabled = hide;
+    }
+}
+
+void BuyOtherPlayersTogglePage(void)
+{
+    buyOtherReservePage = !buyOtherReservePage;
+    updateBuyOtherPage();
+    SetCurrentEntry(3);
+    DrawMenu();
+}
+
 /* BuyOtherPlayersFinish: set menu entry 0 title and entry 1 team name */
 __attribute__((used, externally_visible))
 void BuyOtherPlayersFinish(void)
@@ -2144,6 +2367,7 @@ void BuyOtherPlayersFinish(void)
     _menuEntries[0].fg = (uintptr_t)_buyOtherPlayersTitlePtr;
     uint8_t *teamName = _buyOtherPlayersTeamPtr->team.teamName;
     _menuEntries[1].fg = (uintptr_t)teamName;
+    updateBuyOtherPage();
 }
 
 /* BuyOtherPlayersInit: get team pointer from offerOrdinals.teamOffering, store it, then finish */
@@ -2151,6 +2375,7 @@ __attribute__((used, externally_visible))
 void BuyOtherPlayersInit(void)
 {
     _buyOtherPlayersTeamPtr = GetTeamPointer(_offerOrdinals.teamOffering);
+    buyOtherReservePage = 0;
     BuyOtherPlayersFinish();
 }
 
@@ -2325,7 +2550,9 @@ void TransferMarketInit(void)
     const int modern = World_Current() == WORLD_2627;
     _menuEntries[26].isInvisible = !modern;
     _menuEntries[27].isInvisible = !modern;
+    _menuEntries[28].isInvisible = !modern;
     if (modern) {
+        _menuEntries[2].leftEntry = 28;
         _menuEntries[3].leftEntry = 26;
         _menuEntries[3].rightEntry = 27;
     }
@@ -2346,8 +2573,31 @@ char transferLogPrev[] = "PREVIOUS";
 char transferLogNext[] = "NEXT";
 char transferLogExit[] = "EXIT";
 static size_t transferLogIndex;
-static int transferLogPending;
+static int transferLogView;
 static int transferLogDirection;
+
+char transferLogExerciseText[] = "EXERCISE OPTION";
+
+void transferLogInit(void)
+{
+    const ExpandedTransferAgreement *entry = ExpTransfer_At(transferLogIndex);
+    const int available = transferLogView == 2 && entry &&
+        entry->loan.kind == EXP_LOAN_OPTION && entry->buyer == _selTeamNumber &&
+        entry->completed_day >= 0 && !entry->loan.resolution && !entry->loan.option_exercised;
+    _menuEntries[9].isInvisible = !available;
+    if (available)
+        _menuEntries[7].upEntry = 9;
+}
+
+void transferLogExercise(void)
+{
+    int32_t today;
+    if (ExpandedUniversalLive_TodayIndex(&today) &&
+        ExpTransfer_ExerciseOption(transferLogIndex, _selTeamNumber, today)) {
+        transferLogDirection = 2;
+        SetExitMenuFlag();
+    }
+}
 
 void transferLogBack(void)
 {
@@ -2371,7 +2621,8 @@ static size_t transferLogFind(size_t boundary, int direction)
         if (direction < 0)
             i--;
         const ExpandedTransferAgreement *entry = ExpTransfer_At(i);
-        if ((entry->completed_day < 0) == transferLogPending)
+        if (transferLogView == 2 ? entry->loan.kind != EXP_LOAN_NONE :
+            (entry->completed_day < 0) == transferLogView)
             return i;
         if (direction > 0)
             i++;
@@ -2381,9 +2632,9 @@ static size_t transferLogFind(size_t boundary, int direction)
 
 static void showTransferLog(int pending)
 {
-    transferLogPending = pending;
+    transferLogView = pending;
     snprintf(transferLogTitle, sizeof transferLogTitle, "%s",
-             pending ? "PENDING TRANSFERS" : "TRANSFER HISTORY");
+             pending == 2 ? "LOANS" : pending ? "PENDING TRANSFERS" : "TRANSFER HISTORY");
     const size_t count = ExpTransfer_Count();
     transferLogIndex = transferLogFind(count, -1);
     do {
@@ -2403,15 +2654,21 @@ static void showTransferLog(int pending)
                      (int)sizeof team->team.teamName, (const char *)team->team.teamName);
             snprintf(transferLogRows[3], sizeof transferLogRows[3], "FEE %lu",
                      (unsigned long)entry->fee);
-            if (ExpandedWorld_IndexToDate(pending ? entry->arrival_day : entry->completed_day, &date))
+            if (pending == 2 && entry->loan.kind == EXP_LOAN_OPTION)
+                snprintf(transferLogRows[3], sizeof transferLogRows[3], "OPTION %lu%s",
+                         (unsigned long)entry->loan.buyout,
+                         entry->loan.option_exercised ? " ACCEPTED" : "");
+            const int32_t shownDay = pending == 2 && entry->completed_day >= 0 ?
+                entry->loan.end_day : pending ? entry->arrival_day : entry->completed_day;
+            if (ExpandedWorld_IndexToDate(shownDay, &date))
                 snprintf(transferLogRows[4], sizeof transferLogRows[4], "%02u/%02u/%04u",
                          (unsigned)date.day, (unsigned)date.month, (unsigned)date.year);
         } else {
-            snprintf(transferLogRows[0], sizeof transferLogRows[0], "NO TRANSFERS");
+            snprintf(transferLogRows[0], sizeof transferLogRows[0], "%s", pending == 2 ? "NO LOANS" : "NO TRANSFERS");
         }
         transferLogDirection = 0;
         ShowMenu(transferLogMenu);
-        if (transferLogDirection && entry) {
+        if ((transferLogDirection == -1 || transferLogDirection == 1) && entry) {
             size_t next = transferLogFind(transferLogIndex + (transferLogDirection > 0),
                                           transferLogDirection);
             if (next != count)
@@ -2831,6 +3088,10 @@ void ShowPlayerOfferMenuForPlayer(uint16_t teamNumber, uint16_t playerOrdinal)
             bal = 0;
         _offerOrdinals.offerAmount = (uint16_t)((uint32_t)bal / 1000);
     }
+    offerIsLoan = 0;
+    if (World_Current() == WORLD_2627)
+        prepareOwnerLoanTerms(total);
+    strcpy(expandedOfferKindText, "BUY");
     ShowMenu(_playerOffersMenu);
 }
 
@@ -3078,7 +3339,14 @@ void BuyOtherPlayersCommon(void *entryPtr)
     uint16_t relIdx = a5->ordinal - entry3->ordinal;
 
     uint16_t outSlot, outPlayerIndex;
-    GetPlayerInfoBreakPosition((uint8_t *)_buyOtherPlayersTeamPtr, relIdx, &outSlot, &outPlayerIndex);
+    if (buyOtherReservePage) {
+        const int32_t index = SquadExtras_Nth(_offerOrdinals.teamOffering, relIdx);
+        if (index < 0)
+            return;
+        outPlayerIndex = (uint16_t)index;
+    } else {
+        GetPlayerInfoBreakPosition((uint8_t *)_buyOtherPlayersTeamPtr, relIdx, &outSlot, &outPlayerIndex);
+    }
 
     ShowPlayerOfferMenuForPlayer(_offerOrdinals.teamOffering, outPlayerIndex);
 
@@ -3102,8 +3370,19 @@ void BuyOtherPlayersAfterDrawCommon(void *entryPtr)
     d6++;
 
     uint16_t outSlot, outPlayerIndex;
-    uint8_t *player = GetPlayerInfoBreakPosition((uint8_t *)_buyOtherPlayersTeamPtr,
-                                                    d1, &outSlot, &outPlayerIndex);
+    uint8_t *player;
+    if (buyOtherReservePage) {
+        const int32_t index = SquadExtras_Nth(_offerOrdinals.teamOffering, d1);
+        if (index < 0)
+            return;
+        player = SquadExtras_GetPlayer(_offerOrdinals.teamOffering, (uint16_t)index);
+        d6 = (uint16_t)index + 1;
+    } else {
+        player = GetPlayerInfoBreakPosition((uint8_t *)_buyOtherPlayersTeamPtr,
+                                            d1, &outSlot, &outPlayerIndex);
+    }
+    if (!player)
+        return;
 
     uint16_t yCoord = a5->y;
     BuildTransferPlayerMenuEntry(&_menuEntries[19], player, yCoord,
@@ -3483,6 +3762,23 @@ void PlayerOffersOnSelect11(void)
     DrawMenu();
 }
 
+#ifdef SWOS_SDL_BUILD
+static int signWindowTransfer(const ExpTransferLoanTerms *loan);
+static int harnessAcceptReserveOffer(void)
+{
+#if SWOS_TEST_RULES
+    const char *enabled = getenv("SWOS_HARNESS_ACCEPT_RESERVE_OFFER");
+    return enabled && !strcmp(enabled, "1") && getenv("SWOS_HARNESS_SEED") &&
+        World_Current() == WORLD_2627 &&
+        _offerOrdinals.offerPrimaryPlayerOrdinal < EXP_TRANSFER_ROSTER_LIMIT &&
+        _offerOrdinals.numExtraPlayersWanted < 0 &&
+        _offerOrdinals.offerSwapPlayerOrdinal < 0 && _offerOrdinals.offerExtraPlayerOrdinal < 0;
+#else
+    return 0;
+#endif
+}
+#endif
+
 /* PlayerOffersOnSelect12 (Chunk 165) - confirm offer */
 __attribute__((used, externally_visible))
 void PlayerOffersOnSelect12(void)
@@ -3511,8 +3807,17 @@ void PlayerOffersOnSelect12(void)
         return;
     }
     if (result > 0) {
-        /* Accepted: finalize the purchase */
-        Career_AcceptOffer_BuyPlayer();
+        int deferred = 0;
+#ifdef SWOS_SDL_BUILD
+        deferred = signWindowTransfer(offerIsLoan ? &ownerLoanTerms : NULL);
+#endif
+        if (deferred < 0) {
+            _currentMessage = CLUB_UNWILLING_TO_PURCHASE_PLAYERS;
+            ShowChairmanMessage();
+            return;
+        }
+        if (!deferred)
+            Career_AcceptOffer_BuyPlayer();
         _transferCompleted = 1;
     }
     /* result == 0 or > 0: exit menu */
@@ -4329,6 +4634,107 @@ static void recordTransferPayment(int32_t balanceChange, int32_t *transferTotal)
 }
 
 #ifdef SWOS_SDL_BUILD
+int Expanded_SettleLoanBuyout(uint16_t buyer, uint16_t seller, uint32_t fee)
+{
+    int32_t buyerBalance, sellerBalance;
+    if (buyer == _selTeamNumber)
+        buyerBalance = _newBalance;
+    else if (!ExpTransfer_GetClubBalance(buyer, &buyerBalance))
+        return 0;
+    if (seller == _selTeamNumber)
+        sellerBalance = _newBalance;
+    else if (!ExpTransfer_GetClubBalance(seller, &sellerBalance))
+        return 0;
+
+    if (buyerBalance < 0 || fee > (uint32_t)buyerBalance ||
+        (int64_t)sellerBalance + fee > INT32_MAX)
+        return 0;
+    if (buyer == _selTeamNumber)
+        recordTransferPayment(-(int32_t)fee, &_playerPurchases);
+    if (seller == _selTeamNumber)
+        recordTransferPayment((int32_t)fee, &_playerSales);
+    ExpTransfer_SetClubBalance(buyer, buyer == _selTeamNumber ? _newBalance : buyerBalance - (int32_t)fee);
+    ExpTransfer_SetClubBalance(seller, seller == _selTeamNumber ? _newBalance : sellerBalance + (int32_t)fee);
+    return 1;
+}
+
+static int signWindowTransfer(const ExpTransferLoanTerms *loan)
+{
+    const uint16_t source = _offerOrdinals.offerPrimaryPlayerOrdinal;
+    const uint16_t seller = _offerOrdinals.teamOffering;
+    const uint16_t buyer = _selTeamNumber;
+
+    if (World_Current() != WORLD_2627 || _isNationalSelector ||
+        source >= EXP_TRANSFER_ROSTER_LIMIT ||
+        _offerOrdinals.offerSwapPlayerOrdinal >= 0 ||
+        _offerOrdinals.offerExtraPlayerOrdinal >= 0 ||
+        _offerOrdinals.numExtraPlayersWanted >= 0)
+        return loan ? -1 : 0;
+
+    int32_t today;
+    const int32_t arrival = buyerWindowDay(buyer, &today);
+    if (arrival < 0)
+        return -1;
+    if (arrival == today && !loan)
+        return loan ? -1 : 0;
+
+    const TeamFileEx *team = source < 16 ? ExpandedUniversalCatalog_RosterByRaw(seller) : NULL;
+    const PlayerFile *p = source < 16 ? (team ? &team->players[source] : NULL) :
+                                      SquadExtras_PeekCallupRecord(seller, source);
+    if (!p || !p->playerName[0])
+        return -1;
+    if (source < 16) {
+        const PlayerFile *shown = (const PlayerFile *)(GetPlayer(seller, source) + PF_OFF);
+        if (shown->nationality != p->nationality ||
+            strncmp((const char *)shown->playerName,(const char *)p->playerName,sizeof p->playerName) ||
+            SquadExtras_PromotionSlot(seller, p) < 0)
+            return -1;
+    }
+    const uint32_t player = ExpPid_ConditionPerson(seller, (uint8_t)source,
+        (const char *)p->playerName, p->nationality);
+    const uint32_t fee = (uint32_t)_offerOrdinals.offerAmount * 1000;
+    if (!player || _newBalance < 0 || fee > (uint32_t)_newBalance ||
+        (size_t)_careerNumPlayers + ExpTransfer_PendingArrivals(buyer) >= EXP_TRANSFER_ROSTER_LIMIT)
+        return -1;
+
+    int32_t sellerBalance;
+    extern uint32_t CalculateStartingBalance(uint16_t teamNumber);
+    if (!ExpTransfer_GetClubBalance(seller, &sellerBalance))
+        sellerBalance = (int32_t)CalculateStartingBalance(seller);
+    ExpandedTransferAgreement agreement = {player, seller, buyer, fee, today, arrival, -1, {0}};
+    if (loan) {
+        agreement.loan = *loan;
+        if (harnessAcceptReserveOffer() && getenv("SWOS_HARNESS_LOAN_PLAY")) {
+            agreement.loan.kind = EXP_LOAN_OBLIGATION;
+            agreement.loan.condition = EXP_LOAN_APPEARANCES;
+            agreement.loan.threshold = 10;
+            agreement.loan.competition = 0;
+            agreement.loan.buyout = fee;
+        }
+        agreement.loan.end_day = loanSeasonEnd(buyer, arrival);
+        if (agreement.loan.end_day < 0)
+            return -1;
+    }
+    if (!ExpTransfer_SignPurchase(agreement, _careerNumPlayers, _newBalance, sellerBalance))
+        return -1;
+
+    const int32_t before = _newBalance;
+    recordTransferPayment(-(int32_t)fee, &_playerPurchases);
+    if (arrival == today)
+        ExpandedUniversalLive_ApplyTransferArrivals(today);
+    if (harnessAcceptReserveOffer()) {
+        extern int Expanded_AutoCareer_SaveChecked(const char *reason);
+        fprintf(stderr, "[transfer-test] SIGNED pid=%lu seller=%04x buyer=%04x fee=%lu before=%ld after=%ld date=%ld arrival=%ld\n",
+            (unsigned long)player, (unsigned)seller, (unsigned)buyer, (unsigned long)fee,
+            (long)before, (long)_newBalance, (long)today, (long)arrival);
+        Expanded_AutoCareer_SaveChecked("deferred purchase diagnostic");
+    }
+    SWOS_AUTOSKIP_LOG("[transfer] SIGNED player=%lu seller=%04x buyer=%04x fee=%lu arrival=%ld",
+        (unsigned long)player, (unsigned)seller, (unsigned)buyer,
+        (unsigned long)fee, (long)arrival);
+    return 1;
+}
+
 static ExpandedTransferAgreement captureCompletedTransfer(uint16_t seller, uint16_t buyer)
 {
     ExpandedTransferAgreement entry = {0};
@@ -4590,6 +4996,129 @@ void Career_RemovePlayerAndAddAsTrialist(uint16_t sourceTeam, uint16_t playerOrd
     /* Convert player to trialist using source name */
     Career_ConvertPlayerToTrialistFromName(savedTeam, savedOrd);
 }
+
+#ifdef SWOS_SDL_BUILD
+int32_t Expanded_AddPurchasedPlayerToManagedClub(uint16_t club, const PlayerFile *player)
+{
+    if (!player || club != _selTeamNumber || _isNationalSelector ||
+        _careerNumPlayers >= EXP_TRANSFER_ROSTER_LIMIT)
+        return -1;
+
+    uint32_t occupied = 0;
+    for (unsigned i = 0; i < _careerNumPlayers; i++)
+        if (_currentMatchPlayers[i] < 32)
+            occupied |= UINT32_C(1) << _currentMatchPlayers[i];
+    unsigned slot = 0;
+    while (slot < EXP_TRANSFER_ROSTER_LIMIT && (occupied & (UINT32_C(1) << slot)))
+        slot++;
+    if (slot == EXP_TRANSFER_ROSTER_LIMIT)
+        return -1;
+
+    PlayerFile *arrival = (PlayerFile *)(GetPlayer(club, (uint16_t)slot) + PF_OFF);
+    *arrival = *player;
+    arrival->positionAndFace &= (uint8_t)~PF_TRIALIST;
+    TrainingMatch_SaveSelectedPlayerId((uint16_t)slot);
+    _currentMatchPlayers[_careerNumPlayers++] = (uint8_t)slot;
+    SetBenchPlayersNumbers(&_careerTeam);
+    SquadNumbers_Free((uint16_t)slot);
+    Career_UpdatePlayerWeeklyWageCache((uint16_t)slot);
+    _careerTeam.team.playerValuesDirty = TEAM_VALUES_DIRTY;
+    return (int32_t)slot;
+}
+
+int Expanded_ParkManagedLoans(void)
+{
+    extern int32_t SquadExtras_StoreClubArrival(uint16_t, const PlayerFile *);
+    const uint16_t club = _selTeamNumber;
+    for (size_t i = 0; i < ExpTransfer_Count(); i++) {
+        const ExpandedTransferAgreement *a = ExpTransfer_At(i);
+        if (!a->loan.kind || a->loan.resolution || a->completed_day < 0 || a->buyer != club)
+            continue;
+        const ExpPidPerson *person = ExpPid_Get(a->player);
+        if (!person || person->club_team != club)
+            continue;
+
+        int32_t slot = -1;
+        const TeamFileEx *team = ExpandedUniversalCatalog_RosterByRaw(club);
+        for (unsigned j = 0; j < EXP_TRANSFER_ROSTER_LIMIT; j++) {
+            const PlayerFile *p = j < 16 ? (team ? &team->players[j] : NULL) :
+                                          SquadExtras_PeekCallupRecord(club, (uint16_t)j);
+            if (p && p->nationality == person->nationality &&
+                !strncmp((const char *)p->playerName, person->name, EXP_PID_NAME)) {
+                slot = (int32_t)j;
+                break;
+            }
+        }
+        if (slot < 0) {
+            for (unsigned row = 0; row < _careerNumPlayers; row++) {
+                const PlayerFile *p = (const PlayerFile *)(GetPlayerAtIndex(club, (uint16_t)row) + PF_OFF);
+                if (p->nationality == person->nationality &&
+                    !strncmp((const char *)p->playerName, person->name, EXP_PID_NAME)) {
+                    slot = SquadExtras_StoreClubArrival(club, p);
+                    break;
+                }
+            }
+        }
+        if (slot < 0)
+            return 0;
+        ExpPid_SetClubLocation(a->player, club, (uint8_t)slot);
+    }
+    return 1;
+}
+
+int32_t Expanded_ReturnManagedLoan(uint16_t source, uint16_t owner, const char *name,
+                                  uint8_t nationality)
+{
+    if (_isNationalSelector || source >= EXP_TRANSFER_ROSTER_LIMIT)
+        return -1;
+    unsigned row = 0;
+    while (row < _careerNumPlayers && _currentMatchPlayers[row] != source)
+        row++;
+    if (row == _careerNumPlayers)
+        return -1;
+    const PlayerFile *p = (const PlayerFile *)(GetPlayer(_selTeamNumber, source) + PF_OFF);
+    if (p->nationality != nationality || strncmp((const char *)p->playerName, name, EXP_PID_NAME))
+        return -1;
+    const int32_t slot = SquadExtras_AddCpuArrival(owner, p);
+    if (slot >= 0)
+        RemovePlayerFromTeam(source);
+    return slot;
+}
+
+int32_t Expanded_ReceivePurchasedReserve(uint16_t seller, uint16_t sourceSlot,
+                                        uint16_t buyer, const PlayerFile *expected)
+{
+    if (!expected || buyer != _selTeamNumber || seller == buyer ||
+        _isNationalSelector || sourceSlot < 16 || sourceSlot >= EXP_TRANSFER_ROSTER_LIMIT ||
+        _careerNumPlayers >= EXP_TRANSFER_ROSTER_LIMIT)
+        return -1;
+
+    const PlayerFile *source = SquadExtras_PeekCallupRecord(seller, sourceSlot);
+    if (!source || source->nationality != expected->nationality ||
+        strncmp((const char *)source->playerName, (const char *)expected->playerName,
+                sizeof source->playerName))
+        return -1;
+
+    uint32_t occupied = 0;
+    for (unsigned i = 0; i < _careerNumPlayers; i++) {
+        const unsigned slot = _currentMatchPlayers[i];
+        if (slot < 32)
+            occupied |= UINT32_C(1) << slot;
+    }
+    unsigned slot = 0;
+    while (slot < EXP_TRANSFER_ROSTER_LIMIT && (occupied & (UINT32_C(1) << slot)))
+        slot++;
+    if (slot == EXP_TRANSFER_ROSTER_LIMIT)
+        return -1;
+
+    Career_RemovePlayerAndAddAsTrialist(seller, sourceSlot);
+    uint8_t *base = GetPlayer(buyer, (uint16_t)slot);
+    PlayerFile *arrival = (PlayerFile *)(base + PF_OFF);
+    arrival->positionAndFace &= (uint8_t)~PF_TRIALIST;
+    _careerTeam.team.playerValuesDirty = TEAM_VALUES_DIRTY;
+    return (int32_t)slot;
+}
+#endif
 
 /* ================================================================
  * PickRandomTeamRecordAvoidingTeam  (SWOS2.s line 64261)
@@ -5851,12 +6380,25 @@ int16_t EvaluateTransferOfferNegotiation(void)
         rosterDelta--;  /* giving away extra swap player */
 
     int16_t newTotal = rosterDelta + (int16_t)_careerNumPlayers;
-    if ((uint16_t)newTotal > 30) {
+    int rosterFull = (uint16_t)newTotal > 30;
+#ifdef SWOS_SDL_BUILD
+    if (!rosterFull && World_Current() == WORLD_2627)
+        rosterFull = ExpTransfer_PendingArrivals(_selTeamNumber) >
+                     (size_t)(EXP_TRANSFER_ROSTER_LIMIT - newTotal);
+#endif
+    if (rosterFull) {
         _currentMessage = 2;
         ShowChairmanMessage();
         return 0;
     }
 
+#ifdef SWOS_SDL_BUILD
+    if (harnessAcceptReserveOffer()) {
+        _teamWillingToSellOrExchange = 0;
+        ShowMenu(_playerTransferMenu);
+        return (int16_t)_transferPlayerMenuResult;
+    }
+#endif
     /* Save random state, seed with player-specific random */
     SaveRand2State();
 
@@ -6170,3 +6712,10 @@ uint16_t ApplyOfferDemandMultipliersForSwapAndExtraPlayers(uint16_t demandValue)
     return demandValue;
 }
 
+
+void Expanded_ShowLoans(void)
+{
+#ifdef SWOS_SDL_BUILD
+    showTransferLog(2);
+#endif
+}

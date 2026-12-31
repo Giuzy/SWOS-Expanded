@@ -105,6 +105,13 @@ int32_t     SquadExtras_Checksum(uint16_t team, uint8_t out[8]);
  * Rand2, as the Mod); the game's own pick stays for 0..15 or a gone one. */
 uint16_t SquadExtras_MarketPick(uint16_t team, uint16_t pick);
 
+/* Pick an internal replacement for a departing player in the first 16. */
+int32_t SquadExtras_PromotionSlot(uint16_t club, const PlayerFile *departing);
+int32_t SquadExtras_AddCpuArrival(uint16_t club, const PlayerFile *player);
+/* Move an existing reserve between CPU clubs. Returns the new slot or -1. */
+int32_t SquadExtras_MoveCpuReserve(uint16_t seller, uint16_t sourceIndex,
+                                  uint16_t buyer, const PlayerFile *expected);
+
 /* Departures. */
 void SquadExtras_Left(uint16_t team, uint16_t index, const int8_t *name);
 void SquadExtras_OwnLeaving(uint16_t slot);     /* the managed club's player at file slot `slot` */

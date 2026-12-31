@@ -245,6 +245,12 @@ static const ExpBirth *birth_find(uint32_t key)
     }
     return NULL;
 }
+unsigned ExpandedUniversal_NativeBirthYear(const PlayerFile *p)
+{
+    const ExpBirth *birth = p ? birth_find(birth_key((const char *)p->playerName, (uint8_t)p->nationality)) : NULL;
+    return birth ? birth->year : 0;
+}
+
 static void birth_hash_build(void)
 {
     unsigned cap=1024u,i;

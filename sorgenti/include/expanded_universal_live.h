@@ -14,6 +14,7 @@ int ExpandedUniversalLive_Active(void);
  * clock.day_index). 1 = CE active and date valid. All readers use this (or
  * the LWE mirror that follows it); nothing advances any other clock. */
 int ExpandedUniversalLive_TodayIndex(int32_t *out);
+void ExpandedUniversalLive_ApplyTransferArrivals(int32_t day);
 int ExpandedUniversalLive_Today(ExpandedWorldDate *out);
 /* Register the CE clock with the LWE mirror (explicit, no constructor). */
 void ExpandedUniversalLive_RegisterClock(void);

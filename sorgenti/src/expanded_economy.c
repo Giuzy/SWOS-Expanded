@@ -141,9 +141,7 @@ static uint64_t maintenance_weekly(void) {
     return (uint64_t)Expanded_AdministrationWeeklyCost()+
            Expanded_StaffWeekly(0,_expandedFacilityLevels[0]);
 }
-unsigned Expanded_ScoutCountryVisible(unsigned country) {
-    unsigned home=_selTeamNumber>>8;
-    unsigned lv=_expandedFacilityLevels[5];
+unsigned Expanded_ScoutCountryVisibleFor(unsigned home, unsigned country, unsigned lv) {
     if(lv>=5) return 1;
     if(country==home) return 1;
     if(lv<=1) return 0;
@@ -159,6 +157,9 @@ unsigned Expanded_ScoutCountryVisible(unsigned country) {
     }
     /* Almost worldwide: a small fraction of remote markets remains hidden. */
     return (country*17u+home*7u)%20u!=0;
+}
+unsigned Expanded_ScoutCountryVisible(unsigned country) {
+    return Expanded_ScoutCountryVisibleFor(_selTeamNumber >> 8, country, _expandedFacilityLevels[5]);
 }
 void Expanded_BusinessWeeklyStep(void) {
     if(_youreSacked || _expandedEconomyClubId!=_selTeamNumber || _selTeamNumber==0xFFFFu) return;

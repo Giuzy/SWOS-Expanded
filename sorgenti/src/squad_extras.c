@@ -230,8 +230,10 @@ static PlayerFile *effective_player(Block *b,uint16_t index,int promote)
 {
     if(!b || index<16 || index>=16+SQX_MAX)return NULL;
     unsigned i=index-16u;
+    SqxMatchRecord *r=b->valid?SqxMatch_Find(&g_sqx_match,b->team,index):NULL;
+    if(r && r->arrival && _gameType==GAME_TYPE_CAREER)
+        return &r->player;
     if(i>=b->n || (b->gone&(1u<<i)) || !b->p[i].playerName[0])return NULL;
-    SqxMatchRecord *r=SqxMatch_Find(&g_sqx_match,b->team,index);
     if(r && !SqxMatch_SameName(&r->player,&b->p[i])) {
         fprintf(stderr,"[squads] MATCH_EXTRA_IDENTITY_MISMATCH %04x/%u\n",
                 (unsigned)b->team,(unsigned)index);
@@ -255,13 +257,11 @@ void SquadExtras_ClubLoaded(void)
         return;
     Block *b = block(_selTeamNumber);
     int32_t added = 0;
-    for (int32_t i = 0; i < b->n && _careerNumPlayers < 16 + SQX_MAX; i++) {
+    for (int32_t i = 0; i < SQX_MAX && _careerNumPlayers < 16 + SQX_MAX; i++) {
         const PlayerFile *p = effective_player(b,(uint16_t)(16+i),0);
         if(!p)continue;
         /* listed as gone (bought, left the club, written into its record at a job change), or a
          * name already in the record just copied (xleft.py xl_read) */
-        if ((b->gone >> i) & 1)
-            continue;
         int32_t taken = 0;
         for (int32_t k = 0; k < 16 && !taken; k++)
             taken = same_name(_careerTeam.players[k].playerName, p->playerName);
@@ -294,7 +294,12 @@ int32_t SquadExtras_Count(uint16_t team)
 {
     if (!SquadExtras_On() || team == _selTeamNumber)
         return 0;
-    return block(team)->n;
+    Block *b=block(team);
+    for (unsigned i=SQX_MAX; i>b->n; i--) {
+        const SqxMatchRecord *r=SqxMatch_Find(&g_sqx_match,b->team,(uint16_t)(15+i));
+        if(r && r->arrival)return (int32_t)i;
+    }
+    return b->n;
 }
 
 PlayerFile *SquadExtras_Player(uint16_t team, uint16_t index)
@@ -324,13 +329,13 @@ static PlayerFile *bench_player(uint16_t team,int32_t n,uint16_t *index,int prom
         return NULL;
     Block *b = block(team);
     const int32_t career = _gameType==GAME_TYPE_CAREER; /* CPU club state also while managing a nation */
-    for (int32_t i = 0; i < b->n; i++) {
-        if (!b->p[i].playerName[0] || (career && ((b->gone >> i) & 1)))
-            continue;
-        if (n-- == 0) {
-            *index = (uint16_t)(16 + i);
-            if(career && team!=_selTeamNumber)return effective_player(b,*index,promote);
-            return &b->p[i];
+    for (int32_t i = 0; i < (career && team!=_selTeamNumber ? SQX_MAX : b->n); i++) {
+        const uint16_t slot=(uint16_t)(16+i);
+        PlayerFile *p=career && team!=_selTeamNumber ? effective_player(b,slot,0) :
+            (b->p[i].playerName[0] && (!career || !((b->gone>>i)&1)) ? &b->p[i] : NULL);
+        if(p && n--==0) {
+            *index=slot;
+            return career && team!=_selTeamNumber ? effective_player(b,slot,promote) : p;
         }
     }
     return NULL;
@@ -346,12 +351,13 @@ unsigned SquadExtras_PeekBenchRoster(uint16_t team,const PlayerFile *out[SQX_MAX
     if(World_Current()==WORLD_9697 || !out || !ids)return 0u;
     Block *b=block(team);
     const int career=_gameType==GAME_TYPE_CAREER;
-    for(unsigned i=0u;i<b->n && i<SQX_MAX;++i){
-        const PlayerFile *p;
-        if(!b->p[i].playerName[0] || (career && ((b->gone>>i)&1u)))continue;
-        ids[n]=(uint16_t)(16u+i);
-        p=career && team!=_selTeamNumber?effective_player(b,ids[n],0):&b->p[i];
-        if(!p)break; /* old Nth loop stopped on the first invalid record */
+    const int cpu=career && team!=_selTeamNumber;
+    for(unsigned i=0u;i<(cpu?SQX_MAX:b->n) && i<SQX_MAX;++i){
+        const uint16_t slot=(uint16_t)(16u+i);
+        const PlayerFile *p=cpu ? effective_player(b,slot,0) :
+            (b->p[i].playerName[0] && (!career || !((b->gone>>i)&1u)) ? &b->p[i] : NULL);
+        if(!p)continue;
+        ids[n]=slot;
         out[n++]=p;
     }
     return n;
@@ -403,7 +409,7 @@ uint16_t SquadExtras_CopyCallupRoster(uint16_t team,PlayerFile out[SQX_MAX])
        ((team>>8)>=80u && (team>>8)<=85u))return 0;
     Block *b=block(team);
     uint16_t mask=0;
-    for(unsigned i=0;i<b->n && i<SQX_MAX;++i){
+    for(unsigned i=0;i<SQX_MAX;++i){
         const PlayerFile *p=effective_player(b,(uint16_t)(16u+i),0);
         if(!p || (uint8_t)p->playerName[0]==0xffu)continue;
         out[i]=*p;mask|=(uint16_t)(1u<<i);
@@ -415,9 +421,9 @@ int32_t SquadExtras_Nth(uint16_t team, int32_t n)
 {
     if (!SquadExtras_On() || team == _selTeamNumber)
         return -1;
-    const Block *b = block(team);
-    for (int32_t i = 0; i < b->n; i++)
-        if (!((b->gone >> i) & 1) && n-- == 0)
+    Block *b = block(team);
+    for (int32_t i = 0; i < SQX_MAX; i++)
+        if (effective_player(b,(uint16_t)(16+i),0) && n-- == 0)
             return 16 + i;
     return -1;
 }
@@ -433,6 +439,89 @@ uint16_t SquadExtras_MarketPick(uint16_t team, uint16_t pick)
     if (k < 16 || ((b->gone >> (k - 16)) & 1))
         return pick;
     return k;
+}
+
+int32_t SquadExtras_PromotionSlot(uint16_t club, const PlayerFile *departing)
+{
+    if (!departing)
+        return -1;
+    const unsigned role = departing->positionAndFace & PF_POSITION_MASK;
+    Block *source = block(club);
+    const PlayerFile *best = NULL;
+    int32_t slot = -1;
+    for (uint16_t i = 16; i < 16 + SQX_MAX; i++) {
+        const PlayerFile *p = effective_player(source, i, 0);
+        if (!p || (p->positionAndFace & PF_LOAN) ||
+            (p->positionAndFace & PF_POSITION_MASK) != role)
+            continue;
+        if (!best || (uint8_t)p->price > (uint8_t)best->price) {
+            best = p;
+            slot = i;
+        }
+    }
+    return slot;
+}
+
+int32_t SquadExtras_StoreClubArrival(uint16_t club, const PlayerFile *player)
+{
+    if (!player || !SquadExtras_On())
+        return -1;
+    const int32_t key = source_team(club);
+    if (key < 0)
+        return -1;
+    Block *destination = block(club);
+    uint16_t slot = 16;
+    while (slot < 16 + SQX_MAX && effective_player(destination, slot, 0))
+        slot++;
+    if (slot == 16 + SQX_MAX)
+        return -1;
+    SqxMatchRecord *arrival = SqxMatch_Find(&g_sqx_match, (uint16_t)key, slot);
+    if (!arrival)
+        arrival = SqxMatch_Insert(&g_sqx_match, (uint16_t)key, slot, player);
+    if (!arrival)
+        return -1;
+    arrival->player = *player;
+    arrival->arrival = 1;
+    return slot;
+}
+
+int32_t SquadExtras_AddCpuArrival(uint16_t club, const PlayerFile *player)
+{
+    return club == _selTeamNumber ? -1 : SquadExtras_StoreClubArrival(club, player);
+}
+
+int32_t SquadExtras_MoveCpuReserve(uint16_t seller, uint16_t sourceIndex,
+                                  uint16_t buyer, const PlayerFile *expected)
+{
+    if (!expected || !SquadExtras_On() || seller == buyer ||
+        seller == _selTeamNumber || buyer == _selTeamNumber ||
+        sourceIndex < 16 || sourceIndex >= 16 + SQX_MAX)
+        return -1;
+
+    const int32_t sellerKey = source_team(seller);
+    const int32_t buyerKey = source_team(buyer);
+    if (sellerKey < 0 || buyerKey < 0 || sellerKey == buyerKey)
+        return -1;
+
+    Block *source = block(seller);
+    const PlayerFile *record = effective_player(source, sourceIndex, 0);
+    if (!record || record->nationality != expected->nationality ||
+        !same_name(record->playerName, expected->playerName))
+        return -1;
+    const PlayerFile player = *record;
+    const SqxMatchRecord *previous = SqxMatch_Find(&g_sqx_match, (uint16_t)sellerKey, sourceIndex);
+    const int wasArrival = previous && previous->arrival;
+
+    const int32_t slot = SquadExtras_AddCpuArrival(buyer, &player);
+    if (slot < 0)
+        return -1;
+
+    if (wasArrival)
+        SqxMatch_Remove(&g_sqx_match, (uint16_t)sellerKey, sourceIndex);
+    else
+        SquadExtras_Left(seller, sourceIndex, player.playerName);
+    SquadExtras_Changed();
+    return slot;
 }
 
 void SquadExtras_Left(uint16_t team, uint16_t index, const int8_t *name)
@@ -514,7 +603,14 @@ int32_t SquadExtras_Bought(uint16_t team, uint16_t index, const int8_t *name)
 {
     if (index < 16)
         return 0;
-    SquadExtras_Left(team, index, name);
+    const int32_t key=source_team(team);
+    const SqxMatchRecord *record=key>=0?SqxMatch_Find(&g_sqx_match,(uint16_t)key,index):NULL;
+    if(record && record->arrival && same_name(record->player.playerName,name)) {
+        SqxMatch_Remove(&g_sqx_match,(uint16_t)key,index);
+        SquadExtras_Changed();
+    } else {
+        SquadExtras_Left(team, index, name);
+    }
     return 1;
 }
 
@@ -604,6 +700,13 @@ void SquadExtras_Left(uint16_t team, uint16_t index, const int8_t *name)
 {
     (void)team; (void)index; (void)name; (void)copy_name; (void)same_name;
 }
+int32_t SquadExtras_MoveCpuReserve(uint16_t seller, uint16_t sourceIndex,
+                                  uint16_t buyer, const PlayerFile *expected)
+{ (void)seller; (void)sourceIndex; (void)buyer; (void)expected; return -1; }
+int32_t SquadExtras_PromotionSlot(uint16_t club,const PlayerFile *p)
+{ (void)club; (void)p; return -1; }
+int32_t SquadExtras_AddCpuArrival(uint16_t club,const PlayerFile *p)
+{ (void)club; (void)p; return -1; }
 void SquadExtras_OwnLeaving(uint16_t slot) { (void)slot; }
 void SquadExtras_JobChange(void) {}
 int32_t SquadExtras_Bought(uint16_t team, uint16_t index, const int8_t *name)

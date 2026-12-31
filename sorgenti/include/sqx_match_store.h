@@ -12,6 +12,7 @@
  * The prefix is real storage for legacy GetPlayer's base + 76 convention. */
 typedef struct SqxMatchRecord {
     uint16_t team, index;
+    uint8_t arrival; /* roster slot assigned by a transfer */
     union {
         struct { uint8_t prefix[76]; PlayerFile player; };
         uint8_t bytes[76+sizeof(PlayerFile)];
@@ -71,6 +72,17 @@ static inline SqxMatchRecord *SqxMatch_Ensure(SqxMatchStore *s,uint16_t team,uin
     if(!s || !SqxMatch_Valid(index,p))return NULL;
     SqxMatchRecord *r=SqxMatch_Find(s,team,index);
     return r?(SqxMatch_SameName(&r->player,p)?r:NULL):SqxMatch_Insert(s,team,index,p);
+}
+static inline int SqxMatch_Remove(SqxMatchStore *s,uint16_t team,uint16_t index)
+{
+    const uint32_t key=SqxMatch_Key(team,index);
+    const size_t at=SqxMatch_Lower(s,key);
+    if(at>=s->count || SqxMatch_Key(s->rows[at]->team,s->rows[at]->index)!=key)
+        return 0;
+    free(s->rows[at]);
+    memmove(s->rows+at,s->rows+at+1,(s->count-at-1)*sizeof *s->rows);
+    --s->count;
+    return 1;
 }
 static inline void SqxMatch_Clear(SqxMatchStore *s)
 {

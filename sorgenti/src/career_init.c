@@ -1605,7 +1605,7 @@ extern uint32_t Expanded_OGWorld_UefaResidentCount(void);
 /* RG-001/012/014/027: JULY WORLD YEAR IS CLOCK/ABI, NOT CUP RESET.
  * The first-year historic South-American snapshot is kept on 1 July 2026;
  * all later editions use country-specific START and EXPIRY. */
-static int exp_og_country_window(uint8_t country,uint16_t edition,
+int Expanded_OGWorld_CountrySeasonDates(uint8_t country,uint16_t edition,
                                 ExpandedWorldDate *start,
                                 ExpandedWorldDate *expiry)
 {
@@ -1643,13 +1643,13 @@ static int exp_og_country_dispatch(uint8_t country,uint16_t globalYear,
     uint16_t candidate=today.year;
     if(candidate<World_FirstYear())candidate=World_FirstYear();
     ExpandedWorldDate start={0},expiry={0};
-    if(!exp_og_country_window(country,candidate,&start,&expiry)) {
+    if(!Expanded_OGWorld_CountrySeasonDates(country,candidate,&start,&expiry)) {
         if(country==73u && candidate==2027u)candidate=2026u;
         else return 0; /* never guess data for absent special formats */
     } else if(ExpandedWorld_DateToIndex(start,&open) && now<open &&
               candidate>World_FirstYear()) --candidate;
     if(candidate<World_FirstYear())candidate=World_FirstYear();
-    if(!exp_og_country_window(country,candidate,&start,&expiry))return 0;
+    if(!Expanded_OGWorld_CountrySeasonDates(country,candidate,&start,&expiry))return 0;
     if(!ExpandedWorld_DateToNativePhaseNext(candidate,today,localPhase))
         return 0;
     *edition=candidate;
@@ -1672,9 +1672,9 @@ int Expanded_OGWorld_CountryWindowAllowsNext(uint8_t country,uint16_t next)
     if(next<=World_FirstYear() || !s_expOGCivilDispatchDate.year)return 0;
     ExpandedWorldDate oldStart={0},oldEnd={0},newStart={0},newEnd={0};
     int32_t now=0,expiry=0,start=0;
-    if(!exp_og_country_window(country,(uint16_t)(next-1u),
+    if(!Expanded_OGWorld_CountrySeasonDates(country,(uint16_t)(next-1u),
                               &oldStart,&oldEnd) ||
-       !exp_og_country_window(country,next,&newStart,&newEnd) ||
+       !Expanded_OGWorld_CountrySeasonDates(country,next,&newStart,&newEnd) ||
        !ExpandedWorld_DateToIndex(s_expOGCivilDispatchDate,&now) ||
        !ExpandedWorld_DateToIndex(oldEnd,&expiry) ||
        !ExpandedWorld_DateToIndex(newStart,&start))return 0;
@@ -2433,7 +2433,7 @@ static int exp_og_next_country_start(ExpandedWorldDate from,
         for(uint32_t y=from.year;y<=until.year && y<=2199u;++y) {
             ExpandedWorldDate start={0},expiry={0};
             int32_t date=0;
-            if(!exp_og_country_window(country,(uint16_t)y,&start,&expiry) ||
+            if(!Expanded_OGWorld_CountrySeasonDates(country,(uint16_t)y,&start,&expiry) ||
                !ExpandedWorld_DateToIndex(start,&date))continue;
             if(date>now && date<best) {
                 best=date;
@@ -2465,7 +2465,7 @@ static int exp_og_next_bolivia_expiry(ExpandedWorldDate from,
     for(uint32_t year=year0;year<=until.year && year<=2199u;++year) {
         ExpandedWorldDate start={0},expiry={0};
         int32_t expiryIndex=0;
-        if(!exp_og_country_window(45u,(uint16_t)year,&start,&expiry) ||
+        if(!Expanded_OGWorld_CountrySeasonDates(45u,(uint16_t)year,&start,&expiry) ||
            !ExpandedWorld_DateToIndex(expiry,&expiryIndex))continue;
         if(expiryIndex>now && expiryIndex<best) {
             best=expiryIndex;*out=expiry;found=1;
@@ -3098,8 +3098,14 @@ void Career_AttachManagerToClub(uint16_t teamNo)
 {
 #ifdef SWOS_SDL_BUILD
     if (World_Current() == WORLD_2627 && !_isNationalSelector &&
-        _selTeamNumber != UINT16_MAX && _selTeamNumber != teamNo)
+        _selTeamNumber != UINT16_MAX && _selTeamNumber != teamNo) {
+        extern int Expanded_ParkManagedLoans(void);
+        if (!Expanded_ParkManagedLoans()) {
+            fprintf(stderr, "[career-attach] Unable to retain a loan in club %04x\n", (unsigned)_selTeamNumber);
+            return;
+        }
         ExpTransfer_SetClubBalance(_selTeamNumber, _newBalance);
+    }
 #endif
     const uint16_t season = _currentSeasonShowing;
     /* The original compatibility path decremented the year just so

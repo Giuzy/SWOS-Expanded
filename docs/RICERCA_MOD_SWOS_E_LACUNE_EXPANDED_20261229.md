@@ -249,4 +249,31 @@ Controlli utili prima di qualsiasi sviluppo, senza modifica al codice:
 
 ---
 
+## 11. Decisioni utente e perimetro attuale — 01/01/2027
+
+Questa sezione restringe le proposte della sezione 8: solo i due gruppi qui sotto entrano nella lista di lavoro scelta dall'utente. Le altre funzioni citate nella ricerca restano confronti o spunti, non richieste di implementazione.
+
+### 1. Mercato, finanze e gestione manageriale
+
+- Completare il mercato tra club CPU e i prestiti bidirezionali. L'utente riferisce che trasferimenti CPU e prestiti sono in corso; la ricerca non certifica che siano finiti o funzionanti.
+- Aggiungere alla lista da valutare la gestione finanziaria di giocatori e CPU, insieme alla gestione del profilo allenatore/manager.
+- Regole, dati e flussi di mercato vanno progettati con i sistemi esistenti di rosa, contratti, finanze e salvataggio; questa nota non approva formule o valori nuovi.
+
+### 2. Ciclo di vita e nazionali
+
+- Includere il ritiro dei calciatori e degli allenatori e il ricambio necessario a una carriera lunga.
+- Le convocazioni delle nazionali devono essere dinamiche: la CPU seleziona i giocatori eleggibili più forti in quel momento, invece di usare rose fisse.
+- Lo stato attuale del codice e i casi di convocazione/ritiro restano da verificare prima di trattare ciascun punto come implementato.
+
+### Vincoli di presentazione e idee rinviate
+
+- Nessuna modifica alla grafica durante la partita. Le modifiche visive previste dall'utente riguardano menu e schermate attorno alla partita.
+- Nessun editor o strumento destinato agli utenti rientra in questa lista.
+- Il pubblico che varia dinamicamente in base alle presenze è soltanto uno spunto da valutare, non approvato. Non è un'eccezione al vincolo sulla grafica in partita.
+- Il multiplayer con più allenatori umani, ognuno con la propria squadra, è desiderato per un aggiornamento futuro e resta fuori dall'ambito attuale. Come idea di calendario, l'utente ha citato una finestra d'attesa esemplificativa di due giorni; se un allenatore non si presenta, l'altro potrebbe affrontare un ghost della sua squadra. Durata, comportamento del ghost e regole di risultato sono da decidere; non sono requisiti approvati.
+
+Nessuna di queste voci documentali modifica runtime, controlli, layout o comportamento OG.
+
+---
+
 **Esito:** ricerca documentale e audit statico completati il 29/12/2026. Nessuna modifica a codice, build, salvataggi CAR o dati operativi; nessun commit.

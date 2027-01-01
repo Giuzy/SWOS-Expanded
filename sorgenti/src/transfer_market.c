@@ -2595,6 +2595,11 @@ void transferLogExercise(void)
     if (ExpandedUniversalLive_TodayIndex(&today) &&
         ExpTransfer_ExerciseOption(transferLogIndex, _selTeamNumber, today)) {
         transferLogDirection = 2;
+        if (getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_LOAN_OPTION")) {
+            extern int Expanded_AutoCareer_SaveChecked(const char *reason);
+            fprintf(stderr, "[loan-option-test] EXERCISED_FROM_MENU\n");
+            Expanded_AutoCareer_SaveChecked("loan option menu diagnostic");
+        }
         SetExitMenuFlag();
     }
 }
@@ -4704,6 +4709,9 @@ static int signWindowTransfer(const ExpTransferLoanTerms *loan)
     ExpandedTransferAgreement agreement = {player, seller, buyer, fee, today, arrival, -1, {0}};
     if (loan) {
         agreement.loan = *loan;
+        if (harnessAcceptReserveOffer() && getenv("SWOS_HARNESS_LOAN_OPTION")) {
+            agreement.loan = (ExpTransferLoanTerms){.kind = EXP_LOAN_OPTION, .buyout = fee};
+        }
         if (harnessAcceptReserveOffer() && getenv("SWOS_HARNESS_LOAN_PLAY")) {
             agreement.loan.kind = EXP_LOAN_OBLIGATION;
             agreement.loan.condition = EXP_LOAN_APPEARANCES;

@@ -4964,6 +4964,11 @@ static void transferTestAfterReload(void)
         return;
 
     extern int32_t Expanded_TransferArrivalDay(uint16_t, int32_t);
+    if (keep && agreement.loan.kind == EXP_LOAN_OPTION && getenv("SWOS_HARNESS_LOAN_OPTION")) {
+        extern void Expanded_ShowLoans(void);
+        Expanded_ShowLoans();
+        return;
+    }
     const int32_t expiry = agreement.loan.end_day;
     if (keep && getenv("SWOS_HARNESS_LOAN_PLAY") && person && person->club_team == agreement.buyer) {
         extern uint16_t _careerNumPlayers;

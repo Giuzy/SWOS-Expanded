@@ -1482,7 +1482,7 @@ static void reviewCpuTransferMarket(int32_t firstWeek, int32_t lastWeek, int32_t
         if (!a->loan.kind && a->completed_day > from && a->completed_day <= today)
             recentSeller[a->seller / 8] |= (uint8_t)(1u << (a->seller % 8));
     }
-    uint32_t listed = 0, reviewed = 0, reports = 0, signedCount = 0;
+    uint32_t listed = 0, reviewed = 0, reports = 0, signedCount = 0, youthSigned = 0;
     for (uint32_t i = 0; i < count; i++) {
         const TeamFileEx *team = ExpandedUniversalCatalog_RosterAt(i);
         if (!team)
@@ -1590,13 +1590,15 @@ static void reviewCpuTransferMarket(int32_t firstWeek, int32_t lastWeek, int32_t
         if (ExpTransfer_SignPurchase(agreement, occupied, buyerBalance, cpuTransferBalance(best->club))) {
             ExpTransfer_SetListedPlayer(best->club, 0);
             signedCount++;
+            youthSigned += seekingYouth && best->young;
         }
     }
     free(index);
     ExpandedUniversalLive_ApplyTransferArrivals(today);
-    fprintf(stderr, "[cpu-market] day=%ld listed=%lu reviewed=%lu reports=%lu signed=%lu elapsed_ms=%llu\n",
+    fprintf(stderr, "[cpu-market] day=%ld listed=%lu reviewed=%lu reports=%lu signed=%lu youth_signed=%lu elapsed_ms=%llu\n",
             (long)today, (unsigned long)listed, (unsigned long)reviewed, (unsigned long)reports,
-            (unsigned long)signedCount, (unsigned long long)(Platform_NowMs() - started));
+            (unsigned long)signedCount, (unsigned long)youthSigned,
+            (unsigned long long)(Platform_NowMs() - started));
 }
 
 static void cpuMarketAfterAdvance(int32_t marketFrom, int32_t marketTo)

@@ -1,3 +1,47 @@
+## 01/01/2027 — Roadmap CE e perimetro carriera dopo audit mod SWOS
+
+Questa sezione ricompone il preparato sulla roadmap del Competition Engine dalla lista utente `Lista completa della prossima build.txt` e lo aggiorna sul branch dev/0.10. Non ripubblica come attuali gli stati della tabella storica riferita alla v00.13.227. Le prove e lo stato implementativo correnti restano quelli nelle guide CE/RG e nel deposito #2.
+
+### Roadmap dei sette blocchi
+
+1. **Orologio civile e calendario mondiale**, con date giornaliere.
+2. **Registro universale delle competizioni e fixture**, con ID stabili per mondo, competizione, edizione e incontro.
+3. **Scheduler giornaliero e dispatcher**, che esegue ogni evento una sola volta in ordine data e si ferma prima della partita del manager.
+4. **Qualificazioni comuni**, da risultati e classifiche effettivi CE, con partecipanti iniziali verificati.
+5. **Salvataggio transazionale e archivio**, senza duplicare gare su SAVE/EXIT/CONTINUE.
+6. **Copertura e collaudo di formati differenti**: campionato con movimenti, coppa nazionale e coppa continentale multifase. Sono casi di copertura; Bolivia resta riferimento di test, non rollout o algoritmo speciale per paese.
+7. **Importatore e validatore JSON** per definizioni e dati; l'editor visuale e gli strumenti destinati agli utenti restano fuori ambito.
+
+I blocchi 1–3 sono un solo lavoro architetturale: CE è l'unico proprietario di tempo, calendario, fixture, risultati, classifiche, qualificazioni, rinnovi e persistenza. OG esegue le partite con QUICK o 50 Hz secondo il flusso approvato. Non introdurre un secondo clock, calendario, simulatore o writer sportivo.
+
+### Funzioni di carriera selezionate dall'utente
+
+L'utente restringe la lista ai due gruppi seguenti.
+
+**1. Mercato, finanze e profilo allenatore**
+
+- Completare trasferimenti autonomi CPU e prestiti bidirezionali. La push 853d9a8 aggiunge lavoro a agreements/live e alla gestione delle rose; la presenza del codice non certifica completamento o gameplay.
+- Valutare la parte finanziaria di giocatori e CPU e completare la gestione del profilo allenatore/manager.
+- Riusare gli owner e i writer economici esistenti: niente bilanci o registrazioni paralleli; formule, limiti, finestre e valori mancanti restano da definire prima di implementare.
+
+**2. Ciclo giocatori, allenatori e nazionali**
+
+- Il ritiro dei calciatori ora ha una ricerca di riferimento registrata nella sezione giocatori: curva di permanenza Jones et al. (2025), con probabilità annua derivata. La stessa push aggiunge l'importazione degli anni di nascita. Questa è ricerca e supporto dati: la transizione di ritiro e il ricambio delle rose non sono dichiarati attivi né collaudati; tassi per portieri e campioni ridotti restano aperti.
+- La gestione del ritiro degli allenatori e il ricambio dei profili allenatore restano da completare e specificare.
+- Le convocazioni CPU delle nazionali devono riflettere i migliori giocatori eleggibili presenti in quel momento, non rose fisse. Riutilizzare le routine OG nei due mondi; non inventare competizioni o convocazioni fuori dalle regole e dalle finestre definite.
+
+### Presentazione e idee fuori ambito
+
+- La grafica durante la partita resta invariata. Le modifiche visive previste riguardano menu e schermate attorno alla partita.
+- Non sono richiesti editor o strumenti per gli utenti.
+- Il pubblico che cambia con le presenze resta solo uno spunto da valutare, non approvato e senza deroga al vincolo grafico.
+- Il multiplayer con più allenatori umani, ognuno con la propria squadra, è rinviato a un aggiornamento futuro. L'attesa esemplificativa di due giorni e il ghost della squadra assente sono idee da progettare, non regole approvate.
+- Dalle altre mod si prendono spunti funzionali, non codice, grafica o contenuti creati da altri modder. L'utente considera accettabile la base di codice originale SWOS per una mod.
+
+Nessuna voce di questa sezione autorizza modifiche al runtime, ai controlli o al layout di gioco.
+
+---
+
 ## 13/12/2026 — Ecuador 2627: formato, pool e coppe (decisioni utente)
 A 16 (30 giornate, gironi 6/4/6, 2 retrocessioni), B 12 (22 giornate, gironi 6/6, 2 promozioni/2 retrocessioni), C/Ascenso 48 (8×6 + 4×4 + finale a 4, 300 gare), Copa 51 club/52 gare, Supercopa 1. Pool Ascenso 64 = 48 partecipanti reali 2026 + 16 società provinciali eleggibili; dal 2027 le 2 retrocesse B entrano automaticamente nella fase nazionale e gli altri 46 posti su 62 sono estratti a sorte, persistiti nel CAR; 2 promosse escono. Pool dilettanti 6 separato = 3 partecipanti Copa 2026 + 3 riserve; dal 2027 sorteggio annuale di 3 su 6, 1 diretta e 2 preliminari (criterio di assegnazione da approvare). Copa futura: 20 società di livello 3 per rendimento sportivo effettivo del CE, escluse le 2 promosse in B, 1-18 dirette e 19-20 preliminari; criterio esatto da approvare; nessuna classifica provinciale inventata. Supercopa: doppietta A+Copa → finalista perdente Copa; 2026 storica 13/05 0-3. Continentale: allocazione 2026 anche 2027+. Calendario P; Macará 20; B 84 risultati reali, classifica P al 30/06 e penalità candidate -18; affiliazioni 1/7/2026. Dettagli e fonti nel dossier ECU `*20261213` e `corrections20261213`.
 

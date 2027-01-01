@@ -1469,7 +1469,7 @@ static void reviewCpuTransferMarket(int32_t firstWeek, int32_t lastWeek, int32_t
     if (!index)
         return;
 
-    extern unsigned ExpandedUniversal_NativeBirthYear(const PlayerFile *);
+    extern unsigned ExpandedUniversal_NativePlayerAge(const PlayerFile *, unsigned);
     ExpandedWorldDate date;
     if (!ExpandedWorld_IndexToDate(today, &date)) {
         free(index);
@@ -1498,8 +1498,8 @@ static void reviewCpuTransferMarket(int32_t firstWeek, int32_t lastWeek, int32_t
             continue;
 
         uint32_t *head = &buckets[seller >> 8][cpuTransferRole(p)];
-        const unsigned birth = ExpandedUniversal_NativeBirthYear(p);
-        const int young = birth && birth <= date.year && date.year - birth <= 21;
+        const unsigned age = ExpandedUniversal_NativePlayerAge(p, date.year);
+        const int young = age && age <= 21;
         index[++listed] = (CpuTransferListing){pid, seller, person->club_idx, (uint8_t)p->price,
                                                 (uint8_t)young, *head};
         *head = listed;
@@ -1606,7 +1606,11 @@ static void cpuMarketAfterAdvance(int32_t marketFrom, int32_t marketTo)
     const int32_t first = (marketFrom + 1) / 7 + 1, last = (marketTo + 1) / 7;
     if (World_Current() != WORLD_2627 || first > last)
         return;
+    const Uint64 started = Platform_NowMs();
     updateCpuTransferListings(first, last, _selTeamNumber);
+    if (getenv("SWOS_HARNESS_MARKET_BENCH"))
+        fprintf(stderr, "[cpu-market-listing] day=%ld elapsed_ms=%llu\n",
+                (long)marketTo, (unsigned long long)(Platform_NowMs() - started));
     if (!(getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_MARKET_BASELINE")))
         reviewCpuTransferMarket(first, last, marketFrom, marketTo, _selTeamNumber);
 }

@@ -5083,8 +5083,28 @@ int Expanded_AutoCareer_Load(void) {
         int32_t initial;
         if (ExpandedUniversalLive_TodayIndex(&initial) &&
             ExpandedWorld_IndexToDate(initial, &date)) {
-            const unsigned days[] = {12, 19, 20, 26};
+            unsigned days[] = {12, 19, 20, 26};
+            const char *openingText = getenv("SWOS_HARNESS_MARKET_JULY_OPEN");
+            unsigned opening = 20;
+            if (openingText && sscanf(openingText, "%u", &opening) == 1 && opening >= 4 && opening <= 25) {
+                days[0] = opening > 8 ? opening - 8 : 5;
+                days[1] = opening - 1;
+                days[2] = opening;
+                days[3] = opening + 6;
+            } else {
+                opening = 20;
+            }
+            const char *benchClubText = getenv("SWOS_HARNESS_MARKET_CLUB");
+            unsigned benchClub;
+            if (benchClubText && sscanf(benchClubText, "%x", &benchClub) == 1 && benchClub < UINT16_MAX) {
+                extern void Career_AttachManagerToClub(uint16_t);
+                Career_AttachManagerToClub((uint16_t)benchClub);
+                fprintf(stderr, "[cpu-market-bench] managed=%04x opening=07-%02u\n", (unsigned)_selTeamNumber, opening);
+            }
+            const int menuOnly = getenv("SWOS_HARNESS_MARKET_MENU") != NULL;
             for (unsigned j = 0; j < sizeof days / sizeof days[0]; j++) {
+                if (menuOnly && days[j] >= opening)
+                    break;
                 const ExpandedWorldDate target = {date.year, 7, (uint8_t)days[j]};
                 int32_t targetDay, reached;
                 if (!ExpandedWorld_DateToIndex(target, &targetDay) ||

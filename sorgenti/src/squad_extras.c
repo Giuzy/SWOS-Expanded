@@ -113,6 +113,17 @@ void SquadExtras_Changed(void)
         s_gen = 1;
 }
 
+/* A single departure changes only its own source club's membership. */
+static void invalidate_source_roster(uint16_t team)
+{
+    const int world = (int)World_Current();
+    if (world >= 0 && world < WORLD_COUNT && s_all[world] && s_all[world][team])
+        s_all[world][team]->gen = 0;
+    for (unsigned i = 0; i < NCACHE; i++)
+        if (s_cache[i].valid && s_cache[i].world == world && s_cache[i].team == team)
+            s_cache[i].gen = 0;
+}
+
 /* Where the departed list holds this player (by place and name, else by name: a newer package
  * may have moved him), or -1. */
 static int32_t left_index(const Block *b, const SqxLeft *e)
@@ -520,7 +531,6 @@ int32_t SquadExtras_MoveCpuReserve(uint16_t seller, uint16_t sourceIndex,
         SqxMatch_Remove(&g_sqx_match, (uint16_t)sellerKey, sourceIndex);
     else
         SquadExtras_Left(seller, sourceIndex, player.playerName);
-    SquadExtras_Changed();
     return slot;
 }
 
@@ -539,12 +549,13 @@ void SquadExtras_Left(uint16_t team, uint16_t index, const int8_t *name)
         e = &g_sqx.left[g_sqx.n++];
     } else {                            /* (full: the oldest entry goes, xleft.py's ring) */
         e = &g_sqx.left[g_sqx.ring];
+        invalidate_source_roster(e->team);
         g_sqx.ring = (uint16_t)((g_sqx.ring + 1) % SQX_LEFT_MAX);
     }
     e->team = team;
     e->index = (uint8_t)index;
     copy_name(e->name, name);
-    SquadExtras_Changed();
+    invalidate_source_roster(team);
     fprintf(stderr, "[squads] %04x place %u: %.22s is gone from the club's players 17..\n",
             (unsigned)team, (unsigned)(index + 1), (const char *)name);
 }
@@ -607,7 +618,6 @@ int32_t SquadExtras_Bought(uint16_t team, uint16_t index, const int8_t *name)
     const SqxMatchRecord *record=key>=0?SqxMatch_Find(&g_sqx_match,(uint16_t)key,index):NULL;
     if(record && record->arrival && same_name(record->player.playerName,name)) {
         SqxMatch_Remove(&g_sqx_match,(uint16_t)key,index);
-        SquadExtras_Changed();
     } else {
         SquadExtras_Left(team, index, name);
     }

@@ -245,10 +245,17 @@ static const ExpBirth *birth_find(uint32_t key)
     }
     return NULL;
 }
-unsigned ExpandedUniversal_NativeBirthYear(const PlayerFile *p)
+unsigned ExpandedUniversal_NativePlayerAge(const PlayerFile *p, unsigned civilYear)
 {
-    const ExpBirth *birth = p ? birth_find(birth_key((const char *)p->playerName, (uint8_t)p->nationality)) : NULL;
-    return birth ? birth->year : 0;
+    if (!p || !p->playerName[0] || !strncmp((const char *)p->playerName, "TEST", 5))
+        return 0;
+    const ExpBirth *birth = birth_find(birth_key((const char *)p->playerName, (uint8_t)p->nationality));
+    if (birth)
+        return civilYear >= birth->year ? civilYear - birth->year : 0;
+
+    /* Unknown ages are stable from the start of the world, even after a load or transfer. */
+    const unsigned start = World_FirstYear();
+    return civilYear >= start ? 25u + civilYear - start : 25u;
 }
 
 static void birth_hash_build(void)

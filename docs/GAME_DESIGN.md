@@ -1050,6 +1050,22 @@ Salvataggi Expanded Windows: `save/AUTO9697.CAR` e `save/AUTO2627.CAR` accanto a
 **[APPROVATO COME VINCOLO]** Non assegnare automaticamente giocatori **TRIAL in prestito** alla squadra. Il comportamento originale TRIAL va esaminato nel codice prima di sostituirlo; può rimanere **solo un fallback tecnico d'emergenza** quando la rosa non permette di giocare, evitando corruzione dei vecchi salvataggi. Dove sensato, i giocatori non sotto contratto devono stare nella lista **svincolati**. La compatibilità con i veri marcatori SWOS (`trialist`/`reserve`) richiede verifica specifica: l'utente non ha autorizzato una sostituzione di bit alla cieca.
 
 **[DIREZIONE CONFERMATA]** Ogni giocatore ha età, abilità originali SWOS, costo/valore, contratto e progressione nel tempo. Sviluppo delineato: 16–20 rapido, 21–23 regolare, 24–25 più lento, 26 picco indicativo, 27–30 mantenimento, 31+ declino. Le età sono **curve di design da calibrare**, non soglie rigide universali. Ritiri e nuovi ingressi devono far sopravvivere il mondo per molte stagioni.
+**[DECISIONE] Ritiro dei calciatori.** La curva di riferimento è la permanenza in attività osservata da Jones et al. (2025), appendice A1, colonna generale dei giocatori di movimento. Lo studio segue 4.117 professionisti maschi provenienti dalle prime quattro divisioni inglesi e considera l'ultima stagione con presenze professionistiche nei campionati coperti. Le percentuali sono una stima per Expanded, con i limiti di copertura del campione.
+Fonte: https://pmc.ncbi.nlm.nih.gov/articles/PMC12392379/#ksa12722-app-0001
+
+Alla chiusura della stagione, per un giocatore ancora attivo a N−1 anni, la probabilità di uscita entro N anni si ricava da 1 − S(N)/S(N−1), dove S è la percentuale ancora in attività.
+
+| Età raggiunta | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Probabilità annua | 2,5% | 4,1% | 5,0% | 6,0% | 6,8% | 7,0% | 10,6% | 13,0% | 20,7% |
+
+| Età raggiunta | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Probabilità annua | 25,1% | 30,4% | 35,7% | 40,6% | 34,2% | 38,0% | 51,6% | 53,3% |
+
+Usare identità stabile e stagione per un esito riproducibile anche dopo ricarica o trasferimento. La tabella mostra il tratto dai 26 ai 42 anni. I tassi per portieri e la gestione delle età con pochi casi osservati restano da validare. L'applicazione alle rose e il ricambio dei ritirati non sono ancora attivi.
+
+
 
 **[APPROVATO]** Preservare le abilità e il motore originale; distinguere `PlayerFile.form` originale da eventuali campi Expanded. Il popup giocatore presenta otto statistiche su due colonne, barre e stelle; la UI futura verrà ridisegnata. Le formule per portieri e difensori vanno verificate contro le abilità disponibili.
 

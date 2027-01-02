@@ -1,3 +1,4 @@
+#include "expanded_transfer_agreements.h"
 /* v00.13.359 player discipline per competition edition (Art 64 type). Isolated C. */
 #include <assert.h>
 #include <stdio.h>
@@ -68,6 +69,46 @@ int main(void)
         assert(ExpPd_Get(l.pool,0,0,99u,5,&a,&b,&c) && c==0);
         ExpPd_ServePooled(111u,1,0,l.pool,2005,99u);
         assert(ExpPd_Get(111u,1,0,99u,5,&a,&b,&c) && b==0);
+    }
+    {
+        ExpAcademyBatch batch;
+        ExpPd_Reset();
+        assert(ExpAcademy_SetBatch(17, (ExpAcademyBatch){123, 80, 3, 5}));
+        assert(ExpAcademy_SetBatch(42, (ExpAcademyBatch){456, 90, 2, 0}));
+        ExpTransfer_MarkBaseRosterChanged(17);
+        t = ExpPd_Encode();
+        assert(t && ExpPd_Validate(t));
+        ExpPd_Reset();
+        ExpTransfer_Reset();
+        assert(!ExpAcademy_OpenBatch(17, 79, &batch));
+        assert(ExpPd_Decode(t));
+        assert(ExpTransfer_BaseRosterChanged(17));
+        assert(ExpAcademy_OpenBatch(17, 80, &batch));
+        assert(batch.seed == 123 && batch.count == 3 && batch.used_mask == 5);
+        assert(!ExpAcademy_OpenBatch(17, 81, &batch));
+        assert(ExpAcademy_OpenBatch(42, 81, &batch) && batch.seed == 456);
+        free(t);
+    }
+    {
+        const ExpandedTransferAgreement loan = {
+            .player = 77, .seller = 17, .buyer = 42, .signed_day = 10,
+            .arrival_day = 20, .completed_day = -1,
+            .loan = {.kind = EXP_LOAN_STRAIGHT, .end_day = 80}
+        };
+        ExpTransfer_Reset();
+        assert(ExpTransfer_AddPending(loan, 20));
+        assert(ExpTransfer_CompletePurchase(0, 20));
+        assert(ExpTransfer_PendingArrivals(17) == 1);
+        assert(!ExpTransfer_CompleteLoan(0, 79, EXP_LOAN_RETIRED));
+        assert(ExpTransfer_CompleteLoan(0, 80, EXP_LOAN_RETIRED));
+        assert(ExpTransfer_PendingArrivals(17) == 0);
+        t = ExpPd_Encode();
+        assert(t && ExpPd_Validate(t));
+        ExpTransfer_Reset();
+        assert(ExpPd_Decode(t));
+        assert(ExpTransfer_At(0)->loan.resolution == EXP_LOAN_RETIRED);
+        assert(ExpTransfer_PendingArrivals(17) == 0);
+        free(t);
     }
     puts("CE_PLAYER_DISCIPLINE_ART64_THRESHOLDS_RESETS_RED_CARRY_SERVE_UNDO_PD01=PASS");
     return 0;

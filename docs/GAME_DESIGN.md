@@ -2184,3 +2184,79 @@ Aggiornamento 21/12/2026 (1): regola utente: quando occorre verificare un bug in
 
 - Calendario giorni tra partite: riposo +1, allenamento normale 0, pesante -1 (ciclo riposo/normale/pesante/riposo/normale/riposo); partite infrasettimanali accorciano il ciclo. Carico partita ribilanciato: titolari -3, subentrati -2, non entrati +4. Bonus settimanale CPU (gap>=5 giorni): +1 forma, +1 morale.
 - Test 1 anno URU (log diagnostico attivo): 43.171 gare, PASS date 2026-07-02 -> 2027-07-02. Cartellini 3,56 gialli/gara, 0,107 rossi diretti, 0,210 doppie ammonizioni, 0,316 rossi totali; infortuni 0,258/gara (1 ogni 3,9 gare totali, ~1 ogni 7,8 gare-squadra). Forma media 0 -> +14/17 (clamp -50/+50), morale 70 -> 85/90 (clamp 10/100), stanchezza 65 -> 77/80 (min 1 max 100). Save 371 ms.
+
+### Collaudo del modello di ritiro e ricambio giovanile
+
+Jones et al. (2025) distinguono portieri e giocatori di movimento, ma la
+tabella numerica A1 usata qui riguarda i giocatori di movimento.
+Un campione storico separato di 2.783 portieri riporta il 27,9% ancora
+in attività a 38 anni e l'11,6% di carriere concluse prima dei 30 anni.
+Nel simulatore, traslare di tre anni la curva dei giocatori di movimento
+dà una sopravvivenza del 28,6% a 38 anni. È una calibrazione provvisoria
+sul primo dato, non una serie di tassi annuali misurati per i portieri.
+
+Fonti: [Jones et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12392379/),
+[campione storico](https://w.tips/stories/when-footballers-retire/).
+
+[Career+ V6](https://github.com/benefactorr/OpenSWOS/blob/extended-v6/src/modern_season.c#L25)
+sostituisce il ritirato nello stesso posto con un diciassettenne, con
+identità nuova e ruolo conservato. [SuperSWOS](https://github.com/StuMagoo-82/SuperSWOS)
+usa un giocatore dello stesso ruolo come riferimento e varia la qualità
+anche in funzione del livello della rosa. Nel test di Expanded ogni
+ritiro libera un posto per un nuovo giocatore di 16–19 anni dello stesso
+ruolo. Il modello impone il ritiro oltre l'ultima età della tabella,
+traslata di tre anni per i portieri.
+
+Il runner retirement_simulation.py prova 20 stagioni con 25.000
+giocatori, tutti inizialmente a 25 anni per stressare il caso dei dati
+anagrafici mancanti. Verifica che ogni club conservi 25 giocatori,
+inclusi tre portieri. Questo è un test del modello e del ricambio
+uno a uno. Il salvataggio CAR e le rose in gioco non sono ancora
+collegati al modello.
+
+#### Correzione del ricambio
+
+Il test uno a uno qui sopra è superato come modello di reclutamento.
+Il ritiro libera un posto. Il club cerca uno svincolato o un giovane
+nel mercato mondiale, entro la copertura della propria rete di scouting.
+L'ingresso avviene mediante reclutamento, senza generazione automatica
+nella rosa del club. Il giovane ha due valori distinti, livello iniziale
+e potenziale di crescita. Il livello iniziale è variabile. Il potenziale
+è persistente e lo scouting può restituirne una stima per gli esterni.
+
+Per i portieri usare una curva basata su osservazioni relative ai soli
+portieri. Jones et al., figura 2b, pubblicano serie per livello di carriera.
+I dati numerici annuali aggregati dei soli portieri non sono riportati
+nella tabella A1. La traslazione di tre anni del simulatore era un'ipotesi
+di collaudo e non è il modello da collegare alla carriera.
+
+#### Decisione aggiornata su vivaio, scouting e ritiri
+
+- A inizio stagione ogni club, compresi quelli CPU, valuta i giovani del
+  proprio vivaio da promuovere in prima squadra. La valutazione è indipendente
+  dai ritiri.
+- Il ritiro libera il posto in rosa. Il club può cercare svincolati e giovani
+  sul mercato secondo la copertura della sua rete. Il ritiro non genera un
+  nuovo calciatore e non attiva una promozione dal vivaio.
+- Per gli esterni il livello di scouting determina quali informazioni sul
+  potenziale diventano visibili. Al livello 5 è prevista una stima per il
+  giocatore osservato. Per i propri giovani vale la regola del potenziale
+  noto al manager del club.
+- Per i portieri la fonte approvata è Jones et al., figura 2b. Ricavare i
+  tassi per età dalle serie dei portieri e conservare la distinzione tra
+  livelli di carriera e tra dati osservati e valori letti dal grafico.
+  La traslazione della curva dei giocatori di movimento è superata.
+
+#### Minimo rosa e pianificazione dei ritiri
+
+- Minimo operativo: 16 giocatori complessivi, inclusi almeno due portieri.
+  Il club può programmare gli acquisti prima del ritiro, entro il tetto di
+  30 giocatori e il normale controllo dei posti già riservati.
+- Pianificare gli arrivi prima che si apra la carenza, rispettando le
+  finestre del club acquirente. Usare il meccanismo OG per l'emergenza
+  residua, senza introdurre una nuova deroga alle finestre.
+- Il ritiro e le promozioni dal vivaio sono indipendenti. La lista del
+  vivaio resta disponibile fino all'ultimo giorno della prima finestra.
+- Estendere i ritiri a tutte le posizioni in rosa e ai giocatori con
+  nazionale, trasferimento o prestito in corso. Il percorso CPU già
+  collaudato sui primi 16 ha ancora le guardie provvisorie sul ritiro.

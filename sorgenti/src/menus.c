@@ -5077,6 +5077,87 @@ int Expanded_AutoCareer_Load(void) {
         fflush(stderr);
     }
 #if SWOS_TEST_RULES
+    if (getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_RETIREMENT_YEARS") &&
+        World_Current() == WORLD_2627) {
+        ExpandedWorldDate date;
+        int32_t initial;
+        if (ExpandedUniversalLive_TodayIndex(&initial) &&
+            ExpandedWorld_IndexToDate(initial, &date)) {
+            for (unsigned year = 0; year <= 5; year++) {
+                if (year) {
+                    date.year++;
+                    int32_t from, end;
+                    if (!ExpandedUniversalLive_TodayIndex(&from) ||
+                        !ExpandedWorld_DateToIndex(date, &end))
+                        break;
+                    int advanced = 1;
+                    while (from < end) {
+                        const int32_t next = end - from > 7 ? from + 7 : end;
+                        ExpandedWorldDate week;
+                        if (!ExpandedWorld_IndexToDate(next, &week) ||
+                            !ExpandedUniversalLive_DebugAdvance(week)) {
+                            advanced = 0;
+                            break;
+                        }
+                        from = next;
+                    }
+                    if (!advanced) {
+                        fprintf(stderr, "[retirement-test] BLOCKED year=%u\n", (unsigned)date.year);
+                        break;
+                    }
+                }
+                unsigned clubs = 0, belowTwo = 0, belowSixteen = 0, empty = 0;
+                for (uint32_t i = 0; i < ExpandedUniversalCatalog_RosterCount(); i++) {
+                    const TeamFileEx *team = ExpandedUniversalCatalog_RosterAt(i);
+                    if (!team || (team->team.countryNumber >= 80u &&
+                                  team->team.countryNumber <= 85u))
+                        continue;
+                    const uint16_t club = (uint16_t)((team->team.countryNumber << 8) |
+                                                     team->team.teamOrdinal);
+                    unsigned keepers = 0, players = 0;
+                    if (club == _selTeamNumber) {
+                        extern uint16_t _careerNumPlayers;
+                        extern uint8_t *GetPlayerAtIndex(uint16_t,uint16_t);
+                        for (unsigned slot = 0; slot < _careerNumPlayers; slot++) {
+                            const uint8_t *base = GetPlayerAtIndex(club, (uint16_t)slot);
+                            const PlayerFile *p = (const PlayerFile *)(base + sizeof(TeamFile));
+                            if (p->playerName[0] && (uint8_t)p->playerName[0] != 0xffu) {
+                                players++;
+                                keepers += !(p->positionAndFace & PF_POSITION_MASK);
+                            }
+                        }
+                    } else {
+                        const PlayerFile *reserves[SQX_MAX];
+                        uint16_t slots[SQX_MAX];
+                        const unsigned n = SquadExtras_PeekBenchRoster(club, reserves, slots);
+                        players = n;
+                        for (unsigned slot = 0; slot < n; slot++)
+                            keepers += !(reserves[slot]->positionAndFace & PF_POSITION_MASK);
+                        for (unsigned slot = 0; slot < 16; slot++) {
+                            const PlayerFile *p = &team->players[slot];
+                            if (p->playerName[0] && (uint8_t)p->playerName[0] != 0xffu) {
+                                players++;
+                                keepers += !(p->positionAndFace & PF_POSITION_MASK);
+                            }
+                        }
+                    }
+                    clubs++;
+                    empty += !players;
+                    belowTwo += keepers < 2;
+                    belowSixteen += players < 16;
+                    if (keepers < 2 || players < 16)
+                        fprintf(stderr, "[retirement-test-club] year=%u club=%04x keepers=%u players=%u\n",
+                                (unsigned)date.year, club, keepers, players);
+                }
+                fprintf(stderr, "[retirement-test] year=%u clubs=%u below_two=%u below_sixteen=%u empty=%u\n",
+                        (unsigned)date.year, clubs, belowTwo, belowSixteen, empty);
+                if (year == 5)
+                    fprintf(stderr, "[retirement-test] FIVE_YEARS_DONE\n");
+            }
+        }
+    }
+#endif
+#if SWOS_TEST_RULES
     if (getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_MARKET_BENCH")) {
         fprintf(stderr, "[cpu-market-bench] START\n");
         ExpandedWorldDate date;
@@ -5115,6 +5196,23 @@ int Expanded_AutoCareer_Load(void) {
             fprintf(stderr, "[cpu-market-bench] COMPLETE\n");
         }
     }
+#if SWOS_TEST_RULES
+    if (getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_RETIREMENT_MANAGED") &&
+        World_Current() == WORLD_2627) {
+        extern uint32_t ExpandedUniversalLive_TestManagedRetirement(void);
+        const uint32_t retired = ExpandedUniversalLive_TestManagedRetirement();
+        if (retired && Expanded_AutoCareer_SaveChecked("managed retirement diagnostic") &&
+            LoadCareerFile(source) == 0) {
+            const ExpPidPerson *person = ExpPid_Get(retired);
+            const int absent = person && person->club_team == UINT16_MAX &&
+                !transferTestInClub(_selTeamNumber, person);
+            fprintf(stderr, "[managed-retirement-test] RELOADED pid=%lu absent=%d\n",
+                    (unsigned long)retired, absent);
+        } else {
+            fprintf(stderr, "[managed-retirement-test] FAILED pid=%lu\n", (unsigned long)retired);
+        }
+    }
+#endif
     transferTestAfterReload();
 #endif
     return 1;

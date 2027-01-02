@@ -591,7 +591,7 @@ static const struct { const char *name; uint8_t *menu; } s_staticMenus[] = {
     { "swosMainMenu", _swosMainMenu },
     { "thirdPartyOfferMenu", _thirdPartyOfferMenu },
     { "topGoalScorersMenu", _topGoalScorersMenu },
-    { "transferMarketMenu", _transferMarketMenu },
+    /* Transfers stays compiled: the legacy JSON omits its market and academy actions. */
     { "viewCompetitionsMenu", _viewCompetitionsMenu },
     { "viewSquadMenu", _viewSquadMenu },
 };

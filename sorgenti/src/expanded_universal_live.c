@@ -1053,6 +1053,8 @@ static int loanCompetitionResult(const ExpandedTransferAgreement *a, uint32_t *v
     return 1;
 }
 
+static uint32_t retireClubPlayers(uint16_t club, unsigned year, int forceStarter, uint32_t expiringLoan);
+
 static void applyDueCpuLoans(int32_t day)
 {
     if (World_Current() != WORLD_2627 || ExpTransfer_NextLoanEnd() > day)
@@ -1064,6 +1066,12 @@ static void applyDueCpuLoans(int32_t day)
         const ExpandedTransferAgreement *a = ExpTransfer_At(i);
         if (!a->loan.kind || a->completed_day < 0 || a->loan.resolution || day < a->loan.end_day)
             continue;
+        ExpandedWorldDate expiry;
+        if (ExpandedWorld_IndexToDate(a->loan.end_day, &expiry) &&
+            retireClubPlayers(a->buyer, expiry.year, 0, a->player)) {
+            ExpTransfer_CompleteLoan(i, day, EXP_LOAN_RETIRED);
+            continue;
+        }
         uint32_t value = 0;
         const int known = ExpTransfer_LoanStatAtExpiry(i, day, &value) || loanCompetitionResult(a, &value);
         const ExpTransferLoanOutcome outcome = ExpTransfer_ResolveLoan(a, day, known, value);
@@ -1173,6 +1181,351 @@ void ExpandedUniversalLive_ApplyTransferArrivals(int32_t day)
                 (long)day, arrived, (unsigned long long)(Platform_NowMs() - started));
 }
 
+PlayerFile ExpandedUniversalLive_AcademyCandidate(uint16_t club, uint8_t country,
+                                   ExpAcademyBatch batch, unsigned index)
+{
+    uint32_t draw = batch.seed ^ ((index + 1u) * UINT32_C(2654435761));
+    draw ^= draw >> 16;
+    draw *= UINT32_C(2246822519);
+    draw ^= draw >> 13;
+    unsigned role = index ? 1u + draw % 7u : 0u;
+    PlayerFile player = {0};
+    player.nationality = (int8_t)country;
+    player.positionAndFace = (uint8_t)(role << PF_POSITION_SHIFT);
+    player.price = (int8_t)(3u + (draw >> 8) % 12u);
+    player.passing = (int8_t)((draw >> 2) & 3u);
+    player.velocityHeading = (int8_t)((draw >> 4) & 0x33u);
+    player.tacklingControl = (int8_t)((draw >> 12) & 0x33u);
+    player.speedFinishing = (int8_t)((draw >> 20) & 0x33u);
+    snprintf((char *)player.playerName, sizeof player.playerName,
+             "YOUTH %04X %08lX %u", (unsigned)club, (unsigned long)batch.seed, index + 1u);
+    return player;
+}
+
+static void promoteCpuAcademyCandidates(const TeamFileEx *team, uint16_t club,
+                                        uint8_t country, ExpAcademyBatch batch)
+{
+    if (club == _selTeamNumber)
+        return;
+
+    const PlayerFile *reserves[SQX_MAX];
+    uint16_t slots[SQX_MAX];
+    const unsigned reserveCount = SquadExtras_PeekBenchRoster(club, reserves, slots);
+    unsigned occupied = reserveCount, keepers = 0;
+    for (unsigned i = 0; i < reserveCount; i++)
+        keepers += !(reserves[i]->positionAndFace & PF_POSITION_MASK);
+    for (unsigned i = 0; i < 16; i++) {
+        const PlayerFile *p = &team->players[i];
+        if (p->playerName[0]) {
+            occupied++;
+            keepers += !(p->positionAndFace & PF_POSITION_MASK);
+        }
+    }
+
+    for (unsigned i = 0; i < batch.count && ExpTransfer_HasUnreservedSlot(club, occupied); i++) {
+        if ((batch.used_mask & (1u << i)) || (!i && keepers >= 2))
+            continue;
+        const PlayerFile candidate = ExpandedUniversalLive_AcademyCandidate(club, country, batch, i);
+        const int32_t slot = SquadExtras_AddCpuArrival(club, &candidate);
+        if (slot < 0)
+            break;
+        batch.used_mask |= (uint8_t)(1u << i);
+        ExpAcademy_SetBatch(club, batch);
+        occupied++;
+    }
+}
+
+static void openAcademyIntakes(int32_t today)
+{
+    extern int Expanded_OGWorld_CountrySeasonDates(uint8_t, uint16_t,
+                                                    ExpandedWorldDate *, ExpandedWorldDate *);
+    extern int32_t Expanded_TransferWindowDay(uint16_t, int32_t, int32_t *);
+    ExpandedWorldDate date;
+    if (World_Current() != WORLD_2627 || !ExpandedWorld_IndexToDate(today, &date))
+        return;
+
+    int32_t starts[256] = {0}, closes[256] = {0};
+    uint8_t checked[256] = {0};
+    const uint32_t count = ExpandedUniversalCatalog_RosterCount();
+    for (uint32_t i = 0; i < count; i++) {
+        const TeamFileEx *team = ExpandedUniversalCatalog_RosterAt(i);
+        if (!team)
+            continue;
+        const uint8_t file = team->team.countryNumber;
+        const uint8_t country = World_FileCountry(file);
+        const uint16_t club = (uint16_t)((file << 8) | team->team.teamOrdinal);
+        if (!checked[country]) {
+            checked[country] = 1;
+            closes[country] = -1;
+            for (int year = date.year; year >= (int)date.year - 1; year--) {
+                ExpandedWorldDate start, expiry;
+                int32_t startDay, endDay;
+                if (!Expanded_OGWorld_CountrySeasonDates(country, (uint16_t)year,
+                        &start, &expiry) ||
+                    !ExpandedWorld_DateToIndex(start, &startDay) ||
+                    !ExpandedWorld_DateToIndex(expiry, &endDay) ||
+                    today < startDay || today > endDay)
+                    continue;
+                const int32_t first = Expanded_TransferWindowDay(club, startDay, &closes[country]);
+                if (first < 0 || first > endDay)
+                    closes[country] = -1;
+                starts[country] = startDay;
+                break;
+            }
+        }
+        if (today > closes[country] || (file >= 80u && file <= 85u))
+            continue;
+
+        ExpAcademyBatch batch;
+        if (!ExpAcademy_OpenBatch(club, today, &batch) || batch.closes != closes[country]) {
+            const uint32_t seed = ((uint32_t)starts[country] * UINT32_C(2654435761) ^
+                                   (uint32_t)club * UINT32_C(2246822519)) | 1u;
+            batch = (ExpAcademyBatch){seed, closes[country],
+                                      (uint8_t)(2u + (seed >> 16) % 3u), 0};
+            if (!ExpAcademy_SetBatch(club, batch))
+                continue;
+        }
+        promoteCpuAcademyCandidates(team, club, country, batch);
+    }
+}
+
+/* Jones et al., Appendix A1 (outfield), Figure 2b All (keepers).
+ * Retention in tenths of a percent. Keeper data digitized from the bars. */
+static unsigned retirementRate(unsigned age, int keeper)
+{
+    static const uint16_t outfield[] = {
+        1000,999,991,976,957,937,914,898,885,857,836,802,762,716,
+        667,620,554,482,382,286,199,128,76,50,31,15,7,2
+    };
+    static const uint16_t goalkeepers[] = {
+        1000,970,970,970,930,930,930,900,890,850,830,790,790,790,
+        760,730,710,640,620,530,390,300,220,150,80,60,0
+    };
+    const unsigned first = keeper ? 17u : 16u;
+    if (age <= first)
+        return 0;
+    const unsigned index = age - first;
+    const uint16_t *curve = keeper ? goalkeepers : outfield;
+    const size_t count = keeper ? sizeof goalkeepers / sizeof *goalkeepers :
+                                  sizeof outfield / sizeof *outfield;
+    if (index >= count || !curve[index - 1])
+        return 10000;
+    return 10000u * (curve[index - 1] - curve[index]) / curve[index - 1];
+}
+
+static int retirementDraw(const PlayerFile *p, unsigned year)
+{
+    extern unsigned ExpandedUniversal_NativePlayerAge(const PlayerFile *, unsigned);
+    const int keeper = !(p->positionAndFace & PF_POSITION_MASK);
+    const unsigned rate = retirementRate(ExpandedUniversal_NativePlayerAge(p, year), keeper);
+    if (!rate)
+        return 0;
+    uint32_t draw = UINT32_C(2166136261) ^ year ^ (uint8_t)p->nationality;
+    for (size_t j = 0; j < sizeof p->playerName && p->playerName[j]; j++)
+        draw = (draw ^ (uint8_t)p->playerName[j]) * UINT32_C(16777619);
+    draw ^= draw >> 16;
+    return draw % 10000u < rate;
+}
+
+static int32_t nextRetirementDay(uint16_t club, ExpandedWorldDate date, int32_t today,
+                                 unsigned *year)
+{
+    extern int Expanded_OGWorld_CountrySeasonDates(uint8_t, uint16_t,
+                                                    ExpandedWorldDate *, ExpandedWorldDate *);
+    const uint8_t country = World_FileCountry((uint8_t)(club >> 8));
+    for (unsigned edition = date.year; edition <= (unsigned)date.year + 1u; edition++) {
+        ExpandedWorldDate start, expiry;
+        int32_t day;
+        if (edition > World_FirstYear() &&
+            Expanded_OGWorld_CountrySeasonDates(country, (uint16_t)edition, &start, &expiry) &&
+            ExpandedWorld_DateToIndex(start, &day) && day > today) {
+            *year = start.year;
+            return day;
+        }
+    }
+    return -1;
+}
+
+static int retirementTransferActive(uint32_t pid)
+{
+    for (size_t i = 0; i < ExpTransfer_Count(); i++) {
+        const ExpandedTransferAgreement *a = ExpTransfer_At(i);
+        if (a->player == pid && (a->completed_day < 0 ||
+                               (a->loan.kind && !a->loan.resolution)))
+            return 1;
+    }
+    return 0;
+}
+
+/* Durable native club records are already written in universal_rosters.
+ * Leave a hole in the file so existing slot IDs do not change. */
+static uint32_t retireClubPlayers(uint16_t club, unsigned year, int forceStarter, uint32_t expiringLoan)
+{
+    extern unsigned ExpandedUniversal_NativePlayerAge(const PlayerFile *, unsigned);
+    extern void Career_RemovePlayerFromTeamInternal(uint16_t, uint16_t);
+    extern uint16_t _careerNumPlayers;
+    extern uint8_t _currentMatchPlayers[];
+    extern uint8_t *GetPlayer(uint16_t, uint16_t);
+    extern void RemovePlayerFromTeam(uint16_t);
+    const ExpPidPerson *loanPlayer = expiringLoan ? ExpPid_Get(expiringLoan) : NULL;
+    if (expiringLoan && (!loanPlayer || loanPlayer->club_team != club))
+        return 0;
+    const unsigned loanSlot = loanPlayer ? loanPlayer->club_idx : UINT8_MAX;
+    const int managed = club == _selTeamNumber;
+    TeamFileEx *team = managed ? &_careerTeam : ExpandedUniversalCatalog_RosterByRaw(club);
+    if (!team)
+        return 0;
+
+    unsigned active = 0, keepers = 0;
+    uint16_t slots[32];
+    unsigned total;
+    if (managed) {
+        total = _careerNumPlayers;
+        if (total > 32)
+            return 0;
+        for (unsigned i = 0; i < total; i++) {
+            slots[i] = _currentMatchPlayers[i];
+            const PlayerFile *p = (const PlayerFile *)(GetPlayer(club, slots[i]) + sizeof(TeamFile));
+            keepers += !(p->positionAndFace & PF_POSITION_MASK);
+        }
+    } else {
+        const PlayerFile *reserves[SQX_MAX];
+        const unsigned n = SquadExtras_PeekBenchRoster(club, reserves, slots);
+        for (unsigned i = 0; i < n; i++)
+            keepers += !(reserves[i]->positionAndFace & PF_POSITION_MASK);
+        for (unsigned i = 0; i < 16; i++) {
+            const PlayerFile *p = &team->players[i];
+            if (p->playerName[0] && (uint8_t)p->playerName[0] != 0xffu) {
+                active++;
+                keepers += !(p->positionAndFace & PF_POSITION_MASK);
+            }
+        }
+        total = active + n;
+    }
+    const unsigned limit = managed ? total : 16 + SQX_MAX;
+    for (unsigned row = 0; row < limit; row++) {
+        const unsigned i = managed ? slots[row] : row;
+        if (expiringLoan && i != loanSlot)
+            continue;
+        const PlayerFile *p = managed ?
+            (const PlayerFile *)(GetPlayer(club, (uint16_t)i) + sizeof(TeamFile)) :
+            i < 16 ? &team->players[i] : SquadExtras_PeekCallupRecord(club, (uint16_t)i);
+        if (!p || !p->playerName[0] || (uint8_t)p->playerName[0] == 0xffu ||
+            (!expiringLoan && (p->positionAndFace & PF_LOAN)))
+            continue;
+        const int keeper = !(p->positionAndFace & PF_POSITION_MASK);
+        const unsigned age = ExpandedUniversal_NativePlayerAge(p, year);
+        if (forceStarter && (!managed || row >= 11 || keeper))
+            continue;
+        if (!forceStarter && !retirementDraw(p, year))
+            continue;
+        const uint32_t pid = ExpPid_ConditionPerson(club, (uint8_t)i,
+            (const char *)p->playerName, p->nationality);
+        const ExpPidPerson *person = ExpPid_Get(pid);
+        if (!person || (person->status != EXP_PID_CLUB_ONLY &&
+                        person->status != EXP_PID_LINKED) ||
+            (expiringLoan ? pid != expiringLoan : retirementTransferActive(pid)))
+            continue;
+
+        if (total <= 16 || (!managed && i < 16 && active <= 11) ||
+            (keeper && keepers <= 2)) {
+            if (getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_RETIREMENT_YEARS"))
+                fprintf(stderr, "[retirement-test-deferred] club=%04x slot=%u players=%u keepers=%u\n",
+                        club, i, total, keepers);
+            continue;
+        }
+
+        if (person->status == EXP_PID_LINKED) {
+            TeamFileEx *national = ExpandedUniversalCatalog_RosterByRaw(person->nat_team);
+            if (!national || person->nat_idx >= 16)
+                continue;
+            PlayerFile *callup = &national->players[person->nat_idx];
+            if (callup->nationality != person->nationality ||
+                strncmp((const char *)callup->playerName, person->name, EXP_PID_NAME))
+                continue;
+            memset(callup, 0, sizeof *callup);
+            national->team.playerValuesDirty = TEAM_VALUES_DIRTY;
+            ExpTransfer_MarkBaseRosterChanged(person->nat_team);
+            ExpPid_DetachNational(pid);
+        }
+
+        if (!managed)
+            Career_RemovePlayerFromTeamInternal(club, (uint16_t)i);
+        if (ExpTransfer_ListedPlayer(club) == pid)
+            ExpTransfer_SetListedPlayer(club, 0);
+        ExpPid_SetClubLocation(pid, UINT16_MAX, UINT8_MAX);
+        fprintf(stderr, "[career-retirement] club=%04x slot=%u age=%u player=%.22s\n",
+                club, i, age, (const char *)p->playerName);
+        if (managed) {
+            RemovePlayerFromTeam((uint16_t)i);
+        } else if (i < 16) {
+            memset(&team->players[i], 0, sizeof team->players[i]);
+            ExpTransfer_MarkBaseRosterChanged(club);
+            active--;
+        } else {
+            SquadExtras_Bought(club, (uint16_t)i, p->playerName);
+        }
+        team->team.playerValuesDirty = TEAM_VALUES_DIRTY;
+        total--;
+        keepers -= (unsigned)keeper;
+        if (forceStarter || expiringLoan)
+            return pid;
+    }
+    return 0;
+}
+
+#if SWOS_TEST_RULES
+uint32_t ExpandedUniversalLive_TestManagedRetirement(void)
+{
+    ExpandedWorldDate date;
+    int32_t today;
+    if (!ExpandedUniversalLive_TodayIndex(&today) ||
+        !ExpandedWorld_IndexToDate(today, &date))
+        return 0;
+    return retireClubPlayers(_selTeamNumber, date.year, 1, 0);
+}
+#endif
+
+static void applyClubRetirements(int32_t previous, int32_t today)
+{
+    extern int Expanded_OGWorld_CountrySeasonDates(uint8_t, uint16_t,
+                                                    ExpandedWorldDate *, ExpandedWorldDate *);
+    ExpandedWorldDate date;
+    if (World_Current() != WORLD_2627 || previous >= today ||
+        !ExpandedWorld_IndexToDate(today, &date))
+        return;
+
+    uint8_t checked[256] = {0};
+    uint16_t retirementYear[256] = {0};
+    const uint32_t count = ExpandedUniversalCatalog_RosterCount();
+    for (uint32_t i = 0; i < count; i++) {
+        const TeamFileEx *team = ExpandedUniversalCatalog_RosterAt(i);
+        if (!team)
+            continue;
+        const uint8_t file = team->team.countryNumber;
+        if (file >= 80u && file <= 85u)
+            continue;
+        const uint8_t country = World_FileCountry(file);
+        if (!checked[country]) {
+            checked[country] = 1;
+            for (int year = (int)date.year - 1; year <= date.year; year++) {
+                ExpandedWorldDate start, expiry;
+                int32_t startDay;
+                if (year > World_FirstYear() &&
+                    Expanded_OGWorld_CountrySeasonDates(country, (uint16_t)year, &start, &expiry) &&
+                    ExpandedWorld_DateToIndex(start, &startDay) &&
+                    previous < startDay && startDay <= today) {
+                    retirementYear[country] = start.year;
+                    break;
+                }
+            }
+        }
+        if (retirementYear[country])
+            retireClubPlayers((uint16_t)((file << 8) | team->team.teamOrdinal),
+                                 retirementYear[country], 0, 0);
+    }
+}
+
 static int exp_universal_live_advance_impl(ExpandedWorldDate target,
                                            int debug_autosim_manager,
                                            ExpForwardPerf *perf)
@@ -1219,6 +1572,7 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
     const ExpandedUniversalFixture *round_anchor=NULL;
     int day_has_results=0;
     int32_t ticked_day=r->scheduler.clock.day_index;
+    openAcademyIntakes(ticked_day);
     ExpandedUniversalLive_ApplyTransferArrivals(ticked_day);
     applyDueCpuLoans(ticked_day);
     /* Fase 2 lifecycle (phases, closures, new editions) at each civil day
@@ -1256,6 +1610,7 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
         if(res==EXP_UNIVERSAL_DUE && f && f->day_index!=ticked_day) {
             /* new civil day: lifecycle first (may add fixtures), then peek
              * again so newly generated earlier events keep CE order */
+            applyClubRetirements(ticked_day, f->day_index);
             ticked_day=f->day_index;
             r->scheduler.clock.day_index=f->day_index;
             ExpandedUniversalLive_ApplyTransferArrivals(ticked_day);
@@ -1273,6 +1628,7 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
         if(res==EXP_UNIVERSAL_EMPTY) {
             r->scheduler.clock.day_index=to; /* CE clock only */
             if(ticked_day!=to) {
+                applyClubRetirements(ticked_day, to);
                 ticked_day=to;
                 ExpandedUniversalLive_ApplyTransferArrivals(ticked_day);
                 applyDueCpuLoans(ticked_day);
@@ -1393,7 +1749,7 @@ static void updateCpuTransferListings(int32_t firstWeek, int32_t lastWeek,
         unsigned regular = 0;
         for (unsigned k = 0; k < 16; k++)
             regular += team->players[k].playerName[0] != 0;
-        if (regular + size + ExpTransfer_PendingArrivals(club) < EXP_TRANSFER_ROSTER_LIMIT) {
+        if (ExpTransfer_HasUnreservedSlot(club, regular + size)) {
             ExpTransfer_SetListedPlayer(club, 0);
             continue;
         }
@@ -1528,22 +1884,42 @@ static void reviewCpuTransferMarket(int32_t firstWeek, int32_t lastWeek, int32_t
                 quality[role] += (uint8_t)p->price;
             }
         }
-        if (occupied + ExpTransfer_PendingArrivals(buyer) >= EXP_TRANSFER_ROSTER_LIMIT)
+        if (!ExpTransfer_HasUnreservedSlot(buyer, occupied))
             continue;
         for (unsigned j = 0; j < reserveCount; j++) {
             const unsigned role = cpuTransferRole(reserves[j]);
             depth[role]++;
             quality[role] += (uint8_t)reserves[j]->price;
         }
+        unsigned retirementYear = 0, expected[8];
+        memcpy(expected, depth, sizeof expected);
+        const int32_t registration = Expanded_TransferArrivalDay(buyer, today);
+        const int32_t retirementDay = nextRetirementDay(buyer, date, today, &retirementYear);
+        unsigned departures = 0;
+        if (retirementDay >= 0 && retirementDay - today <= 120 &&
+            registration >= today && registration <= retirementDay) {
+            for (unsigned j = 0; j < 16 + reserveCount; j++) {
+                const PlayerFile *p = j < 16 ? &team->players[j] : reserves[j - 16];
+                if (!p->playerName[0] || (uint8_t)p->playerName[0] == 0xffu)
+                    continue;
+                if (retirementDraw(p, retirementYear)) {
+                    expected[cpuTransferRole(p)]--;
+                    departures++;
+                }
+            }
+        }
+        const int shortKeepers = departures && expected[0] < 2;
+        const int shortSquad = departures && occupied - departures < 16;
         unsigned role = 0;
-        for (unsigned j = 1; j < 8; j++)
-            if (depth[j] < depth[role] ||
-                (depth[j] == depth[role] && quality[j] < quality[role]))
-                role = j;
+        if (!shortKeepers)
+            for (unsigned j = 1; j < 8; j++)
+                if (expected[j] < expected[role] ||
+                    (expected[j] == expected[role] && quality[j] < quality[role]))
+                    role = j;
 
         const unsigned level = ExpPid_CpuFacilityLevel(buyer, 5);
         const unsigned jitter = buyer * 37u + (unsigned)lastWeek * 17u;
-        const int seekingYouth = !replacing && level >= 2 && ((jitter >> 4) & 3u) == 0;
+        const int seekingYouth = !shortKeepers && !shortSquad && !replacing && level >= 2 && ((jitter >> 4) & 3u) == 0;
         const CpuTransferListing *best = NULL;
         int bestScore = -1;
         reviewed++;
@@ -1574,7 +1950,7 @@ static void reviewCpuTransferMarket(int32_t firstWeek, int32_t lastWeek, int32_t
                 }
             }
         }
-        if (!best || (!seekingYouth && depth[role] >= 2 && bestScore <= (int)(quality[role] / depth[role])))
+        if (!best || (!shortKeepers && !shortSquad && !seekingYouth && depth[role] >= 2 && bestScore <= (int)(quality[role] / depth[role])))
             continue;
 
         const int32_t arrival = Expanded_TransferArrivalDay(buyer, today);
@@ -1809,7 +2185,8 @@ int ExpandedUniversalLive_DebugAdvance(ExpandedWorldDate target)
     Platform_ResourceSample(PLATFORM_RESOURCE_FORWARD_BEGIN);
     perf.last_pump_ms=started_ms;
     int32_t marketFrom;
-    const int testMarket = getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_MARKET_BENCH") &&
+    const int testMarket = getenv("SWOS_HARNESS_SEED") &&
+        (getenv("SWOS_HARNESS_MARKET_BENCH") || getenv("SWOS_HARNESS_RETIREMENT_YEARS")) &&
         ExpandedUniversalLive_TodayIndex(&marketFrom);
     ok=exp_universal_live_advance_impl(target,1,&perf);
     int32_t marketTo;

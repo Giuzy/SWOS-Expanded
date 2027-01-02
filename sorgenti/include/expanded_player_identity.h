@@ -62,6 +62,7 @@ uint32_t ExpPid_ForClub(uint16_t team,uint8_t idx,const char *name,int8_t nation
 uint32_t ExpPid_ForClubScorer(uint16_t team,uint8_t idx,const char *name,int8_t nationality);
 /* the club record moved (transfer/loan): new cached location */
 void ExpPid_SetClubLocation(uint32_t pid,uint16_t team,uint8_t idx);
+void ExpPid_DetachNational(uint32_t pid);
 uint32_t ExpPid_CountStatus(uint8_t status);
 /* statistics of one fixture (idempotent per event): pids[i] 0 = untracked */
 int ExpPid_RecordMatch(uint64_t event_id,uint32_t competition,uint32_t n,const uint32_t *pids,

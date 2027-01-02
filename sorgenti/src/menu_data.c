@@ -8358,6 +8358,8 @@ Menu_BuyPlayer _buyPlayerMenu = {
 extern void Expanded_ShowPendingTransfers(void);
 extern void Expanded_ShowTransferHistory(void);
 extern void Expanded_ShowLoans(void);
+extern void Expanded_ShowAcademy(void);
+static char s_academy[] = "ACADEMY";
 static char s_loans[] = "LOANS";
 static char s_pendingTransfers[] = "PENDING";
 static char s_transferHistory[] = "HISTORY";
@@ -8534,6 +8536,9 @@ Menu_TransferMarket _transferMarketMenu = {
     { { 1, 40, 98, 15 }, { MENU_CMD_NAV, -1, 2, -1, 26 },
       { MENU_CMD_COLORS, 0xE }, { MENU_CMD_TEXT_PTR, 0, s_loans },
       { MENU_CMD_ONSELECT_FIRE, Expanded_ShowLoans }, MENU_CMD_END },
+    { { 205, 40, 98, 15 }, { MENU_CMD_NAV, 2, -1, -1, 27 },
+      { MENU_CMD_COLORS, 0xE }, { MENU_CMD_TEXT_PTR, 0, s_academy },
+      { MENU_CMD_ONSELECT_FIRE, Expanded_ShowAcademy }, MENU_CMD_END },
     MENU_MARK_END_MENU
 };
 Menu_SelectNationalTeam _selectNationalTeamMenu = {

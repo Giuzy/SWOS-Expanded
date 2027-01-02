@@ -333,9 +333,32 @@ void ExpTransfer_SetListedPlayer(uint16_t club, uint32_t player)
     listedPlayers[club] = player;
 }
 
+static ExpAcademyBatch academyBatches[UINT16_MAX];
+static unsigned academyBatchCount;
+
+int ExpAcademy_SetBatch(uint16_t club, ExpAcademyBatch batch)
+{
+    if (club == UINT16_MAX || !batch.seed || batch.closes < 0 ||
+        batch.count < 1 || batch.count > 8 || batch.used_mask >= (1u << batch.count))
+        return 0;
+    if (!academyBatches[club].seed)
+        academyBatchCount++;
+    academyBatches[club] = batch;
+    return 1;
+}
+
+int ExpAcademy_OpenBatch(uint16_t club, int32_t today, ExpAcademyBatch *batch)
+{
+    if (club == UINT16_MAX || today < 0 || !batch || !academyBatches[club].seed ||
+        today > academyBatches[club].closes)
+        return 0;
+    *batch = academyBatches[club];
+    return 1;
+}
+
 int ExpTransfer_HasSaveData(void)
 {
-    return agreementCount != 0 || clubBalanceCount != 0 || listingCount != 0 || baseRosterCount != 0;
+    return agreementCount != 0 || clubBalanceCount != 0 || listingCount != 0 || baseRosterCount != 0 || academyBatchCount != 0;
 }
 
 int ExpTransfer_GetClubBalance(uint16_t club, int32_t *balance)
@@ -374,7 +397,7 @@ static int validLoanTerms(const ExpandedTransferAgreement *a)
     if (loan->kind > EXP_LOAN_OBLIGATION || loan->condition > EXP_LOAN_POSITION ||
         loan->option_exercised > 1 || loan->end_day <= a->arrival_day)
         return 0;
-    if (loan->resolution > EXP_LOAN_BUYOUT ||
+    if (loan->resolution > EXP_LOAN_RETIRED ||
         (loan->resolution && (a->completed_day < 0 || loan->resolved_day < loan->end_day)) ||
         (!loan->resolution && loan->resolved_day))
         return 0;
@@ -444,6 +467,12 @@ static int addAgreement(ExpandedTransferAgreement agreement)
     return 1;
 }
 
+int ExpTransfer_HasUnreservedSlot(uint16_t club, unsigned occupied)
+{
+    return occupied < EXP_TRANSFER_ROSTER_LIMIT &&
+        ExpTransfer_PendingArrivals(club) < EXP_TRANSFER_ROSTER_LIMIT - occupied;
+}
+
 size_t ExpTransfer_PendingArrivals(uint16_t buyer)
 {
     return buyer < UINT16_MAX ? pendingByBuyer[buyer] : 0;
@@ -456,8 +485,7 @@ int ExpTransfer_Add(ExpandedTransferAgreement agreement)
 
 int ExpTransfer_AddPending(ExpandedTransferAgreement agreement, unsigned occupied)
 {
-    if (agreement.completed_day != -1 || occupied >= EXP_TRANSFER_ROSTER_LIMIT ||
-        ExpTransfer_PendingArrivals(agreement.buyer) >= EXP_TRANSFER_ROSTER_LIMIT - occupied)
+    if (agreement.completed_day != -1 || !ExpTransfer_HasUnreservedSlot(agreement.buyer, occupied))
         return 0;
     return addAgreement(agreement);
 }
@@ -548,7 +576,7 @@ int ExpTransfer_CompleteLoan(size_t index, int32_t day, ExpTransferLoanOutcome o
         return 0;
     ExpandedTransferAgreement *a = &agreements[index];
     if (!activeLoan(a) || day < a->loan.end_day ||
-        (outcome != EXP_LOAN_RETURN && outcome != EXP_LOAN_BUYOUT))
+        (outcome < EXP_LOAN_RETURN || outcome > EXP_LOAN_RETIRED))
         return 0;
     a->loan.resolution = (uint8_t)outcome;
     a->loan.resolved_day = day;
@@ -583,6 +611,8 @@ void ExpTransfer_Reset(void)
     listingCount = 0;
     memset(baseRosterChanged, 0, sizeof baseRosterChanged);
     baseRosterCount = 0;
+    memset(academyBatches, 0, sizeof academyBatches);
+    academyBatchCount = 0;
 }
 
 int ExpTransfer_AppendSave(char **text)
@@ -593,7 +623,7 @@ int ExpTransfer_AppendSave(char **text)
     if (length > SIZE_MAX - 32 || agreementCount > (SIZE_MAX - length - 32) / 192)
         return 0;
     size_t capacity = length + 32 + agreementCount * 192;
-    const size_t extra = 72 + ((size_t)clubBalanceCount + listingCount) * 20 + (size_t)baseRosterCount * 8;
+    const size_t extra = 72 + ((size_t)clubBalanceCount + listingCount) * 20 + (size_t)baseRosterCount * 8 + (size_t)academyBatchCount * 48;
     if (capacity > SIZE_MAX - extra)
         return 0;
     capacity += extra;
@@ -647,13 +677,52 @@ int ExpTransfer_AppendSave(char **text)
             if (baseRosterChanged[club])
                 used += (size_t)snprintf(next + used, capacity - used, "%u;", club);
     }
+    if (academyBatchCount) {
+        used += (size_t)snprintf(next + used, capacity - used, "Y%u;", academyBatchCount);
+        for (unsigned club = 0; club < UINT16_MAX; club++) {
+            const ExpAcademyBatch *batch = &academyBatches[club];
+            if (batch->seed)
+                used += (size_t)snprintf(next + used, capacity - used, "%u,%lu,%ld,%u,%u;",
+                    club, (unsigned long)batch->seed, (long)batch->closes,
+                    (unsigned)batch->count, (unsigned)batch->used_mask);
+        }
+    }
     return 1;
+}
+
+static int readAcademyBatches(const char *text, int restore)
+{
+    if (!*text)
+        return 1;
+    unsigned count, previous = 0;
+    int used = 0;
+    if (sscanf(text, "Y%u;%n", &count, &used) != 1 || !used || count > UINT16_MAX)
+        return 0;
+    text += used;
+    for (unsigned i = 0; i < count; i++) {
+        unsigned club, candidates, mask;
+        unsigned long seed;
+        long closes;
+        used = 0;
+        if (sscanf(text, "%u,%lu,%ld,%u,%u;%n", &club, &seed, &closes, &candidates,
+                   &mask, &used) != 5 || !used || club >= UINT16_MAX ||
+            (i && club <= previous) || !seed || seed > UINT32_MAX ||
+            closes < 0 || closes > INT32_MAX || candidates < 1 || candidates > 8 ||
+            mask >= (1u << candidates))
+            return 0;
+        if (restore)
+            ExpAcademy_SetBatch((uint16_t)club, (ExpAcademyBatch){
+                (uint32_t)seed, (int32_t)closes, (uint8_t)candidates, (uint8_t)mask});
+        previous = club;
+        text += used;
+    }
+    return !*text;
 }
 
 static int readChangedRosters(const char *text, int restore)
 {
-    if (!*text)
-        return 1;
+    if (*text != 'R')
+        return readAcademyBatches(text, restore);
     unsigned count, previous = 0;
     int used = 0;
     if (sscanf(text, "R%u;%n", &count, &used) != 1 || !used || count > UINT16_MAX)
@@ -670,7 +739,7 @@ static int readChangedRosters(const char *text, int restore)
         previous = club;
         text += used;
     }
-    return !*text;
+    return readAcademyBatches(text, restore);
 }
 
 static int readListings(const char *text, int restore)
@@ -798,7 +867,7 @@ int ExpTransfer_ReadSave(const char *tail, int restore)
                 long day;
                 used = 0;
                 if (sscanf(tail,"F%u,%ld;%n",&outcome,&day,&used)!=2 || !used ||
-                    outcome < EXP_LOAN_RETURN || outcome > EXP_LOAN_BUYOUT ||
+                    outcome < EXP_LOAN_RETURN || outcome > EXP_LOAN_RETIRED ||
                     day < 0 || day > INT32_MAX) {
                     free(rows);
                     return 0;

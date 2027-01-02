@@ -218,6 +218,22 @@ int main(void)
         assert(!ExpPid_Validate("PI01;0;1;0,81,0,1,0;"));
         assert(!ExpPid_Validate("PI02;200001;0;"));
     }
+    ExpPid_BuildBegin();
+    assert(ExpPid_AddNational(0x5017, 0, "RETIRING INTERNATIONAL", 23));
+    ExpPid_AddClub(0x1203, 5, "RETIRING INTERNATIONAL", 23);
+    ExpPid_BuildEnd();
+    pa = ExpPid_ForNational(0x5017, 0);
+    assert(pa && ExpPid_Get(pa)->status == EXP_PID_LINKED);
+    ExpPid_DetachNational(pa);
+    ExpPid_SetClubLocation(pa, UINT16_MAX, UINT8_MAX);
+    assert(!ExpPid_ForNational(0x5017, 0));
+    t = ExpPd_Encode();
+    assert(t && ExpPd_Validate(t));
+    ExpPid_Reset();
+    assert(ExpPd_Decode(t));
+    assert(!ExpPid_ForNational(0x5017, 0));
+    assert(ExpPid_Get(pa)->club_team == UINT16_MAX);
+    free(t);
     puts("PLAYER_IDENTITY_EDITION_KEY_LEGACY_UNDO_PI02_ROUNDTRIP=PASS");
     puts("PLAYER_IDENTITY_LINK_HOMONYMS_TRANSFER_STATS_ONCE_UNDO_PD01_PI01_ROUNDTRIP=PASS");
     puts("OG_INJURY_SYNC_WINDOWS_GAMEPLAY=NOT_TESTED");

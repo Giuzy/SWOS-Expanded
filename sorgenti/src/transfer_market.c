@@ -1944,10 +1944,12 @@ static int windowDateIndex(ExpandedWorldDate date, unsigned offset, int32_t *ind
     return ExpandedWorld_DateToIndex(date, index);
 }
 
-int32_t Expanded_TransferArrivalDay(uint16_t buyer, int32_t today)
+int32_t Expanded_TransferWindowDay(uint16_t buyer, int32_t today, int32_t *closingDay)
 {
     ExpandedWorldDate date;
     int32_t next = -1;
+    if (closingDay)
+        *closingDay = -1;
     if (World_Current() != WORLD_2627 || !ExpandedWorld_IndexToDate(today, &date))
         return -1;
 
@@ -1963,12 +1965,20 @@ int32_t Expanded_TransferArrivalDay(uint16_t buyer, int32_t today)
                 !windowDateIndex(window->last, (unsigned)year, &last) || last < today)
                 continue;
             const int32_t candidate = first < today ? today : first;
-            if (next < 0 || candidate < next)
+            if (next < 0 || candidate < next) {
                 next = candidate;
+                if (closingDay)
+                    *closingDay = last;
+            }
         }
     }
 
     return next;
+}
+
+int32_t Expanded_TransferArrivalDay(uint16_t buyer, int32_t today)
+{
+    return Expanded_TransferWindowDay(buyer, today, NULL);
 }
 
 static int32_t buyerWindowDay(uint16_t buyer, int32_t *signedDay)
@@ -2551,8 +2561,11 @@ void TransferMarketInit(void)
     _menuEntries[26].isInvisible = !modern;
     _menuEntries[27].isInvisible = !modern;
     _menuEntries[28].isInvisible = !modern;
+    _menuEntries[29].isInvisible = !modern || _isNationalSelector;
     if (modern) {
         _menuEntries[2].leftEntry = 28;
+        if (!_isNationalSelector)
+            _menuEntries[2].rightEntry = 29;
         _menuEntries[3].leftEntry = 26;
         _menuEntries[3].rightEntry = 27;
     }
@@ -2576,12 +2589,27 @@ static size_t transferLogIndex;
 static int transferLogView;
 static int transferLogDirection;
 
-char transferLogExerciseText[] = "EXERCISE OPTION";
+char transferLogExerciseText[24] = "EXERCISE OPTION";
+
+static ExpAcademyBatch shownAcademy;
+static int32_t shownAcademyDay;
+static uint16_t shownAcademyClub;
+extern PlayerFile ExpandedUniversalLive_AcademyCandidate(uint16_t, uint8_t,
+                                                         ExpAcademyBatch, unsigned);
+extern int32_t Expanded_AddPurchasedPlayerToManagedClub(uint16_t, const PlayerFile *);
+
+static int academyCanPromote(void)
+{
+    return shownAcademyClub == _selTeamNumber && !_isNationalSelector &&
+        transferLogIndex < shownAcademy.count &&
+        !(shownAcademy.used_mask & (1u << transferLogIndex)) &&
+        ExpTransfer_HasUnreservedSlot(shownAcademyClub, _careerNumPlayers);
+}
 
 void transferLogInit(void)
 {
     const ExpandedTransferAgreement *entry = ExpTransfer_At(transferLogIndex);
-    const int available = transferLogView == 2 && entry &&
+    const int available = transferLogView == 3 ? academyCanPromote() : transferLogView == 2 && entry &&
         entry->loan.kind == EXP_LOAN_OPTION && entry->buyer == _selTeamNumber &&
         entry->completed_day >= 0 && !entry->loan.resolution && !entry->loan.option_exercised;
     _menuEntries[9].isInvisible = !available;
@@ -2591,6 +2619,29 @@ void transferLogInit(void)
 
 void transferLogExercise(void)
 {
+    if (transferLogView == 3) {
+        if (ExpAcademy_OpenBatch(shownAcademyClub, shownAcademyDay, &shownAcademy) &&
+            academyCanPromote()) {
+            const uint8_t country = World_FileCountry((uint8_t)(shownAcademyClub >> 8));
+            const PlayerFile candidate = ExpandedUniversalLive_AcademyCandidate(
+                shownAcademyClub, country, shownAcademy, (unsigned)transferLogIndex);
+            if (Expanded_AddPurchasedPlayerToManagedClub(shownAcademyClub, &candidate) >= 0) {
+                shownAcademy.used_mask |= (uint8_t)(1u << transferLogIndex);
+                ExpAcademy_SetBatch(shownAcademyClub, shownAcademy);
+#if SWOS_TEST_RULES
+                if (getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_ACADEMY")) {
+                    extern int Expanded_AutoCareer_SaveChecked(const char *reason);
+                    fprintf(stderr, "[academy-test] PROMOTED_FROM_MENU name=%s occupied=%u\n",
+                            (const char *)candidate.playerName, _careerNumPlayers);
+                    Expanded_AutoCareer_SaveChecked("academy promotion diagnostic");
+                }
+#endif
+                transferLogDirection = 2;
+                SetExitMenuFlag();
+            }
+        }
+        return;
+    }
     int32_t today;
     if (ExpandedUniversalLive_TodayIndex(&today) &&
         ExpTransfer_ExerciseOption(transferLogIndex, _selTeamNumber, today)) {
@@ -2638,6 +2689,7 @@ static size_t transferLogFind(size_t boundary, int direction)
 static void showTransferLog(int pending)
 {
     transferLogView = pending;
+    strcpy(transferLogExerciseText, "EXERCISE OPTION");
     snprintf(transferLogTitle, sizeof transferLogTitle, "%s",
              pending == 2 ? "LOANS" : pending ? "PENDING TRANSFERS" : "TRANSFER HISTORY");
     const size_t count = ExpTransfer_Count();
@@ -2682,6 +2734,69 @@ static void showTransferLog(int pending)
     } while (transferLogDirection);
 }
 #endif
+
+void Expanded_ShowAcademy(void)
+{
+#ifdef SWOS_SDL_BUILD
+    if (_isNationalSelector || !ExpandedUniversalLive_TodayIndex(&shownAcademyDay))
+        return;
+    shownAcademyClub = _selTeamNumber;
+#if SWOS_TEST_RULES
+    if (getenv("SWOS_HARNESS_SEED") && getenv("SWOS_HARNESS_ACADEMY")) {
+        ExpAcademyBatch batch;
+        if (!ExpAcademy_OpenBatch(shownAcademyClub, shownAcademyDay, &batch))
+            ExpAcademy_SetBatch(shownAcademyClub, (ExpAcademyBatch){12345u,
+                                shownAcademyDay + 7, 2, 0});
+        if (!ExpTransfer_HasUnreservedSlot(shownAcademyClub, _careerNumPlayers) &&
+            _careerNumPlayers > 16) {
+            extern void RemovePlayerFromTeam(uint16_t);
+            extern uint8_t _currentMatchPlayers[];
+            RemovePlayerFromTeam(_currentMatchPlayers[_careerNumPlayers - 1]);
+        }
+        fprintf(stderr, "[academy-test] OPEN club=%04x occupied=%u reserved=%zu\n",
+                shownAcademyClub, _careerNumPlayers,
+                ExpTransfer_PendingArrivals(shownAcademyClub));
+    }
+#endif
+    shownAcademy = (ExpAcademyBatch){0};
+    (void)ExpAcademy_OpenBatch(shownAcademyClub, shownAcademyDay, &shownAcademy);
+    transferLogView = 3;
+    transferLogIndex = 0;
+    strcpy(transferLogTitle, "YOUTH ACADEMY");
+    strcpy(transferLogExerciseText, "PROMOTE");
+    const uint8_t country = World_FileCountry((uint8_t)(shownAcademyClub >> 8));
+    static const char *const roles[] = {"GK", "RB", "LB", "D", "RW", "LW", "M", "A"};
+    do {
+        memset(transferLogRows, 0, sizeof transferLogRows);
+        if (!shownAcademy.count) {
+            strcpy(transferLogRows[0], "NO CANDIDATES AVAILABLE");
+        } else {
+            const PlayerFile candidate = ExpandedUniversalLive_AcademyCandidate(
+                shownAcademyClub, country, shownAcademy, (unsigned)transferLogIndex);
+            const unsigned role = candidate.positionAndFace >> PF_POSITION_SHIFT;
+            snprintf(transferLogRows[0], sizeof transferLogRows[0], "%s  %s",
+                     (const char *)candidate.playerName, roles[role]);
+            snprintf(transferLogRows[1], sizeof transferLogRows[1], "%zu / %u",
+                     transferLogIndex + 1, (unsigned)shownAcademy.count);
+            if (shownAcademy.used_mask & (1u << transferLogIndex))
+                strcpy(transferLogRows[2], "PROMOTED");
+            else if (!academyCanPromote())
+                strcpy(transferLogRows[2], "NO FREE SQUAD PLACE");
+            ExpandedWorldDate date;
+            if (ExpandedWorld_IndexToDate(shownAcademy.closes, &date))
+                snprintf(transferLogRows[4], sizeof transferLogRows[4],
+                         "CLOSES %02u/%02u/%04u", (unsigned)date.day,
+                         (unsigned)date.month, (unsigned)date.year);
+        }
+        transferLogDirection = 0;
+        ShowMenu(transferLogMenu);
+        if (transferLogDirection < 0 && transferLogIndex > 0)
+            transferLogIndex--;
+        if (transferLogDirection == 1 && transferLogIndex + 1 < shownAcademy.count)
+            transferLogIndex++;
+    } while (transferLogDirection);
+#endif
+}
 
 void Expanded_ShowPendingTransfers(void)
 {

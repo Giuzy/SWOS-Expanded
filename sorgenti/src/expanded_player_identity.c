@@ -273,6 +273,19 @@ void ExpPid_SetClubLocation(uint32_t pid,uint16_t team,uint8_t idx)
     if(pid && pid<=s.n){s.p[pid-1u].club_team=team;s.p[pid-1u].club_idx=idx;}
 }
 static void natkey_free(void){free(s_nk);s_nk=NULL;s_natkey_n=0u;}
+void ExpPid_DetachNational(uint32_t pid)
+{
+    if (!pid || pid > s.n || s.p[pid - 1].status != EXP_PID_LINKED)
+        return;
+
+    ExpPidPerson *person = &s.p[pid - 1];
+    person->nat_team = UINT16_MAX;
+    person->nat_idx = UINT8_MAX;
+    person->status = EXP_PID_CLUB_ONLY;
+    person->candidates = 0;
+    natkey_free();
+}
+
 uint32_t ExpPid_CountStatus(uint8_t st)
 {uint32_t i,c=0u;for(i=0;i<s.n;++i)if(s.p[i].status==st)++c;return c;}
 /* ---- statistics ---- */
@@ -556,7 +569,7 @@ static int parse(const char *t,PidState *out)
         unsigned long pid;unsigned tm,ix,st,cd,ct,ci;int nat;int used=0;unsigned k;
         ExpPidPerson *x=&out->p[i];
         if(sscanf(p,"%lu,%u,%u,%u,%u,%d,%u,%u,%n",&pid,&tm,&ix,&st,&cd,&nat,&ct,&ci,&used)!=8 || !used ||
-           pid!=i+1ul || tm>65535u || ix>255u || st<1u || st>EXP_PID_CLUB_ONLY || (st==EXP_PID_CLUB_ONLY && (!v2 || tm!=UINT16_MAX || ix!=UINT8_MAX || ct==UINT16_MAX || ci>=32u || cd)) || cd>255u || nat<-128 || nat>127 || ct>65535u || ci>255u)goto bad;
+           pid!=i+1ul || tm>65535u || ix>255u || st<1u || st>EXP_PID_CLUB_ONLY || (st==EXP_PID_CLUB_ONLY && (!v2 || tm!=UINT16_MAX || ix!=UINT8_MAX || (ct==UINT16_MAX ? ci!=UINT8_MAX : ci>=32u) || cd)) || cd>255u || nat<-128 || nat>127 || ct>65535u || ci>255u)goto bad;
         p+=used;
         x->pid=(uint32_t)pid;x->nat_team=(uint16_t)tm;x->nat_idx=(uint8_t)ix;x->status=(uint8_t)st;
         x->candidates=(uint8_t)cd;x->nationality=(int8_t)nat;x->club_team=(uint16_t)ct;x->club_idx=(uint8_t)ci;

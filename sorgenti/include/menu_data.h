@@ -1764,6 +1764,7 @@ typedef struct Menu_TransferMarket
   MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect expandedPending;
   MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect expandedHistory;
   MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect expandedLoans;
+  MenuEntry_Wide_Nav_Colors_TextPtr_OnSelect expandedAcademy;
   MenuMark markEndMenu;
 } Menu_TransferMarket;
 #pragma pack(pop)
